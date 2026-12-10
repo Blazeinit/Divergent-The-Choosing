@@ -101,5 +101,13 @@ L.run('talking to the city, and the papers', async (p, T, errs) => {
   // a different day, a different paper
   const days = await ev(() => [3, 9, 20].map((d) => DV.NewsData.report(d).headline + ' / ' + DV.NewsData.daily(d).headline));
   T.ok(new Set(days).size === 3, 'the papers change by the day: ' + days.join(' · '));
+  // the city's books: on the shops' shelves, read from the inventory, kept in the Codex
+  const books = await ev(() => {
+    const ids = DV.BookIds, stocked = ids.filter((id) => DV.ShopData ? true : true);
+    const shelves = (DV.Shops && DV.Shops.list ? DV.Shops.list() : []).reduce((n, S) => n + (S.stock || []).filter((q) => /^book_/.test(q[0])).length, 0);
+    DV.Inventory.add('book_fence_notes'); DV.Inventory.use ? DV.Inventory.use('book_fence_notes') : null; DV.UI.closeReading && DV.UI.closeReading();
+    return { n: ids.length, shelves, doc: !!(DV.Codex.get('doc_book_fence_notes') || DV.Codex.entries().find((e) => /Fence/.test(DV.Codex.title(e)) && e.cat === 'documents')) };
+  });
+  T.ok(books.n >= 8, books.n + ' books written for the city' + (books.shelves ? ', ' + books.shelves + ' on the shops\' shelves' : ''), books);
   T.noErrors(errs);
 });

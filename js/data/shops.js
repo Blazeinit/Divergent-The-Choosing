@@ -29,7 +29,7 @@
       id: 'depot', name: 'Sector 9 Ration Depot', sign: 'RATION DEPOT  ·  SECTOR 9', short: 'Ration Depot', letter: 'R', colour: '#9a968c',
       faction: 'abnegation', district: 'Abnegation Sector', street: 'Grand Ave', x: -198.6, z: -149.2, face: 's',
       hours: ['07:00', '18:00'], mark: 0.8,
-      stock: [['ration_bar', 12], ['bread_roll', 20], ['ration_tin', 10], ['grey_soap', 8], ['mending_kit', 4], ['tallow_candle', 10], ['clothes_abnegation', 3]],
+      stock: [['ration_bar', 12], ['bread_roll', 20], ['ration_tin', 10], ['grey_soap', 8], ['mending_kit', 4], ['tallow_candle', 10], ['clothes_abnegation', 3], ['book_fifty_chairs', 4]],
       buys: { cats: ['consumable'], rate: 0.5, why: 'We take food back. Someone will need it.' },
       keeper: {
         id: 'shop_thomas_kerr', name: 'Thomas Kerr', age: 58, sex: 'm', faction: 'abnegation', title: 'Depot Clerk',
@@ -53,7 +53,7 @@
       id: 'printshop', name: 'Hale & Daughter, Printers', sign: 'HALE & DAUGHTER  ·  PRINTERS  ·  NEWS', short: 'Print Shop', letter: 'N', colour: '#d8d8d0',
       faction: 'candor', district: 'Candor Sector', street: 'Monroe St', x: -126.4, z: 351.7, face: 'n',
       hours: ['06:00', '20:00'], mark: 1,
-      stock: [['candor_paper', 30], ['evening_standard', 24], ['ruled_notebook', 10], ['pencil', 16], ['crossword_book', 4]],
+      stock: [['candor_paper', 30], ['evening_standard', 24], ['ruled_notebook', 10], ['pencil', 16], ['crossword_book', 4], ['book_debates', 2], ['book_trains', 2], ['book_ordinance', 2]],
       buys: { ids: ['candor_paper', 'evening_standard', 'ruled_notebook', 'pencil', 'crossword_book', 'pocket_notebook'], rate: 0.4, why: 'Paper I\'ll take back. It\'s all pulp in the end.' },
       keeper: {
         id: 'shop_gloria_hale', name: 'Gloria Hale', age: 52, sex: 'f', faction: 'candor', title: 'Printer',
@@ -76,8 +76,8 @@
       id: 'bookshop', name: 'Lang\'s Books & Scientific', sign: 'LANG\'S  ·  BOOKS & SCIENTIFIC SUPPLY', short: 'Bookshop', letter: 'B', colour: '#2f5f9a',
       faction: 'erudite', district: 'Erudite Sector', street: 'Washington St', x: 299, z: 224.9, face: 'n',
       hours: ['08:00', '20:00'], mark: 1.2,
-      stock: [['marsh_guide', 3], ['logic_primer', 4], ['focus_tablets', 8], ['chalk_box', 12], ['ink_bottle', 10], ['ruled_notebook', 6]],
-      buys: { ids: ['marsh_guide', 'logic_primer', 'crossword_book', 'pocket_notebook', 'ruled_notebook', 'ink_bottle', 'chalk_box', 'focus_tablets', 'simulation_vial'], rate: 0.45, why: 'Books, glassware and reagents. In good condition, mind.' },
+      stock: [['marsh_guide', 3], ['logic_primer', 4], ['focus_tablets', 8], ['chalk_box', 12], ['ink_bottle', 10], ['ruled_notebook', 6], ['book_history_five', 3], ['book_aptitude', 1]],
+      buys: { ids: ['book_history_five', 'book_aptitude', 'book_debates', 'book_fence_notes', 'book_orchard_year', 'book_trains', 'book_ordinance', 'marsh_guide', 'logic_primer', 'crossword_book', 'pocket_notebook', 'ruled_notebook', 'ink_bottle', 'chalk_box', 'focus_tablets', 'simulation_vial'], rate: 0.45, why: 'Books, glassware and reagents. In good condition, mind.' },
       keeper: {
         id: 'shop_victor_lang', name: 'Victor Lang', age: 61, sex: 'm', faction: 'erudite', title: 'Bookseller',
         personality: 'Precise, dry, curious about everyone. Sells books to people who could read them free, and knows why they pay.',
@@ -127,7 +127,7 @@
       id: 'market', name: 'Amity Produce Market', sign: 'AMITY PRODUCE  ·  FRESH FROM THE FARMS', short: 'Produce Market', letter: 'M', colour: '#c0392b',
       faction: 'amity', district: 'Testing District', street: 'Randolph St', x: 74, z: 159.2, face: 'n',
       hours: ['07:00', '17:00'], mark: 0.9,
-      stock: [['apple', 30], ['amity_peach', 24], ['honey_jar', 6], ['amity_loaf', 10], ['calming_tea', 8]],
+      stock: [['apple', 30], ['amity_peach', 24], ['honey_jar', 6], ['amity_loaf', 10], ['calming_tea', 8], ['book_orchard_year', 2]],
       buys: { ids: ['apple', 'amity_peach', 'honey_jar', 'amity_loaf', 'calming_tea', 'dried_flower', 'bread_roll'], rate: 0.4, why: 'Anything that grew. It goes back to the farm fund.' },
       keeper: {
         id: 'shop_hazel_moore', name: 'Hazel Moore', age: 40, sex: 'f', faction: 'amity', title: 'Market Keeper',
@@ -150,7 +150,7 @@
       id: 'pawn', name: 'Gaines\' Repairs', sign: 'GAINES  ·  REPAIRS  ·  BOUGHT & SOLD', short: 'Pawn & Repair', letter: 'P', colour: '#7a6a58',
       faction: 'factionless', district: 'The Factionless Ruins', street: 'Western Ave', x: -231.4, z: 361, face: 'w',
       hours: ['09:00', '20:30'], mark: 1.3,
-      stock: [['wind_torch', 2], ['folding_knife', 2], ['valve_radio', 1], ['tallow_candle', 6], ['mending_kit', 2]],
+      stock: [['wind_torch', 2], ['folding_knife', 2], ['valve_radio', 1], ['tallow_candle', 6], ['mending_kit', 2], ['book_fence_notes', 1]],
       buys: { all: true, rate: 0.5, why: 'I buy anything that isn\'t stolen. I don\'t ask if it\'s stolen.' },
       keeper: {
         id: 'shop_lou_gaines', name: 'Lou Gaines', age: 66, sex: 'm', faction: 'factionless', title: 'Repairman',
