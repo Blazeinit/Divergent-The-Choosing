@@ -372,6 +372,7 @@
   /* --- the Pit floor: somewhere to sit by the chasm, the noticeboard, stalls --- */
   add('bench', 24, 15.4, { id: 'pit_bench_w', len: 2.4, rotDeg: 0 });
   add('bench', 48, 15.4, { id: 'pit_bench_e', len: 2.4, rotDeg: 0 });
+  add('sign', 13.05, -7.6, { rotDeg: 90, text: 'PAINT LEAGUE · TONIGHT · THE PIER', y: 2.1, w: 1.6, h: 0.3, bg: '#1d1d1d', color: '#e8902a' });
   add('noticeboard', 13.05, -11, { rotDeg: 90, w: 1.4, h: 1.0, id: 'pit_notice', title: 'Initiates', text: 'TRANSFER INITIATES\n\nTraining Room, 0800 sharp. Every day until you are told otherwise.\nMeals: 0700 · 1230 · 1900, Dining Hall.\nLights out 2300.\n\nThe railing is not a seat.\nThe chasm is not a dare.\n\nStage One ends with a ranking. The ranking ends with a cut.\n— M.R.' });
   add('crate', 58.5, 17, { size: 0.9, stack: true }); add('barrel', 57.2, 18.2, {});
   add('crate', 15.5, 17.5, { size: 0.9 });
@@ -733,6 +734,8 @@
       ctx.interact({ id: 'fear_chair_use', kind: 'action', action: 'fear_chair', x: 30.5, y: 1.0, z: -18.3, radius: 1.6, label: 'Sit in the chair', name: 'Simulation Chair', cond: () => DV.Quests.obj('stage_one', 'stage2') === 'active' || !!(DV.StageTwo && DV.StageTwo.chairReady()) });
       // between cases in the Chalk Year, the stairs up to the street and the rest of the city (js/game/cityquests.js)
       ctx.interact({ id: 'cq_stairs_up', kind: 'action', x: 10, y: 1.2, z: -8, radius: 1.6, label: 'Go up', name: 'Stairs to the Street', cond: () => !!(DV.CityQuests && DV.CityQuests.canGoOut()), onUse: () => DV.Dialogue.startScene('cq_go_out', { speaker: 'The Stairs', faction: 'dauntless' }) });
+      // the paint league's board: after initiation, a game on the pier most evenings (js/zones/ctf.js)
+      ctx.interact({ id: 'league_board', kind: 'action', x: 13.6, y: 1.6, z: -7.6, radius: 1.6, label: 'Sign up for tonight', name: 'The Paint League', cond: () => !!(DV.CTF && DV.CTF.canLeague()), onUse: () => DV.Dialogue.startScene('ctf_league', { speaker: 'The Paint League', faction: 'dauntless' }) });
       ctx.interact({ id: 'ring_step', kind: 'action', action: 'ring', x: 32.5, y: 1.0, z: -25.2, radius: 2.0, label: 'Step into the ring', name: 'The Ring', cond: () => !!(DV.Initiation && (DV.Initiation.canStart('spar') || DV.Initiation.canStart('fight'))) });
     },
   });

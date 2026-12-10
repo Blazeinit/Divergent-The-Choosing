@@ -183,6 +183,16 @@
   const nearestNode = (N, x, z) => { let best = null, bd = 1e9; for (const k in N) { const d = Math.hypot(N[k][0] - x, N[k][1] - z); if (d < bd) { bd = d; best = k; } } return best; };
 
   /* ------------------------------ the game ------------------------------ */
+  // the paint league's regulars (original to this game): eight names, two squads a night
+  const LEAGUE_NAMES = ['Tess Kane', 'Rook Adeyemi', 'Mags Delano', 'Hollis Grieve', 'Juno Strand', 'Cass Morrow', 'Dex Varela', 'Ines Calder', 'Theo Marsh', 'Pip Ortega'];
+  const LEAGUE_I = {
+    nameOf(id) { if (id === 'player') return (DV.State.data.story && DV.State.data.story.dauntlessName) || DV.State.data.player.name; const k = +String(id).replace('lg_', ''); return (CTF.lg && CTF.lg.names[k]) || 'A member'; },
+    first(id) { return this.nameOf(id).split(' ')[0]; },
+    award() {},
+    rankings() { return []; },
+  };
+  // (the initiation's quest only when it's the initiation's game)
+  const qObj = (...a) => { if (!CTF.lg) DV.Quests.setObj(...a); };
   const CTF = {
     st() { const s = st(); return s.ctf || (s.ctf = { done: false }); },
     // the compound: Mark announces it at dinner on Day 3; the train leaves from the training passage at 21:00
@@ -237,8 +247,24 @@
       if (!DV.Quests.started('capture_flag')) DV.Quests.start('capture_flag');
       DV.Chapter.start('ctf', { instant: true, step: o.play ? 'play' : undefined });
     },
-    // who's on which team: the class, alternately, by the board (Mark picks you first)
+    /* ---- the paint league: after initiation, in the evenings, on the same pier (Act II, before the sweeps) ---- */
+    lg: null,
+    // who's who: the initiation's class, or, in a league game, the league's members
+    I() { return this.lg ? LEAGUE_I : DV.Initiation; },
+    league() { const w = DV.State.data.world || (DV.State.data.world = {}); return w.ctfLeague || (w.ctfLeague = { played: 0, won: 0, lost: 0, streak: 0, best: 0, flags: 0 }); },
+    canLeague() {
+      const C = DV.Campaign, m = DV.Clock.minutes();
+      if (DV.State.data.player.faction !== 'dauntless' || !C || !C.started() || (DV.Activities && DV.Activities.act3())) return false;
+      return m >= 19 * 60 && m < 23 * 60 + 30;
+    },
+    startLeague() {
+      const L = this.league(), r = U.rng('league:' + L.played);
+      this.lg = { names: LEAGUE_NAMES.slice().sort(() => r() - 0.5) };
+      DV.Chapter.start('ctf', { step: 'play', keepClock: true, league: true, fadeOut: 1200, fadeIn: 1200 });
+    },
+    // who's on which team: the class, alternately, by the board (Mark picks you first); in a league game, the league's
     teams() {
+      if (this.lg) return { ours: ['lg_0', 'lg_1', 'lg_2', 'lg_3'], theirs: ['lg_4', 'lg_5', 'lg_6', 'lg_7'] };
       const I = DV.Initiation, rows = I.rankings().filter((r) => r.id !== 'player');
       const ours = [], theirs = [];
       rows.forEach((r, i) => (i % 2 ? ours : theirs).push(r.id));
@@ -466,7 +492,7 @@
     },
     /* ---- the game ---- */
     play(Ch, zone, ended) {
-      const N = Ch.N, P = DV.Player, I = DV.Initiation, T2 = CTF.teams();
+      const N = Ch.N, P = DV.Player, I = CTF.I(), T2 = CTF.teams();
       for (const a of Ch.actors.slice()) Ch.removeActor(a);
       if (Ch.train) { Ch.train.visible = false; }
       Ch.checkpoint('play');
@@ -475,7 +501,7 @@
       P.place(pc[0] - 2, pc[1] - 3, -Math.PI / 2); DV.Game.rig.yaw = -1.7; DV.Game.rig.follow(true);
       const mk = (id, name, app, team, role, at, extra) => { const a = Ch.actor({ id, name, app, x: at[0], z: at[1], rot: 0, action: 'idle' }); Object.assign(a, { team, role, out: false }, extra || {}); Ch.players.push(a); return a; };
       const app = (id, i) => { const n = DV.NPCs.get(id); return n ? n.appearance() : DV.DauntlessCast.member(i); };
-      Ch.mark = mk('mark', 'Mark Rivera', DV.DauntlessCast.INSTRUCTOR(), 'ours', 'escort', [pc[0] - 3, pc[1] - 2], { rate: 1.2, spread: 0.04, range: 19 });
+      Ch.mark = mk('mark', CTF.lg ? 'Captain ' + CTF.lg.names[8] : 'Mark Rivera', DV.DauntlessCast.INSTRUCTOR(), 'ours', 'escort', [pc[0] - 3, pc[1] - 2], { rate: 1.2, spread: 0.04, range: 19 });
       T2.ours.forEach((id, i) => mk(id, I.nameOf(id), app(id, i), 'ours', i < 2 ? 'guard' : 'push', i < 2 ? N['guardO' + (i + 1)] : [pc[0] - 4, pc[1] + i], i < 2 ? { post: 'guardO' + (i + 1), watch: N.ps } : {}));
       const fs = Ch.flagSpot;
       mk('shay', 'Shay Morrow', DV.NPCs.get('d_shay') ? DV.NPCs.get('d_shay').appearance() : DV.DauntlessCast.member(3, 'f'), 'theirs', 'guard', [fs[0] + 2, fs[1] + 1.5], { post: Ch.flagNode, watch: N.g, rate: 1.3, spread: 0.05 });
@@ -489,7 +515,7 @@
       Ch.interact({ id: 'ctf_climb', kind: 'action', x: L.foot[0] - L.out[0] * 0.6, y: W().PIER.top + 1.2, z: L.foot[2] - L.out[1] * 0.6, radius: 1.9, label: 'Climb the wheel', name: 'The Ferris wheel (ladder)', cond: () => !Ch.over && !Ch.wheel.climb && !Ch.youOut, onUse: () => this.climb(Ch) });
       Ch.interact({ id: 'ctf_take', kind: 'action', x: fs[0], y: 1.2, z: fs[1], radius: 1.8, label: 'Take the flag', name: 'Their flag', cond: () => !Ch.over && !Ch.youOut, onUse: () => this.take(Ch) });
       Ch.after(1.2, () => Ch.say(Ch.mark, 'Two on the flag. The rest of you, with me. And somebody — we need eyes. Somebody high up.', 4.2));
-      Ch.after(6, () => { Ch.say(Ch.mark, '[He looks up at the wheel, and then at you.] Can you climb?', 2.6); DV.Quests.setObj('capture_flag', 'meet', 'done', 'You rode the train out to the old pier.'); DV.Quests.activate('capture_flag', 'climb'); });
+      Ch.after(6, () => { Ch.say(Ch.mark, '[He looks up at the wheel, and then at you.] Can you climb?', 2.6); qObj('capture_flag', 'meet', 'done', 'You rode the train out to the old pier.'); DV.Quests.activate('capture_flag', 'climb'); });
     },
     climb(Ch) {
       Ch.climbing = true;
@@ -500,7 +526,7 @@
     top(Ch) {
       if (!Ch.spotted) {
         Ch.spotted = true;
-        DV.Quests.setObj('capture_flag', 'climb', 'done', 'From the top of the wheel you saw their flag, ' + SPOT_NAMES[CTF.st().flag] + '.');
+        qObj('capture_flag', 'climb', 'done', 'From the top of the wheel you saw their flag, ' + SPOT_NAMES[CTF.st().flag] + '.');
         DV.Quests.activate('capture_flag', 'flag');
         CTF.st().climbed = true;
         DV.Stats.addXP(40, 'Climbed the wheel in the dark');
@@ -522,7 +548,7 @@
       const s = CTF.st();
       s.won = true; s.flagBy = how; s.tags = Ch.score.mine;
       DV.State.setFlag(how === 'you' ? 'ctf_took_flag' : 'ctf_gave_flag');
-      const who = how === 'you' ? DV.Initiation.nameOf('player') : Ch.giver.name;
+      const who = how === 'you' ? CTF.I().nameOf('player') : Ch.giver.name;
       Ch.cut(true);
       const fs = Ch.flagSpot;
       Ch.shot([fs[0] + 5, 2.4, fs[1] + 5], [fs[0], 1.8, fs[1]], false);
@@ -559,7 +585,23 @@
         () => this.finish(Ch, false),
       ], 'lose');
     },
+    finishLeague(Ch, won) {
+      const L = CTF.league(), s = CTF.st(), mine = s.flagBy === 'you';
+      L.played++; if (won) { L.won++; L.streak++; L.best = Math.max(L.best, L.streak); } else { L.lost++; L.streak = 0; }
+      if (won && mine) L.flags++;
+      const pay = won ? 20 + (mine ? 10 : 0) : 5;
+      DV.Wallet.add(pay, 'the paint league');
+      DV.Stats.addXP(won ? 60 : 25, 'The paint league');
+      DV.Stats.practice('athletics', 1);
+      if (won) DV.Reputation.add('dauntless', 1);
+      DV.Events.emit('ctf:league', { won, mine, played: L.played });
+      Ch.banner(won ? 'THE PAINT LEAGUE · WON' : 'THE PAINT LEAGUE · LOST', (won ? (mine ? 'YOU TOOK THEIR FLAG' : 'A WIN FOR THE SQUAD') : 'BETTER LUCK NEXT TIME') + ' · ' + L.won + '–' + L.lost + (L.streak > 1 ? ' · ' + L.streak + ' IN A ROW' : ''), 'Click or press any key to catch the train back', () => {
+        CTF.lg = null;
+        DV.District.enter('dauntless', { spawn: [24.5, -11.5, Math.PI], fadeOut: 1400 });
+      });
+    },
     finish(Ch, won) {
+      if (CTF.lg) return this.finishLeague(Ch, won);
       const s = CTF.st(), I = DV.Initiation;
       s.done = true;
       Ch.checkpoint('end');
@@ -569,7 +611,7 @@
         for (const id of (won ? T2.ours : T2.theirs)) I.award(id, 60, 'Capture the flag');
         I.award('player', (won ? 60 : 15) + (s.flagBy === 'you' ? 40 : 0) + (s.climbed ? 20 : 0) + Math.min(5, Ch.score.mine) * 6, 'Capture the flag' + (won ? ', won' : ', lost'));
       }
-      DV.Quests.setObj('capture_flag', 'flag', won ? 'done' : 'failed', won ? (s.flagBy === 'you' ? 'You took their flag yourself.' : 'You let a teammate take their flag.') : 'They got to your flag first.');
+      qObj('capture_flag', 'flag', won ? 'done' : 'failed', won ? (s.flagBy === 'you' ? 'You took their flag yourself.' : 'You let a teammate take their flag.') : 'They got to your flag first.');
       DV.Quests.complete('capture_flag', won ? 'won' : 'lost');
       if (s.flagBy === 'gave' && Ch.giver) DV.Reputation.addRel(Ch.giver.id, 10);
       DV.Reputation.addRel('d_mark', won ? 6 : 2, true);
@@ -685,7 +727,7 @@
         Ch.kick = 1;
       }
       // spotted the flag without the wheel: walk close enough and you see it anyway
-      if (!Ch.spotted && Math.hypot(P.x - Ch.flagSpot[0], P.z - Ch.flagSpot[1]) < 14) { Ch.spotted = true; DV.Quests.setObj('capture_flag', 'climb', 'done', 'You found their flag on foot.'); DV.Quests.activate('capture_flag', 'flag'); Ch.say(Ch.mark, 'There. Orange. Go!', 2); }
+      if (!Ch.spotted && Math.hypot(P.x - Ch.flagSpot[0], P.z - Ch.flagSpot[1]) < 14) { Ch.spotted = true; qObj('capture_flag', 'climb', 'done', 'You found their flag on foot.'); DV.Quests.activate('capture_flag', 'flag'); Ch.say(Ch.mark, 'There. Orange. Go!', 2); }
       // out of time
       if (Ch.t - Ch.t0 > Ch.limit) { this.lose(Ch, null); }
       this.hud(Ch);
@@ -715,7 +757,7 @@
         text: () => '[The flag is right there, glowing. ' + DV.Chapter.giver.name + ' is a step behind you, breathing hard, staring at it.]',
         choices: [
           { text: '(Take it. You climbed the wheel for this.)', end: true, effect: () => setTimeout(() => DV.Chapter.script.win(DV.Chapter, 'you'), 50) },
-          { text: () => '"Go on. You take it, ' + DV.Initiation.first(DV.Chapter.giver.id) + '."', end: true, effect: () => setTimeout(() => DV.Chapter.script.win(DV.Chapter, 'gave'), 50) },
+          { text: () => '"Go on. You take it, ' + CTF.I().first(DV.Chapter.giver.id) + '."', end: true, effect: () => setTimeout(() => DV.Chapter.script.win(DV.Chapter, 'gave'), 50) },
         ],
       },
     },
@@ -748,5 +790,17 @@
   document.head.appendChild(css);
 
   CTF.SPOTS = SPOTS; CTF.nodes = nodes; CTF.route = route;
+  // the league's board in the Pit: a name on a list, and a train to catch
+  DV.DialogueDB.add('ctf_league', {
+    nodes: {
+      start: {
+        text: () => { const L = CTF.league(); return 'THE PAINT LEAGUE — the pier, tonight. Two squads, two flags, one rule: no shooting your own on purpose. [Chalked underneath: ' + (L.played ? 'you — ' + L.won + ' won, ' + L.lost + ' lost' + (L.best > 1 ? ', best run ' + L.best : '') : 'room for one more name') + '.]'; },
+        choices: () => [
+          { text: 'Put my name down. [Catch the train to the pier]', end: true, effect: () => setTimeout(() => CTF.startLeague(), 200) },
+          { text: 'Not tonight.', end: true },
+        ],
+      },
+    },
+  });
   DV.CTF = CTF;
 })();
