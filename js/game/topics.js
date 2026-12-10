@@ -39,6 +39,7 @@
         .replace(/\{street\}/g, (DV.Lives.active() && DV.Lives.active().streetName) ? DV.Lives.active().streetName(DV.Player.x, DV.Player.z) : 'here');
     },
     line(topic, p, n) {
+      DV.Events.emit('topics:asked', { topic, f: p.f, id: p.id });
       const D = DV.TopicData.T[topic];
       if (!D) return '';
       let l = D[p.f] || D.all;
@@ -51,6 +52,7 @@
     },
     // rumours: what everyone's saying, what's going round now, and what their own people whisper
     rumour(p, n) {
+      DV.Events.emit('topics:asked', { topic: 'rumours', f: p.f, id: p.id });
       const R = DV.TopicData.T.rumours, day = DV.State.data.world.day;
       const pool = R.all.concat(day >= 7 ? R.late : R.early, R[p.f] || []);
       return this.fill(pool[Math.abs(p.seed * 7 + n * 13 + day * 5) % pool.length], p);

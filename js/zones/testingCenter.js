@@ -838,6 +838,7 @@
       const lives = DV.Lives.attach(zone, city, life);
       DV.News.attach(zone, kit);
       const places = DV.CityPlaces.attach(zone, city); // (the lights ordinance, and the tower that ignores it)
+      const duties = DV.Duties.attach(zone, city); // (the work each faction hands out at its door: js/game/duties.js)
       // and now and then, rain (js/game/weather.js)
       const rain = DV.Weather.attach(zone);
       // and the trees shed on the wind (js/game/leaves.js)
@@ -860,6 +861,7 @@
         rain.update(dt);
         leaves.update(dt);
         places.update(dt);
+        duties.update(dt);
       });
       ctx.update((dt) => city.update(dt, DV.Game && DV.Game.camera));
 

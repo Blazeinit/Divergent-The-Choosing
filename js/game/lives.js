@@ -1185,6 +1185,7 @@
         a.hurry = 0; a.listen = 2;
         this.say(a, p.f === 'factionless' ? 'You\'d do that? ...Thanks. Nobody does that.' : 'Oh — thank you. It\'s heavier than it looks.', 4);
         DV.Reputation.add(p.f, 1);
+        DV.Events.emit('lives:helped', { id: p.id, f: p.f });
         return;
       }
       if (this.canFeed(a)) {
@@ -1192,6 +1193,7 @@
         DV.Inventory.remove('bread_roll', 1);
         this.say(a, 'For me? ...Thank you. I mean it.', 4);
         DV.Reputation.add('factionless', 1);
+        DV.Events.emit('lives:fed', { id: p.id, f: p.f });
         return;
       }
       let line;
