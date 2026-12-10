@@ -97,6 +97,7 @@
     ambienceDetail: 'high', // 'high' | 'low' (fewer ambient one-shots and accents)
     questMarkers: true,
     minimap: true,
+    hints: true, // a line the first time something comes up (js/ui/hints.js)
     minimapSize: 'medium', // 'small' | 'medium' | 'large'
     gps: true, // the route to your waypoint or objective, on the map and the minimap (js/ui/gps.js)
     adaptiveMusic: true, // the score follows the city: sector, hour, weather, the Order after you (js/game/score.js)

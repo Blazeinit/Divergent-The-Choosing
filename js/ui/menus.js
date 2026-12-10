@@ -392,6 +392,7 @@
       select('Ambience detail', 'ambienceDetail', [['high', 'High'], ['low', 'Low']]);
       el('div', 'h', 'Gameplay', body);
       toggle('Quest markers on compass', 'questMarkers');
+      toggle('Hints (a line the first time something comes up)', 'hints');
       toggle('Minimap', 'minimap');
       select('Minimap size', 'minimapSize', [['small', 'Small'], ['medium', 'Medium'], ['large', 'Large']]);
       toggle('GPS route to your waypoint or objective', 'gps');

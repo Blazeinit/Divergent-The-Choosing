@@ -236,13 +236,7 @@
     /* ------------------------------ entering the world ------------------------------ */
     enterWorld(fromLoad) {
       this.state = 'loading';
-      DV.UI.loading(true, U.pick([
-        'Tip: Hold Shift to run. Running indoors annoys the staff.',
-        'Tip: Sit on a bench and press T to wait for time to pass.',
-        'Tip: Attribute checks appear in dialogue like [PERCEPTION 6].',
-        'Tip: NPCs keep their own schedules. If someone is missing, check the clock.',
-        'Tip: Tab opens your character, inventory, quests, reputation and map.',
-      ]));
+      DV.UI.loading(true, U.pick(DV.Hints ? DV.Hints.TIPS : ['Tip: Tab opens your character, inventory, quests, reputation and map.'])); // (js/ui/hints.js)
       DV.Menus.hideAll();
       DV.UI.showHUD(false);
       setTimeout(() => {
@@ -380,6 +374,7 @@
       if (DV.Records) DV.Records.walk(); // (how far you've walked: js/game/records.js)
       if (DV.Economy) DV.Economy.tick(); // (allowance day: js/game/heat.js)
       if (DV.Score) DV.Score.update(dt); // (the score follows the city: js/game/score.js)
+      if (DV.Hints) DV.Hints.update(dt); // (a line the first time something comes up: js/ui/hints.js)
       if (DV.GPS) { DV.GPS.update(); DV.Fog.update(); } // (the route, and the map's fog: js/ui/gps.js)
       DV.Post.render(this.renderer, this.scene, this.camera, dt); // (the film look over it: js/engine/post.js)
       DV.Input.endFrame();
