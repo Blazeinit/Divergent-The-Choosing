@@ -310,6 +310,9 @@
       const x = T.cx + (mx - T.w / 2) / T.s, z = T.cz + (my - T.h / 2) / T.s;
       const CM = DV.CityMap;
       if (Math.hypot(x - CM.centre[0], z - CM.centre[1]) > CM.fence) return 'Outside the Fence';
+      // (an office under the cursor: what it is — js/game/purposes.js)
+      const pu = DV.Purposes && DV.Purposes.at(x, z, Math.max(6, 10 / T.s));
+      if (pu) return pu.name + ' · ' + pu.street + ' — ' + pu.use;
       const L = CM.locate(x, z);
       return L.name + (L.sub && L.sub !== L.name ? ' · ' + L.sub : '');
     },

@@ -365,6 +365,9 @@
       if (!f.place) {
         const lm = f.lm && DV.CityMap.landmark(f.lm);
         const what = { home: 'home', shop: 'a shop on ' + f.street, work: 'an office on ' + f.street, cafe: 'a café on ' + f.street, bar: 'a bar on ' + f.street, depot: 'the depot on ' + f.street };
+        // (an office is somewhere in particular: js/game/purposes.js)
+        const pu = f.role === 'work' && DV.Purposes ? DV.Purposes.of(f) : null;
+        if (pu) what.work = pu.name + ' on ' + f.street;
         f.place = { id: f.id, kind: f.role, x: f.x, z: f.z, lx: f.lx, lz: f.lz, edge: f.edge, t: f.t, indoor: true, name: lm ? lm.name : what[f.role] || f.street, front: f };
       }
       return f.place;

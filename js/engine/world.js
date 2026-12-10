@@ -135,6 +135,8 @@
     placeName(x, z) {
       const room = this.roomAt(x, z);
       if (room) return { name: room.name, sub: this.def.region || '' };
+      // (at an office's door: what it is — js/game/purposes.js)
+      if (this.city && this.city.walk && DV.Purposes) { const pu = DV.Purposes.at(x, z, 5); if (pu) return { name: pu.name, sub: pu.street + ' · ' + pu.use }; }
       if (this.city && this.city.walk && DV.CityMap) return DV.CityMap.locate(x, z);
       return { name: this.def.name, sub: this.def.region || '' };
     }
