@@ -29,7 +29,7 @@ L.run('faction duties', async (p, T, errs) => {
 
   /* ---- Erudite: an opinion survey, done by asking ---- */
   const e1 = await ev(() => { const r = DT.talk('erudite'); const v = DT.view(); const o = DT.pick(/any work/); return { r, greet: v && v.text, offer: o && o.text }; });
-  T.ok(e1.r === 'ok' && /Ask four people|opinion/i.test(e1.offer), 'Simon Hale at Erudite HQ: "' + (e1.offer || '').slice(0, 90) + '…"', e1);
+  T.ok(e1.r === 'ok' && /Ask four people|opinion/i.test(e1.offer), 'Simon Hurst at Erudite HQ: "' + (e1.offer || '').slice(0, 90) + '…"', e1);
   await p.waitForTimeout(1500); await L.shot(p, 'duty_offer');
   const e2 = await ev(() => { DT.pick(/I'll do it/); DV.Dialogue.end(); return { q: DV.Quests.state('duty_erudite'), text: DV.Duties.text('erudite') }; });
   T.ok(e2.q && /Ask people about the news \(0\/4\)/.test(e2.text), 'taken: a quest, "' + e2.text + '"', e2);

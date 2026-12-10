@@ -48,7 +48,7 @@
       ],
     },
     erudite: {
-      officer: { id: 'duty_erudite', name: 'Simon Hale', age: 41, sex: 'm', title: 'Directorate survey office, Erudite HQ', at: [276, 288.5, Math.PI],
+      officer: { id: 'duty_erudite', name: 'Simon Hurst', age: 41, sex: 'm', title: 'Directorate survey office, Erudite HQ', at: [276, 288.5, Math.PI],
         personality: 'Spectacles he doesn\'t need, a clipboard he does. Believes every argument can be ended with a large enough sample.' },
       greet: ['Ah. A pair of legs and, I hope, a pencil.', 'You again. Your last numbers were clean. I like clean numbers.'],
       lore: 'Ignorance made the war. That\'s what the founders believed, and they weren\'t wrong — people who don\'t understand each other end up shooting each other. [He polishes the spectacles.] The Directorate believes the city should understand itself. Some of my colleagues believe the city should be understood by the Directorate. Those aren\'t the same thing. Write that down somewhere I can\'t see it.',

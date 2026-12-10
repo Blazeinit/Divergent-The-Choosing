@@ -29,7 +29,7 @@
       id: 'depot', name: 'Sector 9 Ration Depot', sign: 'RATION DEPOT  ·  SECTOR 9', short: 'Ration Depot', letter: 'R', colour: '#9a968c',
       faction: 'abnegation', district: 'Abnegation Sector', street: 'Grand Ave', x: -198.6, z: -149.2, face: 's',
       hours: ['07:00', '18:00'], mark: 0.8,
-      stock: [['ration_bar', 12], ['bread_roll', 20], ['ration_tin', 10], ['grey_soap', 8], ['mending_kit', 4], ['tallow_candle', 10]],
+      stock: [['ration_bar', 12], ['bread_roll', 20], ['ration_tin', 10], ['grey_soap', 8], ['mending_kit', 4], ['tallow_candle', 10], ['clothes_abnegation', 3]],
       buys: { cats: ['consumable'], rate: 0.5, why: 'We take food back. Someone will need it.' },
       keeper: {
         id: 'shop_thomas_kerr', name: 'Thomas Kerr', age: 58, sex: 'm', faction: 'abnegation', title: 'Depot Clerk',
@@ -37,7 +37,7 @@
         appearance: { build: 'slim', hair: 'short', hairColor: '#8a8478', height: 0.98 },
         first: '[He looks up from a ledger and closes it over one finger.] Good morning. Rations are on the left, soap and thread on the right. If you\'re short, say so. Nobody here will ask why.',
         again: 'Back again. Take what you need. Only what you need.',
-        about: 'The depot feeds whoever comes to the door: Abnegation, factionless, the odd Candor who\'s lost a bet. The lorries come in from Amity at six. We count them in and we count them out, and the scrip is how the counting comes out right. If you have none, you still eat.',
+        about: 'The depot feeds whoever comes to the door: Abnegation, factionless, the odd Candor who\'s lost a bet. The lorries come in from Amity at six. We count them in and we count them out, and the scrip is how the counting comes out right. If you have none, you still eat. And the clothes: twice a year, two sets each, the same grey for everybody. Nobody is measured for anything; you take what fits and pass on what doesn\'t.',
         rumor: 'Four lorries came on Monday. The manifest said five. I wrote it down and gave the page to the council. Nobody has asked me about it since.',
         closed: 'We\'re shut, I\'m afraid. Seven in the morning. Come early: the bread goes first.',
         closing: 'It\'s six. I\'m sorry — I have to lock up and take the ledger to the hall.',
