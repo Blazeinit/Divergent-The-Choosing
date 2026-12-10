@@ -98,6 +98,8 @@
     questMarkers: true,
     minimap: true,
     filmLook: true, // the post pass: grade, glow, vignette, grain (js/engine/post.js)
+    graphics: 'auto', // 'auto' | 'low' | 'medium' | 'high' | 'ultra' (js/engine/gfx.js)
+    graphicsAuto: 'high', // where Auto has settled
     shaderPack: true, // and on top of it: ambient occlusion, light shafts, bloom, wet streets, depth of field
     textSpeed: 'normal', // 'slow' | 'normal' | 'fast' | 'instant'
     clockSpeed: 'normal', // 'slow' (an hour every 12 minutes) | 'normal' (6) | 'fast' (3)

@@ -13,7 +13,7 @@ L.run('the shader pack: shadowed corners, light shafts, wet streets, depth of fi
     for (const on of [false, true]) {
       await ev(([on, src, arg]) => { DV.Settings.set('shaderPack', on); (0, eval)('(' + src + ')')(arg); }, [on, setup.toString(), arg]);
       await p.waitForTimeout(1400);
-      out[on ? 'on' : 'off'] = await ev(() => { const u = DV.Post.mat.uniforms; return { calls: DV.Game.renderer.info.render.calls, sun: +u.sunVis.value.toFixed(3), wet: u.wet.value, dof: u.dof.value.toArray().map((v) => +v.toFixed(1)), full: u.full.value }; });
+      out[on ? 'on' : 'off'] = await ev(() => { const u = DV.Post.mat.uniforms; return { calls: DV.Post.stats ? DV.Post.stats.main : DV.Game.renderer.info.render.calls, sun: +u.sunVis.value.toFixed(3), wet: u.wet.value, dof: u.dof.value.toArray().map((v) => +v.toFixed(1)), full: u.full.value }; });
       await L.shot(p, 'shaderpack_' + name + '_' + (on ? 'on' : 'off'));
     }
     return out;
@@ -23,7 +23,7 @@ L.run('the shader pack: shadowed corners, light shafts, wet streets, depth of fi
   T.ok(noon.on.full === 1 && noon.off.full === 0, 'the pack goes on and off with the setting');
   // (standing still, the street round you built: the same draw calls with it off and on)
   const same = await ev(() => new Promise((res) => {
-    const read = () => DV.Game.renderer.info.render.calls, r = {};
+    const read = () => (DV.Post.stats ? DV.Post.stats.main : DV.Game.renderer.info.render.calls), r = {};
     setTimeout(() => { DV.Settings.set('shaderPack', false); setTimeout(() => { r.off = read(); DV.Settings.set('shaderPack', true); setTimeout(() => { r.on = read(); res(r); }, 600); }, 600); }, 2500);
   }));
   T.ok(same.on === same.off, 'still one pass over the scene (' + same.off + ' draw calls off, ' + same.on + ' on)');

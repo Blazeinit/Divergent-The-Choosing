@@ -369,9 +369,48 @@
     'uniform sampler2D map; uniform sampler2D noise;',
     'uniform vec3 hazeColor; uniform float hazeK; uniform float time; uniform vec2 wind; uniform float cloudScale; uniform float shadowAmt;',
     'uniform vec4 winRect; uniform float litChance; uniform float litAmt; uniform float useMap; uniform vec3 ambient;',
-    'uniform float street; uniform float shabby; uniform vec3 blankCol; uniform vec2 blankGrid; uniform float venetian;',
+    'uniform float street; uniform float shabby; uniform vec3 blankCol; uniform vec2 blankGrid; uniform float venetian; uniform float rooms;',
     'varying vec2 vUv; varying vec3 vCol; varying vec3 vWP; varying float vSeed;',
     'float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
+    // a room behind the window (interior mapping): the view ray, in the wall's own frame, cast into a box
+    // one window cell wide and tall and as deep; whichever inside face it meets is the colour. Each room
+    // its own wallpaper and floor, something standing against the back wall, a lamp if it's lit
+    'vec3 room(vec2 f, vec2 cell, float sd, vec3 d, float on, float day, vec3 lamp, float office) {',
+    '  float hr = hash(cell + sd + 23.0), hf = hash(cell + sd + 29.0), hk = hash(cell + sd + 31.0);',
+    '  vec3 p0 = vec3(f, 0.0);',
+    '  float dep = 0.55 + 0.45 * hash(cell + sd + 37.0);',
+    '  vec3 tt = (step(0.0, d) - p0) / d; tt.z = dep / d.z;',
+    '  float t = min(min(tt.x, tt.y), tt.z);',
+    '  vec3 h = p0 + d * t;',
+    '  vec3 paper = mix(mix(vec3(0.62, 0.58, 0.5), vec3(0.5, 0.56, 0.52), step(0.4, hr)), mix(vec3(0.66, 0.6, 0.52), vec3(0.46, 0.5, 0.6), step(0.85, hr)), step(0.7, hr));',
+    '  vec3 floorC = mix(vec3(0.32, 0.22, 0.14), vec3(0.34, 0.33, 0.3), step(0.55, hf));',
+    '  vec3 col; float edge; float panel = 0.0;',
+    '  if (t == tt.z) {',
+    // the back wall: a picture or a shelf, and something standing against it (a cabinet, a sofa, a bed)
+    '    col = paper * 0.82;',
+    '    float furn = step(abs(h.x - (0.25 + 0.5 * hk)), 0.12 + 0.16 * hf) * step(h.y, 0.2 + 0.22 * hk);',
+    '    col = mix(col, mix(vec3(0.2, 0.15, 0.11), vec3(0.3, 0.27, 0.24), step(0.5, hk)), furn);',
+    '    float pic = step(abs(h.x - 0.5 - 0.2 * (hr - 0.5)), 0.1) * step(abs(h.y - 0.62), 0.08) * step(0.45, hf);',
+    '    col = mix(col, vec3(0.25, 0.3, 0.32), pic);',
+    '    edge = min(min(h.x, 1.0 - h.x), min(h.y, 1.0 - h.y));',
+    '  } else if (t == tt.y) {',
+    '    col = d.y < 0.0 ? floorC * (0.7 + 0.3 * step(0.5, fract(h.x * 6.0)) * step(0.55, hf) * 0.4) : vec3(0.74, 0.72, 0.68);',
+    '    panel = office * step(0.0, d.y) * step(abs(fract(h.x * 2.0) - 0.5), 0.16) * step(abs(fract(h.z / dep * 2.0) - 0.5), 0.2);',
+    '    edge = min(min(h.x, 1.0 - h.x), h.z * 1.4);',
+    '  } else {',
+    '    col = paper * 0.7;',
+    '    edge = min(min(h.y, 1.0 - h.y), h.z * 1.4);',
+    '  }',
+    // the corners darker; deeper in, darker by day; lit through by a lamp at night
+    '  col *= 0.55 + 0.45 * smoothstep(0.0, 0.18, edge);',
+    '  float depthK = 1.0 - 0.4 * clamp(h.z / dep, 0.0, 1.0);',
+    '  float vacant = step(0.82, hash(cell + sd + 41.0));',
+    '  vec3 light = vec3(0.6, 0.6, 0.62) * day * depthK * (1.0 - 0.6 * vacant) + vec3(0.9, 0.95, 1.0) * office * 0.35 * day * (1.0 - vacant);',
+    '  light += lamp * on * (0.75 + 0.5 * (1.0 - clamp(length(h.xy - vec2(0.5, 0.95)) * 1.2, 0.0, 1.0)));',
+    '  vec3 outc = col * light;',
+    '  if (t == tt.y) outc = mix(outc, vec3(1.15, 1.18, 1.2) * (0.5 + 0.5 * max(day, on)), panel * (1.0 - vacant));',
+    '  return outc;',
+    '}',
     'void main() {',
     // (the seed is a whole number per building, but interpolating it across a face can leave it a
     // hair off, which the hash turns into a different window on every pixel: round it. Seeds of
@@ -380,6 +419,11 @@
     '  float sd = floor(mod(vSeed, 10000.0) + 0.5); float ruin = step(4999.5, sd);',
     '  vec3 c = vCol * ambient;',
     '  float uDir = dFdx(vUv.x);', // (out here: derivatives are only defined outside the branches)
+    // (and the wall's own frame, for the rooms behind its windows: which way is out, which way u runs)
+    '  vec3 dpx = dFdx(vWP), dpy = dFdy(vWP); float dux = dFdx(vUv.x), duy = dFdy(vUv.x);',
+    '  vec3 fN = normalize(cross(dpx, dpy)); fN *= sign(dot(fN, cameraPosition - vWP) + 1e-6);',
+    '  vec3 fT = cross(vec3(0.0, 1.0, 0.0), fN); fT = fT / max(length(fT), 1e-4);',
+    '  fT *= sign(dot(dpx, fT) * dux + dot(dpy, fT) * duy + 1e-9);',
     '  if (useMap > 0.5) {',
     '    vec2 cell = floor(vUv); vec2 f = fract(vUv);',
     '    float lum = dot(vCol, vec3(0.333));',
@@ -457,13 +501,26 @@
     '    vec3 curtCol = mix(vec3(0.5, 0.22, 0.17), mix(vec3(0.32, 0.4, 0.3), vec3(0.7, 0.64, 0.5), step(0.39, hw)), step(0.35, hw));',
     '    float boardW = win * ruin * step(hash(cell + sd + 17.0), 0.45);',
     '    vec3 planks = vec3(0.36, 0.29, 0.21) * (0.8 + 0.2 * step(0.5, fract(w.y * 4.0))) * (0.88 + 0.12 * hash(vec2(floor(w.y * 4.0), cell.x + sd)));',
+    // the room behind the glass, and the glass itself: the sky in it, more so the flatter you look
+    '    float on = step(1.0 - litChance * (1.0 + litAmt * 2.0), hash(cell + sd)) * (1.0 - boardW);',
+    '    vec3 lamp = mix(mix(vec3(1.0, 0.8, 0.5), vec3(0.84, 0.92, 1.0), step(0.72, hl)), vec3(0.42, 0.52, 0.95), step(0.92, hl));',
+    '    if (rooms > 0.5 && win * (1.0 - boardW) > 0.5 && abs(fN.y) < 0.5) {',
+    '      vec3 V = normalize(vWP - cameraPosition);',
+    '      vec3 dv = vec3(dot(V, fT), V.y, max(dot(V, -fN), 0.05));',
+    '      float day = clamp(dot(ambient, vec3(0.333)), 0.0, 1.0);',
+    '      vec3 rc = room(f, cell, sd, dv, on * (0.25 + 0.75 * litAmt), day, lamp, venetian);',
+    '      vec3 R = reflect(V, fN);',
+    '      vec3 sky = mix(hazeColor * 0.9, mix(hazeColor, vec3(0.55, 0.62, 0.72), 0.5) * day * 1.1, clamp(R.y * 2.0, 0.0, 1.0));',
+    '      float fres = 0.12 + 0.88 * pow(1.0 - dv.z, 5.0);',
+    '      c = mix(rc, sky, fres * (1.0 - 0.6 * on * litAmt));',
+    '      c += vec3(0.05) * step(0.94, fract((f.x + f.y) * 1.7 + hw));', // (a streak of light across the pane)
+    '    }',
     '    c = mix(c, blindCol * lum * ambient, blind);',
     '    c = mix(c, curtCol * lum * ambient, curtain);',
     '    c = mix(c, planks * lum * ambient, boardW);',
-    '    float on = step(1.0 - litChance * (1.0 + litAmt * 2.0), hash(cell + sd)) * (1.0 - boardW);',
-    '    vec3 lamp = mix(mix(vec3(1.0, 0.8, 0.5), vec3(0.84, 0.92, 1.0), step(0.72, hl)), vec3(0.42, 0.52, 0.95), step(0.92, hl));',
-    '    lamp = mix(lamp, vec3(1.0, 0.86, 0.62), max(blind, curtain) * 0.6);',
-    '    c = mix(c, lamp, win * on * (0.25 + 0.75 * litAmt));',
+    // (lit: with the rooms on, the lamp only shows on the blinds and curtains; the room's lit already)
+    '    vec3 lamp2 = mix(lamp, vec3(1.0, 0.86, 0.62), max(blind, curtain) * 0.6);',
+    '    c = mix(c, lamp2, win * on * (0.25 + 0.75 * litAmt) * mix(1.0, max(blind, curtain), rooms));',
     '    }',
     // grime at the foot of every wall, where the rain splashes and the street's dirt sticks
     '    c *= 1.0 - 0.16 * (1.0 - smoothstep(0.15, 1.5, vWP.y));',
@@ -2047,6 +2104,7 @@
         cloudScale: { value: CLOUD_SCALE },
         shadowAmt: { value: o.shadowAmt === undefined ? 0.34 : o.shadowAmt },
         litAmt: { value: o.lit || 0 },
+        rooms: { value: 1 }, // (the rooms behind the windows: Settings → Graphics quality, js/engine/gfx.js)
         ambient: { value: new THREE.Color(o.ambient === undefined ? 0xffffff : o.ambient) },
       };
       // (the facades are the same in every city: painted once, the first time one is built)

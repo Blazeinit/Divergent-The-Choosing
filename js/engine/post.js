@@ -29,7 +29,8 @@
     'uniform sampler2D tex; uniform sampler2D dtex; uniform vec2 px; uniform float time; uniform float grain; uniform float glowAmt; uniform float vig;',
     'uniform float full; uniform mat4 proj; uniform mat4 projInv; uniform mat4 viewInv;',
     'uniform vec2 sunUv; uniform float sunVis; uniform vec3 sunCol; uniform float aoAmt; uniform vec3 dof; uniform float wet; uniform vec3 grade; uniform float sharp;',
-    'uniform vec3 sunV; uniform float sunUp; uniform float shadowAmt;',
+    'uniform vec3 sunV; uniform float sunUp; uniform float shadowAmt; uniform float hazeAmt;',
+    'uniform sampler2D sm; uniform mat4 sunMat; uniform float smPx; uniform float smAmt;',
     'varying vec2 vUv;',
     'float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }',
     'float rnd(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
@@ -38,6 +39,16 @@
     'float vnoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);',
     '  return mix(mix(rnd(i), rnd(i + vec2(1.0, 0.0)), f.x), mix(rnd(i + vec2(0.0, 1.0)), rnd(i + vec2(1.0, 1.0)), f.x), f.y); }',
     'vec3 vpos(vec2 uv) { float d = texture2D(dtex, uv).x; vec4 p = projInv * vec4(uv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0); return p.xyz / p.w; }',
+    // the sun's shadow map: is this point (view space) behind something, as the sun sees it? Nine taps for
+    // a soft edge, faded out toward the edges of the square it covers
+    'float smShadow(vec3 P, float ndl) {',
+    '  vec4 lp = sunMat * vec4(P, 1.0); vec3 q = lp.xyz / lp.w * 0.5 + 0.5;',
+    '  if (q.x < 0.0 || q.x > 1.0 || q.y < 0.0 || q.y > 1.0 || q.z > 1.0) return 0.0;',
+    '  float fade = smoothstep(0.0, 0.1, min(min(q.x, 1.0 - q.x), min(q.y, 1.0 - q.y)));',
+    '  float bias = 0.0006 + 0.0018 * (1.0 - clamp(ndl, 0.0, 1.0)), s = 0.0;',
+    '  for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) s += step(texture2D(sm, q.xy + vec2(float(i), float(j)) * smPx * 1.25).x + bias, q.z);',
+    '  return s / 9.0 * fade;',
+    '}',
     'void main() {',
     '  vec3 c = texture2D(tex, vUv).rgb;',
     '  float d0 = texture2D(dtex, vUv).x, sky = step(0.99999, d0);',
@@ -102,11 +113,14 @@
     '    }',
     // the sun's shadows, close up: from each lit pixel a short march toward the sun through what's on
     // screen; anything standing in the way (a car, a bench, a lamp post, someone, the foot of a wall) shades it
-    "    if (sunUp > 0.01 && sky < 0.5 && dist < 60.0) {",
+    "    if ((shadowAmt > 0.0 || smAmt > 0.0) && sunUp > 0.01 && sky < 0.5 && dist < 120.0) {",
     // (a surface the sun only grazes shades over smoothly instead: marched, it would shadow itself in stripes)
     "      float ndl = dot(N, sunV), sh = smoothstep(0.22, -0.15, ndl) * 0.55;",
-    "      if (ndl > 0.1) {",
-    "        float bias = 0.06 + dist * 0.006;",
+    // (with the shadow map on it does the work, near and far, and the march isn't needed: on far paving it
+    // catches its own surface in stripes)
+    "      float cR = smAmt > 0.0 ? 0.0 : 60.0;",
+    "      if (ndl > 0.1 && shadowAmt > 0.0 && dist < cR) {",
+    "        float bias = 0.06 + dist * 0.006 + dist * 0.012 * (1.0 - abs(dot(N, -normalize(P))));",
     // (how far behind the surface each step is, as a ramp, not a yes or no: yes-or-no comes out as a stipple
     // where a step lands on a thin edge in one pixel and misses it in the next)
     "        vec3 Q = P + N * bias; float st = 0.15, hit = 0.0;",
@@ -117,14 +131,16 @@
     "          float dz = vpos(uv).z - Q.z, th = 1.2 + st * 2.0;",
     "          hit = max(hit, smoothstep(bias, bias + 0.35 + st, dz) * (1.0 - smoothstep(th, th * 1.6, dz)));",
     "        }",
-    "        sh = max(sh, hit * smoothstep(0.1, 0.3, ndl));",
+    "        sh = max(sh, hit * smoothstep(0.1, 0.3, ndl) * (1.0 - smoothstep(cR * 0.6, cR, dist)));",
     "      }",
-    "      c *= 1.0 - shadowAmt * sunUp * sh * (1.0 - smoothstep(35.0, 60.0, dist));",
+    // (and further off, and for whatever's off the screen, the shadow map: a building's shadow across the street)
+    "      if (smAmt > 0.0 && ndl > 0.0) sh = max(sh, smShadow(P + N * (0.05 + dist * 0.004), ndl) * smoothstep(0.0, 0.2, ndl));",
+    "      c *= 1.0 - max(shadowAmt, smAmt) * sunUp * sh * (1.0 - smoothstep(80.0, 120.0, dist));",
     "    }",
     // the air toward the sun: the far distance glows its colour
-    "    if (sunUp > 0.01) {",
+    "    if (hazeAmt > 0.0 && sunUp > 0.01) {",
     "      float haze = 1.0 - exp(-(sky > 0.5 ? 400.0 : dist) / 260.0);",
-    "      c += sunCol * pow(max(dot(normalize(P), sunV), 0.0), 6.0) * haze * sunUp * 0.4;",
+    "      c += sunCol * pow(max(dot(normalize(P), sunV), 0.0), 6.0) * haze * sunUp * 0.4 * hazeAmt;",
     "    }",
     // light shafts: march toward the sun, counting the open sky on the way
     '    if (sunVis > 0.001) {',
@@ -158,7 +174,9 @@
   const Post = {
     rt: null, quad: null, scene: null, cam: null, t: 0, focus: 6,
     on() { return DV.Settings.get('filmLook') !== false; },
-    full() { return DV.Settings.get('shaderPack') !== false; },
+    // (the level's flags: DV.Gfx, js/engine/gfx.js)
+    fx() { return DV.Gfx ? DV.Gfx.flags() : { pack: DV.Settings.get('shaderPack') !== false, ao: 1, shadows: 1, ssr: 1, rays: 1, haze: 1, dof: 1 }; },
+    full() { return this.fx().pack; },
     ensure(renderer) {
       const s = renderer.getDrawingBufferSize(new THREE.Vector2());
       if (!this.rt) {
@@ -174,7 +192,8 @@
             full: { value: 1 }, proj: { value: new THREE.Matrix4() }, projInv: { value: new THREE.Matrix4() }, viewInv: { value: new THREE.Matrix4() },
             sunUv: { value: new THREE.Vector2(0.5, 0.8) }, sunVis: { value: 0 }, sunCol: { value: new THREE.Color(1, 0.9, 0.75) },
             aoAmt: { value: 0.8 }, dof: { value: new THREE.Vector3(80, 260, 0.35) }, wet: { value: 0 }, grade: { value: new THREE.Vector3(1, 1, 1) }, sharp: { value: 0.35 },
-            sunV: { value: new THREE.Vector3(0, 1, 0) }, sunUp: { value: 0 }, shadowAmt: { value: 0.5 },
+            sunV: { value: new THREE.Vector3(0, 1, 0) }, sunUp: { value: 0 }, shadowAmt: { value: 0.5 }, hazeAmt: { value: 1 },
+            sm: { value: null }, sunMat: { value: new THREE.Matrix4() }, smPx: { value: 1 / 1024 }, smAmt: { value: 0 },
           },
           vertexShader: VERT, fragmentShader: FRAG, depthTest: false, depthWrite: false,
           extensions: { derivatives: true },
@@ -193,7 +212,7 @@
     frame(camera) {
       // (its own clock: the game's frame time is capped, and the fades here are for the eye)
       const now = performance.now(), dt = Math.min(0.5, this.last ? (now - this.last) / 1000 : 0.016); this.last = now;
-      const u = this.mat.uniforms, full = this.full();
+      const u = this.mat.uniforms, fx = this.fx(), full = fx.pack;
       u.full.value = full ? 1 : 0;
       if (!full) return;
       u.proj.value.copy(camera.projectionMatrix);
@@ -201,11 +220,13 @@
       u.viewInv.value.copy(camera.matrixWorld);
       const W = DV.World, zone = W && W.current, def = (zone && zone.def) || {};
       const outdoors = !!def.timeOfDay && !def.underground && W.sky && W.sky.visible;
+      this.outdoors = outdoors && !(zone.roomAt && (() => { const r = zone.roomAt(camera.position.x, camera.position.z); return r && !r.exterior; })());
       // the sun: where it is on screen, and whether there's any of it to see
       let vis = 0, up = 0;
       if (outdoors) {
         const su = W.sky.userData.dome.material.uniforms, sd = V.copy(su.sunDir.value).normalize();
         u.sunV.value.copy(sd).transformDirection(camera.matrixWorldInverse);
+        this.sunW = (this.sunW || new THREE.Vector3()).copy(sd);
         camera.getWorldDirection(F);
         const facing = sd.dot(F), elev = sd.y;
         const wet = DV.Weather ? DV.Weather.now() : 0, dust = DV.Weather && DV.Weather.dustNow ? DV.Weather.dustNow() : 0;
@@ -222,12 +243,13 @@
         u.grade.value.set(1 + 0.07 * gold - 0.1 * night, 1 - 0.01 * gold - 0.04 * night, 1 - 0.12 * gold + 0.08 * night);
         // (only the ground out of doors gets wet)
         const room = zone.roomAt ? zone.roomAt(camera.position.x, camera.position.z) : null;
-        u.wet.value = room && !room.exterior ? 0 : wet;
+        u.wet.value = room && !room.exterior || !fx.ssr ? 0 : wet;
       } else {
         u.grade.value.set(1, 1, 1);
         u.wet.value = 0;
       }
-      u.sunVis.value += (vis - u.sunVis.value) * Math.min(1, dt * 4);
+      u.sunVis.value += (vis * fx.rays - u.sunVis.value) * Math.min(1, dt * 4);
+      u.aoAmt.value = fx.ao ? 0.8 : 0; u.shadowAmt.value = fx.shadows ? 0.5 : 0; u.hazeAmt.value = fx.haze ? 1 : 0;
       // (the sun's shadows only where it reaches: not in a room inside)
       const inRoom = zone && zone.roomAt && (() => { const r = zone.roomAt(camera.position.x, camera.position.z); return r && !r.exterior; })();
       u.sunUp.value += ((inRoom ? 0 : up) - u.sunUp.value) * Math.min(1, dt * 4);
@@ -239,6 +261,66 @@
       if (talk) u.dof.value.set(this.focus + 1.5, this.focus + 14, 0.85);
       else if (rig && rig.mode === 'fps') u.dof.value.set(90, 300, 0.25);
       else u.dof.value.set(Math.max(60, this.focus * 4), 260, 0.35);
+      if (!fx.dof) u.dof.value.z = 0;
+    },
+    // the sun's shadow map: the scene's depth as the sun sees it, over a square round you (and a little
+    // ahead), every frame there's sun to cast it; read back by the pass above. Only what's solid casts: not
+    // the sky, the glows, the rain, the glass
+    shadowPass(renderer, scene, camera) {
+      const u = this.mat.uniforms, fx = this.fx();
+      const want = full() && fx.shadowMap > 0 && this.outdoors && u.sunUp.value > 0.05 && this.sunW;
+      function full() { return fx.pack; }
+      u.smAmt.value = want ? 0.55 : 0;
+      if (!want) return;
+      const size = fx.shadowMap > 1 ? 2048 : 1024, R = fx.shadowMap > 1 ? 70 : 45;
+      if (!this.sm || this.sm.width !== size) {
+        if (this.sm) this.sm.dispose();
+        this.sm = new THREE.WebGLRenderTarget(size, size, { depthBuffer: true, stencilBuffer: false });
+        this.sm.depthTexture = new THREE.DepthTexture(size, size, THREE.UnsignedIntType);
+        this.smCam = new THREE.OrthographicCamera(-R, R, R, -R, 1, 600);
+        this.smMat = new THREE.MeshBasicMaterial({ colorWrite: false });
+        u.sm.value = this.sm.depthTexture;
+        u.smPx.value = 1 / size;
+      }
+      const cam = this.smCam, sd = this.sunW;
+      cam.left = -R; cam.right = R; cam.top = R; cam.bottom = -R;
+      // centred a little ahead of you (that's where you're looking), snapped to whole texels so the edges don't crawl
+      camera.getWorldDirection(F); F.y = 0; if (F.lengthSq() > 1e-6) F.normalize();
+      const P = DV.Player, cx = (P ? P.x : camera.position.x) + F.x * R * 0.35, cz = (P ? P.z : camera.position.z) + F.z * R * 0.35;
+      cam.position.set(cx + sd.x * 300, sd.y * 300, cz + sd.z * 300);
+      cam.up.set(0, 1, 0); if (Math.abs(sd.y) > 0.99) cam.up.set(0, 0, 1);
+      cam.lookAt(cx, 0, cz);
+      cam.updateMatrixWorld();
+      const tex = (2 * R) / size; V.set(cx, 0, cz).applyMatrix4(cam.matrixWorldInverse);
+      const ox = V.x - Math.round(V.x / tex) * tex, oy = V.y - Math.round(V.y / tex) * tex;
+      cam.left = -R + ox; cam.right = R + ox; cam.top = R + oy; cam.bottom = -R + oy;
+      cam.updateProjectionMatrix();
+      // what doesn't cast (looked up again every couple of seconds: things come and go)
+      this.smT = (this.smT || 0) - 1;
+      if (this.smT <= 0 || !this.nocast) {
+        this.smT = 90; this.nocast = []; this.chars = [];
+        scene.traverse((o) => {
+          const m = o.material;
+          // (nor the ground itself: nothing's under it to shade)
+          if (o.name === 'sky' || /^city_ground|^gate_road|^farm_far|^water$/.test(o.name) || o.isPoints || o.isSprite || o.isLine || (m && !Array.isArray(m) && (m.transparent || m.blending === THREE.AdditiveBlending || m.depthWrite === false))) this.nocast.push(o);
+          else if (o.name === 'character') this.chars.push(o);
+        });
+      }
+      const hid = [];
+      for (const o of this.nocast) if (o.visible) { o.visible = false; hid.push(o); }
+      // people further off than 25 m: a shadow of a few pixels, and their own blob shadow is there anyway
+      const px = P ? P.x : camera.position.x, pz = P ? P.z : camera.position.z;
+      for (const o of this.chars) if (o.visible && Math.hypot(o.position.x - px, o.position.z - pz) > 25) { o.visible = false; hid.push(o); }
+      const bg = scene.background; scene.background = null;
+      scene.overrideMaterial = this.smMat;
+      renderer.setRenderTarget(this.sm);
+      renderer.clear();
+      renderer.render(scene, cam);
+      scene.overrideMaterial = null;
+      scene.background = bg;
+      for (const o of hid) o.visible = true;
+      // from the camera's view space to the sun's: what the pass needs
+      u.sunMat.value.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).multiply(camera.matrixWorld);
     },
     // draw the frame (with the film look, or plain)
     render(renderer, scene, camera, dt) {
@@ -247,8 +329,11 @@
       this.ensure(renderer);
       this.t += dt || 0;
       this.mat.uniforms.time.value = this.t;
+      this.shadowPass(renderer, scene, camera);
+      const c0 = renderer.info.render.calls;
       renderer.setRenderTarget(this.rt);
       renderer.render(scene, camera);
+      this.stats = { main: renderer.info.render.calls - c0, shadow: c0 };
       this.frame(camera);
       renderer.setRenderTarget(null);
       renderer.render(this.scene, this.cam);

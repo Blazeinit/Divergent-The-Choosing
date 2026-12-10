@@ -371,6 +371,14 @@
       select('Render resolution', 'renderScale', [['ultra', 'Ultra retro (360p)'], ['retro', 'Retro (480p) — default'], ['crisp', 'Crisp (720p)'], ['native', 'Native']]);
       select('Texture filtering', 'textureFilter', [['retro', 'Nearest (crunchy)'], ['smooth', 'Bilinear (smooth)']]);
       toggle('PS1 vertex wobble (characters)', 'vertexWobble');
+      {
+        // one setting for the whole picture (js/engine/gfx.js); the draw distance goes with it
+        const r = el('div', 'row', '<label>Graphics quality</label>', body);
+        const s = el('select', null, null, r);
+        const auto = S.get('graphics') === 'auto' || !S.get('graphics');
+        for (const [v, n] of [['auto', 'Auto' + (auto ? ' (now ' + DV.Gfx.NAMES[DV.Gfx.level()] + ')' : '')], ['low', 'Low — the film look only'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']]) { const o = el('option', null, n, s); o.value = v; if ((S.get('graphics') || 'auto') === v) o.selected = true; }
+        s.onchange = () => { DV.Gfx.choose(s.value); DV.Audio.play('click'); };
+      }
       select('Draw distance', 'drawDistance', [['near', 'Near'], ['normal', 'Normal'], ['far', 'Far']]);
       toggle('Show FPS', 'showFps');
       el('div', 'h', 'Audio', body);

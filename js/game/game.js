@@ -376,6 +376,7 @@
       DV.Soundscape.update(dt);
       DV.Cursor.update(this);
       DV.Character.shadowPass(this.scene); // (everyone's blob shadow: one draw call)
+      if (DV.Gfx) DV.Gfx.update(dt); // (Auto watching the frame rate: js/engine/gfx.js)
       DV.Post.render(this.renderer, this.scene, this.camera, dt); // (the film look over it: js/engine/post.js)
       DV.Input.endFrame();
     },
