@@ -98,6 +98,7 @@
     questMarkers: true,
     minimap: true,
     filmLook: true, // the post pass: grade, glow, vignette, grain (js/engine/post.js)
+    shaderPack: true, // and on top of it: ambient occlusion, light shafts, bloom, wet streets, depth of field
     textSpeed: 'normal', // 'slow' | 'normal' | 'fast' | 'instant'
     clockSpeed: 'normal', // 'slow' (an hour every 12 minutes) | 'normal' (6) | 'fast' (3)
     devMenu: false, // the developer menu (` or Pause → Developer), for testing

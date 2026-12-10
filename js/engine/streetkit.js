@@ -20,7 +20,7 @@
   const U = DV.U;
 
   const CHUNK = 96, BUILD_R = 290, SHOW_R = 320; // (the markings reach as far as the haze lets you see)
-  const SHOW_IN = 150; // (from a room inside a building: no further than you'd see out through its door)
+  const SHOW_IN = 110; // (from a room inside a building: no further than you'd see out through its door)
   const STEEL = [0.24, 0.24, 0.25], DARK = [0.13, 0.13, 0.14], CONC = [0.55, 0.54, 0.51], BARK = [0.3, 0.24, 0.18];
   const LEAF = [[0.32, 0.38, 0.22], [0.36, 0.4, 0.24], [0.4, 0.38, 0.22], [0.28, 0.33, 0.22]];
   const SIG = [0.13, 0.15, 0.12]; // signal housings: the city's old dark green

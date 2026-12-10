@@ -229,10 +229,10 @@
       if (!fade) { this.kill(p); if (el) el.remove(); return; }
       // a short fade, the window going with it (out of the menu, which is about to go)
       if (el) { (DV.UI.root || document.body).appendChild(el); el.classList.add('leaving'); }
-      let v = this.volume();
-      const step = Math.max(1, v / 10);
+      // (by the clock, not by the ticks: when frames are slow the ticks come late, and the fade would drag)
+      const v0 = this.volume(), t0 = performance.now(), LEN = 800;
       const iv = setInterval(() => {
-        v -= step;
+        const v = v0 * (1 - (performance.now() - t0) / LEN);
         if (v <= 0) { clearInterval(iv); this.kill(p); if (el) el.remove(); return; }
         try { p.setVolume(v); } catch (e) { /* (gone) */ }
       }, 80);
