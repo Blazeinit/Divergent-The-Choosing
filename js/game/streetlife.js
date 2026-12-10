@@ -311,13 +311,20 @@
       }
       return false;
     }
-    place(p) {
+    place(p, dt) {
       const W = this.walk, e = W.edges[p.edge], A = W.nodes[p.from], B = W.nodes[p.to];
       const k = U.clamp(p.t / e.len, 0, 1);
       const dx = (B.x - A.x) / e.len, dz = (B.z - A.z) / e.len;
-      const lat = e.cross ? 0 : p.lat + p.side + (p.dodge || 0);
-      p.x = A.x + (B.x - A.x) * k - dz * lat;
-      p.z = A.z + (B.z - A.z) * k + dx * lat;
+      let lat = e.cross ? 0 : p.lat + p.side + (p.dodge || 0);
+      const bx = A.x + (B.x - A.x) * k, bz = A.z + (B.z - A.z) * k;
+      // (and round anything fixed standing in their lane)
+      if (!e.cross) {
+        p.avT = (p.avT || 0) - (dt || 0);
+        if (p.avT <= 0) { p.avT = 0.2 + this.r() * 0.05; p.avTo = DV.StreetLife.clearLat(this.zone.colliders, bx, bz, dx, dz, lat) - lat; }
+        p.av = dt ? U.damp(p.av || 0, p.avTo || 0, 6, dt) : (p.avTo || 0); lat += p.av;
+      }
+      p.x = bx - dz * lat;
+      p.z = bz + dx * lat;
       p.wantRot = Math.atan2(dx, dz);
     }
     releasePed(p) {
@@ -443,7 +450,7 @@
           }
         }
         const ox = p.x, oz = p.z;
-        this.place(p);
+        this.place(p, dt);
         // (how fast they're going, and which way: they shove loose things aside)
         p.vx = dt > 0 ? (p.x - ox) / dt : 0; p.vz = dt > 0 ? (p.z - oz) / dt : 0;
         const moving = spd > 0.2;
@@ -1004,6 +1011,18 @@
   DV.StreetLife = {
     current: null,
     LINES,
+    // the nearest sideways offset to `lat` (off a walking line at x, z heading dx, dz) that's clear of
+    // anything fixed, here and a stride or two ahead: a shelter's glass end, a post, a bin. They step
+    // round it and back onto their line after (never further over than 1.3 m)
+    clearLat(colliders, x, z, dx, dz, lat) {
+      const free = (l) => {
+        for (const a of [0, 0.7, 1.4]) if (colliders.blocked(x + dx * a - dz * l, z + dz * a + dx * l, 0.3, 'npc')) return false;
+        return true;
+      };
+      if (free(lat)) return lat;
+      for (let k = 1; k <= 9; k++) for (const s of [1, -1]) { const l = lat + s * k * 0.15; if (l >= -1.3 && l <= 1.3 && free(l)) return l; }
+      return lat;
+    },
     attach(zone, city, kit) {
       const life = new Life(zone, city, kit);
       zone.streetLife = life;

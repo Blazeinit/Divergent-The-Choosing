@@ -20,6 +20,7 @@
   const U = DV.U;
 
   const CHUNK = 96, BUILD_R = 290, SHOW_R = 320; // (the markings reach as far as the haze lets you see)
+  const SHOW_IN = 150; // (from a room inside a building: no further than you'd see out through its door)
   const STEEL = [0.24, 0.24, 0.25], DARK = [0.13, 0.13, 0.14], CONC = [0.55, 0.54, 0.51], BARK = [0.3, 0.24, 0.18];
   const LEAF = [[0.32, 0.38, 0.22], [0.36, 0.4, 0.24], [0.4, 0.38, 0.22], [0.28, 0.33, 0.22]];
   const SIG = [0.13, 0.15, 0.12]; // signal housings: the city's old dark green
@@ -575,7 +576,7 @@
       for (let t = sd.a + 19; t < sd.b - 8; t += 14) {
         const q = r();
         if (q < dz.planter) put('planter', t, 2.5, 0.64, 0.64, face, { v: Math.floor(r() * 4) }); // (back from the line people walk along)
-        else if (q < dz.planter + dz.rack) put('bikerack', t, 1.25, 1.3, 0.2);
+        else if (q < dz.planter + dz.rack) put('bikerack', t, 0.7, 1.3, 0.15); // (kerbside, out of the lane people walk in)
         else if (q < dz.planter + dz.rack + dz.phone) put('phonebooth', t, 2.5, 0.55, 0.55);
         else if (q < dz.planter + dz.rack + dz.phone + dz.bollards) put('bollards', t, 0.35, 1.65, 0.15);
       }
@@ -721,12 +722,13 @@
       this.signMat.color.copy(this.baseSign).multiplyScalar(k);
     }
     // call every frame with the camera's position: builds at most one chunk a frame
-    update(px, pz) {
+    update(px, pz, indoor) {
       let want = null, wd = 1e9;
+      const show = indoor ? SHOW_IN : SHOW_R;
       for (const c of this.chunks.values()) {
         const d = Math.hypot(c.cx - px, c.cz - pz);
         if (!c.built) { if (d < BUILD_R && d < wd) { wd = d; want = c; } continue; }
-        const vis = d < (c.mesh && c.mesh.visible ? SHOW_R + 24 : SHOW_R) && !this.hidden; // (a margin the other way: no flicker at the edge)
+        const vis = d < (c.mesh && c.mesh.visible ? show + 24 : show) && !this.hidden; // (a margin the other way: no flicker at the edge)
         if (c.mesh) c.mesh.visible = vis;
         if (c.glow) c.glow.visible = vis && !!glowMats && glowMats.on > 0;
       }

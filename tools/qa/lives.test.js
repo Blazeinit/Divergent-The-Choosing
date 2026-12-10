@@ -92,10 +92,13 @@ L.run('the city\'s people: homes, work and a day by the clock', async (p, T, err
   T.ok(day.metroLegs >= 5, day.metroLegs + ' trips by the Circle Line today (the long ones)');
 
   // ---- the day, in the street: the Erudite sector by Wells station, fast-forwarded half an hour at a time ----
-  const spot = await ev(() => LV.pave(244, 262)), downtown = await ev(() => LV.pave(98, 352));
+  // (two streets by it, both looked at each half hour: the offices west of Millennium, and the old
+  // spot by the station, where the block is the park now but people still go by it home)
+  const spot = await ev(() => LV.pave(210, 290)), spot2 = await ev(() => LV.pave(244, 262)), downtown = await ev(() => LV.pave(98, 352));
   await ev(([x, z]) => { DV.Clock.skipTo(5 * 60 + 30); QA.tp(x, z, 0); QA.step(1); }, spot);
   let bad = [], maxDrawn = 0, outOfDoor = 0, sawWork = 0, sawCommute = 0, sawSocial = 0, sawHomeward = 0;
-  for (let h = 6; h <= 22; h += 0.5) {
+  for (let hh = 24; hh <= 89; hh++) {
+    const h = Math.floor(hh / 4) + (hh % 4 >> 1) * 0.5, pt = hh % 2 ? spot2 : spot;
     const r = await ev(([h, x, z]) => {
       DV.State.data.world.time = h * 60;
       QA.tp(x, z, (h * 1.3) % 6.28);
@@ -104,7 +107,7 @@ L.run('the city\'s people: homes, work and a day by the clock', async (p, T, err
       let doors = 0;
       for (const a of lv.agents.values()) { tags[a.seg.tag] = (tags[a.seg.tag] || 0) + 1; if (a.seg.k === 'walk' && a.seg.from.indoor && a.s < 6) doors++; }
       return { c, tags, doors };
-    }, [h, spot[0], spot[1]]);
+    }, [h].concat(pt));
     bad = bad.concat(r.c.bad.map((b) => [h].concat(b)));
     maxDrawn = Math.max(maxDrawn, r.c.drawn);
     outOfDoor += r.doors;

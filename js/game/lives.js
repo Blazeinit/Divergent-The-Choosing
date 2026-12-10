@@ -1062,7 +1062,11 @@
           if (spd > 0) { const nd = Math.hypot(a.x + fx * spd * dt - P.x, a.z + fz * spd * dt - P.z), d0 = Math.hypot(a.x - P.x, a.z - P.z); if (nd < 0.68 && nd < d0) spd = 0; }
           a.s = Math.min(R.L, a.s + spd * dt);
           const q = this.pathAt(R, a.s), sg2 = R.segs[q.i] || {};
-          const lat = sg2.lat && !sg2.cross ? U.clamp(a.lat + a.side, -1.3, 1.3) : 0;
+          let lat = sg2.lat && !sg2.cross ? U.clamp(a.lat + a.side, -1.3, 1.3) : 0;
+          // (round anything fixed standing in their lane: a shelter's end, a post; back on the line after)
+          a.avT = (a.avT || 0) - dt;
+          if (a.avT <= 0) { a.avT = 0.2; a.avTo = sg2.lat && !sg2.cross ? DV.StreetLife.clearLat(this.zone.colliders, q.x, q.z, q.dx, q.dz, lat) - lat : 0; }
+          a.av = a.av === undefined ? a.avTo : U.damp(a.av, a.avTo || 0, 6, dt); lat += a.av;
           a.x = q.x - q.dz * lat; a.z = q.z + q.dx * lat;
           if (spd > 0.2) a.rot = U.dampAngle(a.rot, Math.atan2(q.dx, q.dz), 7, dt);
           speed = spd; act = s.act === 'carry' ? 'carry' : 'idle';

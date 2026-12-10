@@ -846,7 +846,12 @@
       DV.Ambiance.attach(ctx, zone, { hub: CM.hub, order: osl ? [osl.x, osl.z] : null });
       ctx.update((dt) => {
         const cam = DV.Game && DV.Game.camera;
-        if (cam) { kit.update(cam.position.x, cam.position.z); farms.update(cam.position.x, cam.position.z, dt); }
+        if (cam) {
+          // (in a room inside, only the street furniture near enough to show through a door or a window)
+          const rm = zone.roomAt(cam.position.x, cam.position.z);
+          kit.update(cam.position.x, cam.position.z, !!(rm && !rm.exterior));
+          farms.update(cam.position.x, cam.position.z, dt);
+        }
         life.update(dt);
         order.update(dt);
         scenes.update(dt);
