@@ -830,7 +830,8 @@
       // Erudite's machinery: pylons, cameras and cables, the screens, the turbines on the Fence (js/game/citytech.js)
       const tech = DV.CityTech.attach(zone, city);
       // and the people out there with a story: the city's side quests (js/game/cityquests.js)
-      const acts = DV.Activities.attach(zone, city, life); // (runs, relics, the snatch, the night work: js/game/activities.js; before the city's stories, which draw its things)
+      const acts = DV.Activities.attach(zone, city, life);
+      const pastimes = DV.Pastimes.attach(zone, city); // (the ring, the tribunal's files, the problem board: js/game/pastimes.js) // (runs, relics, the snatch, the night work: js/game/activities.js; before the city's stories, which draw its things)
       const stories = DV.CityQuests.attach(zone, city);
       // the shops: their fronts on the buildings (one mesh), their doors in (js/game/shops.js)
       const shops = DV.Shops.attachCity(zone, city);
@@ -868,6 +869,7 @@
         places.update(dt);
         duties.update(dt);
         acts.update(dt);
+        pastimes.update(dt);
       });
       ctx.update((dt) => city.update(dt, DV.Game && DV.Game.camera));
 

@@ -206,6 +206,14 @@
         label(l.name, px, py + 20, 11, true, '#e8dcc0');
         this._hits.push({ x: px, y: py, tip: l.name });
       }
+      // the things to do: the runs, the ring, the tribunal's files, the board, the people who deal in them
+      if (DV.MapMarks) for (const m of DV.MapMarks.list()) {
+        const px = X(m.x), py = Y(m.z);
+        if (px < -40 || py < -40 || px > w + 40 || py > h + 40) continue;
+        icon(m.icon || '•', px, py, 13, m.color || '#e8d9b0');
+        label(m.label, px, py + 17, 10, false, m.color || '#e8dcc0');
+        this._hits.push({ x: px, y: py, tip: m.label });
+      }
       // the Circle Line's stations
       if (DV.Metro) for (const q of DV.Metro.STATIONS) {
         const px = X(q.x), py = Y(q.z);

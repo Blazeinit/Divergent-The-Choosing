@@ -79,6 +79,7 @@
       text += this.act3()
         ? '\n\nTHE NIGHT WORK — Hester Quaile on California Avenue, after nine: doors done ' + S.night.n + '. The Office\'s drone masts: feed cut ' + Object.keys(S.masts).length + ' time(s).'
         : '\n\nTHE NIGHT WORK — nothing yet. The city still sleeps at nine and wakes at six, and nobody needs carrying for.';
+      if (DV.Pastimes) text += DV.Pastimes.lines();
       out.push({ id: 'acts_journal', cat: 'city', title: 'Things to Do in the City', text });
       for (const r of D().RELICS) if (S.relics[r.id]) out.push({ id: 'relic_' + r.id, cat: 'city', title: 'Relic: ' + r.name.replace(/^an? /, ''), text: r.note });
       return out;
@@ -596,5 +597,22 @@
   };
 
   DV.Activities = Act;
+  // the map's marks (js/game/pastimes.js has the same: whichever file loads first makes it)
+  DV.MapMarks = DV.MapMarks || {
+    fns: [],
+    add(fn) { this.fns.push(fn); },
+    list() { const out = []; for (const f of this.fns) { try { out.push(...(f() || [])); } catch (e) { /* (not yet) */ } } return out; },
+  };
+  // on the map: the runs' start posts, Ned, and (from Act III) Hester and the masts
+  DV.MapMarks.add(() => {
+    const out = [];
+    if (Act.courses) for (const id in Act.courses) { const c = Act.courses[id]; out.push({ x: c.pts[0][0], z: c.pts[0][1], icon: '⚑', label: c.r.title, color: '#e8a050' }); }
+    const n = DV.CityQuests.people.ned_calder; if (n && n.at) out.push({ x: n.at[0], z: n.at[1], icon: '◇', label: 'Ned Calder (relics)', color: '#d8c890' });
+    if (Act.act3()) {
+      const h = DV.CityQuests.people.hester_quaile; if (h && h.at) out.push({ x: h.at[0], z: h.at[1], icon: '✚', label: 'Hester Quaile', color: '#c8c4b8' });
+      for (const id in Act.mastSpots || {}) { const m = Act.mastSpots[id]; out.push({ x: m[0], z: m[1], icon: '⌖', label: 'Drone mast', color: '#7fa6e0' }); }
+    }
+    return out;
+  });
   DV.Events.on('zone:activated', () => { if (Act.zone && DV.World.current !== Act.zone) Act.reset(); });
 })();
