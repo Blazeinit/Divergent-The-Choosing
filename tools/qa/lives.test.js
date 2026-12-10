@@ -92,9 +92,9 @@ L.run('the city\'s people: homes, work and a day by the clock', async (p, T, err
   T.ok(day.metroLegs >= 5, day.metroLegs + ' trips by the Circle Line today (the long ones)');
 
   // ---- the day, in the street: the Erudite sector by Wells station, fast-forwarded half an hour at a time ----
-  // (two streets by it, both looked at each half hour: the offices west of Millennium, and the old
-  // spot by the station, where the block is the park now but people still go by it home)
-  const spot = await ev(() => LV.pave(210, 290)), spot2 = await ev(() => LV.pave(244, 262)), downtown = await ev(() => LV.pave(98, 352));
+  // (two streets, both looked at each half hour: the offices west of Millennium, and a street with a stall on it)
+  // (and wherever a stall has its seller: the outdoor work's to be seen at one; which stalls the city has varies with its size)
+  const spot = await ev(() => LV.pave(210, 290)), spot2 = await ev(() => { const lv = LV.lv(), v = lv.venues.find((q) => /stall/.test(q.kind) && lv.pop.some((p) => p.job && p.job.venue === q)); return v ? LV.pave(v.x, v.z) : LV.pave(244, 262); }), downtown = await ev(() => LV.pave(98, 352));
   await ev(([x, z]) => { DV.Clock.skipTo(5 * 60 + 30); QA.tp(x, z, 0); QA.step(1); }, spot);
   let bad = [], maxDrawn = 0, outOfDoor = 0, sawWork = 0, sawCommute = 0, sawSocial = 0, sawHomeward = 0;
   for (let hh = 24; hh <= 89; hh++) {

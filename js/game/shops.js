@@ -212,6 +212,15 @@
       }
     },
     // the pavement in front of each door (nothing is put down there)
+    // a loading bay in front of each door, out over the kerb: no car parks across a shop (js/engine/streetkit.js)
+    inLoading(x, z, r) {
+      for (const S of STORES) {
+        const f = FACE[S.face], al = [-f[1], f[0]], dx = x - S.x, dz = z - S.z;
+        const a = dx * al[0] + dz * al[1], o = dx * f[0] + dz * f[1];
+        if (Math.abs(a) < 2.4 + r && o > -0.5 && o < 7 + r) return true;
+      }
+      return false;
+    },
     clearRects() {
       return STORES.map((S) => {
         const f = FACE[S.face], al = [-f[1], f[0]];

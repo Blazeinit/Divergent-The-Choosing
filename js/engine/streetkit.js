@@ -628,6 +628,8 @@
         const x = sd.along === 'x' ? t : sd.line + sd.out * inset, z = sd.along === 'x' ? sd.line + sd.out * inset : t;
         const rot = heading + (wreck ? (r() - 0.5) * 0.3 : (r() - 0.5) * 0.03);
         const car = { kind, seed: Math.floor(r() * 997), wreck, x, z, rot, w: info.width, l: info.length };
+        // (not across a shop's door: its loading bay)
+        if (DV.Shops && DV.Shops.inLoading && DV.Shops.inLoading(x, z, info.length / 2)) continue;
         if (this.add('car', x, z, rot, { car, r: 1.2 })) {
           this.parked.push(car);
           if (!wreck && put && r() < dz.meter) put('meter', t, 0.35, 0.12, 0.12);

@@ -120,7 +120,11 @@ L.run('invisible walls', async (p, T, errs) => {
       if (far > 90 && (!best || far < best.far)) best = { a, far, sign: 'none: ' + a[6] };
     }
     if (!best) return null;
-    const [x0, z0, x1, z1, , , , , pts] = best.a, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+    // (that one, or if it's hemmed in by other things, the next nearest that can be walked up to from three sides)
+    const cands = [best].concat(rubble.filter((q) => q !== best.a).map((q) => ({ a: q, far: Math.hypot((q[0] + q[2]) / 2 - 40, (q[1] + q[3]) / 2 - 40), sign: 'next: ' + q[6] })).filter((c) => c.far > 90).sort((p, q) => p.far - q.far).slice(0, 8));
+    let res = null;
+    for (const cand of cands) {
+    const [x0, z0, x1, z1, , , , , pts] = cand.a, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
     // walk at it from eight sides, from 5 m out past its corners
     const out = [];
     const R = DV.Config.PLAYER.radius;
@@ -129,11 +133,22 @@ L.run('invisible walls', async (p, T, errs) => {
       const sx = mx + Math.cos(a) * r, sz = mz + Math.sin(a) * r;
       const zone = DV.World.current;
       if (!zone.walkable(sx, sz) || zone.colliders.blocked(sx, sz, 0.4, 'player')) continue;
+      // (only from a side with a clear way in: nothing else standing between you and it, up to a metre short of it)
+      const dd = Math.hypot(mx - sx, mz - sz), stop = Math.max(0.5, dd - Math.max(x1 - x0, z1 - z0) / 2 - 1);
+      let clear = true;
+      for (let t = 0.5; t < stop && clear; t += 0.4) if (zone.colliders.blocked(sx + (mx - sx) * t / dd, sz + (mz - sz) * t / dd, R, 'player')) clear = false;
+      if (!clear) continue;
       QA.tp(sx, sz, 0);
       const w = walkLine(mx, mz, 8);
+      // (and stopped by it, not by something else standing right beside it)
+      const by = zone.colliders.query(DV.Player.x - R - 0.15, DV.Player.z - R - 0.15, DV.Player.x + R + 0.15, DV.Player.z + R + 0.15, []).filter((b) => b.enabled && b.y1 > 0.15 && !b.playerOnly);
+      if (by.some((b) => b.x0 < x0 - 0.3 || b.z0 < z0 - 0.3 || b.x1 > x1 + 0.3 || b.z1 > z1 + 0.3)) continue;
       out.push({ from: k, gap: +(toFootprint(DV.Player.x, DV.Player.z, pts) - R).toFixed(2), stuck: w.stuck });
     }
-    return { sign: best.sign, rubble: [+mx.toFixed(1), +mz.toFixed(1)], walks: out };
+      res = { sign: cand.sign, rubble: [+mx.toFixed(1), +mz.toFixed(1)], walks: out };
+      if (out.length >= 3) break;
+    }
+    return res;
   });
   T.ok(lot && lot.walks.length >= 3, 'the empty lot by the FURNITURE sign (' + (lot && lot.sign) + '): its turned slab of rubble at ' + (lot && lot.rubble), lot);
   const gaps = lot ? lot.walks.map((w) => w.gap) : [];

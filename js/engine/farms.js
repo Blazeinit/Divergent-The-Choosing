@@ -1017,11 +1017,16 @@
         const P = (a, b) => [it.x + (lx + a) * c + (lz + b) * s, it.z - (lx + a) * s + (lz + b) * c];
         const pts = [P(-w / 2, -d / 2), P(w / 2, -d / 2), P(w / 2, d / 2), P(-w / 2, d / 2)], parent = id++;
         if (!turned) { const [cx, cz] = P(0, 0), ex = (Math.abs(w * c) + Math.abs(d * s)) / 2, ez = (Math.abs(w * s) + Math.abs(d * c)) / 2; out.push([cx - ex, cz - ez, cx + ex, cz + ez, h, pts, parent]); continue; }
-        let cell = Math.min(w, d) < 0.3 ? 0.3 : 0.6; // (thin things, a finer grid)
-        while (Math.ceil(w / cell) * Math.ceil(d / cell) > 256) cell *= 1.2;
+        const cell = Math.min(w, d) < 0.3 ? 0.3 : 0.6; // (thin things, a finer grid)
         const nw = Math.ceil(w / cell), nd = Math.ceil(d / cell), hw = w / nw / 2, hd = d / nd / 2, ac = Math.abs(c), as = Math.abs(s);
         const inset = Math.min(hw, hd) * (ac + as - 1), ex = hw * ac + hd * as - inset, ez = hw * as + hd * ac - inset;
+        // (a big one: only a ring two squares deep round its edge — what stops you, and what could stand out of
+        // it; nobody gets inside a solid building, and coarser squares would stick out at the corners)
+        const ring = nw * nd > 256;
+        // (its whole ground is still claimed, so nothing else is put down inside it: put() reads out.claims)
+        if (ring) (out.claims || (out.claims = [])).push([Math.min(...pts.map((q) => q[0])), Math.min(...pts.map((q) => q[1])), Math.max(...pts.map((q) => q[0])), Math.max(...pts.map((q) => q[1]))]);
         for (let i = 0; i < nw; i++) for (let j = 0; j < nd; j++) {
+          if (ring && i > 1 && i < nw - 2 && j > 1 && j < nd - 2) continue;
           const [qx, qz] = P(-w / 2 + (2 * i + 1) * hw, -d / 2 + (2 * j + 1) * hd);
           out.push([qx - ex, qz - ez, qx + ex, qz + ez, h, pts, parent]);
         }
@@ -1035,11 +1040,12 @@
       it.rot = it.rot || 0;
       it.s = it.s === undefined ? this.r() : it.s;
       const fp = this.footprint(it), pad = opts.pad === undefined ? 0.3 : opts.pad;
-      if (!opts.force) for (const q of fp) {
+      const whole = fp.concat(fp.claims || []);
+      if (!opts.force) for (const q of whole) {
         const g = [q[0] - pad, q[1] - pad, q[2] + pad, q[3] + pad];
         if (this.taken(g) || this.off(g, opts)) return false;
       }
-      for (const q of fp) this.claim(q);
+      for (const q of whole) this.claim(q);
       this.add(it, fp);
       return true;
     }

@@ -6,7 +6,9 @@ L.run('city, haze and clouds', async (p, T, errs) => {
   await L.quickStart(p);
   const ev = (fn, a) => p.evaluate(fn, a);
   const st = await ev(() => { const c = DV.World.current.city; return c ? Object.assign({ meshes: c.group.children.length }, c.stats) : null; });
-  T.ok(st && st.tris > 20000 && st.tris < 240000, 'the city is built (' + (st && st.tris) + ' tris in ' + (st && st.meshes) + ' meshes)');
+  // (340k: the city out to 770 m; 240k was the budget for the 580 m city.
+  // The draw calls, the real limit here, didn't change: js/engine/city.js batches by material)
+  T.ok(st && st.tris > 20000 && st.tris < 340000, 'the city is built (' + (st && st.tris) + ' tris in ' + (st && st.meshes) + ' meshes)');
   T.ok(st && st.buildMs < 2500, 'and builds quickly (' + (st && st.buildMs) + ' ms in software GL)');
   T.ok(await ev(() => !DV.Zones.get('testing_center').props.some((q) => q.type === 'backdrop')), 'no flat painted backdrops left');
   // no city geometry inside any playable room (above floor level)
