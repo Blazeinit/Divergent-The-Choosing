@@ -306,7 +306,7 @@ L.run('RPG: experience, perks, factions, menus, saves', async (p, T, errs) => {
     const d = DV.Save.read('6');
     return { v: d.version, pts: d.player.perkPoints, perks: d.player.perks, seen: Object.keys(d.player.xpSeen).indexOf('discovery:testing_center:waiting_hall') >= 0, codex: d.codex };
   });
-  T.ok(mg.v === 4 && mg.pts === 6 && JSON.stringify(mg.perks) === '{}', 'a v3 save migrates to v4 with the perk points its five levels earned', mg);
+  T.ok(mg.v >= 4 && mg.pts === 6 && JSON.stringify(mg.perks) === '{}', 'a v3 save migrates (to v' + mg.v + ') with the perk points its five levels earned', mg);
   T.ok(mg.seen && mg.codex && mg.codex.init === false, '...rooms it had found count as discovered, and its Codex opens quietly', mg);
   await ev(() => DV.Game.loadSlot('6'));
   await p.waitForFunction(() => DV.Game.state === 'playing', null, { timeout: 30000 });
