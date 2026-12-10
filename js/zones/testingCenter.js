@@ -405,6 +405,21 @@
   // and today's papers, at the gate into the Commons and by the court (js/game/news.js)
   add('news_kiosk', 33.2, 92.4, { id: 'commons_gate', rotDeg: 90 });
   add('news_kiosk', 48.4, 111.2, { id: 'commons_court', rotDeg: -90 });
+
+  /* ---- Millennium: across Madison Street from Erudite's steps, what used to be a park. Bare ground and
+     two lawns gone to seed, the paving cracked, and the old steel: a great polished bean on the plaza that
+     you can walk under and see yourself in, warped, and a rusted mammoth of riveted plates. The Erudite
+     sit round it with their books and their papers. ---- */
+  add('lawn', 263, 246, { w: 14, d: 40, worn: 6 });
+  add('lawn', 305, 252, { w: 14, d: 28, worn: 5 });
+  add('stripe', 284, 251, { w: 26, d: 30, mat: 'concrete', top: true });
+  add('bean', 284, 251, { id: 'millennium', title: 'The Bean', text: 'A bean of polished steel the size of a house, resting on the plaza as if someone set it down and forgot it. The sky is in it, and the towers round the park, and you — bent, small, stretched along its curve.\n\nWalk under the arch and the hollow overhead throws back a dozen of you at once, each a little wrong.\n\nNobody knows who made it or why. Erudite say it was a mirror for a city that wanted to see itself. The factionless say it\'s the only thing in Millennium nobody\'s managed to sell for scrap.' });
+  add('mammoth', 305, 237, { id: 'millennium', rotDeg: -30, title: 'Plaque, on the plinth', text: 'MAMMOTH\nsteel, riveted\n\nThe rest of the plaque has been prised off. Someone has chalked underneath: "EXTINCT. LIKE US." Someone else has added, in neater writing: "Not yet."' });
+  for (const [x, z] of [[258, 228], [258, 238], [258, 254], [258, 264], [270, 226], [298, 226], [312, 228], [312, 262], [298, 268], [270, 268]]) add('tree', x, z, { size: 0.95 + ((x * 7 + z) % 5) * 0.06 });
+  [[276, 242, 0], [292, 242, 0], [276, 260.5, 180], [292, 260.5, 180], [266.5, 251, 90], [301.5, 251, -90]].forEach(([x, z, rd], i) => add('bench', x, z, { id: 'mil' + i, len: 2.4, rotDeg: rd }));
+  for (const [x, z] of [[272, 236], [296, 236], [272, 266], [296, 266]]) add('lamp_post', x, z, {});
+  add('trash_bin', 279.5, 241.3); add('trash_bin', 288.5, 261.2);
+  add('news_kiosk', 300, 268.6, { id: 'millennium', rotDeg: 0 });
   // NW: Amity's allotments, and their fruit trees
   add('lawn', 16, 101.5, { w: 37, d: 21, worn: 3 });
   for (const x of [2.5, 8.5, 14.5, 20.5]) for (const z of [95.5, 100, 104.5]) add('garden_bed', x, z, { w: 4.2, d: 1.5 });
@@ -751,7 +766,7 @@
         hub: CM.hub,
         marshX: CM.marshX,
         ferris: CM.ferris, ferrisModel: false,
-        keepClear: [[-8, 92, 88, 144]],
+        keepClear: [[-8, 92, 88, 144], [252, 220, 316, 272]], // (the Commons; Millennium, across from Erudite)
         extras: [
           // (their cornices stop at the plaza's fence line, z 76)
           { x: 9, z: 68.625, w: 20, d: 14.25, h: 9.6, style: 'brick', tint: [0.95, 0.92, 0.9], seed: 11 },
@@ -822,6 +837,7 @@
       // the people who live here, and their days: homes, work, lunch, the evening, the curfew (js/game/lives.js)
       const lives = DV.Lives.attach(zone, city, life);
       DV.News.attach(zone, kit);
+      const places = DV.CityPlaces.attach(zone, city); // (the lights ordinance, and the tower that ignores it)
       // and now and then, rain (js/game/weather.js)
       const rain = DV.Weather.attach(zone);
       // and the trees shed on the wind (js/game/leaves.js)
@@ -843,6 +859,7 @@
         lives.update(dt);
         rain.update(dt);
         leaves.update(dt);
+        places.update(dt);
       });
       ctx.update((dt) => city.update(dt, DV.Game && DV.Game.camera));
 

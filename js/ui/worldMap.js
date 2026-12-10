@@ -17,7 +17,7 @@
 
   const MAIN_STREETS = { 'Lake St': 1, 'Madison St': 1, 'North Ave': 1, 'Chicago Ave': 1, 'Van Buren St': 1, 'Halsted St': 1, 'State St': 1, 'Ashland Ave': 1, 'Western Ave': 1, 'Michigan Ave': 1, 'Kedzie Ave': 1 };
   const FACTIONS = ['abnegation', 'amity', 'candor', 'dauntless', 'erudite'];
-  const ICON = { seal: '◎', hub: '▲', candor: '⚖', erudite: '◉', abnegation: '✋', dauntless: '✦', wheel: '❂', tower: '▮', gate: '⛩', amity: '❀', order: '⛨' };
+  const ICON = { seal: '◎', hub: '▲', candor: '⚖', erudite: '◉', abnegation: '✋', dauntless: '✦', wheel: '❂', tower: '▮', gate: '⛩', amity: '❀', order: '⛨', park: '♣' };
 
   const WM = {
     zoom: 1.7, // (it opens on the city; Fit shows everything to the Fence)

@@ -577,6 +577,114 @@
     ctx.interact({ id: 'news_kiosk:' + (p.id || p.x + ',' + p.z), kind: 'action', x, y: 1.4, z, radius: 1.6, label: 'Read', name: 'Today\'s papers', onUse: () => DV.News.open() });
     if (ctx.collide) ctx.collide(-0.85, -0.12, 0.85, 0.12);
   });
+  // Millennium's bean: a great polished steel bean on the plaza, an arch underneath you can walk
+  // through (and see yourself in the hollow of it, warped). One mesh; the polish is a shader that
+  // reflects the sky the dome is showing just now (and the skyline round it, and the haze).
+  let chromeMat = null;
+  function chrome() {
+    if (chromeMat) return chromeMat;
+    chromeMat = new THREE.ShaderMaterial({
+      uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { top: { value: new THREE.Color(0x4a5868) }, horizon: { value: new THREE.Color(0x9aa2a8) }, ground: { value: new THREE.Color(0x3a3a3a) }, light: { value: 1 } }]),
+      fog: true,
+      vertexShader: `
+        varying vec3 vW; varying vec3 vN;
+        #include <fog_pars_vertex>
+        void main() {
+          vec4 w = modelMatrix * vec4(position, 1.0);
+          vW = w.xyz; vN = normalize(mat3(modelMatrix) * normal);
+          vec4 mvPosition = viewMatrix * w;
+          gl_Position = projectionMatrix * mvPosition;
+          #include <fog_vertex>
+        }`,
+      fragmentShader: `
+        uniform vec3 top; uniform vec3 horizon; uniform vec3 ground; uniform float light;
+        varying vec3 vW; varying vec3 vN;
+        #include <fog_pars_fragment>
+        float h1(float n) { return fract(sin(n) * 43758.5453); }
+        void main() {
+          vec3 N = normalize(vN), V = normalize(cameraPosition - vW), R = reflect(-V, N);
+          vec3 sky = R.y > 0.0 ? mix(horizon, top, pow(R.y, 0.55)) : mix(horizon * 0.8, ground * 0.7, pow(-R.y, 0.4));
+          // the skyline round the park, in the steel: dark towers along the horizon, a lit window or two
+          float az = atan(R.z, R.x) * 9.0, col = floor(az);
+          float hgt = 0.04 + 0.22 * h1(col * 1.7) * h1(col * 3.1 + 2.0);
+          float tower = step(-0.02, R.y) * step(R.y, hgt);
+          vec3 city = mix(horizon * 0.45, horizon * 0.62, h1(col));
+          float win = step(0.86, h1(floor(az * 6.0) + floor(R.y * 90.0) * 13.0)) * tower;
+          sky = mix(sky, city, tower) + win * vec3(0.5, 0.45, 0.3) * 0.5;
+          float fres = pow(1.0 - max(dot(N, V), 0.0), 3.0);
+          vec3 c = sky * (0.82 + 0.3 * fres) * light + vec3(0.04);
+          gl_FragColor = vec4(c, 1.0);
+          #include <fog_fragment>
+        }`,
+    });
+    return chromeMat;
+  }
+  def('bean', (ctx, p, B) => {
+    const L = (p.len || 13) / 2, Wd = (p.wid || 8) / 2, H = p.h || 6.4, A = p.arch || 2.9, AW = p.archW || 4.6;
+    const g = new THREE.SphereGeometry(1, 56, 28);
+    const pos = g.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i) * L, y = H / 2 + pos.getY(i) * (H / 2), z = pos.getZ(i) * Wd;
+      // the arch: the underside lifted into a vault through the middle, front to back
+      let Y = y;
+      if (pos.getY(i) < 0 && Math.abs(x) < AW) Y = Math.max(y, A * Math.sqrt(1 - (x / AW) * (x / AW)) * (1 - 0.18 * (z / Wd) * (z / Wd)));
+      pos.setXYZ(i, x, Y, z);
+    }
+    g.computeVertexNormals();
+    const mesh = new THREE.Mesh(g, chrome());
+    mesh.name = 'bean';
+    const [x, z] = ctx.toWorld(0, 0);
+    mesh.position.set(x, 0, z);
+    mesh.rotation.y = p.rot || 0;
+    ctx.add(mesh);
+    // its feet: you walk round them, and through under the arch
+    ctx.collide(-L, -Wd * 0.85, -AW + 0.2, Wd * 0.85);
+    ctx.collide(AW - 0.2, -Wd * 0.85, L, Wd * 0.85);
+    // the polish follows the sky
+    ctx.update(() => {
+      const d = DV.World.sky && DV.World.sky.userData.dome && DV.World.sky.userData.dome.material.uniforms;
+      if (!d) return;
+      const u = chromeMat.uniforms;
+      u.top.value.copy(d.top.value); u.horizon.value.copy(d.horizon.value); u.ground.value.copy(d.ground.value);
+      u.light.value = DV.World.todLight !== undefined ? 0.55 + 0.45 * DV.World.todLight : 1;
+    });
+    if (p.text) ctx.interact({ id: 'bean:' + (p.id || 'x'), kind: 'examine', x, y: 1.4, z, radius: L + 1.5, label: 'Look', name: p.title || 'The Bean', title: p.title || 'The Bean', text: p.text });
+  });
+  // a rusted steel mammoth on a plinth: plates riveted over plates, abstract enough to argue about —
+  // the high domed head, the back sloping away from the shoulders, the trunk hanging, the tusks
+  // sweeping out and up (local +x is the way it faces)
+  def('mammoth', (ctx, p, B) => {
+    const R = ctx.M('rust'), C = ctx.M('concrete'), Wt = ctx.M('white'), D = ctx.M('metal_dark');
+    const RT = { tint: [1.6, 1.36, 1.14] }, RD = { tint: [1.2, 1.02, 0.88] }, TU = { tint: [0.92, 0.88, 0.78] };
+    const r = (x, y, z, w, h, d, o) => B.box(R, x, y, z, w, h, d, o || RT);
+    B.box(C, 0, 0, 0, 7.2, 0.6, 3.6); // the plinth
+    const y0 = 0.6;
+    for (const [lx, lz] of [[-1.7, -0.75], [-1.7, 0.75], [0.9, -0.78], [0.9, 0.78]]) { r(lx, y0, lz, 0.85, 2.1, 0.85, RD); B.box(D, lx, y0, lz, 0.95, 0.14, 0.95); }
+    // the body, in plates: low at the tail, rising to the shoulders
+    r(-0.5, y0 + 1.9, 0, 3.6, 1.9, 2.3);
+    [[-2.0, 3.3, RD], [-1.2, 3.65, RT], [-0.4, 4.0, RD], [0.4, 4.35, RT], [1.0, 4.55, RD]].forEach(([x, top, o]) => r(x, y0 + 2.1, 0, 0.82, top - 2.1, 2.36, o));
+    // the head: a high dome over the shoulders
+    r(1.75, y0 + 2.5, 0, 1.3, 2.0, 1.85);
+    r(1.8, y0 + 4.5, 0, 1.0, 0.55, 1.45, RD);
+    r(1.85, y0 + 5.05, 0, 0.6, 0.3, 0.9);
+    // the ears: flat plates on the sides of the head
+    for (const sd of [-1, 1]) r(1.45, y0 + 3.0, sd * 1.02, 0.95, 1.25, 0.14, RD);
+    // the trunk, hanging and curling forward at the end
+    r(2.55, y0 + 2.2, 0, 0.55, 1.0, 0.6);
+    r(2.7, y0 + 1.3, 0, 0.48, 0.95, 0.5, RD);
+    r(2.85, y0 + 0.55, 0, 0.42, 0.8, 0.44);
+    r(3.15, y0 + 0.3, 0, 0.5, 0.35, 0.4, RD);
+    // the tusks, out and forward and up, in pieces
+    for (const sd of [-1, 1]) {
+      [[2.6, 2.55, 0.55, 0.5], [3.05, 2.3, 0.82, 0.5], [3.5, 2.25, 1.1, 0.48], [3.9, 2.45, 1.3, 0.42], [4.15, 2.85, 1.38, 0.34], [4.25, 3.3, 1.3, 0.28]].forEach(([x, y, z, l]) => B.box(Wt, x, y0 + y, sd * z, l, 0.26, 0.24, TU));
+    }
+    r(-2.45, y0 + 2.4, 0, 0.3, 1.0, 0.22, RD); // the tail
+    ctx.collide(-3.6, -1.8, 3.6, 1.8, { y1: 5 });
+    if (p.text) {
+      const [x, z] = ctx.toWorld(0, 2.0);
+      ctx.interact({ id: 'mammoth:' + (p.id || 'x'), kind: 'examine', x, y: 1.2, z, radius: 2.2, label: 'Read', name: p.title || 'The Mammoth', title: p.title || 'The Mammoth', text: p.text });
+    }
+  });
   def('whiteboard', (ctx, p, B) => {
     B.panel(ctx.M('whiteboard'), 0, p.y || 1.5, 0.02, p.w || 2, p.h || 1);
   });

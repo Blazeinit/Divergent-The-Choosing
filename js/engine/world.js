@@ -1675,7 +1675,9 @@
         if (!city.baseHaze) city.baseHaze = city.shared.hazeColor.value.clone();
         tint(city.shared.hazeColor.value, city.baseHaze, 0.3 + 0.7 * T.sky);
         city.shared.ambient.value.setScalar(0.38 + 0.62 * T.sky);
-        city.shared.litAmt.value = T.lit;
+        // the lights ordinance: at midnight the city's windows go dark (all but a few — and Erudite's, js/game/cityplaces.js)
+        const ord = m >= 1430 ? 1 - 0.85 * (m - 1430) / 10 : m < 315 ? 0.15 : m < 330 ? 0.15 + 0.85 * (m - 315) / 15 : 1;
+        city.shared.litAmt.value = T.lit * ord;
       }
       if (zone.streetKit) zone.streetKit.dim(0.4 + 0.6 * T.sky);
       // the lamps come on at dusk (and go off once it's light)
