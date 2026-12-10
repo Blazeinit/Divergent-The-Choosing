@@ -91,7 +91,7 @@
         return near.b;
       };
       const it = {
-        id: 'newsbox', kind: 'action', y: 1.0, radius: 1.6, label: 'Read', name: 'Today\'s papers',
+        id: 'newsbox', kind: 'action', follows: true, y: 1.0, radius: 1.6, label: 'Read', name: 'Today\'s papers',
         get x() { const b = nearest(); return b ? b.x : 1e9; },
         get z() { const b = nearest(); return b ? b.z : 1e9; },
         cond: () => !!nearest(),

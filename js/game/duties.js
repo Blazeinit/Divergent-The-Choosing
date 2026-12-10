@@ -231,7 +231,7 @@
         return null;
       };
       zone.interactables.push({
-        id: 'duty_drop', kind: 'action', y: 1.0, radius: 3.2,
+        id: 'duty_drop', kind: 'action', follows: true, y: 1.0, radius: 3.2,
         get x() { const c = cur(); return c ? c.p.x : 1e9; },
         get z() { const c = cur(); return c ? c.p.z : 1e9; },
         get label() { return 'Hand over'; },

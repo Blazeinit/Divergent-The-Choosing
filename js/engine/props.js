@@ -408,7 +408,7 @@
     B.flat(ctx.M('grass:top'), -w / 2 + k, -d / 2 + k, w / 2 - k, d / 2 - k, 0.11);
     // (worn bare where people cut across, and tufts along the kerb)
     const r = U.rng(p.x * 17 + p.z * 3);
-    for (let i = 0; i < (p.worn || 2); i++) { const x = (r() - 0.5) * (w - 3), z = (r() - 0.5) * (d - 3); B.flat(ctx.M('dirt:top'), x - 0.9, z - 0.6, x + 0.9, z + 0.6, 0.115); }
+    for (let i = 0; i < (p.worn === undefined ? 2 : p.worn); i++) { const x = (r() - 0.5) * (w - 3), z = (r() - 0.5) * (d - 3); B.flat(ctx.M('dirt:top'), x - 0.9, z - 0.6, x + 0.9, z + 0.6, 0.115); }
     for (let i = 0; i < w * 0.8; i++) foliage(B, ctx.M('grass:dbl'), -w / 2 + 0.4 + r() * (w - 0.8), 0.11, (r() < 0.5 ? -1 : 1) * (d / 2 - 0.35), 0.18 + r() * 0.1, r);
   });
   // a market stall: four poles, a pitched canvas roof, a counter of boards with produce on it
@@ -553,26 +553,21 @@
       ctx.interact({ id: 'notice:' + (p.id || p.x + ',' + p.z), kind: 'examine', x, y: 1.5, z, radius: 1.5, label: 'Read', name: p.title || 'Notice Board', title: p.title || 'Notice Board', text: p.text });
     }
   });
-  // a freestanding board on two posts with today's papers pinned to it (read: js/game/news.js)
+  // a freestanding board on two posts with today's papers pinned to it (read: js/game/news.js). Built
+  // from the materials every board in the city already uses (cork, paper, painted metal): no texture of
+  // its own, so no draw call of its own
   def('news_kiosk', (ctx, p, B) => {
-    const tex = DV.Tex.custom('newskiosk', 256, 192, (c, w, h) => {
-      c.fillStyle = '#4a3a2a'; c.fillRect(0, 0, w, h);
-      const sheet = (x0, head, col) => {
-        c.fillStyle = '#e4dccb'; c.fillRect(x0, 34, 112, 150);
-        c.fillStyle = col; c.fillRect(x0, 34, 112, 16);
-        c.fillStyle = '#f4f0e6'; c.font = 'bold 10px Georgia, serif'; c.textAlign = 'center'; c.fillText(head, x0 + 56, 46);
-        c.fillStyle = '#2a2620'; c.font = 'bold 9px Georgia, serif'; c.fillText('TODAY', x0 + 56, 64);
-        for (let i = 0; i < 13; i++) { c.fillStyle = 'rgba(40,36,30,' + (0.35 + 0.25 * ((i * 7) % 3) / 2) + ')'; c.fillRect(x0 + 8, 72 + i * 8.5, (i % 4 === 3 ? 60 : 96), 3); }
-      };
-      sheet(10, 'THE ERUDITE REPORT', '#24507e');
-      sheet(134, 'THE CANDOR DAILY', '#2a2a2a');
-      c.fillStyle = '#e8d9a8'; c.font = 'bold 20px Georgia, serif'; c.textAlign = 'center'; c.fillText('THE PAPERS', w / 2, 24);
-    });
-    const face = DV.Mat.fromTexture('newskiosk', tex);
-    for (const x of [-0.72, 0.72]) B.box(ctx.M('metal_dark'), x, 0, 0, 0.07, 1.95, 0.07);
+    const cork = ctx.M('corkboard'), paper = ctx.M('concrete'), md = ctx.M('metal_dark'), PT = { tint: [1.55, 1.52, 1.42] };
+    for (const x of [-0.72, 0.72]) B.box(md, x, 0, 0, 0.07, 1.95, 0.07);
     B.box(ctx.M('wood'), 0, 0.98, 0, 1.62, 0.98, 0.06);
-    B.panel(face, 0, 1.47, 0.031, 1.52, 0.9);
-    B.box(ctx.M('metal_dark'), 0, 1.96, 0.04, 1.75, 0.05, 0.2); // (a little roof against the rain)
+    B.panel(cork, 0, 1.47, 0.031, 1.52, 0.9);
+    // two papers, each with its masthead: Erudite blue, Candor black
+    [[-0.38, [0.45, 0.62, 1.25]], [0.38, [0.2, 0.2, 0.22]]].forEach(([x, tint]) => {
+      B.panel(paper, x, 1.44, 0.034, 0.64, 0.78, PT);
+      B.box(md, x, 1.74, 0.036, 0.6, 0.1, 0.01, { tint });
+      for (let k = 0; k < 5; k++) B.box(md, x - 0.04 * (k % 2), 1.6 - k * 0.1, 0.036, 0.46 - 0.08 * (k % 2), 0.025, 0.006);
+    });
+    B.box(md, 0, 1.96, 0.04, 1.75, 0.05, 0.2); // (a little roof against the rain)
     const [x, z] = ctx.toWorld(0, 0.7);
     ctx.interact({ id: 'news_kiosk:' + (p.id || p.x + ',' + p.z), kind: 'action', x, y: 1.4, z, radius: 1.6, label: 'Read', name: 'Today\'s papers', onUse: () => DV.News.open() });
     if (ctx.collide) ctx.collide(-0.85, -0.12, 0.85, 0.12);
@@ -654,8 +649,8 @@
   // the high domed head, the back sloping away from the shoulders, the trunk hanging, the tusks
   // sweeping out and up (local +x is the way it faces)
   def('mammoth', (ctx, p, B) => {
-    const R = ctx.M('rust'), C = ctx.M('concrete'), Wt = ctx.M('white'), D = ctx.M('metal_dark');
-    const RT = { tint: [1.6, 1.36, 1.14] }, RD = { tint: [1.2, 1.02, 0.88] }, TU = { tint: [0.92, 0.88, 0.78] };
+    const R = ctx.M('rust'), C = ctx.M('concrete'), Wt = ctx.M('concrete'), D = ctx.M('metal_dark');
+    const RT = { tint: [1.6, 1.36, 1.14] }, RD = { tint: [1.2, 1.02, 0.88] }, TU = { tint: [1.5, 1.42, 1.22] };
     const r = (x, y, z, w, h, d, o) => B.box(R, x, y, z, w, h, d, o || RT);
     B.box(C, 0, 0, 0, 7.2, 0.6, 3.6); // the plinth
     const y0 = 0.6;
@@ -681,7 +676,7 @@
     r(-2.45, y0 + 2.4, 0, 0.3, 1.0, 0.22, RD); // the tail
     ctx.collide(-3.6, -1.8, 3.6, 1.8, { y1: 5 });
     if (p.text) {
-      const [x, z] = ctx.toWorld(0, 2.0);
+      const [x, z] = ctx.toWorld(0, 2.6);
       ctx.interact({ id: 'mammoth:' + (p.id || 'x'), kind: 'examine', x, y: 1.2, z, radius: 2.2, label: 'Read', name: p.title || 'The Mammoth', title: p.title || 'The Mammoth', text: p.text });
     }
   });

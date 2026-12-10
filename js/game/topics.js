@@ -120,11 +120,12 @@
         t_divergent: {
           speaker: p.name, faction: p.f,
           onEnter: () => {
-            // asking out loud is noticed (DV.Suspicion, when it's there; a flag either way)
-            const w = DV.State.data.world;
-            w.suspicion = U.clamp((w.suspicion || 0) + (p.f === 'erudite' ? 6 : p.f === 'dauntless' ? 4 : 2), 0, 100);
+            // asking out loud is noticed: the Office of Public Order hears what the street hears (js/game/order.js);
+            // an Erudite notes it down, a Dauntless mentions it to somebody, an Abnegation only tells you to hush
+            const n = p.f === 'erudite' ? 8 : p.f === 'dauntless' ? 5 : p.f === 'candor' ? 3 : p.f === 'factionless' ? 0 : 2;
+            const O = DV.Order && DV.Order.current;
+            if (n) { if (O) O.addNotice(n, p.f === 'erudite' ? p.first + ' wrote something down.' : null); else { const w = DV.State.data.world; w.order = w.order || { notice: 0, stops: 0, scans: 0, detained: 0, cleared: 0 }; w.order.notice = U.clamp(w.order.notice + n, 0, 100); } }
             if (p.f === 'factionless') DV.State.setFlag('heard_odd_ones');
-            DV.Events.emit('suspicion:changed', { value: w.suspicion, why: 'asked about Divergent' });
           },
           text: () => this.line('divergent', p, conv.n++),
           choices: back,

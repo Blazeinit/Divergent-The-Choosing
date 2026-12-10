@@ -74,6 +74,7 @@ L.run('static data validation', async (p, T, errs) => {
     }
     for (const id of ['cand_upper', 'eru_lab']) homes.push(DV.World.getZone(id));
     for (const z of homes) for (const it of z.interactables) {
+      if (it.follows) continue; // (one that goes wherever its thing is: the nearest newspaper box, the delivery you're on — their own suites)
       // out in a walkable city (no nav grid there): somewhere within reach you can stand
       if (z.city && z.city.walk && z.roomIndexAt(it.x, it.z) < 0) {
         let ok = false;

@@ -32,7 +32,7 @@ L.run('Millennium, and the tower that never goes dark', async (p, T, errs) => {
   await clean();
   await ev(() => { QA.shotAt(276.5, 263.5, 284, 251.5, 0.8); DV.Game.rig.pitch = 0.02; QA.step(1.5); });
   await L.shot(p, 'millennium_bean');
-  await ev(() => { QA.shotAt(303, 246, 305, 237, -1.2); DV.Game.rig.pitch = 0.06; QA.step(1.2); });
+  await ev(() => { QA.shotAt(299.5, 245.5, 305, 237, -1.0); DV.Game.rig.pitch = 0.06; QA.step(1.2); });
   await clean();
   await L.shot(p, 'millennium_mammoth');
   const plaque = await ev(() => { const it = DV.World.current.interactables.find((i) => i.id === 'mammoth:millennium'); DV.UI.showReading(it.title, it.text); const t = document.querySelector('#reading .body').textContent; DV.UI.closeReading(); return t; });

@@ -39,7 +39,9 @@ L.run('city side quests', async (p, T, errs) => {
     const out = { far: null, near: null, solid: [] };
     QA.tp(40, 80, 0); QA.step(0.3);
     out.far = Object.keys(DV.CityQuests.active().info()).length;
-    out.models = DV.NPCs.all.filter((n) => n.def.role === 'city' && n.model).length;
+    // (built only near you: none of those further off than the build distance has a model yet — the Amity duty
+    // officer at the Commons allotments is near the gate)
+    out.models = DV.NPCs.all.filter((n) => n.def.role === 'city' && n.model && Math.hypot(n.x - 40, n.z - 80) > 110).length;
     const z = DV.World.current;
     for (const id in DV.CityQuests.people) { const a = DV.CityQuests.where(id); if (a && (z.colliders.blocked(a[0], a[1], 0.25, 'npc') || !z.walkable(a[0], a[1]))) out.solid.push(id); }
     const a = DV.CityQuests.where('toby_kerr'); QA.tp(a[0] + 4, a[1] + 4, 0); QA.step(0.5);

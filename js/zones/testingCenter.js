@@ -410,11 +410,10 @@
      two lawns gone to seed, the paving cracked, and the old steel: a great polished bean on the plaza that
      you can walk under and see yourself in, warped, and a rusted mammoth of riveted plates. The Erudite
      sit round it with their books and their papers. ---- */
-  add('lawn', 263, 246, { w: 14, d: 40, worn: 6 });
-  add('lawn', 305, 252, { w: 14, d: 28, worn: 5 });
-  add('stripe', 284, 251, { w: 26, d: 30, mat: 'concrete', top: true });
+  add('lawn', 263, 246, { w: 14, d: 40, worn: 0 }); // (no worn patches: a material of their own out here, and a draw call from the Center's lobby)
+  add('lawn', 305, 252, { w: 14, d: 28, worn: 0 });
   add('bean', 284, 251, { id: 'millennium', title: 'The Bean', text: 'A bean of polished steel the size of a house, resting on the plaza as if someone set it down and forgot it. The sky is in it, and the towers round the park, and you — bent, small, stretched along its curve.\n\nWalk under the arch and the hollow overhead throws back a dozen of you at once, each a little wrong.\n\nNobody knows who made it or why. Erudite say it was a mirror for a city that wanted to see itself. The factionless say it\'s the only thing in Millennium nobody\'s managed to sell for scrap.' });
-  add('mammoth', 305, 237, { id: 'millennium', rotDeg: -30, title: 'Plaque, on the plinth', text: 'MAMMOTH\nsteel, riveted\n\nThe rest of the plaque has been prised off. Someone has chalked underneath: "EXTINCT. LIKE US." Someone else has added, in neater writing: "Not yet."' });
+  add('mammoth', 305, 237, { id: 'millennium', rotDeg: 180, title: 'Plaque, on the plinth', text: 'MAMMOTH\nsteel, riveted\n\nThe rest of the plaque has been prised off. Someone has chalked underneath: "EXTINCT. LIKE US." Someone else has added, in neater writing: "Not yet."' });
   for (const [x, z] of [[258, 228], [258, 238], [258, 254], [258, 264], [270, 226], [298, 226], [312, 228], [312, 262], [298, 268], [270, 268]]) add('tree', x, z, { size: 0.95 + ((x * 7 + z) % 5) * 0.06 });
   [[276, 242, 0], [292, 242, 0], [276, 260.5, 180], [292, 260.5, 180], [266.5, 251, 90], [301.5, 251, -90]].forEach(([x, z, rd], i) => add('bench', x, z, { id: 'mil' + i, len: 2.4, rotDeg: rd }));
   for (const [x, z] of [[272, 236], [296, 236], [272, 266], [296, 266]]) add('lamp_post', x, z, {});

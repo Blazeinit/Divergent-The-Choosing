@@ -62,12 +62,12 @@ L.run('talking to the city, and the papers', async (p, T, errs) => {
     DV.Dialogue.end();
     const a = __a; DV.State.data.aptitude.divergent = false; DV.State.data.aptitude.result = 'dauntless'; DV.State.setFlag('heard_divergent', false);
     a.it.onUse(); const before = TP.view().choices.includes('Divergent'); DV.Dialogue.end();
-    DV.State.data.aptitude.divergent = true; const s0 = DV.State.data.world.suspicion || 0;
+    DV.State.data.aptitude.divergent = true; const s0 = DV.Order.notice();
     a.it.onUse(); const after = TP.view().choices.includes('Divergent');
     const v = TP.pick(/^Divergent/);
-    return { before, after, text: v.text, s0, s1: DV.State.data.world.suspicion };
+    return { before, after, text: v.text, s0, s1: DV.Order.notice(), f: a.f };
   });
-  T.ok(!div.before && div.after && div.s1 > div.s0, '"Divergent" only once you know the word; asking it raises suspicion (' + div.s0 + ' → ' + div.s1 + '): "' + div.text.slice(0, 80) + '"', div);
+  T.ok(!div.before && div.after && (div.s1 > div.s0 || div.f === 'factionless'), '"Divergent" only once you know the word; asking it is noticed by the Order (' + div.s0 + ' → ' + div.s1 + '): "' + div.text.slice(0, 80) + '"', div);
   await ev(() => DV.Dialogue.end());
 
   // the papers: a newspaper box on the pavement downtown
