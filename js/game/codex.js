@@ -41,6 +41,7 @@
       }
       // and every paper (js/game/news.js)
       if (DV.News) out.push(...DV.News.docs());
+      if (DV.Activities) out.push(...DV.Activities.docs());
       return out;
     },
     get(id) { return this.entries().find((e) => e.id === id); },
