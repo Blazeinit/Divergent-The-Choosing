@@ -342,7 +342,8 @@
       // the Amity truck at the end of Madison Street: in from the farms in the morning, back at sundown
       const ta = CM.homes.amity, tl = this.nearestLine(ta.x + 2, ta.z, 12);
       this.truck = tl ? { id: 'truck', kind: 'truck', x: tl.x, z: tl.z, lx: tl.x, lz: tl.z, edge: tl.edge, t: tl.t, indoor: true, away: true, name: 'the farms' } : null;
-      this.farms = { id: 'farms', kind: 'farms', x: -720, z: 420, lx: -720, lz: 420, edge: -1, indoor: true, away: true, name: 'the farms' };
+      const am = CM.landmarks.find((l) => l.id === 'amity') || { x: -720, z: 420 }; // (Amity's place on the map)
+      this.farms = { id: 'farms', kind: 'farms', x: am.x, z: am.z, lx: am.x, lz: am.z, edge: -1, indoor: true, away: true, name: 'the farms' };
       // (lookups by 64 m cell)
       this.grid = new Map();
       const put = (q, kind) => { const k = kind + ':' + Math.floor(q.lx / 64) + ':' + Math.floor(q.lz / 64); if (!this.grid.has(k)) this.grid.set(k, []); this.grid.get(k).push(q); };

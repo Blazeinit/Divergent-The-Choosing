@@ -35,8 +35,10 @@
   // the landing: a timber quay north of the jetty where the ferry ties up (LAND), its berth, its route
   // out along the channel to the Water Gate in the Fence and back
   const LAND = [416.2, 101.5, 438.2, 114.5], BERTH = [441.7, 108];
-  const ROUTE = [BERTH, [452, 109], [480, 112], [640, 118], [880, 98], [1080, 88], [1136, 84.5]];
   const GATE_A = Math.atan2(84 - 35, 1166 - 40); // (the Water Gate's angle round the ring)
+  // (out along the channel to just short of the Water Gate, wherever the Fence stands)
+  const GX = DV.CityMap.centre[0] + Math.cos(GATE_A) * (DV.CityMap.wall.inner - 7);
+  const ROUTE = [BERTH, [452, 109], [480, 112], [640, 118], [640 + (GX - 104 - 640) * 0.545, 98], [GX - 80, 88], [GX - 24, 84.5]];
   const stepY = (x) => U.clamp((x - STEPS[0]) / (STEPS[2] - 0.6 - STEPS[0]), 0, 1) * PIER.top;
   const inR = (x, z, r, m) => x > r[0] + (m || 0) && x < r[2] - (m || 0) && z > r[1] + (m || 0) && z < r[3] - (m || 0);
 

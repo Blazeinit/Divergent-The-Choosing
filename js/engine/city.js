@@ -785,8 +785,8 @@
         const dd = districtOf(o, bx, bz);
         if (isCampus) {
           B.flat(Math.max(pd[0], cx0), Math.max(pd[1], cz0), Math.min(pd[2], cx1), Math.min(pd[3], cz1), -0.05, o.padColor || [0.36, 0.36, 0.35]);
-          for (const q of rectMinus(pd, campus)) B.pads.push({ r: q, d: dd && dd.d.id, edge: [q[0] <= pd[0], q[1] <= pd[1], q[2] >= pd[2], q[3] >= pd[3]] });
-        } else B.pads.push({ r: pd, d: dd && dd.d.id, edge: [true, true, true, true], block: b });
+          for (const q of rectMinus(pd, campus)) B.pads.push({ r: q, d: dd && (dd.d.look || dd.d.id), edge: [q[0] <= pd[0], q[1] <= pd[1], q[2] >= pd[2], q[3] >= pd[3]] });
+        } else B.pads.push({ r: pd, d: dd && (dd.d.look || dd.d.id), edge: [true, true, true, true], block: b });
       }
       if (isCampus) continue; // the zone itself
       if (keep.some((q) => inRect(bx, bz, q))) continue; // vacant lots dressed by the zone
@@ -804,7 +804,7 @@
     if (walk && walk.edge) {
       for (const st of DV.CityMap.roadNet().strips) {
         const dd = districtOf(o, (st.r[0] + st.r[2]) / 2, (st.r[1] + st.r[3]) / 2);
-        B.pads.push({ r: st.r, d: dd && dd.d.id, edge: st.edge, kerbs: st.kerbs, lanes: st.lanes, strip: true });
+        B.pads.push({ r: st.r, d: dd && (dd.d.look || dd.d.id), edge: st.edge, kerbs: st.kerbs, lanes: st.lanes, strip: true });
       }
     }
 
@@ -920,10 +920,11 @@
     if (B.avoid && B.avoid.some((q) => x + w / 2 > q[0] && x - w / 2 < q[2] && z + d / 2 > q[1] && z - d / 2 < q[3])) return null; // a landmark's ground
     // a faction's sector builds its own way (fading out towards its edges)
     const dd = districtOf(ctx.o, x, z);
-    if (dd && SECTOR[dd.d.id] && r() < Math.min(1, dd.k * 2.4)) { B.part = 'sector:' + dd.d.id; SECTOR[dd.d.id](B, x, z, w, d, ctx); return null; }
+    const sid = dd && (dd.d.look || dd.d.id); // (the outer wards are built like the ruins)
+    if (dd && SECTOR[sid] && r() < Math.min(1, dd.k * 2.4)) { B.part = 'sector:' + sid; SECTOR[sid](B, x, z, w, d, ctx); return null; }
     if (r() < 0.06) { // an empty lot: a rubble mound (a walkable city's are dressed by DV.Farms: gardens, stalls, wrecks)
       const mh = 0.6 + r() * 1.6, mr = r() * 3;
-      if (B.lots) B.lots.push({ x, z, w, d, face: info.face || [0, 1], sector: dd ? dd.d.id : null });
+      if (B.lots) B.lots.push({ x, z, w, d, face: info.face || [0, 1], sector: dd ? (dd.d.look || dd.d.id) : null });
       else B.box(x, z, w * 0.6, d * 0.5, -0.05, mh, mr, null, [0.36, 0.35, 0.33], 0, {});
       return { h: 0 };
     }

@@ -5,7 +5,7 @@
 // can't walk through a car; the walk home ends at your own door; the world map draws the city
 // and where you are; and a game saved out in the streets loads back there.
 const L = require('./lib.js');
-const DV_WALL = () => '1128–1136 m';
+const DV_WALL = () => 'the inner to the outer face (DV.CityMap.wall)';
 L.run('build 4: the walkable city', async (p, T, errs) => {
   await p.evaluate(() => { DV.City.auditNext = true; }); // (the city lists everything it puts up)
   await L.quickStart(p);
@@ -59,14 +59,15 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     const g = DV.CityMap.fenceGate;
     QA.tp(g.x + 40, g.z, -Math.PI / 2); r.gate = walkLine(g.x - 10, g.z, 20);
     r.gateDist = +Math.hypot(DV.Player.x - C[0], DV.Player.z - C[1]).toFixed(1);
+    r.cordon = CR;
     // the marsh: the shore wall
     QA.tp(405, 82, Math.PI / 2); r.marsh = walkLine(440, 82, 10);
     return r;
   });
   T.ok(walls.campus.at[1] < -0.2, 'the Testing Center\'s walls are solid from outside (stopped at z ' + walls.campus.at[1] + ')', walls.campus);
   T.ok(walls.house.at[0] < DV_HOUSE_FACE() && !walls.houseInside, 'houses are solid: you stop at the front wall', walls.house);
-  T.ok(walls.fenceDist < 1110 && walls.fenceDist > 1104, 'the Fence, out past the farms: you can walk up to its cordon, no further (' + walls.fenceDist + ' m out; the wall is at ' + DV_WALL() + ')', walls.fence);
-  T.ok(walls.gateDist < 1110 && walls.gateDist > 1104, 'not even at the gate: the checkpoint stops you (' + walls.gateDist + ' m out)', walls.gate);
+  T.ok(walls.fenceDist < walls.cordon && walls.fenceDist > walls.cordon - 6, 'the Fence, out past the farms: you can walk up to its cordon, no further (' + walls.fenceDist + ' m out; the wall is at ' + DV_WALL() + ')', walls.fence);
+  T.ok(walls.gateDist < walls.cordon && walls.gateDist > walls.cordon - 6, 'not even at the gate: the checkpoint stops you (' + walls.gateDist + ' m out)', walls.gate);
   T.ok(walls.marsh.at[0] < 417, 'the shore wall keeps you off the marsh (x ' + walls.marsh.at[0] + ')', walls.marsh);
   // the Fence: the wall, its towers, the gatehouse, the cordon, their lamps
   const wall = await ev(() => {
@@ -81,7 +82,7 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     return { pieces: wallBits.length, towers: tall.length, gapDeg: +(gap * 180 / Math.PI).toFixed(1), limit: +zone.city.walk.limit.toFixed(1), lamps: lamps.length, red: lamps.filter((l) => l[3] && l[3][1] < 0.3).length, truck: Math.hypot(CM.homes.amity.x - C[0], CM.homes.amity.z - C[1]) };
   });
   T.ok(wall.pieces > 300 && wall.towers >= 14 && wall.gapDeg < 6, 'the Fence: a wall right round the city (' + wall.pieces + ' pieces, no gap wider than ' + wall.gapDeg + '°), ' + wall.towers + ' towers over it (the gate\'s two among them)', wall);
-  T.ok(wall.lamps > 50 && wall.red > 20 && wall.limit < 1110 && wall.truck < wall.limit, 'floodlights along the cordon and red lamps on the wall (' + wall.lamps + '); the Amity truck waits at the city\'s edge', wall);
+  T.ok(wall.lamps > 50 && wall.red > 20 && wall.limit < walls.cordon && wall.truck < wall.limit, 'floodlights along the cordon and red lamps on the wall (' + wall.lamps + '); the Amity truck waits at the city\'s edge', wall);
   // Amity's farmland, between the city and the Fence: you can walk out into it
   const farm = await ev(() => {
     const zone = DV.World.current, CM = DV.CityMap, F = CM.farms(), C = CM.centre;
@@ -89,7 +90,8 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     // every field between the city's edge and the cordon, none in the marsh
     out.badFields = F.fields.filter((f) => [[f.r[0], f.r[1]], [f.r[2], f.r[3]]].some(([x, z]) => { const d = Math.hypot(x - C[0], z - C[1]); return d < CM.edge || d > CM.wall.cordon || x > CM.marshX; })).length;
     // walk out past the city's edge along Madison St, onto the farms
-    QA.tp(-470, 278.5, -Math.PI / 2); const w = walkLine(-700, 278.5, 120);
+    const tx = CM.homes.amity.x;
+    QA.tp(tx + 30, 278.5, -Math.PI / 2); const w = walkLine(tx - 160, 278.5, 120);
     out.walked = w; out.place = zone.placeName(DV.Player.x, DV.Player.z);
     out.amity = CM.landmark('amity');
     out.amityInside = Math.hypot(out.amity.x - C[0], out.amity.z - C[1]) < CM.wall.cordon;
@@ -299,7 +301,8 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     const ran = [], stops = [];
     let turns = 0, overlap = 0, minGap = 99;
     const was = new Map();
-    for (let i = 0; i < 1600; i++) {
+    // (two minutes and forty seconds: long enough that a quiet sample still sees a turn or two)
+    for (let i = 0; i < 3200; i++) {
       QA.step(0.05, [102.5, 168]);
       for (const c of life.cars) {
         if (!c.turn && was.get(c) === 'turning') turns++;
@@ -323,7 +326,7 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     return { ran: ran.slice(0, 5), nRan: ran.length, stops: stops.length, turns, overlap, minGap: +minGap.toFixed(2), cars: life.cars.length };
   });
   T.ok(lights.stops > 20 && lights.nRan === 0, 'cars stop at the line on red (' + lights.stops + ' car-frames waiting at it), and none runs a red', lights);
-  T.ok(lights.turns >= 2, 'cars turn at the junctions (' + lights.turns + ' turns in 80 s)', lights);
+  T.ok(lights.turns >= 2, 'cars turn at the junctions (' + lights.turns + ' turns in 160 s)', lights);
   T.ok(lights.overlap === 0, 'and never drive into each other (closest ' + lights.minGap + ' m between centres)', lights);
   // people cross on the white man (and wait for it)
   const walkers = await ev(() => {
@@ -342,7 +345,9 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     const life = DV.World.current.streetLife, net = DV.CityMap.roadNet();
     const off = [], forced = new Set(), vanished = [];
     let frames = 0;
-    for (const [px, pz] of [[-552, 100], [-14, -531], [60, 543], [-400, 478]]) {
+    // (just inside the city's edge, west, north, south and south-west: wherever the edge is)
+    const CMe = DV.CityMap, ER = CMe.radius - 28, ec = CMe.centre;
+    for (const [px, pz] of [Math.PI, -Math.PI / 2, Math.PI / 2, 2.3].map((a) => [ec[0] + Math.cos(a) * ER, ec[1] + Math.sin(a) * ER])) {
       QA.tp(px, pz, 0); QA.step(0.2, [px, pz]);
       for (let i = 0; i < 300; i++) { // (a minute in all)
         if (i % 25 === 0) life.spawnCar(px, pz);
@@ -459,7 +464,7 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     DV.WorldMap.draw(cv);
     const W = DV.WorldMap, T0 = W.T;
     const tipAt = (x, z) => W.tip(T0.w / 2 + (x - T0.cx) * T0.s, T0.h / 2 + (z - T0.cz) * T0.s);
-    const r = { view: DV.RPGMenu.mapView, you: W.you(), hits: W._hits.map((h) => h.tip), tipHub: tipAt(DV.CityMap.hub[0], DV.CityMap.hub[1]), tipStreet: tipAt(-200, 150), tipOut: tipAt(-1250, 35), tipFarm: tipAt(-700, 35) };
+    const r = { view: DV.RPGMenu.mapView, you: W.you(), hits: W._hits.map((h) => h.tip), tipHub: tipAt(DV.CityMap.hub[0], DV.CityMap.hub[1]), tipStreet: tipAt(-200, 150), tipOut: tipAt(DV.CityMap.centre[0] - DV.CityMap.fence - 60, 35), tipFarm: tipAt(DV.CityMap.centre[0] - DV.CityMap.edge - 70, 35) };
     const z0 = W.zoom;
     QA.click('#rpgmenu .btn', '+');
     r.zoomed = W.zoom > z0;

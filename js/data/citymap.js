@@ -17,28 +17,28 @@
 
   // north–south streets (x = const), west to east
   const AVENUES = [
-    [-546, 'Cicero Ave'], [-470, 'Pulaski Rd'], [-394, 'Kedzie Ave'], [-318, 'California Ave'], [-242, 'Western Ave'],
+    [-698, 'Austin Blvd'], [-622, 'Central Ave'], [-546, 'Cicero Ave'], [-470, 'Pulaski Rd'], [-394, 'Kedzie Ave'], [-318, 'California Ave'], [-242, 'Western Ave'],
     [-166, 'Damen Ave'], [-90, 'Ashland Ave'], [-14, 'Racine Ave'], [94, 'Halsted St'], [170, 'Clinton St'],
     [246, 'Wells St'], [322, 'State St'], [398, 'Michigan Ave'],
   ];
   // east–west streets (z = const), north to south; Lake Street runs past the gate
   const STREETS = [
-    [-524, 'Belmont Ave'], [-460, 'Fullerton Ave'], [-396, 'Armitage Ave'], [-332, 'North Ave'], [-268, 'Division St'],
+    [-716, 'Addison St'], [-652, 'Roscoe St'], [-588, 'Diversey Pkwy'], [-524, 'Belmont Ave'], [-460, 'Fullerton Ave'], [-396, 'Armitage Ave'], [-332, 'North Ave'], [-268, 'Division St'],
     [-204, 'Chicago Ave'], [-140, 'Grand Ave'], [-76, 'Kinzie St'], [-12, 'Fulton St'], [83.5, 'Lake St', 17],
     [150, 'Randolph St'], [214, 'Washington St'], [278, 'Madison St'], [342, 'Monroe St'], [406, 'Adams St'],
-    [470, 'Jackson Blvd'], [534, 'Van Buren St'],
+    [470, 'Jackson Blvd'], [534, 'Van Buren St'], [598, 'Harrison St'], [662, 'Roosevelt Rd'], [726, 'Cermak Rd'], [790, 'Pershing Rd'],
   ];
 
   const M = {
     seed: 1871,
     centre: [40, 35],
-    radius: 580, // where the blocks stop
+    radius: 770, // where the blocks stop (the outer wards out to here: a bigger city than it was)
     // where the city's streets end and Amity's farmland begins
-    edge: 640,
+    edge: 830,
     // the Fence: a wall round the city and its farmland (the centre line of it), and the cordon in
     // front of it that nobody goes past (a security fence, a patrol road, floodlights)
-    fence: 1132,
-    wall: { inner: 1128, outer: 1136, height: 18, top: 34.5, towers: 20, cordon: 1110 },
+    fence: 1400,
+    wall: { inner: 1396, outer: 1404, height: 18, top: 34.5, towers: 24, cordon: 1378 },
     marshX: 420, // the dried-up lake: the marsh
     hub: [132, 374], // (in the middle of its block, Halsted to Clinton, Monroe to Adams: not on a junction)
     ferris: [458, 84],
@@ -70,6 +70,14 @@
         peds: { factionless: 9, abnegation: 1 }, density: 0.4 },
       { id: 'dauntless', name: 'Dauntless Sector', short: 'Dauntless', faction: 'dauntless', c: [330, -130], r: 140, label: [318, -232], color: '#a03024',
         peds: { dauntless: 9, factionless: 1 }, density: 0.55 },
+
+      // the outer wards: the city past where the factions keep it up. Empty streets, squats, old works
+      { id: 'northside', name: 'The North Wards', short: 'North Wards', faction: null, look: 'factionless', c: [-60, -620], r: 230, label: [-60, -690], color: '#4e4a44',
+        peds: { factionless: 8, dauntless: 1, abnegation: 1 }, density: 0.25 },
+      { id: 'westyards', name: 'The West Yards', short: 'West Yards', faction: null, look: 'factionless', c: [-640, -120], r: 190, label: [-650, -40], color: '#52483e',
+        peds: { factionless: 9, amity: 1 }, density: 0.22 },
+      { id: 'southworks', name: 'South Works', short: 'South Works', faction: null, look: 'factionless', c: [120, 690], r: 240, label: [120, 760], color: '#4a4640',
+        peds: { factionless: 8, candor: 1, erudite: 1 }, density: 0.25 },
     ],
 
     // places worth a name on the map (and a building to go with most of them)
@@ -84,8 +92,8 @@
       { id: 'hancock', name: 'The Hancock Building', x: 208, z: 246, w: 30, d: 30, icon: 'tower' },
       // across Madison Street from Erudite's steps: what used to be a park, bare ground and old steel (dressed by the zone)
       { id: 'millennium', name: 'Millennium', x: 284, z: 246, icon: 'park' },
-      { id: 'fence_gate', name: 'The Fence Gate', x: -1065.6, z: 278, icon: 'gate' },
-      { id: 'amity', name: 'Amity Headquarters', x: -720, z: 420, w: 84, d: 64, icon: 'amity', farm: true },
+      { id: 'fence_gate', name: 'The Fence Gate', x: -1338.7, z: 278, icon: 'gate' },
+      { id: 'amity', name: 'Amity Headquarters', x: -850, z: 534, w: 84, d: 64, icon: 'amity', farm: true },
       // the Office of Public Order: Erudite's police, Dauntless guards under Erudite command (js/game/order.js);
       // its front faces Armitage Avenue
       { id: 'order_station', name: 'Order Station', x: 208, z: -428, w: 54, d: 42, icon: 'order', face: 1 },
@@ -98,7 +106,7 @@
       erudite: { x: 237.6, z: 252, face: 'e', kind: 'flats', street: 'Wells St' },
       candor: { x: -157.6, z: 256, face: 'w', kind: 'flats', street: 'Damen Ave' },
       dauntless: { x: 254.4, z: -118, face: 'w', kind: 'flats', street: 'Wells St' },
-      amity: { x: -497, z: 278, gate: true, street: 'Madison St' }, // the Amity truck back to the farms waits where Madison Street leaves the city
+      amity: { x: -701, z: 278, gate: true, street: 'Madison St' }, // the Amity truck back to the farms waits where Madison Street leaves the city
     },
 
     // every zone's place on the map (zones not listed have none: simulations, the menu)
@@ -213,7 +221,8 @@
       const crop = () => { let q = r(); for (const [k, w] of CROPS) { q -= w; if (q <= 0) return k; } return 'green'; };
       const fields = [], orchards = [], steads = [], hedges = [];
       for (let i = 0; i + 1 < gx.length; i++) for (let j = 0; j + 1 < gz.length; j++) {
-        const P = [gx[i] + 4, gz[j] + 4, gx[i + 1] - 4, gz[j + 1] - 4];
+        // (6 m in from the lines: clear of the farm roads and of the wider lanes out of the city on them)
+        const P = [gx[i] + 6, gz[j] + 6, gx[i + 1] - 6, gz[j + 1] - 6];
         const hx = (P[0] + P[2]) / 2, hz = (P[1] + P[3]) / 2;
         let stead = r() < 0.32 ? Math.floor(r() * 4) : -1;
         [[P[0], P[1], hx - 1, hz - 1], [hx + 1, P[1], P[2], hz - 1], [P[0], hz + 1, hx - 1, P[3]], [hx + 1, hz + 1, P[2], P[3]]].forEach((q, k) => {

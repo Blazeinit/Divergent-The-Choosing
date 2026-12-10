@@ -45,7 +45,9 @@ L.run('visual audit', async (p, T, errs) => {
     ['dauntless_st', 330, -80, 356, -108],
     ['order_station', 208, -395, 208, -428],
     ['pier', 430, 84, 458, 84],
-    ['farms', -650, 300, -720, 420],
+    ['farms', -870, 470, -921, 522],
+    ['north_wards', -60, -560, -60, -660],
+    ['south_works', 120, 640, 120, 720],
     ['hancock', 190, 225, 208, 246],
   ];
   for (const [name, x, z, tx, tz] of city) {

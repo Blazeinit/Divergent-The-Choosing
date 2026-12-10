@@ -509,7 +509,7 @@
 
     /* ---- traffic ---- */
     carKind(x, z, lane) {
-      const dd = DV.CityMap.district(x, z), id = dd.d && dd.k > 0.2 ? dd.d.id : 'testing', q = this.r();
+      const dd = DV.CityMap.district(x, z), id = dd.d && dd.k > 0.2 ? (dd.d.look || dd.d.id) : 'testing', q = this.r();
       const busRoute = lane.line.name === 'Lake St' || lane.line.name === 'Madison St' || lane.line.name === 'Halsted St';
       if (busRoute && q < 0.28) return { kind: 'bus', stripe: 0xb08a2a };
       if (q < 0.1) return { kind: 'pickup' }; // Amity, bringing produce in
