@@ -99,7 +99,8 @@
     // between cases in the Chalk Year (not in the middle of one; not once it has ended)
     canGoOut() {
       const C = DV.Campaign;
-      return !!(C && C.started() && !C.st().ending && DV.State.data.player.faction);
+      // (after the vote, in the endings that leave you in the city, it's yours again: js/game/epilogue.js)
+      return !!(C && C.started() && (!C.st().ending || (DV.Epilogue && DV.Epilogue.roams())) && DV.State.data.player.faction);
     },
     // your own sector's front door (the Amity truck, for Amity), and which way the street is
     door(f) {

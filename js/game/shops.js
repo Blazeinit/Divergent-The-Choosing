@@ -49,7 +49,8 @@
     closeAt(S) { return T(get(S || this.here).hours[1]); },
 
     /* ---------------- the money ---------------- */
-    price(S, id) { const d = DV.Items.get(id); return d ? Math.max(1, Math.round((d.value || 1) * (get(S).mark || 1))) : 0; },
+    // (and your name with the shop's faction: js/game/heat.js)
+    price(S, id) { const d = DV.Items.get(id); if (!d) return 0; const p = Math.max(1, Math.round((d.value || 1) * (get(S).mark || 1))); return DV.Economy ? DV.Economy.price(get(S), p) : p; },
     buysItem(S, id) {
       S = get(S);
       const d = DV.Items.get(id), b = S.buys;
@@ -86,6 +87,8 @@
       S = get(S);
       if (!this.isOpen(S)) return S.name + ' is closed.';
       if (!this.keeperHere(S)) return 'There\'s nobody at the counter.';
+      const no = DV.Economy ? DV.Economy.refuse(S) : '';
+      if (no) return no;
       return '';
     },
     buy(S, id) {

@@ -24,7 +24,7 @@
         '<div id="hud-loc" class="hud-box"><div class="loc"></div><div class="sub"></div><div class="clock"></div></div>' +
         '<div id="hud-compass" class="hud-box"><div class="strip"></div><div class="center"></div></div>' +
         '<div id="hud-quest" class="hud-box hidden"><div class="qt"></div><div class="qo"></div><div class="qd"></div></div>' +
-        '<div id="hud-vitals" class="hud-box"><div class="lbl">Stamina</div><div class="bar stamina"><i></i></div><div class="fearwrap hidden"><div class="lbl">Fear</div><div class="bar fear"><i></i></div></div><div class="noticewrap hidden"><div class="lbl">Order notice</div><div class="bar notice"><i></i></div></div><div class="buffs"></div></div>' +
+        '<div id="hud-vitals" class="hud-box"><div class="lbl">Stamina</div><div class="bar stamina"><i></i></div><div class="fearwrap hidden"><div class="lbl">Fear</div><div class="bar fear"><i></i></div></div><div class="noticewrap hidden"><div class="lbl">Order notice</div><div class="bar notice"><i></i></div></div><div class="heatwrap hidden"><div class="lbl">Wanted</div><div class="heat"></div></div><div class="buffs"></div></div>' +
         '<div id="hud-prompt" class="hud-box hidden"></div>' +
         '<div id="hud-hint" class="hud-box hidden"></div>' +
         '<div id="hud-sim" class="hud-box hidden">SIMULATION</div>' +
@@ -120,6 +120,10 @@
       const nv = !sim && DV.Order && zone && zone.order ? DV.Order.notice() : 0;
       this.q('#hud-vitals .noticewrap').classList.toggle('hidden', nv < 10);
       if (nv >= 10) this.q('#hud-vitals .notice i').style.width = U.clamp(nv, 0, 100) + '%';
+      // the Order after you: a star a level (js/game/heat.js)
+      const hv = !sim && DV.Heat ? DV.Heat.level : 0;
+      this.q('#hud-vitals .heatwrap').classList.toggle('hidden', hv < 1);
+      if (hv >= 1) { const t = '★'.repeat(hv) + '☆'.repeat(3 - hv); const e = this.q('#hud-vitals .heat'); if (e.textContent !== t) e.textContent = t; }
       // buffs
       const buffs = DV.State.data.player.buffs || {};
       const bl = [];

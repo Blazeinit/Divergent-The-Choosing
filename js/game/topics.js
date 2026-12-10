@@ -101,6 +101,7 @@
               const topics = ['news', 'rumours', 'council', 'reports', 'factionless', 'fence', 'order', 'faction', 'work', 'directions'];
               for (const t of topics) out.push({ text: typeof T[t].label === 'function' ? T[t].label(p.f) : T[t].label, to: 't_' + t });
               if (this.knowsDivergent()) out.push({ text: 'Divergent', to: 't_divergent', tag: 'danger' });
+              if (DV.Epilogue && DV.Epilogue.ending()) out.push({ text: 'The vote', to: 't_after' });
               if (d >= 70 && (DV.TopicData.T.secret[p.f] || []).length) out.push({ text: 'A little secret', to: 't_secret' });
             }
             out.push({ text: 'Persuade…', to: 'persuade' });
@@ -117,6 +118,7 @@
         t_order: { speaker: p.name, faction: p.f, text: () => this.line('order', p, conv.n++), choices: back },
         t_faction: { speaker: p.name, faction: p.f, text: () => { DV.Stats.practice('empathy', 0.2); return this.line('faction', p, conv.n++); }, choices: back },
         t_work: { speaker: p.name, faction: p.f, text: () => job(), choices: back },
+        t_after: { speaker: p.name, faction: p.f, text: () => DV.Epilogue.line(p.f), choices: back },
         t_divergent: {
           speaker: p.name, faction: p.f,
           onEnter: () => {

@@ -384,6 +384,7 @@
       el('div', 'h', 'Audio', body);
       range('Master volume', 'masterVolume', 0, 1, 0.05);
       range('Music volume', 'musicVolume', 0, 1, 0.05);
+      toggle('Adaptive music (the score follows the city: sector, hour, weather, a chase)', 'adaptiveMusic');
       toggle('Main menu theme song (streams from SoundCloud / YouTube)', 'menuTheme');
       range('Effects & ambience', 'sfxVolume', 0, 1, 0.05);
       toggle('Spoken PA announcements (speech synthesis)', 'paVoice');
