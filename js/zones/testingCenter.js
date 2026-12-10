@@ -832,6 +832,7 @@
       // and the people out there with a story: the city's side quests (js/game/cityquests.js)
       const acts = DV.Activities.attach(zone, city, life);
       const pastimes = DV.Pastimes.attach(zone, city);
+      const markets = DV.Markets.attach(zone, city); // (the night markets: js/game/markets.js)
       DV.Chains.attach(zone); // (each faction's storyline: js/game/chains.js) // (the ring, the tribunal's files, the problem board: js/game/pastimes.js) // (runs, relics, the snatch, the night work: js/game/activities.js; before the city's stories, which draw its things)
       const stories = DV.CityQuests.attach(zone, city);
       // the shops: their fronts on the buildings (one mesh), their doors in (js/game/shops.js)
@@ -873,6 +874,7 @@
         duties.update(dt);
         acts.update(dt);
         pastimes.update(dt);
+        markets.update(dt);
       });
       ctx.update((dt) => city.update(dt, DV.Game && DV.Game.camera));
 

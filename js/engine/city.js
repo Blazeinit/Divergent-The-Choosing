@@ -1378,7 +1378,11 @@
       // the entrance: a deep black portico, and the scales above it
       B.box(x, z + f * (d / 2 + 2), 18, 4, 5.6, 6.4, 0, null, [0.08, 0.08, 0.09], 0, { solid: false });
       for (const k of [-8, -2.7, 2.7, 8]) B.box(x + k, z + f * (d / 2 + 3.6), 0.7, 0.7, 0, 5.6, 0, null, [0.66, 0.66, 0.64], 0, {});
-      sign(B, x, 15, z + f * (d / 2 + 0.06), fr, 13, 13, () => DV.Tex.emblem('candor', '#f2f0ea', '#151515', 256));
+      // the scales on a pier of black stone that runs up the front from the portico (not a square stuck over the
+      // windows), lit from within at night
+      B.box(x, z + f * (d / 2 + 0.4), 15, 0.8, 6.4, 27, 0, null, [0.07, 0.07, 0.08], 0, { solid: false });
+      B.box(x, z + f * (d / 2 + 0.45), 15.6, 0.9, 27, 27.5, 0, null, [0.6, 0.6, 0.58], 0, { solid: false });
+      sign(B, x, 16.4, z + f * (d / 2 + 0.82), fr, 12.4, 12.4, () => DV.Tex.emblem('candor', '#f2f0ea', '#0d0d0e', 256), true);
       // (the name on a board standing up from the front of the portico, not in the air above it)
       B.box(x, z + f * (d / 2 + 3.9), 17, 0.2, 6.4, 8.6, 0, null, [0.08, 0.08, 0.09], 0, { solid: false });
       sign(B, x, 7.5, z + f * (d / 2 + 4.06), fr, 16, 1.6, () => DV.Tex.sign('MERCILESS MART', { w: 512, h: 52, bg: '#101010', color: '#f2f0ea', size: 34, border: false }));
