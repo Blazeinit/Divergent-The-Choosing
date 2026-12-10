@@ -9,6 +9,8 @@
      DV.Arms.pistol()   → THREE.Group, with .userData.flash (muzzle flash material)
      DV.Arms.rifle()    → THREE.Group
      DV.Arms.knife()    → THREE.Group
+     DV.Arms.marker()   → THREE.Group, the paintball marker (Capture the Flag), with .userData.flash
+     DV.Arms.fpArms(skin, sleeve) → THREE.Group, your arms in first person holding it
      DV.Arms.geometry(kind) → the shared geometry, for merging (racks)
    ========================================================================== */
 (function () {
@@ -65,6 +67,35 @@
       M.box(0, -0.035, -0.23, 0.046, 0.1, 0.03, WOOD_DK); // butt
       M.box(0, 0.02, -0.08, 0.046, 0.012, 0.2, WOOD_DK);
     },
+    // a paintball marker: a black receiver with blue panels, a long ported barrel, the hopper of paint
+    // on top (yellow balls you can see through its sides), the air tank as the stock, a front grip
+    marker(M) {
+      const BODY = [0.11, 0.11, 0.13], PANEL = [0.16, 0.36, 0.78], BAR = [0.2, 0.21, 0.24], TANK = [0.62, 0.64, 0.68];
+      const PAINT = [1.0, 0.82, 0.18], HOP = [0.42, 0.44, 0.5], RUB = [0.07, 0.07, 0.08];
+      const cylZ = (x, y, z, r0, r1, l, c, seg) => { const g = new THREE.CylinderGeometry(r1, r0, l, seg || 10); g.rotateX(Math.PI / 2); g.translate(x, y, z); M.add(g, c); };
+      // the receiver, its blue side panels and the top rail
+      M.box(0, 0.045, 0.055, 0.046, 0.074, 0.22, BODY);
+      for (const sd of [-1, 1]) M.box(sd * 0.0235, 0.05, 0.06, 0.002, 0.04, 0.15, PANEL);
+      M.box(0, 0.085, 0.07, 0.02, 0.008, 0.16, BAR);
+      // the barrel, with its ports near the muzzle, and the breech collar
+      cylZ(0, 0.058, 0.31, 0.017, 0.016, 0.3, BAR);
+      cylZ(0, 0.058, 0.17, 0.024, 0.024, 0.03, BODY);
+      for (let k = 0; k < 4; k++) M.box(0, 0.075, 0.38 + k * 0.022, 0.004, 0.004, 0.01, RUB);
+      cylZ(0, 0.058, 0.463, 0.019, 0.019, 0.012, BODY);
+      // the feed neck and the hopper: a grey shell with the paint showing through
+      const neck = new THREE.CylinderGeometry(0.016, 0.018, 0.05, 8); neck.translate(0, 0.105, 0.04); M.add(neck, BAR);
+      const hop = new THREE.SphereGeometry(1, 10, 7); hop.scale(0.054, 0.05, 0.085); hop.translate(0, 0.165, 0.02); M.add(hop, HOP);
+      for (let k = 0; k < 7; k++) { const b = new THREE.SphereGeometry(0.0155, 6, 4); const a = k * 0.9; b.translate(Math.sin(a) * 0.047, 0.165 + (k % 3) * 0.016 - 0.016, 0.02 + Math.cos(a) * 0.07); M.add(b, PAINT); }
+      M.box(0, 0.214, 0.02, 0.044, 0.01, 0.09, [0.16, 0.36, 0.78]); // the lid, in the team's blue
+      // the grip, the trigger guard and trigger, the front grip
+      M.push(0, -0.04, -0.005, 0, -0.28, 0); M.box(0, 0, 0, 0.032, 0.11, 0.046, RUB); M.pop();
+      M.box(0, -0.008, 0.045, 0.006, 0.006, 0.07, BAR); M.box(0, 0.0, 0.03, 0.004, 0.024, 0.006, BAR);
+      M.push(0, -0.03, 0.125, 0, -0.12, 0); M.box(0, 0, 0, 0.03, 0.085, 0.04, RUB); M.pop();
+      // the air tank: the stock, silver, with its regulator
+      cylZ(0, 0.03, -0.16, 0.033, 0.033, 0.2, TANK, 12);
+      cylZ(0, 0.03, -0.045, 0.02, 0.026, 0.035, BAR);
+      cylZ(0, 0.03, -0.265, 0.03, 0.02, 0.018, TANK, 12);
+    },
     // a throwing knife: a pointed blade of diamond section, a short guard, a cord-wrapped handle
     knife(M) {
     const L = 0.17, W = 0.032, T = 0.006;
@@ -109,6 +140,54 @@
       g.add(flash);
       const f2 = flash.clone(); f2.rotation.y = Math.PI / 2; g.add(f2);
       g.userData.flash = fm;
+      return g;
+    },
+    // the paintball marker (Capture the Flag), with a puff at the muzzle when it fires
+    marker() {
+      const g = this.mesh('marker');
+      const fm = new THREE.MeshBasicMaterial({ color: 0xe8f0ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
+      const flash = new THREE.Mesh(new THREE.PlaneGeometry(0.09, 0.09), fm);
+      flash.position.set(0, 0.058, 0.49);
+      g.add(flash);
+      const f2 = flash.clone(); f2.rotation.y = Math.PI / 2; g.add(f2);
+      g.userData.flash = fm;
+      return g;
+    },
+    // your own arms in first person, holding the marker: the right hand round the grip, the left under the
+    // front grip, the forearms in your sleeves running back and down out of the view (same origin as the
+    // marker: the grip). skin, sleeve: '#rrggbb'
+    fpArms(skin, sleeve) {
+      const M = new DV.Vehicles.MB();
+      const S = DV.U.hexToRgb(skin || '#d8a27c'), C = DV.U.hexToRgb(sleeve || '#1b1b1d');
+      const SK = [S[0] * 1.05, S[1] * 1.05, S[2] * 1.05], SK2 = [S[0] * 0.85, S[1] * 0.85, S[2] * 0.85], SL = [C[0] + 0.04, C[1] + 0.04, C[2] + 0.04], CUFF = [C[0] * 0.7 + 0.02, C[1] * 0.7 + 0.02, C[2] * 0.7 + 0.02];
+      // a limb: a tapered cylinder from a to b
+      const limb = (a, b, r0, r1, c) => {
+        const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), d = B.clone().sub(A), L = d.length();
+        const g = new THREE.CylinderGeometry(r1, r0, L, 8);
+        g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()));
+        g.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2);
+        M.add(g, c);
+      };
+      // the right hand round the grip: the back of the hand, the fingers wrapped round the front, the thumb over
+      M.push(0, -0.035, -0.01, 0, -0.28, 0);
+      M.box(0.004, 0.0, -0.01, 0.05, 0.085, 0.05, SK);
+      M.box(0.0, -0.01, 0.03, 0.054, 0.07, 0.022, SK2);
+      M.box(-0.026, 0.03, 0.0, 0.016, 0.02, 0.05, SK);
+      M.pop();
+      M.box(0, 0.0, 0.03, 0.012, 0.014, 0.022, SK); // the trigger finger
+      // the right forearm, out to the bottom right of the view, and the cuff at the wrist
+      limb([0.012, -0.065, -0.05], [0.14, -0.22, -0.33], 0.033, 0.045, SL);
+      limb([0.006, -0.055, -0.035], [0.02, -0.075, -0.07], 0.036, 0.038, CUFF);
+      // the left hand under the front grip, fingers up round its sides
+      M.push(0, -0.045, 0.13, 0, -0.12, 0);
+      M.box(0.0, -0.035, 0.0, 0.056, 0.03, 0.08, SK);
+      for (const sd of [-1, 1]) M.box(sd * 0.026, 0.0, 0.0, 0.012, 0.06, 0.07, SK2);
+      M.pop();
+      // the left forearm, out to the bottom left
+      limb([-0.012, -0.09, 0.11], [-0.2, -0.24, -0.12], 0.034, 0.046, SL);
+      limb([-0.004, -0.085, 0.12], [-0.03, -0.1, 0.085], 0.037, 0.039, CUFF);
+      const g = new THREE.Group();
+      g.add(new THREE.Mesh(M.geometry(), mat()));
       return g;
     },
     rifle() { return this.mesh('rifle'); },

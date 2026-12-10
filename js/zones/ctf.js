@@ -417,8 +417,10 @@
       Ch.A = { announce: (t, secs, kind) => DV.Activity.announce.call({ hud: Ch.hud, _annT: null }, t, secs, kind) };
       Ch.hud = U.el('div', 'ctf-hud', '<div class="ctf-box"><div class="ctf-t">CAPTURE THE FLAG</div><div class="ctf-l"></div></div><div class="ctf-cross hidden"><i></i></div>', DV.UI.root);
       Ch.addObject({ dispose: () => { if (Ch.hud) Ch.hud.remove(); Ch.hud = null; DV.Player.pinned = false; DV.Player.moveScale = 1; DV.Game.camera.fov = DV.Config.CAMERA.fov; DV.Game.camera.updateProjectionMatrix(); } });
-      Ch.gun = DV.Arms.pistol(); DV.Arms.tint(Ch.gun, [0.5, 0.55, 0.7]); Ch.gun.scale.setScalar(1.3); DV.Game.scene.add(Ch.gun);
-      Ch.addObject({ dispose: () => { if (Ch.gun.parent) Ch.gun.parent.remove(Ch.gun); } });
+      Ch.gun = DV.Arms.marker(); DV.Arms.tint(Ch.gun, [0.5, 0.55, 0.7]); DV.Game.scene.add(Ch.gun);
+      // first person: your own arms round the marker (your skin, your sleeves), drawn in front of the camera
+      { const app = (DV.Player.model && DV.Player.model.app) || {}; Ch.vm = new THREE.Group(); Ch.vm.add(DV.Arms.marker(), DV.Arms.fpArms(app.skin, (app.outfit && app.outfit.topColor) || '#1b1b1d')); Ch.vm.userData.flash = Ch.vm.children[0].userData.flash; Ch.vm.visible = false; DV.Game.scene.add(Ch.vm); }
+      Ch.addObject({ dispose: () => { if (Ch.gun.parent) Ch.gun.parent.remove(Ch.gun); if (Ch.vm && Ch.vm.parent) Ch.vm.parent.remove(Ch.vm); } });
       if (opts.step === 'play' || opts.step === 'end') this.play(Ch, zone, opts.step === 'end');
       else this.train(Ch, zone);
     },
@@ -516,6 +518,7 @@
       if (Ch.over) return;
       Ch.over = true;
       this.fov(null);
+      if (Ch.vm) { Ch.vm.visible = false; Ch.gun.visible = true; }
       const s = CTF.st();
       s.won = true; s.flagBy = how; s.tags = Ch.score.mine;
       DV.State.setFlag(how === 'you' ? 'ctf_took_flag' : 'ctf_gave_flag');
@@ -540,6 +543,7 @@
       if (Ch.over) return;
       Ch.over = true;
       this.fov(null);
+      if (Ch.vm) { Ch.vm.visible = false; Ch.gun.visible = true; }
       const s = CTF.st();
       s.won = false; s.tags = Ch.score.mine;
       Ch.cut(true);
@@ -600,6 +604,7 @@
       if (Ch.youOut) {
         // (out: the camera comes back over your shoulder, so you can see the paint on you)
         if (G.rig.mode === 'fps') { G.rig.follow(true); this.fov(null); }
+        if (Ch.vm) { Ch.vm.visible = false; Ch.gun.visible = true; }
         Ch.outT += dt;
         if (Ch.outT > 3.5 && !Ch.respawning) {
           Ch.respawning = true;
@@ -630,12 +635,21 @@
         P.model.animate(dt, { speed: P.speed, action: 'aim', aimPitch: lp * 0.8 });
         P.moveScale = aiming ? 0.55 : 1;
         this.fov(aiming ? 46 : 72);
-        // the marker: down and to the right of your view, pointing where you look (a little kick when it fires)
+        // your arms and the marker: low and to the right of your view (drawn in to the shoulder when you zoom),
+        // swaying as you walk, kicking back when it fires
         const up = new THREE.Vector3().crossVectors(rt, dir).normalize();
         const kick = Math.max(0, Ch.kick || 0);
-        const gp = eye.clone().addScaledVector(dir, 0.42 - kick * 0.08).addScaledVector(rt, aiming ? 0.0 : 0.16).addScaledVector(up, aiming ? -0.12 : -0.17);
-        Ch.gun.position.copy(gp); Ch.gun.lookAt(gp.clone().add(dir).addScaledVector(up, kick * 0.15));
-        Ch.kick = kick - dt * 6;
+        Ch.bob = (Ch.bob || 0) + dt * Math.min(6, P.speed || 0) * 1.9;
+        const amp = Math.min(1, (P.speed || 0) / 3) * (aiming ? 0.3 : 1);
+        Ch.ads = U.damp(Ch.ads || 0, aiming ? 1 : 0, 12, dt);
+        const gp = eye.clone().addScaledVector(dir, U.lerp(0.44, 0.4, Ch.ads) - kick * 0.05)
+          .addScaledVector(rt, U.lerp(0.19, 0.1, Ch.ads) + Math.cos(Ch.bob) * 0.006 * amp)
+          .addScaledVector(up, U.lerp(-0.29, -0.26, Ch.ads) + Math.abs(Math.sin(Ch.bob)) * 0.009 * amp);
+        Ch.vm.position.copy(gp); Ch.vm.up.copy(up); Ch.vm.lookAt(gp.clone().add(dir).addScaledVector(up, kick * 0.12));
+        Ch.kick = kick - dt * 7;
+        Ch.vmLit = (Ch.vmLit || 0) - dt;
+        // (lit like where you stand, but never so dark you lose your own hands: they're in front of your face)
+        if (Ch.vmLit <= 0) { Ch.vmLit = 0.5; const L = zone.lightAt(P.x, P.z); DV.Arms.tint(Ch.vm, [Math.max(0.72, L[0] * 1.2), Math.max(0.72, L[1] * 1.2), Math.max(0.74, L[2] * 1.2)]); }
         from = eye.clone().addScaledVector(dir, 0.5);
         Ch.wasAiming = false;
       } else {
@@ -657,7 +671,9 @@
         from = V(P.x, (P.y || 0) + 1.45, P.z).addScaledVector(V(Math.sin(yaw), 0, Math.cos(yaw)), 0.4);
       }
       Ch.hud.querySelector('.ctf-cross').classList.toggle('hidden', !(aiming || fps));
-      Ch.gun.userData.flash.opacity = Math.max(0, Ch.gun.userData.flash.opacity - dt * 14);
+      Ch.vm.visible = fps; Ch.gun.visible = !fps;
+      const flash = (fps ? Ch.vm : Ch.gun).userData.flash;
+      flash.opacity = Math.max(0, flash.opacity - dt * 14);
       Ch.cool = (Ch.cool || 0) - dt;
       if ((input.consume('MouseLeft') || input.consume('KeyJ')) && Ch.cool <= 0 && !Ch.climbing) {
         Ch.cool = fps ? 0.32 : 0.4;
@@ -665,7 +681,7 @@
         const d2 = dir.clone(); d2.x += (Math.random() - 0.5) * sp; d2.y += (Math.random() - 0.5) * sp; d2.z += (Math.random() - 0.5) * sp;
         if (!aiming && !fps) P.rot = yaw;
         fire(Ch, from, d2.normalize(), 'ours', 'player');
-        Ch.gun.userData.flash.opacity = 0.6;
+        flash.opacity = 0.6;
         Ch.kick = 1;
       }
       // spotted the flag without the wheel: walk close enough and you see it anyway

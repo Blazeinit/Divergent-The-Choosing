@@ -479,7 +479,7 @@
       if (input.consume('KeyJ')) { this.openRPGMenu('quests'); return; }
       if (input.consume('KeyI')) { this.openRPGMenu('inventory'); return; }
       if (input.consume('Backquote') && DV.Dev.on()) { DV.Dev.open(); return; }
-      if (input.consume('KeyV') && DV.Dev.on() && !this.ctrl()) DV.Dev.toggleNoclip();
+      if (DV.Dev.on() && !this.ctrl() && input.consume('KeyV')) DV.Dev.toggleNoclip(); // (only taken when the dev menu's on: V is Capture the Flag's view switch too)
       if (input.consume('KeyT') && !this.inSimulation()) {
         const why = DV.Wait.can();
         if (why) DV.UI.notify(why); else { this.openWait(); return; }
