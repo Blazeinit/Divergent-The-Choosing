@@ -29,11 +29,14 @@ L.run('the sky and the lake: sunsets, the moon, lightning, reflections', async (
   const storm = await ev(() => new Promise((res) => {
     DV.Weather.force(1); DV.Weather.flashT = 0.3; let n = 0, peak = 0, sky = 0;
     DV.Events.on('weather:lightning', () => n++);
+    // (read the flash the moment the weather sets it: between steps, on a busy machine, it's already faded)
+    const W = DV.Weather, orig = W.storm;
+    W.storm = function (dt, k, out) { orig.call(this, dt, k, out); peak = Math.max(peak, this.flash); sky = Math.max(sky, DV.World.sky.userData.dome.material.uniforms.flash.value); };
     const t0 = performance.now();
     const tick = () => {
       QA.step(0.05);
       peak = Math.max(peak, DV.Weather.flash); sky = Math.max(sky, DV.World.sky.userData.dome.material.uniforms.flash.value);
-      if (peak > 0.5 || performance.now() - t0 > 20000) res({ n, peak, sky }); else setTimeout(tick, 16);
+      if (peak > 0.5 || performance.now() - t0 > 20000) { W.storm = orig; res({ n, peak, sky }); } else setTimeout(tick, 16);
     };
     tick();
   }));
