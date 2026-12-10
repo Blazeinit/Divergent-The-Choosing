@@ -39,6 +39,8 @@
         const it = DV.Items.get(id.slice(4));
         if (it && it.use && it.use.type === 'read') out.push({ id, cat: 'documents', title: it.use.title || it.name, text: it.use.text.replace('{name}', DV.State.data.player.name.toUpperCase()) });
       }
+      // and every paper (js/game/news.js)
+      if (DV.News) out.push(...DV.News.docs());
       return out;
     },
     get(id) { return this.entries().find((e) => e.id === id); },

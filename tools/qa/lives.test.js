@@ -169,15 +169,16 @@ L.run('the city\'s people: homes, work and a day by the clock', async (p, T, err
     const a = [...lv.agents.values()].find((q) => !q.react && q.seg.k === 'walk') || [...lv.agents.values()][0];
     a.it.onUse();
     const said = a.bark && a.bark.text;
+    DV.Dialogue.end(); // (E opens a conversation by topics now: js/game/topics.js)
     const rep0 = DV.Reputation.get(a.f);
     // knock into them, running
     DV.Player.place(a.x + 0.3, a.z, 0); DV.Player.vx = 5; DV.Player.vz = 0;
     lv.mindYou(a, 0.05, performance.now());
     const M = lv.mem(a.p);
     const cold = lv.greeting(a);
-    return { name: a.name, said, hurt: M.hurt, rel: M.rel, rep: DV.Reputation.get(a.f) - rep0, cold, coldList: [] };
+    return { name: a.name, said, hurt: M.hurt, rel: M.rel, rep: DV.Reputation.get(a.f) - rep0, cold, coldList: [], gs: DV.Game.state, d: Math.hypot(a.x - DV.Player.x, a.z - DV.Player.z), v: Math.hypot(DV.Player.vx, DV.Player.vz), sh: a.shovedAt, now: performance.now() };
   });
-  T.ok(you.said && you.hurt === 1 && you.rel < 0 && you.rep < 0, 'talk to ' + you.name + ': "' + you.said + '"; knock them over running and they remember it (rel ' + you.rel + ', faction ' + you.rep + '): "' + you.cold + '"');
+  T.ok(you.said && you.hurt === 1 && you.rel < 0 && you.rep < 0, 'talk to ' + you.name + ': "' + you.said + '"; knock them over running and they remember it (rel ' + you.rel + ', faction ' + you.rep + '): "' + you.cold + '"', you);
   const help = await ev(() => {
     const lv = LV.lv(), d = DV.Clock.day();
     for (const q of lv.pop) {

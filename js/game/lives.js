@@ -1143,7 +1143,7 @@
       const P = DV.Player, d = Math.hypot(a.x - P.x, a.z - P.z), M = this.mem(a.p);
       // knocked into, running
       const v = Math.hypot(P.vx || 0, P.vz || 0);
-      if (d < 0.72 && v > 3.4 && (a.shovedAt || 0) < now - 30000 && DV.Game.state === 'playing') {
+      if (d < 0.72 && v > 3.4 && (a.shovedAt === undefined || a.shovedAt < now - 30000) && DV.Game.state === 'playing') {
         a.shovedAt = now; a.shoved = 1.2;
         M.hurt++; M.rel = U.clamp(M.rel - 10, -100, 100);
         this.say(a, pick(this.r, SHOVED[a.f]), 3);
@@ -1204,8 +1204,15 @@
       else if (s && s.k === 'walk' && s.tag === 'commute') line = pick(r, TAG_LINES.commute).replace('{to}', s.to.kind === 'metro' ? 'the train' : s.to.name || 'work');
       else line = pick(r, TAG_LINES[s && TAG_LINES[s.tag] ? s.tag : 'homeward']);
       if (!M.met && M.rel > -10) line = (p.f === 'factionless' || p.f === 'dauntless' ? '' : 'I\'m ' + p.first + '. ') + line;
+      // and then you talk, properly, by topics (js/game/topics.js)
+      if (DV.Topics && !(DV.Game && DV.Game.inChapter && DV.Game.inChapter())) { this.say(a, line, 3); DV.Topics.talk(this, a, line); return; }
       M.met++;
       this.say(a, line, 4.5);
+    }
+    // what they say about their job (the topic 'Your work')
+    jobLine(p, n) {
+      const l = JOB_LINES[p.job && p.job.kind] || JOB_LINES.none;
+      return l ? l[Math.abs(p.seed + (n || 0)) % l.length] : null;
     }
 
     /* ================================================================ events */

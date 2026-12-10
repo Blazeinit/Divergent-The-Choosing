@@ -33,7 +33,8 @@ exports.open = async (opts) => {
   const page = await ctx.newPage();
   const errs = [];
   page.on('console', (m) => {
-    if (m.type() === 'error' || m.type() === 'warning') errs.push(m.type() + ': ' + m.text());
+    // (the GPU driver's own performance chatter — "GPU stall due to ReadPixels" when a screenshot is taken — isn't the game's)
+    if ((m.type() === 'error' || m.type() === 'warning') && !/GL Driver Message|GPU stall due to/.test(m.text())) errs.push(m.type() + ': ' + m.text());
     else if (opts.log) console.log('  [page]', m.text());
   });
   page.on('pageerror', (e) => errs.push('pageerror: ' + e.message + '\n' + (e.stack || '').split('\n').slice(0, 4).join('\n')));

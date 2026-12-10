@@ -553,6 +553,30 @@
       ctx.interact({ id: 'notice:' + (p.id || p.x + ',' + p.z), kind: 'examine', x, y: 1.5, z, radius: 1.5, label: 'Read', name: p.title || 'Notice Board', title: p.title || 'Notice Board', text: p.text });
     }
   });
+  // a freestanding board on two posts with today's papers pinned to it (read: js/game/news.js)
+  def('news_kiosk', (ctx, p, B) => {
+    const tex = DV.Tex.custom('newskiosk', 256, 192, (c, w, h) => {
+      c.fillStyle = '#4a3a2a'; c.fillRect(0, 0, w, h);
+      const sheet = (x0, head, col) => {
+        c.fillStyle = '#e4dccb'; c.fillRect(x0, 34, 112, 150);
+        c.fillStyle = col; c.fillRect(x0, 34, 112, 16);
+        c.fillStyle = '#f4f0e6'; c.font = 'bold 10px Georgia, serif'; c.textAlign = 'center'; c.fillText(head, x0 + 56, 46);
+        c.fillStyle = '#2a2620'; c.font = 'bold 9px Georgia, serif'; c.fillText('TODAY', x0 + 56, 64);
+        for (let i = 0; i < 13; i++) { c.fillStyle = 'rgba(40,36,30,' + (0.35 + 0.25 * ((i * 7) % 3) / 2) + ')'; c.fillRect(x0 + 8, 72 + i * 8.5, (i % 4 === 3 ? 60 : 96), 3); }
+      };
+      sheet(10, 'THE ERUDITE REPORT', '#24507e');
+      sheet(134, 'THE CANDOR DAILY', '#2a2a2a');
+      c.fillStyle = '#e8d9a8'; c.font = 'bold 20px Georgia, serif'; c.textAlign = 'center'; c.fillText('THE PAPERS', w / 2, 24);
+    });
+    const face = DV.Mat.fromTexture('newskiosk', tex);
+    for (const x of [-0.72, 0.72]) B.box(ctx.M('metal_dark'), x, 0, 0, 0.07, 1.95, 0.07);
+    B.box(ctx.M('wood'), 0, 0.98, 0, 1.62, 0.98, 0.06);
+    B.panel(face, 0, 1.47, 0.031, 1.52, 0.9);
+    B.box(ctx.M('metal_dark'), 0, 1.96, 0.04, 1.75, 0.05, 0.2); // (a little roof against the rain)
+    const [x, z] = ctx.toWorld(0, 0.7);
+    ctx.interact({ id: 'news_kiosk:' + (p.id || p.x + ',' + p.z), kind: 'action', x, y: 1.4, z, radius: 1.6, label: 'Read', name: 'Today\'s papers', onUse: () => DV.News.open() });
+    if (ctx.collide) ctx.collide(-0.85, -0.12, 0.85, 0.12);
+  });
   def('whiteboard', (ctx, p, B) => {
     B.panel(ctx.M('whiteboard'), 0, p.y || 1.5, 0.02, p.w || 2, p.h || 1);
   });

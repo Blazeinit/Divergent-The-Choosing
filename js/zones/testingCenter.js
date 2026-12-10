@@ -402,6 +402,9 @@
   add('floor_emblem', 40, 115, { size: 7, top: true });
   add('sculpture', 40, 115, { text: 'UNITY OF THE FIVE\n\nRaised by the five factions together, in the first year of peace.\n\nAbnegation · Amity · Candor · Dauntless · Erudite\n\n(Someone has scratched a sixth line into the base, and someone else has tried to scrub it out.)' });
   [[34.6, 115, 90], [45.4, 115, -90], [40, 109.6, 0], [40, 120.4, 180]].forEach(([x, z, rd], i) => add('bench', x, z, { id: 'cmb' + i, len: 2.4, rotDeg: rd }));
+  // and today's papers, at the gate into the Commons and by the court (js/game/news.js)
+  add('news_kiosk', 33.2, 92.4, { id: 'commons_gate', rotDeg: 90 });
+  add('news_kiosk', 48.4, 111.2, { id: 'commons_court', rotDeg: -90 });
   // NW: Amity's allotments, and their fruit trees
   add('lawn', 16, 101.5, { w: 37, d: 21, worn: 3 });
   for (const x of [2.5, 8.5, 14.5, 20.5]) for (const z of [95.5, 100, 104.5]) add('garden_bed', x, z, { w: 4.2, d: 1.5 });
@@ -818,6 +821,7 @@
       const shops = DV.Shops.attachCity(zone, city);
       // the people who live here, and their days: homes, work, lunch, the evening, the curfew (js/game/lives.js)
       const lives = DV.Lives.attach(zone, city, life);
+      DV.News.attach(zone, kit);
       // and now and then, rain (js/game/weather.js)
       const rain = DV.Weather.attach(zone);
       // and the trees shed on the wind (js/game/leaves.js)
