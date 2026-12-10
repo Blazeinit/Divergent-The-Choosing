@@ -512,7 +512,7 @@
       add('crate', 16, -12, { size: 1, stack: true });
       add('barrel', 59, -12.5, {});
       add('barrel', 58.2, -11.8, { mat: 'rust' });
-      add('pipes', 37, -13.8, { len: 44, y: 5, n: 3 });
+      add('pipes', 37, -13.8, { len: 44, y: 5, n: 3, mat: 'rust' }); // (old iron, dark on the rock: painted green they glowed)
       add('poster', 13.1, -4, { rotDeg: 90, kind: 'dauntless' });
       return props;
     }

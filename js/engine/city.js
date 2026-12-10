@@ -379,6 +379,7 @@
     '  float back = step(9999.5, vSeed); float blank = step(19999.5, vSeed);',
     '  float sd = floor(mod(vSeed, 10000.0) + 0.5); float ruin = step(4999.5, sd);',
     '  vec3 c = vCol * ambient;',
+    '  float uDir = dFdx(vUv.x);', // (out here: derivatives are only defined outside the branches)
     '  if (useMap > 0.5) {',
     '    vec2 cell = floor(vUv); vec2 f = fract(vUv);',
     '    float lum = dot(vCol, vec3(0.333));',
@@ -417,7 +418,10 @@
     '      float letters = step(0.25, hs) * step(9.0 - len * 0.5, lx) * step(lx, 9.0 + len * 0.5) * step(0.3, fy) * step(fy, 0.7);',
     // each letter a little glyph of strokes on a 3 x 5 grid (a stem, bars, a bowl), with a gap after it and
     // a space between words, so it reads as a painted name and not as a lit strip
-    '      float gx = floor(fract(lx) * 4.0), gy = floor(clamp((fy - 0.3) / 0.4, 0.0, 0.999) * 5.0);',
+    // (read left to right whichever way the wall's texture runs: a face whose u runs leftward on the
+    // screen would otherwise show every letter back to front)
+    '      float fl = fract(lx); fl = uDir < 0.0 ? 1.0 - fl : fl;',
+    '      float gx = floor(fl * 4.0), gy = floor(clamp((fy - 0.3) / 0.4, 0.0, 0.999) * 5.0);',
     '      float gh = hash(vec2(li * 3.1 + shop, sd + 7.0));',
     '      float stem = step(gx, 0.5) * step(0.25, gh) + step(1.5, gx) * step(gx, 2.5) * step(0.55, fract(gh * 7.0));',
     '      float bar = step(gx, 2.5) * (step(gy, 0.5) * step(0.4, fract(gh * 13.0)) + step(1.5, gy) * step(gy, 2.5) * step(0.5, fract(gh * 17.0)) + step(3.5, gy) * step(0.35, fract(gh * 23.0)));',
@@ -1315,7 +1319,7 @@
       B.box(x, z, w * 0.6, d * 0.6, 31.6, 44, 0, 'office', [0.46, 0.46, 0.48], 702);
       // the entrance: a deep black portico, and the scales above it
       B.box(x, z + f * (d / 2 + 2), 18, 4, 5.6, 6.4, 0, null, [0.08, 0.08, 0.09], 0, { solid: false });
-      for (const k of [-8, -2.7, 2.7, 8]) B.box(x + k, z + f * (d / 2 + 3.6), 0.7, 0.7, 0, 5.6, 0, null, [0.85, 0.85, 0.82], 0, {});
+      for (const k of [-8, -2.7, 2.7, 8]) B.box(x + k, z + f * (d / 2 + 3.6), 0.7, 0.7, 0, 5.6, 0, null, [0.66, 0.66, 0.64], 0, {});
       sign(B, x, 15, z + f * (d / 2 + 0.06), fr, 13, 13, () => DV.Tex.emblem('candor', '#f2f0ea', '#151515', 256));
       // (the name on a board standing up from the front of the portico, not in the air above it)
       B.box(x, z + f * (d / 2 + 3.9), 17, 0.2, 6.4, 8.6, 0, null, [0.08, 0.08, 0.09], 0, { solid: false });
@@ -1325,7 +1329,7 @@
     erudite_hq(B, l) {
       const { x, z, w, d } = l;
       const f = l.face || -1, fr = f > 0 ? 0 : Math.PI;
-      const stone = [0.86, 0.84, 0.8];
+      const stone = [0.7, 0.68, 0.64]; // (a pale limestone: whiter than this and it glares in the sun)
       B.box(x, z - f * 4, w, d - 8, 0, 17.6, 0, 'office', stone, 703);
       B.box(x, z - f * 4, w + 0.8, d - 7.2, 17.6, 18.6, 0, null, mul(stone, 0.75), 0, {});
       B.box(x, z + f * (d / 2 - 3), w - 6, 6, 0, 1.2, 0, null, mul(stone, 0.9), 0, {}); // the steps
@@ -2078,6 +2082,7 @@
           fragmentShader: FRAG,
           vertexColors: true,
           fog: false,
+          extensions: { derivatives: true }, // (dFdx, on WebGL 1)
         });
         mats[k] = m;
         return m;
