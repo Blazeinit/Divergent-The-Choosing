@@ -305,6 +305,19 @@
           sq.approachT += dt;
           if (d <= 1.8 && DV.Game.state === 'playing' && !DV.Dialogue.isActive()) this.beginStop(sq);
           else if (sq.approachT > 14) this.giveUp(sq);
+        } else if (sq.mode === 'chase') {
+          // after you, at a run (js/game/heat.js): round anything in the way; within arm's reach, you're caught
+          const dx = P.x - L.x, dz = P.z - L.z, d = Math.hypot(dx, dz);
+          spd = DV.Heat && DV.Heat.level >= 3 ? 4.7 : 4.4;
+          if (d > 1.1) {
+            let nx = L.x + (dx / d) * spd * dt, nz = L.z + (dz / d) * spd * dt;
+            [nx, nz] = this.zone.colliders.resolveCircle(nx, nz, 0.3, 'npc', 0);
+            L.x = nx; L.z = nz;
+          }
+          L.rot = U.dampAngle(L.rot, Math.atan2(dx, dz), 10, dt);
+          sq.barkT -= dt;
+          if (sq.barkT <= 0 && d < 26) { this.say(L, ['Stop!', 'Order! Stop where you are!', 'You won\'t get far!', 'On the ground!'][Math.floor(this.r() * 4)], 2.2); sq.barkT = 4 + this.r() * 3; }
+          if (d <= 1.3 && DV.Game.state === 'playing' && !this.detaining && DV.Heat) DV.Heat.caught();
         } else if (sq.mode === 'return') {
           // back to where they left their beat
           const W2 = this.life.walk, e = W2.edges[sq.edge], A = W2.nodes[sq.from], B = W2.nodes[sq.to], k = U.clamp(sq.t / e.len, 0, 1);
@@ -323,7 +336,7 @@
         sq.members.forEach((m, k) => {
           if (k === 0) return;
           const talk = sq.mode === 'talk' || sq.mode === 'approach' && Math.hypot(P.x - L.x, P.z - L.z) < 3;
-          const sp = this.follow(sq, m, k === 1 ? 1.1 : 2.4, k === 1 ? -0.7 : 0.3, dt);
+          const sp = this.follow(sq, m, k === 1 ? 1.1 : 2.4, k === 1 ? -0.7 : 0.3, sq.mode === 'chase' ? dt * 3.6 : dt);
           if (talk || this.talking === m) m.rot = U.dampAngle(m.rot, Math.atan2(P.x - m.x, P.z - m.z), 5, dt);
           this.pose(m, dt, sp > 0.25 ? sp : 0, m.sup ? 'read' : 'guard');
         });
@@ -333,6 +346,7 @@
       sq.mode = 'return';
       this.say(sq.lead, 'Hey! ...Fine. We\'ll remember your face.', 3.4);
       this.addNotice(12, 'You walked away from an Order patrol.');
+      if (DV.Heat && this.r() < 0.5) DV.Heat.crime('flee');
     }
 
     /* ---- stops: name and faction, please ---- */
@@ -594,8 +608,24 @@
       if (why && n > 0) DV.UI.notify(why, 'rep_down');
       if (st.notice >= 100 && !this.detaining) this.detain();
     }
+    // heat (js/game/heat.js): the nearest patrol (or a new one) comes after you at a run; and stops
+    chase(say) {
+      const P = DV.Player;
+      if (!this.squads.length) this.spawnSquad(P.x, P.z, true);
+      let best = null, bd = 1e9;
+      for (const sq of this.squads) { const d = Math.hypot(sq.lead.x - P.x, sq.lead.z - P.z); if (d < bd) { bd = d; best = sq; } }
+      if (!best) return;
+      best.mode = 'chase'; best.barkT = 0;
+      if (say) this.say(best.lead, say, 2.6);
+      DV.Audio.play('radio', { x: best.lead.x, z: best.lead.z, range: 30 });
+      // (three: everyone)
+      if (DV.Heat && DV.Heat.level >= 3) for (const sq of this.squads) sq.mode = 'chase';
+    }
+    callOff() {
+      for (const sq of this.squads) if (sq.mode === 'chase') { sq.mode = 'return'; this.say(sq.lead, 'Lost them. ...Back to it.', 2.6); }
+    }
     // too much: a couple of hours at the station, the same questions over and over
-    async detain() {
+    async detain(opts) {
       const G = DV.Game, st = state(), S = this.station;
       this.detaining = true;
       if (DV.Dialogue.isActive()) DV.Dialogue.end();
@@ -620,7 +650,7 @@
       await new Promise((r) => setTimeout(r, 400));
       DV.UI.fade(0, 900);
       if (G.state === 'cutscene') G.state = 'playing';
-      DV.UI.notify('Released from the Order Station. Two hours gone.', 'info');
+      DV.UI.notify('Released from the Order Station. Two hours gone' + (opts && opts.fine ? ', and ' + opts.fine + ' scrip in fines.' : '.'), 'info');
       this.detaining = false;
     }
 
@@ -637,7 +667,11 @@
       if (this.decayT > (DV.Perks.on('notice.decay') ? 10 : 20)) { this.decayT = 0; const st = state(); if (st.notice > 0) st.notice = Math.max(0, st.notice - 1); }
       // a couple of patrols near you (another after curfew, and round the station)
       const S = this.station, nearStation = S && Math.hypot(px - S.x, pz - S.z) < 260;
-      const want = (curfew() ? 3 : 2) + (nearStation ? 1 : 0);
+      const heat = DV.Heat ? DV.Heat.level : 0;
+      const want = (curfew() ? 3 : 2) + (nearStation ? 1 : 0) + (heat >= 3 ? 2 : 0);
+      // (two and up: a drone keeps its light on you)
+      if (heat >= 2 && !this.scanning) { let nd = null, dd = 70; for (const dr of this.drones) { const d = Math.hypot(dr.x - px, dr.z - pz); if (d < dd && dr.mode === 'patrol') { dd = d; nd = dr; } } if (nd) this.startScan(nd, 'player'); }
+      if (heat >= 3 && this.squadT > 2) this.squadT = 2;
       this.squadT -= dt;
       if (this.squads.length < want && this.squadT <= 0) { this.spawnSquad(px, pz); this.squadT = 4 + this.r() * 6; }
       this.updateSquads(dt, px, pz);

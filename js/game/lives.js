@@ -1154,6 +1154,7 @@
         this.say(a, pick(this.r, SHOVED[a.f]), 3);
         DV.Reputation.add(a.f, -1, true);
         DV.UI.notify(a.p.first + ' won\'t forget that.', 'rel_down');
+        DV.Events.emit('lives:knocked', { x: a.x, z: a.z, f: a.f }); // (the Order, if they saw it: js/game/heat.js)
         this.stats.shoved++;
         return;
       }

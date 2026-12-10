@@ -479,6 +479,8 @@
         if (sn.thief && !sn.thief.moving) { sn.thief.dispose(); sn.thief = null; }
         sn.victim.face(P.x, P.z);
         if (Math.hypot(sn.victim.x - P.x, sn.victim.z - P.z) > 160) { st().snatch.kept++; DV.UI.notify('You kept the bag.', 'info'); this.endSnatch(0); }
+        // (walking off with it where the Office can see: theft)
+        else if (!sn.theftT && Math.hypot(sn.victim.x - P.x, sn.victim.z - P.z) > 40 && DV.Heat) { sn.theftT = 1; DV.Heat.crime('theft'); }
       } else if (sn.phase === 'over') {
         sn.left -= dt;
         if (sn.left <= 0) this.clearSnatch();
@@ -572,7 +574,7 @@
       DV.Stats.addXP(20);
       DV.Reputation.add('factionless', 2);
       const o = DV.Order && DV.Order.active && DV.Order.active();
-      if (o && o.drones && o.drones.some((dr) => Math.hypot(dr.x - DV.Player.x, dr.z - DV.Player.z) < 50)) o.addNotice(15, 'A drone saw you at the mast.');
+      if (o && o.drones && o.drones.some((dr) => Math.hypot(dr.x - DV.Player.x, dr.z - DV.Player.z) < 50)) { o.addNotice(15, 'A drone saw you at the mast.'); if (DV.Heat) DV.Heat.crime('mast'); }
       DV.Events.emit('acts:mast', { id: m.id });
     },
 

@@ -919,7 +919,7 @@
       g.connect(this.musicBus);
       const filt = c.createBiquadFilter();
       filt.type = 'lowpass';
-      const dark = kind === 'sim' || kind === 'fear' || kind === 'landscape'; // (the simulations: low and closed in)
+      const dark = kind === 'sim' || kind === 'fear' || kind === 'landscape' || kind === 'c_ruins' || kind === 'c_storm'; // (the simulations, the ruins, a storm: low and closed in)
       filt.frequency.value = dark ? 500 : kind === 'home' ? 650 : 900;
       filt.Q.value = 0.7;
       filt.connect(g);
@@ -947,6 +947,17 @@
         landscape: [[73.4, 77.8, 110, 155.6], [77.8, 82.4, 116.5, 164.8], [82.4, 87.3, 123.5, 174.6], [87.3, 92.5, 130.8, 185]],
         ctf: [[82.4, 123.5, 164.8, 196], [73.4, 110, 146.8, 174.6], [65.4, 98, 130.8, 164.8], [73.4, 110, 146.8, 185]],
         serum: [[110, 116.5, 164.8, 233.1], [103.8, 110, 155.6, 220]],
+        // the city, by sector (js/game/score.js): plain and open in the grey streets, bright among Erudite's
+        // glass, wide and level by the Mart, low in the ruins and the wards; night slower; a storm lower;
+        // a chase on the drums
+        c_abnegation: [[130.8, 196, 261.6, 329.6], [116.5, 174.6, 233.1, 293.7], [130.8, 196, 261.6, 329.6], [98, 146.8, 196, 293.7]],
+        c_erudite: [[146.8, 220, 293.7, 370], [164.8, 246.9, 329.6, 415.3], [130.8, 196, 293.7, 392], [146.8, 220, 277.2, 370]],
+        c_candor: [[110, 164.8, 220, 277.2], [123.5, 185, 246.9, 311.1], [98, 146.8, 196, 246.9], [110, 164.8, 220, 329.6]],
+        c_downtown: [[98, 146.8, 196, 246.9], [110, 164.8, 220, 261.6], [87.3, 130.8, 174.6, 220], [98, 146.8, 185, 246.9]],
+        c_ruins: [[65.4, 98, 116.5, 155.6], [61.7, 92.5, 110, 146.8], [58.3, 87.3, 103.8, 138.6], [61.7, 92.5, 116.5, 155.6]],
+        c_night: [[87.3, 130.8, 174.6, 207.7], [77.8, 116.5, 155.6, 196], [82.4, 123.5, 164.8, 196], [73.4, 110, 146.8, 185]],
+        c_storm: [[55, 82.4, 110, 130.8], [51.9, 77.8, 103.8, 123.5], [49, 73.4, 98, 116.5]],
+        c_chase: [[73.4, 110, 146.8, 174.6], [77.8, 116.5, 155.6, 185], [69.3, 103.8, 138.6, 164.8], [73.4, 110, 155.6, 196]],
       };
       const prog = progs[kind] || progs.menu;
       let step = 0;
@@ -961,12 +972,12 @@
         step++;
       };
       apply();
-      g.gain.setTargetAtTime(kind === 'home' || kind === 'ceremony' ? 0.7 : 1, c.currentTime, 2);
-      const timer = setInterval(apply, dark ? (kind === 'landscape' ? 4500 : 6000) : kind === 'dauntless' || kind === 'ctf' ? 4000 : kind === 'ceremony' ? 10000 : 8000);
+      g.gain.setTargetAtTime(kind === 'home' || kind === 'ceremony' ? 0.7 : /^c_/.test(kind) && kind !== 'c_chase' ? 0.45 : 1, c.currentTime, kind === 'c_chase' ? 0.4 : 2);
+      const timer = setInterval(apply, kind === 'c_chase' ? 2200 : kind === 'c_night' ? 11000 : dark ? (kind === 'landscape' ? 4500 : 6000) : kind === 'dauntless' || kind === 'ctf' ? 4000 : kind === 'ceremony' ? 10000 : 8000);
       // the Dauntless get drums: kick on 1 and 3, a snare of noise on 2 and 4, ticks between
       let drum = null;
-      if (kind === 'dauntless' || kind === 'ctf' || kind === 'landscape') {
-        const beat = kind === 'ctf' ? 0.36 : kind === 'landscape' ? 0.9 : 0.46; // (the night game runs hot; the last test is a slow pulse)
+      if (kind === 'dauntless' || kind === 'ctf' || kind === 'landscape' || kind === 'c_chase') {
+        const beat = kind === 'ctf' ? 0.36 : kind === 'c_chase' ? 0.3 : kind === 'landscape' ? 0.9 : 0.46; // (the night game runs hot; the last test is a slow pulse)
         let n = 0;
         drum = setInterval(() => {
           const k = n++ % 8;

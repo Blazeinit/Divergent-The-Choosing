@@ -920,3 +920,7 @@ body.cutscene #hud-prompt, body.cutscene #hud-quest, body.cutscene #hud-compass,
 #shop .foot .sh-keys { flex: 1; font-size: 11px; text-align: center; }
 #rpgmenu .inv-purse { cursor: default; border-bottom: 1px solid rgba(216,162,74,0.25); }
 #rpgmenu .inv-purse .qty { color: var(--accent-2); font-size: 14px; }
+
+/* wanted: the Order after you (js/game/heat.js) */
+#hud-vitals .heatwrap .heat { color: #ff5a3c; font-size: 18px; letter-spacing: 3px; text-shadow: 0 0 6px rgba(255, 60, 30, 0.7), 0 1px 2px #000; animation: heatpulse 0.9s ease-in-out infinite; }
+@keyframes heatpulse { 50% { opacity: 0.55; } }
