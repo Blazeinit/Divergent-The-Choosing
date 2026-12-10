@@ -415,4 +415,5 @@
   };
   C.Actor = Actor;
   DV.Chapter = C;
+  DV.ChapterActor = Actor; // (an actor outside a chapter: js/game/visiting.js)
 })();

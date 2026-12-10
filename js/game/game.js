@@ -407,6 +407,7 @@
         else DV.DialogueUI.update(dt, input);
         this.updateWorldSystems(dt, zone, false);
         if (this.inSimulation() && DV.Sim) DV.Sim.update(dt, true);
+        if (DV.Visiting && DV.Visiting.active) DV.Visiting.animate(dt); // (the families on Visiting Day: js/game/visiting.js)
         // keep the seated/standing player animated while talking
         DV.Player.model.animate(dt, { speed: 0, action: DV.Player.action, seatY: DV.Player.seat ? DV.Player.seat.seatY : 0.45 });
         if (this.inChapter()) DV.Chapter.update(dt);

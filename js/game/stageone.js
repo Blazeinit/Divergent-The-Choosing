@@ -51,6 +51,7 @@
       this.tick(dt);
       if (DV.StageTwo) DV.StageTwo.update(dt);
       if (DV.CTF) DV.CTF.district(dt);
+      if (DV.Visiting) DV.Visiting.update(dt);
       this.runSeqs(dt);
       const I_ = I();
       const d = DV.Clock.day(), m = DV.Clock.minutes();
