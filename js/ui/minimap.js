@@ -20,7 +20,8 @@
   const DV = window.DV;
   const U = DV.U;
 
-  const SIZE = 180, R = SIZE / 2 - 4; // the dial, and the radius of what it shows (px)
+  let SIZE = 180, R = SIZE / 2 - 4; // the dial, and the radius of what it shows (px): Settings → Minimap size
+  const SIZES = { small: 150, medium: 180, large: 240 };
   const CITY_PPM = 1.15, ROOM_PPM = 7; // pixels per metre: out in the city, indoors
   const BASE_HALF = 1200; // the base image covers the Fence and a little more (1 px a metre)
 
@@ -129,8 +130,19 @@
       g.beginPath(); g.arc(X(CM.centre[0]), Y(CM.centre[1]), CM.fence, 0, Math.PI * 2); g.stroke();
       this.base = { cv, ox, oz };
     },
+    // the dial's size, from Settings (the frame and the canvas with it)
+    resize() {
+      const want = SIZES[DV.Settings.get('minimapSize')] || 180;
+      if (want === SIZE && this._sized) return;
+      this._sized = true;
+      SIZE = want; R = SIZE / 2 - 4;
+      this.cv.width = this.cv.height = SIZE;
+      this.el.style.width = this.el.style.height = SIZE + 'px';
+      this.cv.style.width = this.cv.style.height = SIZE + 'px';
+    },
     update(game) {
       if (!this.ensure()) return;
+      this.resize();
       const zone = DV.World.current, sim = game.inSimulation && game.inSimulation();
       const show = !!zone && !sim && DV.Settings.get('minimap') !== false;
       this.el.classList.toggle('hidden', !show);
@@ -158,12 +170,22 @@
         g.drawImage(B.cv, (B.ox - P.x) * ppm, (B.oz - P.z) * ppm, B.cv.width * ppm, B.cv.height * ppm);
       } else this.drawRooms(g, zone, ppm);
       const toMap = (x, z) => [(x - P.x) * ppm, (z - P.z) * ppm];
+      // the way to go, along the pavements (js/ui/gps.js)
+      if (city && DV.GPS && DV.GPS.pts) {
+        g.lineJoin = 'round'; g.lineCap = 'round';
+        for (const [wd, col] of [[5, 'rgba(10,14,18,0.8)'], [3, DV.GPS.colour()]]) {
+          g.strokeStyle = col; g.lineWidth = wd; g.beginPath();
+          DV.GPS.pts.forEach(([x, z], k) => { const [mx, mz] = toMap(x, z); if (k) g.lineTo(mx, mz); else g.moveTo(mx, mz); });
+          g.stroke();
+        }
+      }
       // what's out there: stations, landmarks, home (only out in the city), the objective, the waypoint
       const marks = [];
       if (city) {
         if (DV.Metro) for (const s of DV.Metro.STATIONS) marks.push({ x: s.x, z: s.z, kind: 'metro' });
         if (DV.Shops) for (const S of DV.Shops.STORES) marks.push({ x: S.x, z: S.z, kind: 'shop', S });
         for (const l of DV.CityMap.landmarks) marks.push({ x: l.x, z: l.z, kind: 'land' });
+        if (DV.MapMarks) for (const m of DV.MapMarks.list()) if (Math.hypot(m.x - P.x, m.z - P.z) < 160) marks.push({ x: m.x, z: m.z, kind: 'mark', m });
       }
       const cur = DV.Quests.current && DV.Quests.current();
       const tp = cur && DV.Settings.get('questMarkers') ? DV.UI.targetPos(DV.Quests.objTarget(cur.obj)) : null;
@@ -191,10 +213,18 @@
       this.n.style.top = SIZE / 2 + Math.sin(na) * (R - 1) - 8 + 'px';
       // the waypoint's (or the objective's) distance under the dial
       const wd = Waypoint.distance();
-      const txt = wd !== null ? '◆ ' + Math.round(wd) + ' m' : '';
+      const walkLen = DV.GPS && DV.GPS.pts && DV.GPS.kind === 'wp' ? DV.GPS.len : null;
+      const txt = wd !== null ? '◆ ' + Math.round(walkLen !== null ? walkLen : wd) + ' m' + (walkLen !== null ? ' on foot' : '') : '';
       if (this._lt !== txt) { this._lt = txt; this.label.textContent = txt; }
     },
     icon(g, x, y, kind, m) {
+      if (kind === 'mark') {
+        // a thing to do: its sign, in its colour, on a dark disc
+        g.fillStyle = 'rgba(16,14,10,0.85)'; g.beginPath(); g.arc(x, y, 6.5, 0, Math.PI * 2); g.fill();
+        g.fillStyle = m.m.color || '#e8d9b0'; g.font = 'bold 10px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(m.m.icon || '•', x, y + 0.5); g.textBaseline = 'alphabetic';
+        return;
+      }
       if (kind === 'shop') {
         // a shop: its letter on a tile in its sector's colour (dimmed while it's shut)
         const open = DV.Shops.isOpen(m.S);

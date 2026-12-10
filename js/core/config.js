@@ -97,6 +97,8 @@
     ambienceDetail: 'high', // 'high' | 'low' (fewer ambient one-shots and accents)
     questMarkers: true,
     minimap: true,
+    minimapSize: 'medium', // 'small' | 'medium' | 'large'
+    gps: true, // the route to your waypoint or objective, on the map and the minimap (js/ui/gps.js)
     filmLook: true, // the post pass: grade, glow, vignette, grain (js/engine/post.js)
     graphics: 'auto', // 'auto' | 'low' | 'medium' | 'high' | 'ultra' (js/engine/gfx.js)
     graphicsAuto: 'high', // where Auto has settled

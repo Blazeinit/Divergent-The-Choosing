@@ -378,6 +378,7 @@
       DV.Character.shadowPass(this.scene); // (everyone's blob shadow: one draw call)
       if (DV.Gfx) DV.Gfx.update(dt); // (Auto watching the frame rate: js/engine/gfx.js)
       if (DV.Records) DV.Records.walk(); // (how far you've walked: js/game/records.js)
+      if (DV.GPS) { DV.GPS.update(); DV.Fog.update(); } // (the route, and the map's fog: js/ui/gps.js)
       DV.Post.render(this.renderer, this.scene, this.camera, dt); // (the film look over it: js/engine/post.js)
       DV.Input.endFrame();
     },

@@ -24,6 +24,8 @@
     cx: null,
     cz: null,
     T: null, // the last transform: { s, cx, cz, w, h }
+    // what's shown (the buttons along the bottom of the map)
+    filters: { acts: true, shops: true, transit: true, land: true, route: true, fog: true },
 
     reset() { this.zoom = 1; this.cx = null; this.cz = null; }, // (Fit: everything, out to the Fence)
     // where you are on the map: [x, z, rot|null, label]
@@ -145,6 +147,19 @@
       g.strokeStyle = '#8a8478'; g.lineWidth = 1.5;
       g.beginPath(); g.arc(X(CM.ferris[0]), Y(CM.ferris[1]), Math.max(4, 38 * s), 0, Math.PI * 2); g.stroke();
 
+      // what you haven't seen yet, dark (js/ui/gps.js); and the way to where you're going, along the pavements
+      const F2 = this.filters, inCity = DV.World.current && DV.World.current.id === 'testing_center';
+      if (F2.fog && DV.Fog) DV.Fog.draw(g, X, Y, s);
+      const seen = (x, z) => !F2.fog || !DV.Fog || DV.Fog.seen(x, z);
+      if (F2.route && inCity && DV.GPS && DV.GPS.pts) {
+        const R = DV.GPS.pts;
+        g.lineJoin = 'round'; g.lineCap = 'round';
+        for (const [wd, col] of [[Math.max(5, 5 * Math.sqrt(this.zoom)), 'rgba(10,14,18,0.85)'], [Math.max(3, 3 * Math.sqrt(this.zoom)), DV.GPS.colour()]]) {
+          g.strokeStyle = col; g.lineWidth = wd; g.beginPath();
+          R.forEach(([x, z], k) => (k ? g.lineTo(X(x), Y(z)) : g.moveTo(X(x), Y(z))));
+          g.stroke();
+        }
+      }
       const font = (px, serif) => (serif ? px + 'px Georgia, serif' : px + 'px Trebuchet MS, sans-serif');
       // labels go through a placer: a label that would sit on one already placed is left out
       // (you, then the objective, home, landmarks, the sectors, and the streets last)
@@ -198,7 +213,7 @@
         this._hits.push({ x: px, y: py, tip: 'Your family\'s home — ' + home.street });
       }
       // landmarks
-      for (const l of CM.landmarks) {
+      if (F2.land) for (const l of CM.landmarks) {
         const px = X(l.x), py = Y(l.z);
         if (px < -40 || py < -40 || px > w + 40 || py > h + 40) continue;
         const fac = FACTIONS.indexOf(l.icon) >= 0 ? DV.Factions.get(l.icon) : null;
@@ -207,7 +222,8 @@
         this._hits.push({ x: px, y: py, tip: l.name });
       }
       // the things to do: the runs, the ring, the tribunal's files, the board, the people who deal in them
-      if (DV.MapMarks) for (const m of DV.MapMarks.list()) {
+      if (DV.MapMarks && F2.acts) for (const m of DV.MapMarks.list()) {
+        if (!seen(m.x, m.z)) continue;
         const px = X(m.x), py = Y(m.z);
         if (px < -40 || py < -40 || px > w + 40 || py > h + 40) continue;
         icon(m.icon || '•', px, py, 13, m.color || '#e8d9b0');
@@ -215,7 +231,7 @@
         this._hits.push({ x: px, y: py, tip: m.label });
       }
       // the Circle Line's stations
-      if (DV.Metro) for (const q of DV.Metro.STATIONS) {
+      if (DV.Metro && F2.transit) for (const q of DV.Metro.STATIONS) {
         const px = X(q.x), py = Y(q.z);
         if (px < -40 || py < -40 || px > w + 40 || py > h + 40) continue;
         g.fillStyle = '#14181c'; g.strokeStyle = '#c0582a'; g.lineWidth = 3;
@@ -225,7 +241,8 @@
         this._hits.push({ x: px, y: py, tip: 'Circle Line — ' + q.name + ' (' + q.sub + ')' });
       }
       // the shops: a tile with the shop's letter, its name once you're zoomed in, its hours on the tooltip
-      if (DV.Shops) for (const S of DV.Shops.STORES) {
+      if (DV.Shops && F2.shops) for (const S of DV.Shops.STORES) {
+        if (!seen(S.x, S.z)) continue;
         const px = X(S.x), py = Y(S.z);
         if (px < -40 || py < -40 || px > w + 40 || py > h + 40) continue;
         const open = DV.Shops.isOpen(S);
@@ -282,7 +299,7 @@
       g.fillStyle = '#a39a89'; g.fillRect(w - 24 - bar * s, h - 26, bar * s, 2);
       g.font = font(11); g.textAlign = 'right'; g.fillText(bar + ' m', w - 24, h - 32);
       g.textAlign = 'left';
-      g.fillText('▲ you   ⌂ home   ★ objective   ◆ waypoint   ◎ ▲ ⚖ ◉ ✋ ✦ landmarks   ⊖ the Circle Line   ○ the Fence', 12, h - 12);
+      g.fillText('▲ you   ⌂ home   ★ objective   ◆ waypoint (click to set)   ━ route   ⚑ ✊ ⚖ ∑ ◇ things to do   ⊖ the Circle Line   ▒ not yet explored', 12, h - 12);
     },
 
     // what's under the cursor

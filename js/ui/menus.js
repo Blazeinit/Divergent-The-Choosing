@@ -392,6 +392,8 @@
       el('div', 'h', 'Gameplay', body);
       toggle('Quest markers on compass', 'questMarkers');
       toggle('Minimap', 'minimap');
+      select('Minimap size', 'minimapSize', [['small', 'Small'], ['medium', 'Medium'], ['large', 'Large']]);
+      toggle('GPS route to your waypoint or objective', 'gps');
       toggle('Film look (grade, glow, grain)', 'filmLook');
       toggle('Shader pack (shadowed corners, light shafts, bloom, wet streets, depth of field)', 'shaderPack');
       select('Dialogue text speed', 'textSpeed', [['slow', 'Slow'], ['normal', 'Normal'], ['fast', 'Fast'], ['instant', 'Instant']]);

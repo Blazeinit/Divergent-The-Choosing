@@ -262,6 +262,7 @@
       h.querySelector('.tm').textContent = sim ? '' : 'Day ' + DV.Clock.day() + '  ·  ' + DV.Clock.str();
     },
     render() {
+      if (this.el && this.tab !== 'map') this.el.classList.remove('fullmap');
       this.refreshTabDots();
       this.head();
       const c = this.el.querySelector('.content');
@@ -967,12 +968,31 @@
         btn('Fit', false, () => { W.reset(); redraw(); });
         const me = W.you();
         info.textContent = 'THE CITY' + (me ? ' — YOU ARE AT ' + me[3].toUpperCase() : '');
+        // the whole screen for it, what's shown, and how much of the city you've done
+        this.el.classList.add('fullmap');
+        const fb = el('div', 'map-filters', null, wrap);
+        for (const [k, name] of [['acts', 'Things to do'], ['shops', 'Shops'], ['transit', 'Circle Line'], ['land', 'Landmarks'], ['route', 'Route'], ['fog', 'Unexplored']]) {
+          const b = el('span', 'btn small' + (W.filters[k] ? ' on' : ''), name, fb);
+          b.onclick = () => { DV.Audio.play('click'); W.filters[k] = !W.filters[k]; b.classList.toggle('on', W.filters[k]); redraw(); };
+        }
+        const A = (DV.State.data.world && DV.State.data.world.acts) || {}, Pt = (DV.State.data.world && DV.State.data.world.pastimes) || {};
+        const runs = Object.values(A.runs || {}), RL = DV.Records ? DV.Records.list() : [];
+        const lg = el('div', 'map-legend', null, wrap);
+        lg.innerHTML = '<b>THE CITY, SO FAR</b><br>' +
+          'Explored: ' + Math.round((DV.Fog ? DV.Fog.frac() : 0) * 100) + '%<br>' +
+          'Relics: ' + Object.keys(A.relics || {}).length + ' / 20<br>' +
+          'Street runs: ' + runs.length + ' / 4 run, ' + runs.filter((r) => r.medal === 'gold').length + ' gold<br>' +
+          'The Ring: ' + ((Pt.ring || {}).rung || 0) + ' / 5<br>' +
+          'Tribunal files: ' + ((Pt.cases || {}).right || 0) + ' right<br>' +
+          'Achievements: ' + RL.filter((x) => x.got).length + ' / ' + RL.length +
+          (DV.GPS && DV.GPS.pts ? '<br><span style="color:' + DV.GPS.colour() + '">Route: ' + Math.round(DV.GPS.len) + ' m on foot</span>' : '');
         requestAnimationFrame(redraw);
         W.attach(cv, redraw);
         this._redrawCity = redraw;
         return;
       }
       this._redrawCity = null;
+      this.el.classList.remove('fullmap');
       info.textContent = (zone.def.name + ' — ' + (zone.def.region || '')).toUpperCase();
       requestAnimationFrame(() => this.drawMap(cv, zone));
       cv.onmousemove = (e) => {
