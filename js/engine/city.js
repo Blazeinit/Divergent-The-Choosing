@@ -414,8 +414,14 @@
     '      win = mix(win, vec3(0.95, 0.78, 0.48) * mix(0.82, 1.0, step(0.62, p.y)), lit * 0.85);',
     // the shop's name: a clean painted line of lettering across the fascia, broken into words
     '      float fy = (p.y - 0.79) / 0.16, lx = (bay + p.x) * 6.0, li = floor(lx), len = 6.0 + floor(hs * 9.0);',
-    '      float letters = step(0.25, hs) * step(9.0 - len * 0.5, lx) * step(lx, 9.0 + len * 0.5) * step(0.4, fy) * step(fy, 0.6);',
-    '      letters *= step(0.12, fract(lx * 0.5 + hash(vec2(shop, sd)) * 3.0)) * step(0.1, hash(vec2(floor(lx * 0.5), shop + sd + 2.0)));',
+    '      float letters = step(0.25, hs) * step(9.0 - len * 0.5, lx) * step(lx, 9.0 + len * 0.5) * step(0.3, fy) * step(fy, 0.7);',
+    // each letter a little glyph of strokes on a 3 x 5 grid (a stem, bars, a bowl), with a gap after it and
+    // a space between words, so it reads as a painted name and not as a lit strip
+    '      float gx = floor(fract(lx) * 4.0), gy = floor(clamp((fy - 0.3) / 0.4, 0.0, 0.999) * 5.0);',
+    '      float gh = hash(vec2(li * 3.1 + shop, sd + 7.0));',
+    '      float stem = step(gx, 0.5) * step(0.25, gh) + step(1.5, gx) * step(gx, 2.5) * step(0.55, fract(gh * 7.0));',
+    '      float bar = step(gx, 2.5) * (step(gy, 0.5) * step(0.4, fract(gh * 13.0)) + step(1.5, gy) * step(gy, 2.5) * step(0.5, fract(gh * 17.0)) + step(3.5, gy) * step(0.35, fract(gh * 23.0)));',
+    '      letters *= min(1.0, stem + bar) * step(gx, 2.5) * step(0.14, hash(vec2(floor(li * 0.25 + hash(vec2(shop, sd)) * 2.0), shop + sd + 2.0)));',
     '      vec3 letterCol = mix(vec3(0.86, 0.82, 0.68), vec3(0.95, 0.76, 0.32), step(0.6, hs));',
     '      c = stone;',
     '      c = mix(c, fascia * ambient * grime * (1.0 + 0.18 * step(0.94, p.y) - 0.25 * step(p.y, 0.8)), step(0.79, p.y) * step(p.y, 0.95));',
@@ -1297,7 +1303,7 @@
       // the arch over the road in
       for (const sd of [-1, 1]) B.box(x + w / 2 + 2, z + sd * 4.2, 0.5, 0.5, 0, 5.4, 0, null, wood, 0, {});
       B.box(x + w / 2 + 2, z, 0.6, 9.4, 5.4, 6.2, 0, null, mul(wood, 0.8), 0, {});
-      sign(B, x + w / 2 + 2.32, 4.6, z, Math.PI / 2, 4.4, 1.0, () => DV.Tex.sign('AMITY', { w: 256, h: 64, bg: '#5a3e24', color: '#f0e0b0', size: 34 }));
+      sign(B, x + w / 2 + 2.32, 5.8, z, Math.PI / 2, 3.2, 0.72, () => DV.Tex.sign('AMITY', { w: 256, h: 64, bg: '#5a3e24', color: '#f0e0b0', size: 34 }));
       sign(B, x - 14 + 6.6, 4.4, z, Math.PI / 2, 3, 3, () => DV.Tex.emblem('amity', '#f0d890', '#4a3a24', 256));
     },
     // Merciless Mart: Candor's headquarters, a dark block with the scales over the doors
@@ -1311,7 +1317,9 @@
       B.box(x, z + f * (d / 2 + 2), 18, 4, 5.6, 6.4, 0, null, [0.08, 0.08, 0.09], 0, { solid: false });
       for (const k of [-8, -2.7, 2.7, 8]) B.box(x + k, z + f * (d / 2 + 3.6), 0.7, 0.7, 0, 5.6, 0, null, [0.85, 0.85, 0.82], 0, {});
       sign(B, x, 15, z + f * (d / 2 + 0.06), fr, 13, 13, () => DV.Tex.emblem('candor', '#f2f0ea', '#151515', 256));
-      sign(B, x, 7.6, z + f * (d / 2 + 4.06), fr, 16, 1.6, () => DV.Tex.sign('MERCILESS MART', { w: 512, h: 52, bg: '#101010', color: '#f2f0ea', size: 34, border: false }));
+      // (the name on a board standing up from the front of the portico, not in the air above it)
+      B.box(x, z + f * (d / 2 + 3.9), 17, 0.2, 6.4, 8.6, 0, null, [0.08, 0.08, 0.09], 0, { solid: false });
+      sign(B, x, 7.5, z + f * (d / 2 + 4.06), fr, 16, 1.6, () => DV.Tex.sign('MERCILESS MART', { w: 512, h: 52, bg: '#101010', color: '#f2f0ea', size: 34, border: false }));
     },
     // Erudite Headquarters: the old library: stone, a colonnade, a pediment, blue glass behind
     erudite_hq(B, l) {
@@ -1325,8 +1333,10 @@
       B.box(x, z + f * (d / 2 - 1.2), w - 6, 3, 14.4, 16.2, 0, null, mul(stone, 0.96), 0, { solid: false });
       gable(B, x, z + f * (d / 2 - 1.2), w - 6, 3, 16.2, 3.6, 0, mul(stone, 0.7), mul(stone, 0.95), 0);
       B.box(x + w * 0.22, z - f * d * 0.2, w * 0.4, d * 0.4, 18.6, 72, 0, 'glass', [0.8, 0.88, 1.0], 704);
-      sign(B, x, 17.9, z + f * (d / 2 + 0.36), fr, 8, 8, () => DV.Tex.emblem('erudite', '#dfe8f2', '#1f3d68', 256));
-      sign(B, x, 13.6, z + f * (d / 2 + 0.36), fr, 22, 1.5, () => DV.Tex.sign('ERUDITE HEADQUARTERS', { w: 512, h: 36, bg: '#cfcac0', color: '#1f3d68', size: 26, border: false }));
+      // the eye in the pediment's triangle, the name along the entablature over the columns (both on the stone:
+      // the pediment's face is 0.3 in front of the column line)
+      sign(B, x, 17.65, z + f * (d / 2 + 0.33), fr, 2.9, 2.9, () => DV.Tex.emblem('erudite', '#dfe8f2', '#1f3d68', 256));
+      sign(B, x, 15.3, z + f * (d / 2 + 0.33), fr, 22, 1.4, () => DV.Tex.sign('ERUDITE HEADQUARTERS', { w: 512, h: 36, bg: '#cfcac0', color: '#1f3d68', size: 26, border: false }));
     },
     // the Abnegation council hall: a plain grey meeting house; nothing on it but the emblem
     abnegation_hall(B, l) {

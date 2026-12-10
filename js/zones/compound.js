@@ -484,6 +484,9 @@
   function dressPit(ctx) {
     const decal = (tex, x, y, z, rotY, w, h, opts) => {
       const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: true, color: (opts && opts.tint) || 0xd8d8d8, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+      // lit like the rock it's painted on (unlit, it glowed in the dark and seemed to hang off the wall)
+      const L = ctx.zone.lighting.sample(x + Math.sin(rotY) * 0.3, y, z + Math.cos(rotY) * 0.3, Math.sin(rotY), 0, Math.cos(rotY));
+      m.color.multiply(new THREE.Color(Math.min(1, L[0] * 0.95), Math.min(1, L[1] * 0.95), Math.min(1, L[2] * 0.95)));
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
       mesh.position.set(x, y, z); mesh.rotation.y = rotY;
       ctx.add(mesh);
