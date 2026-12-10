@@ -23,11 +23,12 @@
     ['inventory', 'Inventory'],
     ['codex', 'Codex'],
     ['map', 'Map'],
+    ['records', 'Records'],
     ['case', 'Case'], // (once The Chalk Year has begun)
   ];
   const ALIAS = { reputation: 'factions', journal: 'quests', perks: 'skills' };
   // the line at the foot of each page
-  const FOOT = { character: 'Faction before blood', skills: 'What you practise, you become', factions: 'Every faction keeps a ledger of you', quests: 'Write it down, or it didn\'t happen', inventory: 'Carry only what you need', codex: 'Knowledge is order', map: 'The city, from above' };
+  const FOOT = { character: 'Faction before blood', skills: 'What you practise, you become', factions: 'Every faction keeps a ledger of you', quests: 'Write it down, or it didn\'t happen', inventory: 'Carry only what you need', codex: 'Knowledge is order', records: 'What you did, counted', map: 'The city, from above' };
 
   function itemIcon(def, size) {
     size = size || 28;
@@ -96,6 +97,12 @@
       g.beginPath(); g.moveTo(20, 4); g.lineTo(34, 9); g.quadraticCurveTo(34, 28, 20, 37); g.quadraticCurveTo(6, 28, 6, 9); g.closePath(); g.fill();
       g.fillStyle = 'rgba(40, 24, 8, 0.85)'; g.shadowColor = 'transparent';
       for (let k = 0; k < 5; k++) { const a = -Math.PI / 2 + (k * Math.PI * 2) / 5; g.beginPath(); g.arc(20 + Math.cos(a) * 6.5, 19 + Math.sin(a) * 6.5, 2.2, 0, Math.PI * 2); g.fill(); }
+    } else if (id === 'records') {
+      // a medal on its ribbon
+      P([[13, 4], [20, 14], [27, 4]]); g.fill();
+      g.beginPath(); g.arc(20, 24, 10, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(40, 24, 8, 0.8)'; g.shadowColor = 'transparent';
+      g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, r = k % 2 ? 2.6 : 6; g.lineTo(20 + Math.cos(a) * r, 24 + Math.sin(a) * r); } g.closePath(); g.fill();
     } else if (id === 'case') {
       g.beginPath(); g.arc(17, 17, 10, 0, Math.PI * 2); g.stroke();
       g.lineWidth = 5; g.beginPath(); g.moveTo(25, 25); g.lineTo(34, 34); g.stroke();
@@ -167,7 +174,7 @@
       p.innerHTML = '<div class="rm-head"><div class="rm-em"><canvas width="96" height="96"></canvas></div><div class="rm-id"><div class="nm"></div><div class="sub"></div></div>' +
         '<div class="rm-pts"></div>' +
         '<div class="rm-xp"><div class="k">Experience <span class="xv"></span></div><div class="bar xp"><i></i></div></div><div class="rm-where"><div class="pl"></div><div class="tm"></div></div></div>' +
-        '<div class="tabs"></div><div class="content"></div><div class="foot"><span><span class="kc">Tab</span>Close<span class="kc">Q</span><span class="kc">E</span>Page<span class="kc">1</span>–<span class="kc np">7</span>' +
+        '<div class="tabs"></div><div class="content"></div><div class="foot"><span><span class="kc">Tab</span>Close<span class="kc">Q</span><span class="kc">E</span>Page<span class="kc">1</span>–<span class="kc np">8</span>' +
         '<span class="kc">↑↓←→</span>Choose<span class="kc">Enter</span>Select<span class="kc">M</span>Map</span><span class="ft"></span></div><div class="rm-tip hidden"></div>';
       DV.UI.ornate(p);
       this.el = p;
@@ -867,6 +874,30 @@
     /* ------------------------------ (unchanged pages) ------------------------------ */
     /* ------------------------------ CASE ------------------------------ */
     // The Chalk Year: what you know, what you hold, who stands with you, and what you've noted
+    // what you did, counted: the achievements (the hidden ones only once got) and the numbers
+    render_records(c) {
+      const R = DV.Records;
+      if (!R) return;
+      R.check();
+      const L = R.list(), got = L.filter((x) => x.got).length;
+      const wrap = el('div', 'records', null, c);
+      wrap.style.cssText = 'display:flex;gap:18px;height:100%;overflow:hidden';
+      const left = el('div', null, '<div class="h">Achievements — ' + got + ' of ' + L.length + '</div>', wrap);
+      left.style.cssText = 'flex:1.3;overflow-y:auto;padding-right:8px';
+      for (const x of L) {
+        const row = el('div', null, null, left);
+        row.style.cssText = 'display:flex;gap:10px;align-items:flex-start;padding:6px 4px;border-bottom:1px solid rgba(200,160,90,.15);opacity:' + (x.got ? 1 : 0.55);
+        const name = x.hidden && !x.got ? '???' : x.name, text = x.hidden && !x.got ? 'Not yet. (Later in the story.)' : x.text;
+        row.innerHTML = '<span style="font-size:20px;color:' + (x.got ? '#f2c36a' : '#6a5a40') + '">' + (x.got ? '★' : '☆') + '</span><span><b style="color:#e8d9b0">' + name + '</b>' + (x.got ? ' <span style="color:#a89a78;font-size:11px">Day ' + x.day + '</span>' : '') + '<br><span style="color:#b8ab8c;font-size:12px">' + text + '</span></span>';
+      }
+      const right = el('div', null, '<div class="h">The Numbers</div>', wrap);
+      right.style.cssText = 'flex:1;overflow-y:auto';
+      for (const [k, v] of R.numbers()) {
+        const row = el('div', null, null, right);
+        row.style.cssText = 'display:flex;justify-content:space-between;padding:5px 4px;border-bottom:1px solid rgba(200,160,90,.12);font-size:13px';
+        row.innerHTML = '<span style="color:#b8ab8c">' + k + '</span><span style="color:#e8d9b0">' + v + '</span>';
+      }
+    },
     render_case(c) {
       const K = DV.Campaign, st = K.st();
       const cols = el('div', 'cols', null, c);
