@@ -50,6 +50,41 @@
       }
       return k;
     },
+    // a storm (a shower heavy enough): lightning now and then, and its thunder after it. flash: 0..1, read by
+    // the sky (js/engine/world.js) and the picture (js/engine/post.js)
+    flash: 0, flashT: 10, flashSeq: null,
+    storm(dt, k, out) {
+      this.flash = Math.max(0, this.flash - dt * 7);
+      const q = this.flashSeq;
+      if (q) {
+        q.t += dt;
+        for (const [at, v] of q.pulses) if (q.t >= at && q.t < at + 0.06) this.flash = Math.max(this.flash, v * (q.out ? 1 : 0.35));
+        if (!q.boom && q.t >= q.delay) { q.boom = true; this.thunder(q.out ? 1 : 0.55, q.delay); }
+        if (q.t > Math.max(1, q.delay + 0.1)) this.flashSeq = null;
+      }
+      const sky = DV.World && DV.World.sky && DV.World.sky.userData.dome.material.uniforms;
+      if (sky && sky.flash) sky.flash.value = this.flash;
+      if (k < 0.8) { this.flashT = Math.max(this.flashT, 5); return; }
+      this.flashT -= dt;
+      if (this.flashT > 0 || this.flashSeq) return;
+      this.flashT = 8 + Math.random() * 17;
+      const n = 1 + Math.floor(Math.random() * 3), pulses = [];
+      for (let i = 0, t = 0; i < n; i++) { pulses.push([t, i ? 0.45 + Math.random() * 0.45 : 1]); t += 0.08 + Math.random() * 0.14; }
+      this.flashSeq = { t: 0, pulses, delay: 0.5 + Math.random() * 3, out, boom: false };
+      DV.Events.emit('weather:lightning', {});
+    },
+    // the crack (close) and the long roll after it, out of filtered noise; further off, softer and lower
+    thunder(vol, far) {
+      const A = DV.Audio;
+      if (!A || !A.ctx || !A.burst) return;
+      const near = far < 1.2;
+      try {
+        if (near) A.burst('bandpass', 900, 0.8, 0.25, 0.32 * vol);
+        A.burst('lowpass', near ? 260 : 170, 0.8, 1.2, 0.4 * vol);
+        A.burst('lowpass', 120, 0.7, 2.8, 0.5 * vol, 0.15);
+        A.burst('lowpass', 90, 0.6, 3.6, 0.32 * vol, 0.9);
+      } catch (e) { /* (no sound yet) */ }
+    },
     now() {
       if (this.forced !== null) return this.forced;
       return DV.State && DV.State.data ? this.at(DV.Clock.day(), DV.Clock.minutes()) : 0;
@@ -174,6 +209,7 @@
           const cam = DV.Game && DV.Game.camera;
           const cx = cam ? cam.position.x : P.x, cz = cam ? cam.position.z : P.z;
           const out = (!room || room.exterior) && !(DV.Dev && DV.Dev.on() && DV.Dev.flags.noStreet);
+          W.storm(dt, k, out);
           const dk = W.dustNow();
           dust.visible = out && dk > 0.02;
           if (dust.visible) {

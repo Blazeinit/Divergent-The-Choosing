@@ -1434,7 +1434,7 @@
   ].join('\n');
   const SKY_FRAG = [
     'uniform vec3 top; uniform vec3 horizon; uniform vec3 ground; uniform vec3 sunDir; uniform vec3 sunCol;',
-    'uniform float glow; uniform float stars; uniform float haze; uniform float time; uniform float clouds;',
+    'uniform float glow; uniform float stars; uniform float haze; uniform float time; uniform float clouds; uniform float flash;',
     'varying vec3 vDir;',
     'float hash(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }',
     'float h2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
@@ -1449,6 +1449,11 @@
     '  vec3 sd = normalize(sunDir);',
     '  float s = max(dot(d, sd), 0.0);',
     '  c += sunCol * glow * (0.55 * pow(s, 5.0) + 0.45 * pow(s, 48.0));',
+    // the low sun: a warm band along the horizon, strongest toward it, the sky above it going rose
+    '  float lowSun = smoothstep(0.38, 0.02, sd.y) * smoothstep(-0.12, 0.0, sd.y);',
+    '  float az = max(dot(normalize(d.xz + 1e-4), normalize(sd.xz + 1e-4)), 0.0);',
+    '  c += sunCol * vec3(1.0, 0.62, 0.38) * lowSun * (0.18 + 0.55 * pow(az, 3.0)) * exp(-max(d.y, 0.0) * 6.0) * (1.0 - 0.6 * clouds);',
+    '  c = mix(c, c * vec3(1.06, 0.92, 0.98), lowSun * smoothstep(0.05, 0.4, d.y) * 0.5);',
     // the cloud: a drifting layer, lit on the side towards the sun, dark beneath; thinning to the horizon
     '  float cov = 0.0;',
     '  if (clouds > 0.0 && d.y > 0.0) {',
@@ -1458,7 +1463,16 @@
     '    float lit = clamp((n - fbm(uv - sd.xz * 0.12)) * 4.0 + 0.55, 0.0, 1.0);',
     '    vec3 cLit = horizon * 1.1 + sunCol * glow * 0.22, cDark = mix(top, horizon, 0.35) * 0.66;',
     '    vec3 cc = mix(cDark, cLit, lit) + sunCol * glow * pow(s, 10.0) * (1.0 - cov) * 0.9;',
+    // (their edges lit through toward the sun: the silver lining)
+    '    float rim = (1.0 - abs(cov - 0.45) * 2.2) * pow(s, 4.0);',
+    '    cc += sunCol * glow * clamp(rim, 0.0, 1.0) * 0.9;',
+    // (and a lightning flash lights them from inside)
+    '    cc += vec3(0.75, 0.8, 1.0) * flash * (0.4 + 0.8 * (1.0 - lit));',
     '    c = mix(c, cc, cov * 0.92);',
+    // a thin, high layer above them: streaks of cirrus, catching the colour of a low sun
+    '    vec2 cu = d.xz / (d.y + 0.3) * 0.5 + vec2(time * 0.004, 0.0);',
+    '    float ci = smoothstep(0.55, 0.85, fbm(vec2(cu.x * 0.6, cu.y * 3.0))) * smoothstep(0.05, 0.4, d.y) * (1.0 - cov);',
+    '    c = mix(c, horizon * 1.15 + sunCol * glow * (0.25 + lowSun * 0.6), ci * 0.35);',
     '  }',
     '  c += sunCol * smoothstep(0.99935, 0.9997, s) * clamp(glow * 1.6 - 0.25, 0.0, 1.0) * (1.0 - cov);',
     // stars, high up, when it is dark
@@ -1468,6 +1482,19 @@
     '    float tw = step(0.9965, h) * (0.5 + 0.5 * hash(cell + 7.0));',
     '    c += vec3(0.85, 0.88, 1.0) * tw * stars * smoothstep(0.06, 0.3, d.y);',
     '  }',
+    // the moon, across the sky from where the sun went down: a disc with its seas, and a halo in the haze
+    '  if (stars > 0.0) {',
+    '    vec3 md = normalize(vec3(-sd.x, max(-sd.y, 0.42), -sd.z));',
+    '    float mc = dot(d, md);',
+    '    vec3 mt = normalize(cross(md, vec3(0.0, 1.0, 0.0))), mb = cross(mt, md);',
+    '    vec2 mp = vec2(dot(d, mt), dot(d, mb)) * 140.0;',
+    '    float seas = 0.78 + 0.22 * smoothstep(0.35, 0.7, vn(mp * 1.3 + 3.0));',
+    '    float disc = smoothstep(0.99962, 0.99972, mc);',
+    '    float veil = 1.0 - 0.85 * cov;',
+    '    c = mix(c, vec3(0.92, 0.93, 0.88) * seas, disc * stars * veil);',
+    '    c += vec3(0.55, 0.62, 0.78) * (0.1 * pow(max(mc, 0.0), 300.0) + 0.05 * pow(max(mc, 0.0), 24.0)) * stars * veil;',
+    '  }',
+    '  c += vec3(0.5, 0.55, 0.7) * flash * 0.35 * smoothstep(-0.1, 0.4, d.y);',
     '  gl_FragColor = vec4(c, 1.0);',
     '}',
   ].join('\n');
@@ -1479,7 +1506,7 @@
       uniforms: {
         top: { value: new THREE.Color(0x4a5868) }, horizon: { value: new THREE.Color(0x9aa2a8) }, ground: { value: new THREE.Color(0x3a3a3a) },
         sunDir: { value: new THREE.Vector3(0.4, 0.5, 0.3) }, sunCol: { value: new THREE.Color(1, 0.96, 0.88) },
-        glow: { value: 0.2 }, stars: { value: 0 }, haze: { value: 0.35 }, time: { value: 0 }, clouds: { value: 0.5 },
+        glow: { value: 0.2 }, stars: { value: 0 }, haze: { value: 0.35 }, time: { value: 0 }, clouds: { value: 0.5 }, flash: { value: 0 },
       },
       vertexShader: SKY_VERT,
       fragmentShader: SKY_FRAG,

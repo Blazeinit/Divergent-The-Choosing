@@ -31,6 +31,7 @@
     'uniform vec2 sunUv; uniform float sunVis; uniform vec3 sunCol; uniform float aoAmt; uniform vec3 dof; uniform float wet; uniform vec3 grade; uniform float sharp;',
     'uniform vec3 sunV; uniform float sunUp; uniform float shadowAmt; uniform float hazeAmt;',
     'uniform sampler2D sm; uniform mat4 sunMat; uniform float smPx; uniform float smAmt;',
+    'uniform float flash; uniform float waterOn; uniform float waterX; uniform float waterY;',
     'varying vec2 vUv;',
     'float luma(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }',
     'float rnd(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
@@ -88,13 +89,15 @@
     '      c *= 1.0 - aoAmt * ao;',
     '    }',
     // wet streets: the ground a mirror in the rain, more so in the puddles (they keep to the paving)
-    '    if (wet > 0.01 && sky < 0.5 && dist < 70.0) {',
+    // (and the lake, always: the skyline, the wheel and the pier upside down in it, shivering with the waves)
+    '    if ((wet > 0.01 || waterOn > 0.5) && sky < 0.5 && dist < 240.0) {',
     '      vec3 Nw = normalize((viewInv * vec4(N, 0.0)).xyz);',
     '      if (Nw.y > 0.9) {',
     '        vec3 W = (viewInv * vec4(P, 1.0)).xyz;',
     '        float puddle = smoothstep(0.5, 0.68, vnoise(W.xz * 0.32) * 0.7 + vnoise(W.xz * 1.4) * 0.3);',
-    '        float k = wet * mix(0.5, 1.0, puddle) * (1.0 - smoothstep(40.0, 70.0, dist));',
-    '        vec3 Rr = reflect(normalize(P), N), Q = P; float st = 0.2 + jit * 0.15;',
+    '        float lake = waterOn * step(waterX, W.x) * step(abs(W.y - waterY), 0.25);',
+    '        float k = max(wet * mix(0.5, 1.0, puddle) * (1.0 - smoothstep(40.0, 70.0, dist)), lake * 0.9 * (1.0 - smoothstep(160.0, 240.0, dist)));',
+    '        vec3 Rr = reflect(normalize(P), N), Q = P; float st = (lake > 0.5 ? 1.2 : 0.2) + jit * 0.15;',
     '        vec2 hit = vec2(-1.0), last = vUv;',
     '        for (int i = 0; i < 18; i++) {',
     '          Q += Rr * st; st *= 1.28;',
@@ -104,11 +107,13 @@
     '          float sz = vpos(uv).z;',
     '          if (sz > Q.z && sz - Q.z < st * 3.0) { hit = uv; break; }',
     '        }',
+    '        vec2 rip = lake * vec2(vnoise(W.xz * 0.9 + vec2(time * 0.7, 0.0)) - 0.5, vnoise(W.zx * 1.1 - vec2(0.0, time * 0.6)) - 0.5) * 0.012;',
+    '        if (hit.x >= 0.0) hit = clamp(hit + rip, 0.001, 0.999);',
     '        vec3 rc = hit.x >= 0.0 ? texture2D(tex, hit).rgb : texture2D(tex, last).rgb * step(0.99999, texture2D(dtex, last).x);',
     '        vec2 e = hit.x >= 0.0 ? hit : last;',
     '        float edge = smoothstep(0.0, 0.08, min(min(e.x, 1.0 - e.x), min(e.y, 1.0 - e.y)));',
     '        float fres = 0.25 + 0.75 * pow(1.0 - max(dot(-normalize(P), N), 0.0), 4.0);',
-    '        c = mix(c * (1.0 - 0.35 * k), rc * 1.1, k * fres * 0.85 * edge);',
+    '        c = mix(c * (1.0 - 0.35 * k * (1.0 - lake)), rc * mix(1.1, 0.85, lake), k * fres * 0.85 * edge * (hit.x >= 0.0 || lake < 0.5 ? 1.0 : 0.0));',
     '      }',
     '    }',
     // the sun's shadows, close up: from each lit pixel a short march toward the sun through what's on
@@ -151,6 +156,8 @@
     '    }',
     '  }',
     '  c += g * glowAmt / 8.0 * 2.2;',
+    // (lightning: everything lit at once, cold, for a moment)
+    '  c = mix(c, c * 1.7 + vec3(0.05, 0.06, 0.08), flash * 0.55);',
     // the curve: a soft toe and shoulder (the blacks deep, the whites not clipped hard)
     '  c = mix(c, smoothstep(vec3(-0.03), vec3(1.06), c), 0.75);',
     // the grade: shadows to steel, lights to warm; a little colour taken out; and the hour's own tint
@@ -193,7 +200,7 @@
             sunUv: { value: new THREE.Vector2(0.5, 0.8) }, sunVis: { value: 0 }, sunCol: { value: new THREE.Color(1, 0.9, 0.75) },
             aoAmt: { value: 0.8 }, dof: { value: new THREE.Vector3(80, 260, 0.35) }, wet: { value: 0 }, grade: { value: new THREE.Vector3(1, 1, 1) }, sharp: { value: 0.35 },
             sunV: { value: new THREE.Vector3(0, 1, 0) }, sunUp: { value: 0 }, shadowAmt: { value: 0.5 }, hazeAmt: { value: 1 },
-            sm: { value: null }, sunMat: { value: new THREE.Matrix4() }, smPx: { value: 1 / 1024 }, smAmt: { value: 0 },
+            sm: { value: null }, sunMat: { value: new THREE.Matrix4() }, smPx: { value: 1 / 1024 }, smAmt: { value: 0 }, flash: { value: 0 }, waterOn: { value: 0 }, waterX: { value: 1e5 }, waterY: { value: 0 },
           },
           vertexShader: VERT, fragmentShader: FRAG, depthTest: false, depthWrite: false,
           extensions: { derivatives: true },
@@ -249,6 +256,11 @@
         u.wet.value = 0;
       }
       u.sunVis.value += (vis * fx.rays - u.sunVis.value) * Math.min(1, dt * 4);
+      u.flash.value = outdoors && DV.Weather ? DV.Weather.flash : 0;
+      // the lake, if there is one here (its near edge and its level)
+      if (zone && zone._lake === undefined) zone._lake = (zone.group && zone.group.getObjectByName('water')) || null;
+      const lk = zone && zone._lake;
+      if (lk && fx.ssr && outdoors) { if (!lk.geometry.boundingBox) lk.geometry.computeBoundingBox(); u.waterOn.value = 1; u.waterX.value = lk.position.x + lk.geometry.boundingBox.min.x; u.waterY.value = lk.position.y; } else u.waterOn.value = 0;
       u.aoAmt.value = fx.ao ? 0.8 : 0; u.shadowAmt.value = fx.shadows ? 0.5 : 0; u.hazeAmt.value = fx.haze ? 1 : 0;
       // (the sun's shadows only where it reaches: not in a room inside)
       const inRoom = zone && zone.roomAt && (() => { const r = zone.roomAt(camera.position.x, camera.position.z); return r && !r.exterior; })();
@@ -298,19 +310,26 @@
       // what doesn't cast (looked up again every couple of seconds: things come and go)
       this.smT = (this.smT || 0) - 1;
       if (this.smT <= 0 || !this.nocast) {
-        this.smT = 90; this.nocast = []; this.chars = [];
+        this.smT = 90; this.nocast = []; this.chars = []; this.smalls = [];
         scene.traverse((o) => {
           const m = o.material;
           // (nor the ground itself: nothing's under it to shade)
           if (o.name === 'sky' || /^city_ground|^gate_road|^farm_far|^water$/.test(o.name) || o.isPoints || o.isSprite || o.isLine || (m && !Array.isArray(m) && (m.transparent || m.blending === THREE.AdditiveBlending || m.depthWrite === false))) this.nocast.push(o);
           else if (o.name === 'character') this.chars.push(o);
+          // (and small things: a shadow a pixel or two across, once they're any way off)
+          else if (o.isMesh && o.geometry && !o.parent.isScene && o.parent.name !== 'static') {
+            if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+            const bs = o.geometry.boundingSphere;
+            if (bs && bs.radius < 0.6) this.smalls.push(o);
+          }
         });
       }
       const hid = [];
       for (const o of this.nocast) if (o.visible) { o.visible = false; hid.push(o); }
-      // people further off than 25 m: a shadow of a few pixels, and their own blob shadow is there anyway
+      // people further off than 20 m: a shadow of a few pixels, and their own blob shadow is there anyway
       const px = P ? P.x : camera.position.x, pz = P ? P.z : camera.position.z;
-      for (const o of this.chars) if (o.visible && Math.hypot(o.position.x - px, o.position.z - pz) > 25) { o.visible = false; hid.push(o); }
+      for (const o of this.chars) if (o.visible && Math.hypot(o.position.x - px, o.position.z - pz) > 20) { o.visible = false; hid.push(o); }
+      for (const o of this.smalls) { if (!o.visible) continue; o.getWorldPosition(V); if (Math.hypot(V.x - px, V.z - pz) > 15) { o.visible = false; hid.push(o); } }
       const bg = scene.background; scene.background = null;
       scene.overrideMaterial = this.smMat;
       renderer.setRenderTarget(this.sm);
