@@ -33,7 +33,15 @@
       const s = 0.0024 * DV.Settings.get('mouseSensitivity');
       this.yaw -= dx * s;
       this.pitch += dy * s * (DV.Settings.get('invertY') ? -1 : 1);
-      this.pitch = U.clamp(this.pitch, C.minPitch, C.maxPitch);
+      // (first person looks further up and down than the camera over your shoulder can)
+      this.pitch = this.mode === 'fps' ? U.clamp(this.pitch, -1.25, 1.2) : U.clamp(this.pitch, C.minPitch, C.maxPitch);
+    }
+    // first person: the camera at your eyes, looking where you look (js/zones/ctf.js); no lag, no wall check
+    // (the eye is inside you). Leave it with follow().
+    setFPS(eye, dir) {
+      this.mode = 'fps';
+      this.fpsv = { eye: eye.clone(), dir: dir.clone() };
+      this.pos.copy(eye); this.look.copy(eye).add(dir);
     }
     zoom(w) {
       this.dist = U.clamp(this.dist + w * 0.35, C.minDistance, C.maxDistance);
@@ -172,6 +180,9 @@
         const k = 1 - Math.exp(-T.lambda * dt);
         this.pos.lerp(want, k);
         this.look.lerp(T.look, Math.min(1, k * 1.6));
+      } else if (this.mode === 'fps' && this.fpsv) {
+        this.pos.copy(this.fpsv.eye);
+        this.look.copy(this.fpsv.eye).add(this.fpsv.dir);
       } else if (this.mode === 'shot' && this.shot) {
         const k = 1 - Math.exp(-3 * dt);
         this.pos.lerp(this.shot.pos, k);

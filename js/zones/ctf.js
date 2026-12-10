@@ -403,6 +403,7 @@
       Ch.zone = zone; Ch.N = nodes(); Ch.balls = []; Ch.players = [];
       Ch.score = { ours: 0, theirs: 0, mine: 0, timesOut: 0 };
       Ch.over = false; Ch.spotted = false; Ch.youOut = false; Ch.climbing = false;
+      Ch.fps = CTF.st().fps !== false; // (first person, unless you've switched it off: V)
       const s = CTF.st();
       s.flag = s.flag || ['pavilion', 'coaster', 'carousel'][Math.floor(U.rng('ctf:' + (DV.State.data.meta.created || 1))() * 3)];
       Ch.flagSpot = SPOTS[s.flag]; Ch.flagNode = { pavilion: 'pav', coaster: 'coa', carousel: 'car' }[s.flag];
@@ -514,6 +515,7 @@
     win(Ch, how) {
       if (Ch.over) return;
       Ch.over = true;
+      this.fov(null);
       const s = CTF.st();
       s.won = true; s.flagBy = how; s.tags = Ch.score.mine;
       DV.State.setFlag(how === 'you' ? 'ctf_took_flag' : 'ctf_gave_flag');
@@ -537,6 +539,7 @@
     lose(Ch, a) {
       if (Ch.over) return;
       Ch.over = true;
+      this.fov(null);
       const s = CTF.st();
       s.won = false; s.tags = Ch.score.mine;
       Ch.cut(true);
@@ -595,6 +598,8 @@
       if (Ch.over) { this.hud(Ch); return; }
       // you, out: the arm comes back, and you walk back to the pier
       if (Ch.youOut) {
+        // (out: the camera comes back over your shoulder, so you can see the paint on you)
+        if (G.rig.mode === 'fps') { G.rig.follow(true); this.fov(null); }
         Ch.outT += dt;
         if (Ch.outT > 3.5 && !Ch.respawning) {
           Ch.respawning = true;
@@ -608,33 +613,60 @@
         this.hud(Ch); return;
       }
       if (G.state !== 'playing') { this.hud(Ch); return; }
-      // aiming: hold the right button, over the shoulder; the left fires
+      // first person or over the shoulder (V switches; first person is the default: the game as a shooter)
+      if (input.consume('KeyV')) { Ch.fps = !Ch.fps; CTF.st().fps = Ch.fps; DV.UI.notify(Ch.fps ? 'First person.' : 'Over the shoulder.', 'info'); if (!Ch.fps) { G.rig.follow(); this.fov(null); } }
+      const fps = Ch.fps && !Ch.climbing;
+      const rig = G.rig, yaw = rig.yaw;
       const aiming = input.down('MouseRight');
-      const rig = G.rig, yaw = rig.yaw, pitch = U.clamp(-rig.pitch * 0.9 + 0.12, -0.5, 0.6);
-      const dir = V(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
-      if (aiming) {
-        const rt = V(-Math.cos(yaw), 0, Math.sin(yaw)), fw = V(Math.sin(yaw), 0, Math.cos(yaw));
-        const eye = V(P.x, (P.y || 0) + 1.7, P.z).addScaledVector(rt, 0.6).addScaledVector(fw, -1.4);
-        rig.setTrack(eye, eye.clone().addScaledVector(dir, 10), 16, false, V(P.x, (P.y || 0) + 1.6, P.z));
-        P.rot = U.dampAngle(P.rot, yaw, 14, dt); P.syncModel();
-        P.model.animate(dt, { speed: P.speed, action: 'aim', aimPitch: pitch * 0.8 });
-        P.moveScale = 0.5;
-        Ch.wasAiming = true;
-      } else if (Ch.wasAiming) { Ch.wasAiming = false; rig.follow(); P.moveScale = 1; }
-      Ch.hud.querySelector('.ctf-cross').classList.toggle('hidden', !aiming);
-      // the marker in your hand
-      const hand = P.model.boneWorld('handR', V(0, 0, 0));
-      Ch.gun.position.copy(hand); Ch.gun.lookAt(hand.clone().add(aiming ? dir : V(Math.sin(P.rot), -0.6, Math.cos(P.rot))));
+      let dir, from;
+      if (fps) {
+        // your eyes: you look where you aim, your body turns with you, the marker in front of the camera
+        const lp = U.clamp(-rig.pitch, -1.2, 1.2);
+        dir = V(Math.sin(yaw) * Math.cos(lp), Math.sin(lp), Math.cos(yaw) * Math.cos(lp));
+        const fw = V(Math.sin(yaw), 0, Math.cos(yaw)), rt = V(-Math.cos(yaw), 0, Math.sin(yaw));
+        const eye = V(P.x, (P.y || 0) + (P.crouching ? 1.15 : 1.62), P.z).addScaledVector(fw, 0.1);
+        rig.setFPS(eye, dir);
+        P.rot = yaw; P.syncModel();
+        P.model.animate(dt, { speed: P.speed, action: 'aim', aimPitch: lp * 0.8 });
+        P.moveScale = aiming ? 0.55 : 1;
+        this.fov(aiming ? 46 : 72);
+        // the marker: down and to the right of your view, pointing where you look (a little kick when it fires)
+        const up = new THREE.Vector3().crossVectors(rt, dir).normalize();
+        const kick = Math.max(0, Ch.kick || 0);
+        const gp = eye.clone().addScaledVector(dir, 0.42 - kick * 0.08).addScaledVector(rt, aiming ? 0.0 : 0.16).addScaledVector(up, aiming ? -0.12 : -0.17);
+        Ch.gun.position.copy(gp); Ch.gun.lookAt(gp.clone().add(dir).addScaledVector(up, kick * 0.15));
+        Ch.kick = kick - dt * 6;
+        from = eye.clone().addScaledVector(dir, 0.5);
+        Ch.wasAiming = false;
+      } else {
+        // over the shoulder: hold the right button to aim, the left fires
+        const pitch = U.clamp(-rig.pitch * 0.9 + 0.12, -0.5, 0.6);
+        dir = V(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
+        if (rig.mode === 'fps') { rig.follow(true); this.fov(null); }
+        if (aiming) {
+          const rt = V(-Math.cos(yaw), 0, Math.sin(yaw)), fw = V(Math.sin(yaw), 0, Math.cos(yaw));
+          const eye = V(P.x, (P.y || 0) + 1.7, P.z).addScaledVector(rt, 0.6).addScaledVector(fw, -1.4);
+          rig.setTrack(eye, eye.clone().addScaledVector(dir, 10), 16, false, V(P.x, (P.y || 0) + 1.6, P.z));
+          P.rot = U.dampAngle(P.rot, yaw, 14, dt); P.syncModel();
+          P.model.animate(dt, { speed: P.speed, action: 'aim', aimPitch: pitch * 0.8 });
+          P.moveScale = 0.5;
+          Ch.wasAiming = true;
+        } else if (Ch.wasAiming) { Ch.wasAiming = false; rig.follow(); P.moveScale = 1; }
+        const hand = P.model.boneWorld('handR', V(0, 0, 0));
+        Ch.gun.position.copy(hand); Ch.gun.lookAt(hand.clone().add(aiming ? dir : V(Math.sin(P.rot), -0.6, Math.cos(P.rot))));
+        from = V(P.x, (P.y || 0) + 1.45, P.z).addScaledVector(V(Math.sin(yaw), 0, Math.cos(yaw)), 0.4);
+      }
+      Ch.hud.querySelector('.ctf-cross').classList.toggle('hidden', !(aiming || fps));
       Ch.gun.userData.flash.opacity = Math.max(0, Ch.gun.userData.flash.opacity - dt * 14);
       Ch.cool = (Ch.cool || 0) - dt;
       if ((input.consume('MouseLeft') || input.consume('KeyJ')) && Ch.cool <= 0 && !Ch.climbing) {
-        Ch.cool = 0.4;
-        const from = V(P.x, (P.y || 0) + 1.45, P.z).addScaledVector(V(Math.sin(yaw), 0, Math.cos(yaw)), 0.4);
-        const sp = aiming ? 0.012 : 0.07;
+        Ch.cool = fps ? 0.32 : 0.4;
+        const sp = fps ? (aiming ? 0.006 : 0.028) : aiming ? 0.012 : 0.07;
         const d2 = dir.clone(); d2.x += (Math.random() - 0.5) * sp; d2.y += (Math.random() - 0.5) * sp; d2.z += (Math.random() - 0.5) * sp;
-        if (!aiming) P.rot = yaw;
+        if (!aiming && !fps) P.rot = yaw;
         fire(Ch, from, d2.normalize(), 'ours', 'player');
         Ch.gun.userData.flash.opacity = 0.6;
+        Ch.kick = 1;
       }
       // spotted the flag without the wheel: walk close enough and you see it anyway
       if (!Ch.spotted && Math.hypot(P.x - Ch.flagSpot[0], P.z - Ch.flagSpot[1]) < 14) { Ch.spotted = true; DV.Quests.setObj('capture_flag', 'climb', 'done', 'You found their flag on foot.'); DV.Quests.activate('capture_flag', 'flag'); Ch.say(Ch.mark, 'There. Orange. Go!', 2); }
@@ -642,11 +674,18 @@
       if (Ch.t - Ch.t0 > Ch.limit) { this.lose(Ch, null); }
       this.hud(Ch);
     },
+    // the camera's field of view while you play in first person (null: back to the game's own)
+    fov(f) {
+      const cam = DV.Game.camera;
+      if (this._fov0 === undefined) this._fov0 = cam.fov;
+      const want = f === null ? this._fov0 : f;
+      if (Math.abs(cam.fov - want) > 0.05) { cam.fov += (want - cam.fov) * (f === null ? 1 : 0.25); cam.updateProjectionMatrix(); }
+    },
     hud(Ch) {
       if (!Ch.hud) return;
       const left = Math.max(0, Math.round(Ch.limit - (Ch.t - (Ch.t0 || Ch.t))));
       const out = (team) => Ch.players.filter((a) => a.team === team && a.out).length;
-      const html = 'Their flag: <b>' + (Ch.spotted ? SPOT_NAMES[CTF.st().flag] : 'somewhere in the fairground') + '</b><br>Tagged by you: <b>' + Ch.score.mine + '</b> · Out: ours ' + out('ours') + ', theirs ' + out('theirs') + '<br>' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') + (Ch.youOut ? ' · <span class="bad">YOU\'RE OUT</span>' : '') + '<div class="k">hold <b>RMB</b> aim · <b>LMB</b> fire</div>';
+      const html = 'Their flag: <b>' + (Ch.spotted ? SPOT_NAMES[CTF.st().flag] : 'somewhere in the fairground') + '</b><br>Tagged by you: <b>' + Ch.score.mine + '</b> · Out: ours ' + out('ours') + ', theirs ' + out('theirs') + '<br>' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') + (Ch.youOut ? ' · <span class="bad">YOU\'RE OUT</span>' : '') + (Ch.fps ? '<div class="k"><b>LMB</b> fire · <b>RMB</b> zoom · <b>V</b> over the shoulder</div>' : '<div class="k">hold <b>RMB</b> aim · <b>LMB</b> fire · <b>V</b> first person</div>');
       const l = Ch.hud.querySelector('.ctf-l');
       if (l._h !== html) { l._h = html; l.innerHTML = html; }
     },

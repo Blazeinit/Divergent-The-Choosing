@@ -462,7 +462,7 @@
       }
       this.rig.update(dt, DV.Player, zone);
       // in a tight spot the camera can end up inside your head: hide yourself rather than fill the screen
-      if (DV.Player.model) DV.Player.model.root.visible = !(this.rig.mode === 'follow' && this.rig.curDist < 0.7);
+      if (DV.Player.model) DV.Player.model.root.visible = !(this.rig.mode === 'follow' && this.rig.curDist < 0.7) && this.rig.mode !== 'fps'; // (and in first person you're behind your own eyes)
       DV.UI.updateHUD(this);
       DV.UI.updateBarks(this);
       DV.Dev.update(dt);
