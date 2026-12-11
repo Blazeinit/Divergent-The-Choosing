@@ -52,7 +52,7 @@ L.run('Build 2: home & Oathday', async (p, T, errs) => {
   T.ok(re.step === 'night' && re.sleep && !re.seat && re.asked, 'loading resumes at bedtime with dinner already eaten', re);
   // sleep, and the night before
   await ev(() => { const it = DV.Interaction.extra.find((i) => i.id === 'h_sleep'); it.onUse(DV.Game, it); until(() => DV.Dialogue.isActive(), 400); });
-  T.ok(/^ok/.test(await ev(() => QA.pick('coals'))), 'lying awake, you keep thinking about the coals');
+  T.ok(/^ok/.test(await ev(() => QA.pick('red lamp'))), 'lying awake, you keep thinking about the red lamp');
   await ev(() => QA.pick('sleep'));
   const cer = await L.until(p, () => DV.Chapter.active && DV.Chapter.id === 'ceremony' && DV.Chapter.seqs.length > 0, 40000);
   T.ok(cer, 'morning: Oathday');
@@ -60,18 +60,18 @@ L.run('Build 2: home & Oathday', async (p, T, errs) => {
   T.ok(c0.leaning === 'dauntless' && c0.day === 2 && c0.t === '10:00', 'day 2, 10:00 — and your leaning is remembered', c0);
   T.ok(c0.actors > 130 && c0.seated, 'the hall is full (' + c0.actors + ' people) and you are seated among the candidates');
   T.ok(/Young,Webb,Ward,Vickers,Thorne,Tester/.test(c0.order), 'names are called in reverse alphabetical order, yours included: ' + c0.order.split(',').slice(0, 6).join(', ') + '…');
-  T.ok(c0.daniel === 'dauntless' && c0.jenna === 'candor', 'Daniel faces the coals because you got him to his test; Jenna stays the Tellers', c0);
+  T.ok(c0.daniel === 'dauntless' && c0.jenna === 'candor', 'Daniel lights the red lamp because you got him to his test; Jenna stays with the Tellers', c0);
   // hurry along to your turn
   const turn = await ev(() => until(() => DV.Chapter.myTurn, 6000) && { init: DV.Chapter.initCount, pinned: DV.Player.pinned });
   T.ok(turn && turn.init.dauntless >= 2 && turn.init.abnegation >= 1, 'three names in, they call yours', turn);
   await ev(() => QA.step(2));
   const cut = await ev(() => { DV.Player.place(23, 13.6, Math.PI); QA.step(0.1); DV.Interaction.update(DV.World.current, DV.Player); const id = DV.Interaction.current && DV.Interaction.current.id; DV.Interaction.use(DV.Game); QA.step(4); return id; });
-  T.eq(cut, 'cer_knife', 'you take the knife');
+  T.eq(cut, 'cer_knife', 'you take the taper from the Council\'s flame');
   const bowl = await ev(() => { DV.Player.place(DV.Hub.BOWLS.dauntless, 13.35, Math.PI); QA.step(0.1); DV.Interaction.update(DV.World.current, DV.Player); const id = DV.Interaction.current && DV.Interaction.current.id; DV.Interaction.use(DV.Game); return [id, DV.Dialogue.active ? DV.Dialogue.active.view.text : '']; });
-  T.ok(bowl[0] === 'cer_bowl_dauntless' && /kept coming back to/.test(bowl[1]) && /leave Lumen/.test(bowl[1]), 'over the coals: the moment remembers last night and what you\'d leave behind', bowl[1]);
-  await ev(() => { QA.pick('let your blood'); QA.step(8); });
+  T.ok(bowl[0] === 'cer_bowl_dauntless' && /kept coming back to/.test(bowl[1]) && /leave Lumen/.test(bowl[1]), 'at the red lamp: the moment remembers last night and what you\'d leave behind', bowl[1]);
+  await ev(() => { QA.pick('light the red'); QA.step(8); });
   const ch = await ev(() => ({ faction: DV.State.data.player.faction, transfer: !!DV.State.flag('transferred'), rep: DV.Reputation.get('dauntless'), choose: DV.Quests.obj('the_choosing', 'choose'), follow: DV.Quests.obj('the_choosing', 'follow') }));
-  T.ok(ch.faction === 'dauntless' && ch.transfer && ch.rep > 0 && ch.choose === 'done' && ch.follow === 'active', 'your blood falls on the coals: the Wardens, a transfer', ch);
+  T.ok(ch.faction === 'dauntless' && ch.transfer && ch.rep > 0 && ch.choose === 'done' && ch.follow === 'active', 'you light the red lamp: the Wardens, a transfer', ch);
   // take your place, the rest choose, the doors open
   const end = await ev(() => { const s = DV.Chapter.mySpot; DV.Player.place(s.x, s.z, s.rot); QA.step(0.5); const ok = until(() => DV.Chapter.flag('finale'), 6000); QA.step(2); return { ok, q: DV.Quests.q('the_choosing').state, nf: DV.Quests.obj('new_faction', 'arrive'), leave: !!DV.Interaction.extra.find((i) => i.id === 'cer_leave'), exit: DV.Chapter.canPass('hub_exit') }; });
   T.ok(end.ok && end.q === 'complete' && end.nf === 'active', 'everyone has chosen; "Oathday" complete', end);

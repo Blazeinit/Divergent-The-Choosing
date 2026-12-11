@@ -53,6 +53,7 @@
     },
     write(slot) {
       if (DV.Game.inSimulation()) return { ok: false, message: 'You cannot save during the simulation.' };
+      if (DV.Modes && DV.Modes.current) return { ok: false, message: 'A mode\'s run isn\'t saved: it has a record of its own.' };
       try {
         const state = this.snapshot();
         const zone = DV.World.current;

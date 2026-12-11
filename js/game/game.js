@@ -151,6 +151,7 @@
     },
 
     newGame() {
+      if (DV.Modes) DV.Modes.drop();
       DV.State.reset();
       DV.Menus.hideMain();
       DV.Reel.stop(true); // (the creator is on the rooftop)
@@ -381,6 +382,7 @@
     },
 
     update(dt) {
+      if (DV.Modes) DV.Modes.update(dt); // (Hunted, the challenges: js/game/modes.js)
       const input = DV.Input;
       switch (this.state) {
         case 'mainmenu':
@@ -900,6 +902,7 @@
 
     /* ------------------------------ load / quit ------------------------------ */
     loadSlot(slot) {
+      if (DV.Modes) DV.Modes.drop();
       const st = DV.Save.read(slot);
       if (!st) { DV.UI.notify('Could not load that save.', 'quest_fail'); return; }
       this.completionPending = false;
@@ -919,6 +922,7 @@
       this.enterWorld(true);
     },
     quitToMenu() {
+      if (DV.Modes) DV.Modes.drop();
       if (DV.Dialogue.isActive()) DV.Dialogue.end(true);
       if (DV.Activity.active()) DV.Activity.abort();
       if (DV.Sim && DV.Sim.active) DV.Sim.cleanup();

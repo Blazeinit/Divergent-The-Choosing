@@ -53,24 +53,36 @@
     /* ---------------- the test ---------------- */
     {
       id: 'aptitude_test', cat: 'test', title: 'The Reading',
-      text: 'At sixteen every child in the city sits the Reading: a draught, a chair, and an hour inside a simulation built to find out what kind of person you are when nobody is watching.\n\n' +
-        'The technician is always a volunteer from another House, so nobody can be accused of recruiting. The result is private, and it is not binding. ' +
-        'The next day, at Oathday, you may choose any House you like.\n\n' +
-        'Almost everyone chooses the House the test gave them. Almost everyone chooses the House they were raised in. Usually those are the same.',
+      text: 'At seventeen, every child in Halcyon sits the Reading in the Lantern House: a chair under the great lamp, a cup of bitter water, and an hour of visions the lamp shows you, built to find out what kind of person you are when nobody is watching.\n\n' +
+        'Your reader is always a volunteer from another House, so nobody can be accused of recruiting. The result is written in the Register under seal, and it is not binding: the next morning, at Oathday, you may swear to any House you like.\n\n' +
+        'Almost everyone swears to the House the Reading gave them. Almost everyone swears to the House they were raised in. Usually those are the same.',
       when: () => true,
     },
     {
-      id: 'the_serum', cat: 'test', title: 'The Draught',
-      text: 'A clear liquid, administered at the neck. The simulation draught contains transmitters that carry the scenario to the brain, and a sedative that keeps the body in the chair while the mind runs.\n\n' +
-        'Lumen make it. Lumen measure it. Nobody outside Lumen has ever been shown the formula, and nobody outside Lumen has ever been allowed to ask why.',
+      id: 'the_serum', cat: 'test', title: 'The Lamp and the Water',
+      text: 'The water is bitter and leaves you warm and slow. The lamp above the chair is not a lamp: its light pulses, faster than you can see, and the visions come in on it.\n\n' +
+        'Lumen built it, in the first years after the Quieting, out of what was left of the old city\'s broadcast gear. Lumen tune it. Nobody outside Lumen has ever been shown how, and nobody outside Lumen has ever been allowed to ask why it needs tuning.',
       when: (S) => S.apt.status !== 'not_started',
     },
     {
-      id: 'simulations', cat: 'test', title: 'Simulations',
-      text: 'A simulation feels real because, to the brain, it is real: the cold of the water, the weight of the knife, the dog\'s breath. What you choose there is what you would choose anywhere.\n\n' +
-        'Most people never know they are dreaming. They react the way the draught expects them to, the simulation reads the reaction, and it ends when it has what it needs.\n\n' +
-        'Almost nobody ever stops in the middle of one and thinks: this isn\'t real.',
+      id: 'simulations', cat: 'test', title: 'The Visions',
+      text: 'The visions feel real because, while the lamp is on you, nothing else is: the cold of the lake, the weight of a stranger\'s hand, the dog in the corridor. What you do there is written down as what you would do anywhere.\n\n' +
+        'Most people answer the visions the way the lamp leads them, and the Reading ends when it has a word for them.\n\n' +
+        'A Blank answers them some other way, and the lamp never finds its word.',
       when: (S) => S.apt.status === 'complete',
+    },
+    {
+      id: 'what_the_reading_does', cat: 'test', title: 'What the Reading Does',
+      text: 'It does not measure. It writes. A Reading at full strength leaves a temperament behind it, the way a footprint is left in wet cement; the House you were "found" for is, mostly, the House the lamp put there.\n\n' +
+        'A Blank is someone it cannot write on. Turned up three times, it writes over a person anyway — or kills them trying. The chalk circles are where it tried.\n\n' +
+        'A general Reading of the whole city, by lamp and by drone, would leave a calm, obedient Halcyon behind it, and every Blank in it dead or found.',
+      when: (S) => S.quest('camp_e2') === 'complete' || S.flag('camp_e_handed') || S.flag('camp_e_kept'),
+    },
+    {
+      id: 'the_quieting', cat: 'city', title: 'The Quieting',
+      text: 'A hundred years ago the old city went dark in a single week: the power, the radios, the trains, the voices on the air, and then the people who knew how any of it worked. Nobody agrees why. The Register\'s first page is dated the week after, and says only: We are still here.\n\n' +
+        'The ones who stayed built the Wall round what they could hold, and made their promises — the Houses — by candlelight in the hall at the top of the Hub.',
+      when: () => true,
     },
     {
       id: 'inconclusive', cat: 'test', title: 'Inconclusive',

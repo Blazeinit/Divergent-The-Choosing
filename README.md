@@ -1,20 +1,40 @@
-# OATHBOUND — Build 8: The Book's City
+# OATHBOUND
 
-A browser-based, offline, single-player third-person 3D RPG prototype set in the world of *Blank*, from Reading day to the end of your first week of novitiate. It is a private, non-commercial fan project and is not affiliated with Veronica Roth, her publishers or the film studios. All characters, locations and dialogue are original.
+A browser-based, offline, single-player third-person 3D RPG set in **Halcyon**, a walled city by a dead lake, a hundred years after **the Quieting** took the old world's power, radios and trains.
 
-**Build 1** is Reading Day. You create a character, arrive at a House-neutral Reading Lantern House, explore it, talk to 30 scheduled NPCs, pick up side quests, sit the Reading (three playable simulations) and get your result.
+The ones who stayed made promises to each other in the dark, and the promises became the five **Houses**:
+- **Hearth** (Keep the fire for others): the ration halls, the housing lists, the Council.
+- **Lumen** (Light is owed to everyone): the power, the archive, the drones, and the Lantern House, where every seventeen-year-old sits **the Reading**.
+- **The Tellers** (Say it plain, and sign it): the Register, the hearings, the Daily Tell.
+- **The Tillers** (Plant what you'll never eat): the fields past the inner wall.
+- **The Wardens** (Hold the line): the Wall, the lake lamps and the night.
 
-**Build 2** carries on from there. You go home for the night to the family that raised you, then go to Oathday in the Hub. There you cut your palm and choose a House, and the people you met on Reading Day choose too, some of them because of you. Your first hour in that House follows: for the Wardens, a run for a moving train, a jump onto a roof, a leap into the dark, and the Hollow. The other four Houses each have their own arrival.
+Those who never swear, or are sent away, are **the Unsworn**.
 
-**Build 3** is novitiate. In **the Wardens** the compound becomes a living place you sleep, eat and train in, with a class of eight novices and an instructor on daily schedules. Stage One covers three days of hand-to-hand fighting, the shooting range, knives and the bags, ranked on a board. Around the training are the zip line off the Needle building, a knife lesson, an ambush at the rift, the cut, and your first night trial. **the Tellers, Lumen, Hearth and the Tillers** each get a first week built around what that House does:
-- **the Tellers:** an interrogation, then truthwater in front of everyone.
+The Reading is supposed to tell you who you are. Yours comes back empty: you're a **Blank**. That's dangerous, because the Reading doesn't measure people. It writes them. Somebody in the Lantern House has been finding the people it can't write, and Halcyon has started finding them in chalk circles in the road.
+
+**Build 1** is Reading Day. You create a character, arrive at the Lantern House, talk to thirty scheduled people, pick up side quests, sit the Reading (three playable visions) and get your result.
+
+**Build 2** is home for the night, then **Oathday** in the Hub. Five House lamps stand on the Oath Stair; you take a taper from the Council's flame, light the lamp of the House you swear to, and your name goes in the Register. The people you met on Reading Day swear too, some of them because of you. Then your first hour in that House. For the Wardens, that's a run for the Wall tram, a jump onto a watchtower roof, and the drop into the Cistern under the Hollow. The other four Houses each have their own arrival.
+
+**Build 3** is your novitiate. In **the Wardens** the compound is a place you sleep, eat and train in, with a class of eight novices and an instructor on daily schedules. Stage One is three days of hand-to-hand, the range, knives and the bags, ranked on a board. Around the training are the Needle's line-check, a knife lesson, an ambush at the rift, the cut, and your first Long Night. **The Tellers, Lumen, Hearth and the Tillers** each get a first week built around what that House does:
+- **The Tellers:** a hearing, then truthwater in front of everyone.
 - **Lumen:** two lab puzzles, then a night errand into your instructor's office.
 - **Hearth:** a supply run where there is never enough, then a sealed envelope carried past a curfew patrol.
-- **the Tillers:** a water dispute to mediate, a culvert to dig out, and the bread at supper.
+- **The Tillers:** a water dispute to settle, a culvert to dig out, and the bread at supper.
 
 In every House, what your Reading really said catches up with you.
 
-**Build 4** opens the city. Once your results are in, the Lantern House's gate lets you out onto Shore Street, and from there you can walk the whole city on foot, out past the last streets into the Tillers' farmland and all the way to the Wall: a wall round the city and its farms, as in the film, that you can look at but never reach. The streets have their real names and the HUD tells you which one you're on and which sector you're in. Each sector looks like the House that lives there: the grey Hearth rows, Lumen glass, the Tellers' offices, the Warden warehouses and the unsworn ruins. The blocks are built the way a real city fills up: continuous street walls of brick walk-ups, greystones, lofts and offices, alleys behind them, and towers stepping up downtown. People walk the pavements and cross on the walk signal. Traffic keeps to its lanes, stops at red lights, turns at junctions, and honks when you step out in front of it. You can walk home to your own front door instead of taking the bus. The Map tab now has a **City** view. The day goes by outside: the sun crosses the sky, dusk lights the windows and the street lamps, and the crickets start up. **T** lets you wait anywhere you're free to: the day passes in a time-lapse and stops when someone needs you. The Warden compound is busy at every hour, and the weapons are proper models.
+**Build 4** opens the city. From the Lantern House's gate on Shore Street you can walk all of Halcyon: out past the last streets into the Tillers' fields, and all the way to the Wall. Each sector looks like the House that lives there:
+- the grey Hearth rows
+- Lumen glass
+- the Tellers' offices
+- the Warden warehouses
+- the Unsworn ruins
+
+People walk the pavements and cross on the signal. Traffic keeps to its lanes, and the day turns from dawn to the curfew. **T** lets you wait anywhere you're free to.
+
+**The Chalk Year** is the story that runs through it all: six dead, a curfew, a sky full of drones, and the Continuity Act, which would let the Lantern House hold a general Reading of the whole city "to restore calm". The case you work depends on your House. The ending depends on what you bring to the Hearing.
 
 Everything is built from HTML, CSS, JavaScript and Three.js. There is no build step, no npm, and no framework. All textures, characters, sounds and music are generated procedurally at runtime.
 
@@ -27,7 +47,7 @@ Everything is built from HTML, CSS, JavaScript and Three.js. There is no build s
 **Option B: local web server** (recommended if your browser restricts `file://`):
 
 ```bash
-cd Blank-The-Oathday
+cd Divergent-The-Choosing  # (the folder you cloned)
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```

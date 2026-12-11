@@ -329,6 +329,6 @@
       { id: 'z1', text: 'The Hearing at the Hub', hidden: true },
     ],
     rewards: { xp: 600 },
-    completeText: 'The year ends. What the city knows about itself has changed.',
+    completeText: 'The year ends. Halcyon knows now what the Reading does. What it does about it is up to everyone.',
   });
 })();

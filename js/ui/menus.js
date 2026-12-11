@@ -50,6 +50,7 @@
       const latest = DV.Save.latest();
       const items = [
         ['New Game', () => DV.Game.newGame()],
+        ['Modes', () => this.showModes()],
         ['Continue', () => DV.Game.loadSlot(latest.slot), !latest],
         ['Load Game', () => this.showSaveLoad('load')],
         ['Settings', () => this.showSettings()],
@@ -366,6 +367,31 @@
     },
 
     /* ------------------------------ credits ------------------------------ */
+    // the other ways to play (js/game/modes.js): Hunted, and the challenges with their medals
+    showModes() {
+      this.closeSide();
+      const p = this.side('Modes'), R = DV.Modes.records(), b = p.querySelector('.body');
+      const medal = (m) => (m ? '<span class="accent">' + m.toUpperCase() + '</span>' : '<span class="dim">no medal</span>');
+      const runs = (DV.ActivityData ? DV.ActivityData.RUNS : []).map((r) => {
+        const x = R.runs[r.id];
+        return '<div class="mode-row"><span>' + U.esc(r.title) + ' <span class="dim">(' + U.esc(r.sector) + ')</span></span><span>' + (x && x.best < 1e9 ? x.best.toFixed(1) + ' s · ' : '') + medal(x && x.medal) + '</span><span class="btn" data-go="run:' + r.id + '">Run</span></div>';
+      }).join('');
+      const B = DV.PastimeData && DV.PastimeData.BOUTS;
+      const ring = B ? B.ladder.map((n, i) => '<div class="mode-row"><span>' + U.esc(n.name) + '</span><span>' + (R.ring.wins[i] ? 'beaten ×' + R.ring.wins[i] : '<span class="dim">unbeaten</span>') + '</span><span class="btn" data-go="ring:' + i + '">Fight</span></div>').join('') : '';
+      b.innerHTML = '<div class="mode-block"><h3>Hunted</h3><p>The Lantern House has your name. From twenty to ten until dawn, eight waves of the Order: patrols, then drones, then every squad in the sector. Break contact between waves. Stay out of their hands.</p>' +
+        '<p class="dim">Best ' + R.hunted.best + ' · furthest wave ' + R.hunted.waves + ' · dawns ' + R.hunted.dawns + '</p><span class="btn" data-go="hunted">Start a run</span></div>' +
+        '<div class="sep"></div><div class="mode-block"><h3>Challenges</h3><p class="dim">Straight to one thing. Nothing here touches your saves.</p>' +
+        '<h4>Street runs</h4>' + runs + '<h4>The Ring</h4>' + ring +
+        '<h4>The Lantern Raid</h4><div class="mode-row"><span>A match on the old pier, chalk-shot and all</span><span>' + R.raid.won + ' won of ' + R.raid.played + '</span><span class="btn" data-go="raid">Play</span></div></div>';
+      b.querySelectorAll('[data-go]').forEach((el2) => {
+        el2.onclick = () => {
+          DV.Audio.play('click');
+          const [k, a] = el2.dataset.go.split(':');
+          this.closeSide();
+          DV.Modes.begin(k, k === 'ring' ? Number(a) : a);
+        };
+      });
+    },
     showCredits() {
       this.closeSide();
       const p = this.side('Credits');

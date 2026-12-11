@@ -21,9 +21,9 @@
 
   const ROAM = { open_air: true, the_quiet: true, under_the_tracks: true };
   const OFFER = {
-    open_air: 'The vote failed. The Directorate stands in the light, and the city has started arguing about it. Go and hear what it says.',
-    the_quiet: 'The Act passed. You\'re protected now. The city is calm and well lit. Go and see what calm looks like.',
-    under_the_tracks: 'You went below. Up here, your name is on a list. The city is still there, if you\'re careful.',
+    open_air: 'The vote failed. There will be no general Reading; the Lantern stays dark, and the city has started arguing about what it nearly let them do. Go and hear what it says.',
+    the_quiet: 'The Act passed, and the whole city sat the Reading again, by lamp and by drone. It came back calm. You came back Blank. Go and see what a written city looks like.',
+    under_the_tracks: 'You went below, out of the drones\' sight. Up here your name is on a list, and the Wall is the only door left. The city is still there, if you\'re careful.',
   };
   // what people say about it: by ending, by House
   const LINES = {
