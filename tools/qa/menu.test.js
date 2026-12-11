@@ -13,6 +13,7 @@
 // aside and the volume from Settings; YouTube's player takes over if SoundCloud says no, the menu's
 // own music if neither will; and it fades on the way out.
 const L = require('./lib.js');
+const HOUSE = { dauntless: 'wardens', abnegation: 'hearth', erudite: 'lumen', candor: 'tellers', amity: 'tillers' }; // (the reel's captions: the Houses' names)
 L.run('main menu: the front end and the highlights reel', async (p, T, errs) => {
   const ev = (fn, a) => p.evaluate(fn, a);
   // the reel, run on faster than real time (software GL is slow)
@@ -38,7 +39,7 @@ L.run('main menu: the front end and the highlights reel', async (p, T, errs) => 
       leftovers: m.querySelectorAll('.orb, .reel-dots, .ticker, .scan, .y2k, .band').length,
     };
   });
-  T.ok(ui.title === 'OATHBOUND' && /oath over kin/i.test(ui.motto) && ui.items.join('|') === 'New Game|Continue|Load Game|Settings|Credits', 'the menu: the logo, the oath and its five buttons', ui);
+  T.ok(ui.title === 'OATHBOUND' && /oath over kin/i.test(ui.motto) && ui.items.join('|') === 'New Game|Modes|Continue|Load Game|Settings|Credits', 'the menu: the logo, the oath and its six buttons', ui);
   T.ok(ui.framed && ui.serif && !ui.leftovers, 'in the game\'s own style: serif capitals on a bronze-framed plate, nothing left of the Y2K skin', ui);
   T.ok(ui.bowls === 'city dauntless abnegation erudite candor amity' && ui.drawn && ui.keys === 3 && /Build 4/.test(ui.foot), 'the bowls of Oathday (the city\'s mark and each House\'s, drawn), the keys and the version line', ui);
   T.ok(ui.cap === 'The City' && ui.capOn, 'the reel opens on the city: "' + ui.cap + '"');
@@ -190,7 +191,7 @@ L.run('main menu: the front end and the highlights reel', async (p, T, errs) => 
       }
       return seen;
     });
-    T.ok(cover && cover.shown === 'block' && cover.black > 0.99 && cover.card.toLowerCase() === id, id + ': the screen is black, with ' + (cover ? cover.card : '?') + '\'s mark, before the cut (' + (cover ? cover.zone : '?') + ' still behind it)', cover);
+    T.ok(cover && cover.shown === 'block' && cover.black > 0.99 && cover.card.toLowerCase() === (HOUSE[id] || id), id + ': the screen is black, with ' + (cover ? cover.card : '?') + '\'s mark, before the cut (' + (cover ? cover.zone : '?') + ' still behind it)', cover);
     if (!built) T.ok(cover && cover.phase === 'load' && cover.loading === 'block', id + ': not built yet, so it says LOADING and builds behind the wipe', cover);
     const s = await settle();
     const seg = await ev(() => {
@@ -210,7 +211,7 @@ L.run('main menu: the front end and the highlights reel', async (p, T, errs) => 
     T.ok(seg.r.id === id && seg.r.zone === zone && !seg.r.wiping, id + ': in ' + zone, s);
     T.ok(seg.inScene >= minActors, id + ': ' + seg.inScene + ' people at it (' + seg.acts + ')');
     T.ok(seg.calls < budget, id + ': ' + seg.calls + ' draw calls');
-    T.ok(seg.cap.toLowerCase() === id && seg.orb === id && seg.camIn, id + ': the caption and the bowl say so, and the camera\'s in the place', seg);
+    T.ok(seg.cap.toLowerCase() === (HOUSE[id] || id) && seg.orb === id && seg.camIn, id + ': the caption and the bowl say so, and the camera\'s in the place', seg);
   }
   // a bowl, clicked
   await p.click('#mainmenu .bowl[data-f="candor"]');
@@ -252,6 +253,7 @@ L.run('main menu: the front end and the highlights reel', async (p, T, errs) => 
   await ev(() => { DV.Menus.mainFocus = -1; DV.Menus.mainButtons.forEach((b) => b.classList.remove('kfocus')); });
   await p.keyboard.press('ArrowDown');
   const k1 = await ev(() => (document.querySelector('#mainmenu .mm-item.kfocus') || {}).textContent);
+  await p.keyboard.press('ArrowDown'); // (Modes)
   await p.keyboard.press('ArrowDown');
   const k2 = await ev(() => (document.querySelector('#mainmenu .mm-item.kfocus') || {}).textContent);
   await p.keyboard.press('Enter');

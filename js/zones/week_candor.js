@@ -319,8 +319,8 @@
     update(dt, input, A) {
       this.tick(dt);
       FW().pose(dt, { action: 'sit_slump', seatY: 0.45 });
-      this.q('.draught-will .fh-bar i').style.width = this.will.toFixed(0) + '%';
-      this.q('.draught-room .fh-bar i').style.width = Math.min(100, this.visible / 2.8 * 100).toFixed(0) + '%';
+      this.q('.serum-will .fh-bar i').style.width = this.will.toFixed(0) + '%';
+      this.q('.serum-room .fh-bar i').style.width = Math.min(100, this.visible / 2.8 * 100).toFixed(0) + '%';
       this.q('.serum-haze').style.opacity = (0.55 + Math.sin(A.t * 1.3) * 0.12).toFixed(3);
       if (this.phase === 'end') return;
       this.t -= dt;
@@ -341,7 +341,7 @@
       if (canLie && input.consume('KeyE')) {
         C.mode = 'lie'; C.text = Q.lie; C.typed = 0;
         this.will = Math.max(0, this.will - 25);
-        this.q('.serum-a').className = 'draught-a lie';
+        this.q('.serum-a').className = 'serum-a lie';
         DV.Audio.play('glitch', { volume: 0.4 });
       }
       input.consume('KeyE');

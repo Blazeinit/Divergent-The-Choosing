@@ -85,8 +85,8 @@ L.run('playthrough: walked and read like a player', async (p, T, errs) => {
     const knife = await ev(() => { walkTo(23, 13.55); return pressE(); });
     await ev(() => { let n = 0; while (DV.Game.state !== 'playing' && n++ < 400) QA.step(0.05); });
     const bowl = await ev((f) => { walkTo(DV.Hub.BOWLS[f], 13.35); return pressE(); }, f);
-    T.ok(knife === 'cer_knife' && bowl === 'cer_bowl_' + f, f + ': walk to the knife, then to the bowl', [knife, bowl]);
-    await ev(() => { QA.pick('let your blood'); QA.step(0.3); let n = 0; while (DV.Game.state !== 'playing' && n++ < 1000) QA.step(0.05); });
+    T.ok(knife === 'cer_knife' && bowl === 'cer_bowl_' + f, f + ': take the taper, then go to the lamp', [knife, bowl]);
+    await ev(() => { QA.pick('light the'); QA.step(0.3); let n = 0; while (DV.Game.state !== 'playing' && n++ < 1000) QA.step(0.05); });
     // walk over to your House; the crowd stops you short, and that has to be enough
     const join = await ev(() => { const s = DV.Chapter.mySpot; const r = walkTo(s.x, s.z); let n = 0; while (!DV.Chapter.flag('placed') && n++ < 400) QA.step(0.05); return { walk: r, placed: DV.Chapter.flag('placed'), faction: DV.State.data.player.faction }; });
     T.ok(join.placed && join.faction === f, f + ': walk over to your new House and you take your place among them (got to ' + join.walk.d + ' m)', join);

@@ -230,14 +230,15 @@ exports.suite = (name) => {
 // run a test body; any thrown error is a failure
 exports.run = (name, body) => {
   const S = exports.suite(name);
-  let browser = null;
+  let browser = null, o = null;
   (async () => {
     try {
-      const o = await exports.open();
+      o = await exports.open();
       browser = o.browser;
       await body(o.page, S, o.errs);
     } catch (e) {
       S.ok(false, 'test threw: ' + (e && e.message));
+      if (o && o.errs && o.errs.length) console.log('     (page errors: ' + o.errs.slice(0, 2).map((x) => String(x).slice(0, 400)).join(' | ') + ')');
     }
     await S.done(browser);
   })();

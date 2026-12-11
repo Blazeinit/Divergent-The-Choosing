@@ -59,7 +59,7 @@ L.run('Build 3: the first week (the Tellers, Lumen, Hearth, the Tillers)', async
   // a save straight after the verdict carries on to the evening when it's loaded
   await ev(() => { DV.Save.write('4'); DV.Game.loadSlot('4'); });
   T.ok(await L.until(p, () => DV.Chapter.step === 'evening' && DV.Game.state === 'playing', 90000), 'The Tellers: Day 3, evening, in the dormitory (via a save made right after the verdict)');
-  const game = await ev(() => { B.use('join_game'); return [QA.pick('rather know'), QA.pick('myself'), QA.pick('aptitude'), QA.pick(''), QA.pick('good night')]; });
+  const game = await ev(() => { B.use('join_game'); return [QA.pick('rather know'), QA.pick('myself'), QA.pick('my reading'), QA.pick(''), QA.pick('good night')]; });
   T.ok(game.every((x) => /^ok/.test(x)), 'The Tellers: the truth game ("something about my Reading")', game);
   T.ok(await ev(() => B.wait(() => DV.Dialogue.isActive() && DV.Dialogue.active.tree.id === 'cand_rosa_night', 30)), 'The Tellers: Rosa was listening at the door');
   const warn = await ev(() => [QA.node(), QA.pick('thank'), QA.pick('')]);
