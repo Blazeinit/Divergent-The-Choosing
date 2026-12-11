@@ -75,17 +75,16 @@
     '    if (sky < 0.5 && dist < 80.0 && aoAmt > 0.0) {',
     '      float R = 0.7;',
     '      vec2 rad = clamp(vec2(proj[0][0], proj[1][1]) * R / dist * 0.5, px * 3.0, px * 70.0);',
-    // (the ring turned by a 4 x 4 pattern, not by noise: noise with no blur after it is a stipple)
-    '      vec2 cell = mod(floor(gl_FragCoord.xy), 4.0);',
-    '      float ord = (cell.x * 4.0 + mod(cell.y * 3.0 + cell.x, 4.0)) / 16.0;',
-    '      float ao = 0.0, ang = ord * 6.2832;',
-    '      for (int i = 0; i < 10; i++) {',
-    '        float t = (float(i) + 0.5 + ord * 0.5) / 10.5, a = ang + float(i) * 2.39996;',
+    // (the same spiral of samples at every pixel: a ring turned pixel by pixel, by noise or by a pattern,
+    // with no blur pass after it, shows as a stipple crawling along every corner and edge)
+    '      float ao = 0.0, ang = 0.6;',
+    '      for (int i = 0; i < 14; i++) {',
+    '        float t = (float(i) + 0.75) / 14.0, a = ang + float(i) * 2.39996;',
     '        vec3 v = vpos(vUv + vec2(cos(a), sin(a)) * rad * t) - P;',
     '        float l = length(v);',
     '        ao += max(0.0, dot(v, N) / max(l, 1e-3) - 0.12) * (1.0 - smoothstep(R, R * 2.2, l));',
     '      }',
-    '      ao = smoothstep(0.08, 0.9, clamp(ao / 10.0 * 2.2, 0.0, 1.0)) * (1.0 - smoothstep(45.0, 80.0, dist));',
+    '      ao = smoothstep(0.08, 0.9, clamp(ao / 14.0 * 2.2, 0.0, 1.0)) * (1.0 - smoothstep(45.0, 80.0, dist));',
     '      c *= 1.0 - aoAmt * ao;',
     '    }',
     // wet streets: the ground a mirror in the rain, more so in the puddles (they keep to the paving)
@@ -195,7 +194,7 @@
         this.rt.depthTexture = dt;
         this.mat = new THREE.ShaderMaterial({
           uniforms: {
-            tex: { value: this.rt.texture }, dtex: { value: dt }, px: { value: new THREE.Vector2(1 / s.x, 1 / s.y) }, time: { value: 0 }, grain: { value: 0.035 }, glowAmt: { value: 1 }, vig: { value: 0.32 },
+            tex: { value: this.rt.texture }, dtex: { value: dt }, px: { value: new THREE.Vector2(1 / s.x, 1 / s.y) }, time: { value: 0 }, grain: { value: 0.016 }, glowAmt: { value: 1 }, vig: { value: 0.32 },
             full: { value: 1 }, proj: { value: new THREE.Matrix4() }, projInv: { value: new THREE.Matrix4() }, viewInv: { value: new THREE.Matrix4() },
             sunUv: { value: new THREE.Vector2(0.5, 0.8) }, sunVis: { value: 0 }, sunCol: { value: new THREE.Color(1, 0.9, 0.75) },
             aoAmt: { value: 0.8 }, dof: { value: new THREE.Vector3(80, 260, 0.35) }, wet: { value: 0 }, grade: { value: new THREE.Vector3(1, 1, 1) }, sharp: { value: 0.35 },

@@ -370,6 +370,7 @@
     'uniform vec3 hazeColor; uniform float hazeK; uniform float time; uniform vec2 wind; uniform float cloudScale; uniform float shadowAmt;',
     'uniform vec4 winRect; uniform float litChance; uniform float litAmt; uniform float useMap; uniform vec3 ambient;',
     'uniform float street; uniform float shabby; uniform vec3 blankCol; uniform vec2 blankGrid; uniform float venetian; uniform float rooms;',
+    'uniform vec4 cuts[16]; uniform float cutTop;',
     'varying vec2 vUv; varying vec3 vCol; varying vec3 vWP; varying float vSeed;',
     'float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
     // a room behind the window (interior mapping): the view ray, in the wall's own frame, cast into a box
@@ -412,6 +413,8 @@
     '  return outc;',
     '}',
     'void main() {',
+    // (a doorway into a room built inside: js/game/interiors.js)
+    '  if (vWP.y < cutTop) for (int i = 0; i < 16; i++) { vec4 q = cuts[i]; if (vWP.x > q.x && vWP.x < q.z && vWP.z > q.y && vWP.z < q.w) discard; }',
     // (the seed is a whole number per building, but interpolating it across a face can leave it a
     // hair off, which the hash turns into a different window on every pixel: round it. Seeds of
     // 5000 and up are the ruins' buildings; 30000 and up, on the plain colours, a neon sign)
@@ -2095,6 +2098,10 @@
         shadowAmt: { value: o.shadowAmt === undefined ? 0.34 : o.shadowAmt },
         litAmt: { value: o.lit || 0 },
         rooms: { value: 1 }, // (the rooms behind the windows: Settings → Graphics quality, js/engine/gfx.js)
+        // doorways cut through the walls into the rooms built inside (js/game/interiors.js): [x0, z0, x1, z1] each,
+        // up to cutTop high; the walls there aren't drawn
+        cuts: { value: Array.from({ length: 16 }, () => new THREE.Vector4(1e9, 1e9, 1e9, 1e9)) },
+        cutTop: { value: 2.6 },
         ambient: { value: new THREE.Color(o.ambient === undefined ? 0xffffff : o.ambient) },
       };
       // (the facades are the same in every city: painted once, the first time one is built)

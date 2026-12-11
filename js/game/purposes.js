@@ -32,6 +32,7 @@
     lives() { const z = DV.World && DV.World.current; return z && z.lives ? z.lives : null; },
     of(f) {
       if (!f || f.role !== 'work') return null;
+      if (f.purpose) return Object.assign({ street: f.street }, f.purpose); // (a building given over to something else: js/game/interiors.js)
       const dd = DV.CityMap.district(f.lx, f.lz);
       const look = dd.d ? (dd.d.look || dd.d.id) : 'testing';
       const far = Math.hypot(f.lx - DV.CityMap.centre[0], f.lz - DV.CityMap.centre[1]) > 600;

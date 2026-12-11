@@ -841,6 +841,8 @@
       const shops = DV.Shops.attachCity(zone, city);
       // the people who live here, and their days: homes, work, lunch, the evening, the curfew (js/game/lives.js)
       const lives = DV.Lives.attach(zone, city, life);
+      // a way into every building on the street: a room inside each, through a real door (js/game/interiors.js)
+      const interiors = DV.Interiors.attach(zone, city, lives);
       DV.News.attach(zone, kit);
       const places = DV.CityPlaces.attach(zone, city); // (the lights ordinance, and the tower that ignores it)
       const duties = DV.Duties.attach(zone, city); // (the work each House hands out at its door: js/game/duties.js)
@@ -878,6 +880,7 @@
         acts.update(dt);
         pastimes.update(dt);
         markets.update(dt);
+        interiors.update(dt);
       });
       ctx.update((dt) => city.update(dt, DV.Game && DV.Game.camera));
 
