@@ -155,6 +155,14 @@
         label: 'Talk to', get name() { const a = who(); return a ? me.callName(a) : ''; },
         cond: () => !!who(), onUse: () => { const a = who(); if (a) me.talk(a); },
       });
+      // an errand's end: hand it over in the room it's for
+      zone.interactables.push({
+        id: 'interior_errand', kind: 'action', follows: true, y: 1.2, radius: 2.5,
+        get x() { return me.errandHere() ? DV.Player.x : 1e9; }, get z() { return me.errandHere() ? DV.Player.z : 1e9; },
+        get label() { const e = me.errandHere(); return e ? 'Hand over ' + e.what : ''; }, get name() { const e = me.errandHere(); return e ? e.toName : ''; },
+        cond: () => !!me.errandHere(), onUse: () => me.deliver(),
+      });
+      this.registerErrand();
       // a locked door: what it says on it
       const shut = () => { const P = DV.Player; for (const it of me.built) if (it.closed && Math.hypot(P.x - it.door[0] - it.F[0] * 0.6, P.z - it.door[1] - it.F[1] * 0.6) < 1.4 && !(me.current() === it)) return it; return null; };
       zone.interactables.push({
@@ -611,9 +619,72 @@
       if (a.staff) return { cafe: 'The barista', bar: 'The bartender', store: 'The shopkeeper', lobby: 'The clerk', library: 'The librarian' }[it.kind] || 'Staff';
       return { cafe: 'A customer', bar: 'A drinker', library: 'A reader', office: 'A clerk', lobby: 'Someone waiting', flat: 'The resident', hall: 'A neighbour', depot: 'A carter', store: 'A customer' }[it.kind] || 'Someone';
     },
+    /* ---------------- errands: something to take across town ---------------- */
+    // the shops, the cafés, the bars and the depots have a little something to send out, most days (the same
+    // all day: a hash of the room and the day); it goes to a home, which never shuts
+    errand() { return DV.State.data.world.errand || null; },
+    errandFrom(it) {
+      if (!['cafe', 'store', 'bar', 'depot'].includes(it.kind) || this.errand()) return null;
+      const day = DV.Clock.day(), r = U.rng('errand:' + it.seed + ':' + day);
+      if (r() > 0.6) return null;
+      const done = DV.State.data.world.errandsDone || {}; if (done[it.id + ':' + day]) return null;
+      const homes = [];
+      for (const q of this.list) { if (q === it || (q.kind !== 'hall' && q.kind !== 'flat')) continue; const d = Math.hypot(q.door[0] - it.door[0], q.door[1] - it.door[1]); if (d > 90 && d < 320) homes.push(q); }
+      if (!homes.length) return null;
+      const to = homes[Math.floor(r() * homes.length)];
+      const WHAT = { cafe: ['a flask of tea wrapped in a cloth', 'a tin of biscuits'], bar: ['a crate of empty bottles', 'a bottle of cider with a note tied on'], depot: ['a signed manifest', 'a coil of wire'],
+        store: { grocer: ['a bag of apples'], baker: ['a parcel of bread'], hardware: ['a box of nails'], tailor: ['a mended coat'], books: ['a parcel of books'], general: ['a parcel, tied with string'] }[it.store ? it.store.kind : 'general'] };
+      const what = pick(r, WHAT[it.kind] || ['a parcel']), pay = 4 + Math.round(Math.hypot(to.door[0] - it.door[0], to.door[1] - it.door[1]) / 50);
+      const who = to.kind === 'flat' ? it.name && to.name.replace(/^The (.*)s' flat$/, 'the $1s') : 'flat ' + (1 + Math.floor(r() * 8)) + ' ' + to.name.replace(/^(.*), stair (\d+)$/, 'up stair $2 on $1');
+      return { from: this.list.indexOf(it), to: this.list.indexOf(to), what, pay, day, fromName: it.name, toName: to.kind === 'flat' ? to.name.replace(/^The (.*)s' flat$/, 'the $1s') + ', ' + (to.front.street || 'off the street') : who };
+    },
+    accept(e) {
+      DV.State.data.world.errand = e;
+      DV.Quests.start('errand');
+      DV.Quests.tracked = 'errand';
+      const to = this.list[e.to]; if (to && DV.Waypoint) DV.Waypoint.set(to.door[0] + to.F[0] * 0.8, to.door[1] + to.F[1] * 0.8);
+      DV.UI.notify('Errand: take ' + e.what + ' to ' + e.toName + '.', 'quest');
+    },
+    errandHere() { const e = this.errand(), it = this.current(); return e && it && this.list[e.to] === it ? e : null; },
+    deliver() {
+      const e = this.errand(), it = this.current(); if (!e || !it) return;
+      const w = DV.State.data.world;
+      w.errand = null;
+      (w.errandsDone = w.errandsDone || {})[this.list[e.from].id + ':' + e.day] = true;
+      w.errandsN = (w.errandsN || 0) + 1;
+      DV.Wallet.add(e.pay, 'Errand');
+      DV.Quests.complete('errand');
+      delete DV.State.data.quests.errand; // (the same quest each time, afresh)
+      if (DV.Waypoint) DV.Waypoint.clear();
+      DV.UI.subtitle(it.people.length ? 'The resident' : '', it.people.length ? U.pick(['Oh, that\'s ours. Thank you. Tell them thank you.', 'About time. No, sorry, thank you. Long day.', 'They sent you all this way with that? Here. For your trouble.']) : 'Nobody\'s in. You leave it inside the door where they\'ll see it.', 4);
+      DV.Stats.practice('empathy', 0.5);
+    },
+    registerErrand() {
+      if (this._regE || !DV.QuestDB) return;
+      this._regE = true;
+      const me = this;
+      DV.QuestDB.add({
+        id: 'errand', title: 'Errand', type: 'side',
+        summary: 'Something to take across town for a shop, a café, a bar or a depot.',
+        startText: 'You said you\'d take it.',
+        objectives: [{ id: 'task', text: () => { const e = me.errand(); return e ? 'Take ' + e.what + ' to ' + e.toName + ' (' + e.pay + ' scrip)' : 'Done'; }, target: () => { const e = me.errand(), to = e && me.list[e.to]; return to ? { x: to.door[0], z: to.door[1] } : null; } }],
+        rewards: { xp: 15, scrip: 0 },
+        completeText: 'Delivered, and paid for it.',
+      });
+    },
+
     // what they say: their work, their House, the hour, and now and then what's in today's papers
     talk(a) {
       const it = this.current(); if (!it) return;
+      // (the staff, now and then, with something to send out)
+      if (a.staff) {
+        const e = this.errandFrom(it);
+        if (e) {
+          a.face(DV.Player.x, DV.Player.z); a.action = 'talk';
+          DV.UI.confirm(this.callName(a), U.pick(['You look like you know your way about. ', 'Are you busy? ', 'Here, before you go. ']) + 'Could you take ' + e.what + ' over to ' + e.toName + '? It\'s a walk. ' + e.pay + ' scrip in it for you when it\'s there.', () => this.accept(e), null, ['I\'ll take it', 'Not today']);
+          return;
+        }
+      }
       if (it.kind === 'library' && a.staff) { this.librarian(); return; }
       if (it.kind === 'flat') { this.resident(it); return; }
       const P = DV.Player, m = DV.Clock.minutes(), late = m >= 1260 || m < 300, early = m < 600 && m >= 300;

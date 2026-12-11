@@ -133,6 +133,37 @@ L.run('interiors: a way into every building', async (p, T, errs) => {
   T.ok(/^Talk to/.test(social.talk) && social.said.length > 10, 'a word with a customer: ' + social.said, social);
   T.ok(social.firstXP > 0 && social.againXP === 0, 'the first time through a library book: something learned (+' + social.firstXP + ' XP); not twice', social);
 
+  // ---- an errand: something taken across town ----
+  const errand = await ev(() => {
+    const I = DV.Interiors, z = DV.World.current, out = {};
+    let from = null, e = null;
+    for (const it of I.list) { if (it.kind !== 'store' && it.kind !== 'cafe') continue; e = I.errandFrom(it); if (e) { from = it; break; } }
+    if (!e) return { none: true };
+    out.offer = e.what + ' to ' + e.toName + ' for ' + e.pay;
+    // offered by whoever's behind the counter: the question, and taking it on
+    const [fx, fz] = from.at(from.da, 2.0); DV.Player.place(fx, fz, 0); QA.step(0.6); QA.step(0.6);
+    const staff = from.people.find((a) => a.staff);
+    I.talk(staff);
+    const modal = [...document.querySelectorAll('.panel.modal')].pop();
+    out.asked = modal ? modal.querySelector('.body').textContent : '';
+    if (modal) modal.querySelector('.b-yes').click();
+    out.quest = DV.Quests.isActive ? DV.Quests.isActive('errand') : !!DV.State.data.quests.errand;
+    out.way = !!(DV.Waypoint && DV.Waypoint.get());
+    out.again = !!I.errandFrom(from); // (one at a time)
+    // to the address, and in
+    const to = I.list[e.to];
+    out.home = to.kind;
+    const [tx, tz] = to.at(to.da, Math.min(2.0, to.D - 1)); DV.Player.place(tx, tz, 0); QA.step(0.6); QA.step(0.6);
+    const ia = z.interactables.find((q) => q.id === 'interior_errand');
+    out.label = ia.cond() ? ia.label : '';
+    const w0 = DV.Wallet.get(); ia.onUse();
+    out.paid = DV.Wallet.get() - w0; out.cleared = !DV.State.data.world.errand && !DV.State.data.quests.errand;
+    out.sameAgain = !!I.errandFrom(from); // (the same shop doesn't send you out twice in a day)
+    return out;
+  });
+  T.ok(!errand.none && /Could you take/.test(errand.asked) && errand.quest && errand.way && !errand.again, 'a shop asks you to take something across town; it goes in the journal with a waypoint (' + errand.offer + ')', errand);
+  T.ok(/^Hand over/.test(errand.label) && errand.paid > 0 && errand.cleared && !errand.sameAgain && (errand.home === 'hall' || errand.home === 'flat'), 'in through the door at the address, handed over, paid ' + errand.paid + ' scrip', errand);
+
   // ---- someone from the street goes in through the door ----
   const goIn = await ev(() => {
     const I = DV.Interiors, z = DV.World.current, lv = z.lives;
