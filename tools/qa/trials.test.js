@@ -5,7 +5,7 @@
 // Capture the Flag at the old pier (the train, the Old Light, the flag). The House trials are in
 // trials-factions.test.js.
 const L = require('./lib.js');
-L.run('the trials: The Second Watch, the Third Watch, Capture the Flag', async (p, T, errs) => {
+L.run('the trials: The Second Watch, the Third Watch, the Ring Raid', async (p, T, errs) => {
   await L.quickStart(p);
   await L.b3(p);
   const ev = (fn, a) => p.evaluate(fn, a);
@@ -137,7 +137,7 @@ L.run('the trials: The Second Watch, the Third Watch, Capture the Flag', async (
   await ev(() => { document.getElementById('banner').click(); });
   T.ok(await inCompound(), 'the train home: back in the compound before midnight');
   const ctf = await ev(() => ({ s: DV.Fear.st().ctf, q: DV.Quests.state('capture_flag'), day: DV.Clock.day() }));
-  T.ok(ctf.s.done && ctf.q === 'complete' && ctf.day === 3 && /CAPTURE THE FLAG/.test(cb), cb + ' — remembered (' + JSON.stringify(ctf.s) + ')', ctf);
+  T.ok(ctf.s.done && ctf.q === 'complete' && ctf.day === 3 && /RING RAID/.test(cb), cb + ' — remembered (' + JSON.stringify(ctf.s) + ')', ctf);
 
   /* ---------------- older saves ---------------- */
   const mig = await ev(() => {
