@@ -336,7 +336,7 @@
       const P = DV.Player, px = P.x, pz = P.z;
       // (off: the dev menu's empty streets, or a test that wants the pavements clear)
       if (this.off || (DV.Dev && DV.Dev.on() && DV.Dev.flags.noStreet)) { if (this.scenes.length) { for (const sc of this.scenes) this.release(sc); this.scenes = []; this.glow.visible = false; } return; }
-      const room = this.zone.roomAt(px, pz), away = this.life.shown !== true || (room && !room.exterior);
+      const room = this.zone.roomAt(px, pz), away = this.life.shown !== true || (room && !room.exterior && !room.interior);
       if (away !== !this.shown) {
         this.shown = !away;
         for (const sc of this.scenes) { for (const p of sc.people) p.model.root.visible = this.shown; for (const m of sc.props) m.visible = this.shown; }

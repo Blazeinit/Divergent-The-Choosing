@@ -768,7 +768,9 @@
       const w = DV.State.data.world; w.libraryReads = (w.libraryReads || 0) + 1;
       // (the first time through each book: something learned)
       const seen = w.libraryRead || (w.libraryRead = {});
-      if (!seen[id]) { seen[id] = true; if (DV.Stats) { DV.Stats.practice('logic', 2); DV.Stats.addXP(15, 'Read in the library: ' + d.use.title); } }
+      if (!seen[id]) { seen[id] = true; if (DV.Stats) { DV.Stats.practice('logic', 2); DV.Stats.addXP(10, 'Studied in the library: ' + d.use.title); } }
+      // (and it's kept, like anything read: the Codex's documents)
+      DV.Events.emit('item:read', id);
     },
     librarian() {
       DV.UI.subtitle('The librarian', U.pick(['Quietly, please. The Register has the loud books.', 'Odile Marsh started this library with forty books and a table. Most of the forty are still here.', 'Take anything down. Put it back where you found it. That\'s the whole of the rule.', 'We\'re open until the lights ordinance. After that you read by the streetlamps like everybody else.']), 5);

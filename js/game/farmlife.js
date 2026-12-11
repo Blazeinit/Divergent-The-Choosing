@@ -252,7 +252,7 @@
 
     update(dt) {
       const P = DV.Player, px = P.x, pz = P.z;
-      const room = this.zone.roomAt(px, pz), away = (room && !room.exterior) || (this.life && this.life.shown !== true);
+      const room = this.zone.roomAt(px, pz), away = (room && !room.exterior && !room.interior) || (this.life && this.life.shown !== true);
       if (away) {
         // (indoors: nothing of it up)
         if (this.beasts.length || this.workers.length) { for (const h of this.herds) if (h.live) this.sleepHerd(h); for (const w of this.workers) this.release(w); this.workers = []; for (const k in this.meshes) { this.meshes[k].count = 0; this.meshes[k].visible = false; } }

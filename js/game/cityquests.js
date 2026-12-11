@@ -171,7 +171,7 @@
     /* ---- every frame ---- */
     update(dt) {
       const P = DV.Player, free = CQ.free(), now = performance.now();
-      const room = this.zone.roomAt(P.x, P.z), inside = !!(room && !room.exterior);
+      const room = this.zone.roomAt(P.x, P.z), inside = !!(room && !room.exterior && !room.interior);
       for (const { o, m } of this.meshes) {
         const show = free && !inside && (!o.show || o.show()) && Math.hypot(o.x - P.x, o.z - P.z) < 160;
         if (m.visible !== show) m.visible = show;

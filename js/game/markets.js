@@ -422,7 +422,7 @@
     /* ---------------- every frame ---------------- */
     update(dt) {
       if (!this.zone || DV.World.current !== this.zone) return;
-      const P = DV.Player, cam = DV.Game.camera, room = this.zone.roomAt(P.x, P.z), inside = !!(room && !room.exterior);
+      const P = DV.Player, cam = DV.Game.camera, room = this.zone.roomAt(P.x, P.z), inside = !!(room && !room.exterior && !room.interior);
       for (const m of this.list) {
         const d = Math.hypot(P.x - m.x, P.z - m.z), on = this.open(m);
         if (!m.built && on && d < 115 && !inside) this.build(m);

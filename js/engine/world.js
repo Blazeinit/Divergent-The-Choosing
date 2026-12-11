@@ -1766,7 +1766,7 @@
       if (fb && camera && this.current) {
         const room = this.current.roomAt(camera.position.x, camera.position.z);
         // (up over the roof, flying, is out of doors too)
-        const want = !room || room.exterior || camera.position.y > room.h + 0.5 ? 1 : 0;
+        const want = !room || room.exterior || room.interior || camera.position.y > room.h + 0.5 ? 1 : 0; // (a room in a city building looks out on the street's air)
         fb.k = fb.k < 0 ? want : U.damp(fb.k, want, 2.2, dt);
         const f = this.scene.fog;
         f.color.copy(fb.a.c).lerp(fb.b.c, fb.k);

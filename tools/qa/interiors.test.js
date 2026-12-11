@@ -124,6 +124,11 @@ L.run('interiors: a way into every building', async (p, T, errs) => {
     const pick0 = DV.U.pick; DV.U.pick = (l) => l[0]; // (the same book twice)
     const xp0 = DV.State.data.player.xp; I.readBook(); const xp1 = DV.State.data.player.xp; I.readBook(); const xp2 = DV.State.data.player.xp;
     DV.U.pick = pick0;
+    out.kept = !!DV.Codex.st().open['doc_' + (DV.BookIds || [])[0]];
+    // three different books, and the library's own story opens in the Codex
+    for (const id of (DV.BookIds || []).slice(0, 3)) DV.State.data.world.libraryRead[id] = true;
+    DV.Codex.refresh();
+    out.codex = !!DV.Codex.st().open.free_library && !DV.Codex.st().open.odile_marsh;
     if (DV.UI.closeReading) DV.UI.closeReading();
     out.firstXP = xp1 - xp0; out.againXP = xp2 - xp1;
     return out;
@@ -131,6 +136,7 @@ L.run('interiors: a way into every building', async (p, T, errs) => {
   T.ok(social.hasFree && social.label === 'Sit down' && social.sitting && social.at < 0.05 && social.stood, 'sit down at a free chair in a café, and get up again', social);
   T.ok(!social.busyOffered, 'not on a chair someone\'s already sitting in', social);
   T.ok(/^Talk to/.test(social.talk) && social.said.length > 10, 'a word with a customer: ' + social.said, social);
+  T.ok(social.kept && social.codex, 'a book read at the library is kept in the Codex; three, and the library\'s own story opens there', social);
   T.ok(social.firstXP > 0 && social.againXP === 0, 'the first time through a library book: something learned (+' + social.firstXP + ' XP); not twice', social);
 
   // ---- an errand: something taken across town ----

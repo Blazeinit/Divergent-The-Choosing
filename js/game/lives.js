@@ -964,7 +964,7 @@
     update(dt) {
       const P = DV.Player, px = P.x, pz = P.z;
       const off = DV.Dev && DV.Dev.on() && DV.Dev.flags.noStreet;
-      const room = this.zone.roomAt(px, pz), shown = !off && this.life.shown === true && !(room && !room.exterior);
+      const room = this.zone.roomAt(px, pz), shown = !off && this.life.shown === true && !(room && !room.exterior && !room.interior); // (a room in a city building: the street's still there through its glass)
       if (shown !== this.shown) {
         this.shown = shown;
         for (const a of this.agents.values()) a.model.root.visible = shown;

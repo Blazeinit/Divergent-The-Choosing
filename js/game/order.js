@@ -659,7 +659,7 @@
       const P = DV.Player, px = P.x, pz = P.z;
       // inside a building (the Loomhouse's lobby included), or the dev menu emptied the streets:
       // nobody about, nothing overhead (and nothing drawn)
-      const room = this.zone.roomAt(px, pz), away = this.life.shown !== true || (room && !room.exterior);
+      const room = this.zone.roomAt(px, pz), away = this.life.shown !== true || (room && !room.exterior && !room.interior);
       this.show(!away);
       if (away) return;
       // the Office forgets, slowly

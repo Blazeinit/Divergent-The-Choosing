@@ -708,7 +708,7 @@
       c.turn = Object.assign({ u: 0, lane: c.plan.lane, j: nj.j, vmax: c.plan.turn === 'right' ? 4.5 : 6, side: c.plan.turn }, path);
       return true;
     }
-    indoors() { const P = DV.Player, rm = this.zone.roomAt(P.x, P.z); return !!(rm && !rm.exterior); }
+    indoors() { const P = DV.Player, rm = this.zone.roomAt(P.x, P.z); return !!(rm && !rm.exterior && !rm.interior); }
     // a driver at the Old Light of a car near you (seen through the glass), let go when it's further off
     driver(c, on, dt) {
       if (on && !c.driver && c.v.seat && (this.nDrivers || 0) < 12) {
@@ -929,7 +929,7 @@
     // through its glass doors); deep inside the building nobody's drawn
     exposed() {
       const room = this.zone.roomAt(DV.Player.x, DV.Player.z);
-      return !room || !!room.exterior || room.id === 'lobby';
+      return !room || !!room.exterior || room.id === 'lobby' || !!room.interior; // (or a room in one of the city's buildings: js/game/interiors.js)
     }
     show(v) {
       if (this.shown === v) return;

@@ -84,6 +84,19 @@
         'The ones who stayed built the Wall round what they could hold, and made their promises — the Houses — by candlelight in the hall at the top of the Hub.',
       when: () => true,
     },
+    // (read your way into these at the library: js/game/interiors.js)
+    {
+      id: 'free_library', cat: 'city', title: 'The Free Library',
+      text: 'The library on the corner was a schoolroom when Odile Marsh taught in it, before the Pump Riot made her famous for something else. She left it forty books, a table and one rule: take anything down, put it back where you found it.\n\n' +
+        'The Council has tried to close it twice, once over the cost of the lamps and once over a book it would not name. Both times the Register printed the minutes of the meeting in full, and both times the library stayed open. Its librarians come from every House and none. It is one of the few rooms in Halcyon where nobody asks which.',
+      when: (S) => Object.keys(S.d.world.libraryRead || {}).length >= 3,
+    },
+    {
+      id: 'odile_marsh', cat: 'factions', title: 'Odile Marsh',
+      text: 'Odile Marsh taught sums to eight-year-olds and kept a garden she was bad at. After the Pump Riot she set a table in the square, opened a ledger and wrote down what people swore had happened, each beside their name. They laughed at her for a week. Then the pumps were tested, the ledger was right, and the people who had done the shouting were in it under their own names.\n\n' +
+        'Veracity calls her its founder. She never took a band of any colour. The last page in her hand says: Write it down, and the lie has to go and live somewhere else.',
+      when: (S) => Object.keys(S.d.world.libraryRead || {}).length >= 8,
+    },
     {
       id: 'inconclusive', cat: 'test', title: 'Inconclusive',
       text: 'Sometimes a result doesn\'t come back as one House. It comes back as two, or three, nearly tied — and the simulations show a mind that knew it was in one.\n\n' +

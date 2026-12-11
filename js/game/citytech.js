@@ -180,7 +180,7 @@
         out.t += dt;
         // (indoors, none of it: the Loomhouse's lobby is the busiest view in the game)
         const cam = DV.Game && DV.Game.camera, room = cam && zone.roomAt(cam.position.x, cam.position.z);
-        group.visible = !(room && !room.exterior);
+        group.visible = !(room && !room.exterior && !room.interior); // (a room in a city building sees the street through its glass)
         if (!group.visible) return;
         const t = out.t;
         // every eye in the city blinks together

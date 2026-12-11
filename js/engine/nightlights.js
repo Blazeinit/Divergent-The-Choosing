@@ -116,7 +116,7 @@
       return {
         update(dt) {
           const cam = DV.Game && DV.Game.camera; if (!cam) return;
-          const cx = cam.position.x, cz = cam.position.z, room = zone.roomAt(cx, cz), out = !room || room.exterior;
+          const cx = cam.position.x, cz = cam.position.z, room = zone.roomAt(cx, cz), out = !room || room.exterior || !!room.interior;
           const on = DV.StreetKit.lampsLevel ? DV.StreetKit.lampsLevel() : 0;
           const W = DV.Weather, wet = W ? W.now() : 0, fog = W && W.fogNow ? W.fogNow() : 0, dust = W && W.dustNow ? W.dustNow() : 0;
           const mist = U.clamp(Math.max(fog, 0.65 * wet, 0.5 * dust), 0, 1);

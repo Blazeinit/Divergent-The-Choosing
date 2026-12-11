@@ -1459,7 +1459,7 @@
     update(px, pz, dt) {
       const room = this.zone.roomAt(px, pz);
       // (indoors, nothing of this is drawn: you can't see it from in there)
-      const hidden = !!(room && !room.exterior);
+      const hidden = !!(room && !room.exterior && !room.interior);
       if (this.city.walk.rows) this.city.walk.rows.visible = !hidden;
       let budget = this.warmed ? 1 : 64, t0 = performance.now();
       for (const tier of ['far', 'mid', 'near']) {

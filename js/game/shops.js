@@ -262,7 +262,7 @@
         const cam = DV.Game && DV.Game.camera, P = DV.Player;
         const room = zone.roomAt(P.x, P.z);
         let near = false;
-        if (cam && !(room && !room.exterior)) for (const S of STORES) if (Math.abs(S.x - cam.position.x) < 160 && Math.abs(S.z - cam.position.z) < 160) { near = true; break; }
+        if (cam && !(room && !room.exterior && !room.interior)) for (const S of STORES) if (Math.abs(S.x - cam.position.x) < 160 && Math.abs(S.z - cam.position.z) < 160) { near = true; break; }
         front.mesh.visible = near;
         if (!near || out.t < 0.5) return;
         out.t = 0;
