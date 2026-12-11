@@ -100,7 +100,7 @@ L.run('city side quests', async (p, T, errs) => {
   await ev(() => { const res = DV.Inventory.use('drone_log_card'); window._read = res && res.read && res.read.text; });
   T.ok(await ev(() => /DIRECTORATE/.test(window._read) && /TESTER/.test(window._read)), 'the card reads: your own name on it, and the Directorate');
   const desk0 = await ev(() => DV.Order.notice());
-  r = await ev(() => CQT.use('order_desk', ['came down on randolph']));
+  r = await ev(() => CQT.use('order_desk', ['came down on ransom']));
   const desk = await ev(() => ({ q: CQT.q('cq_scan'), chit: DV.Inventory.has('order_chit'), card: DV.Inventory.has('drone_log_card'), notice: DV.Order.notice() }));
   T.ok(desk.q === 'complete:returned' && desk.chit && !desk.card && desk.notice <= desk0, 'Scan Lines complete the other way: the card handed in at the Order Station\'s front desk, for a commendation', [r, desk]);
   r = await ev(() => { CQT.meet('iris_dunn'); const v = QA.view(); QA.end(); return v; });
