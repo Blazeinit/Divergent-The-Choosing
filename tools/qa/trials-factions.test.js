@@ -22,13 +22,13 @@ L.run('the trials: Acumen, Temperance, Concord, Veracity', async (p, T, errs) =>
   await ev(() => QA.step(26)); await L.shot(p, 'trial_erudite_gallery');
   T.ok(await L.until(p, () => DV.Chapter.flag('free'), 90000, 1.0), 'behind the glass: the transmitter draught, and a Steadfast volunteer doing as a voice tells him, wide awake');
   const seen = await ev(() => { const r = [B.use('sl_vials'), B.use('sl_monitor')]; DV.UI.closeReading(); return r; });
-  T.ok(seen.every((x) => /^used/.test(x)) && await ev(() => DV.State.flag('saw_transmitter_serum') && DV.State.flag('saw_divergent_nonresponse')), 'the vials ("tracker", one for every member) and the monitor (subject seven: no response)');
+  T.ok(seen.every((x) => /^used/.test(x)) && await ev(() => DV.State.flag('saw_transmitter_serum') && DV.State.flag('saw_divergent_nonresponse')), 'the caps ("tracker", one for every member) and the monitor (subject seven: no response)');
   T.ok(await L.until(p, () => DV.Dialogue.isActive() && DV.Dialogue.active.tree.id === 'tr_park_cover', 30000, 0.3), 'the intercom: someone upstairs has noticed the gallery isn\'t empty');
   await ev(() => { QA.pick('note-taker'); QA.end(); });
   const pk = await ev(() => { B.use('talk_park'); return [QA.pick('leash'), QA.pick(''), QA.pick('seen enough')]; });
   T.ok(pk.every((x) => /^ok/.test(x)), 'Dr. Park: "It\'s both."', pk);
   const eb = await banner();
-  T.ok(eb && eb.b1 === 'GALLERY B' && /VIALS/.test(eb.b2), 'Acumen: ' + (eb && eb.b2), eb);
+  T.ok(eb && eb.b1 === 'GALLERY B' && /CAPS ON THE RACK/.test(eb.b2), 'Acumen: ' + (eb && eb.b2), eb);
   T.ok(await L.until(p, () => DV.Chapter.id === 'week_erudite' && DV.Chapter.step === 'end' && DV.Game.state === 'playing', 90000), '…and home to the lab, free to walk about');
   T.ok(await ev(() => DV.Trials.done('erudite') && DV.Campaign.hasClue('s9_tracker')), 'remembered: the trial, and the clue in the Casebook');
 

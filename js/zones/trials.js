@@ -1,12 +1,12 @@
 /* ==========================================================================
    OATHBOUND — the other Houses' trials, Day 6
    The day after the first week, each mentor has one more thing to show
-   you. Not a test, exactly. Each is something the films had in them,
-   seen from the inside of this city:
+   you. Not a test, exactly. Each is a look at what this city does
+   when it thinks nobody important is watching:
      ACUMEN     "Gallery B": Dr. Park takes you behind the glass, where a
-                 Steadfast volunteer is given a simulation draught with a
-                 transmitter in it, and does what a voice tells him, wide
-                 awake. The vials on the tray are for every Steadfast member.
+                 Steadfast volunteer is Read under a thread-cap (a wire mesh
+                 tuned to the Loom) and afterwards does what a voice tells him,
+                 wide awake. The caps on the rack are for every Steadfast member.
      TEMPERANCE  "The Bread Line": Joan's cart at the corner, a queue of the
                  unsworn, and an Order patrol coming down the grey
                  street to break it up. Hand out what you can; buy time if
@@ -139,7 +139,7 @@
         () => 1.6,
         () => { Ch.say(Ch.park, 'You asked me what the benches were really for. This is what everything here is for, in the end. Watch. Say nothing.', 4.6); return 4.8; },
         () => { Ch.say(Ch.park, 'They can\'t hear us. They can see us, if they look up. They won\'t.', 3.2); return 3.4; },
-        () => { Ch.shot([7.6, 1.6, 3.4], [6, 1.1, 8.6], false); Ch.techA.walk([[5.4, 8.9]], 1, (a) => a.face(6, 8.7)); Ch.say(Ch.techA, 'Subject twelve. Series Nine, the transmitter lot. Left side of the neck. You\'ll feel a pinch.', 4); return 4.2; },
+        () => { Ch.shot([7.6, 1.6, 3.4], [6, 1.1, 8.6], false); Ch.techA.walk([[5.4, 8.9]], 1, (a) => a.face(6, 8.7)); Ch.say(Ch.techA, 'Subject twelve. Series Nine, the threaded caps. Sit back. It hums, and then you won\'t notice it humming.', 4); return 4.2; },
         () => { DV.Audio.play('drink', { volume: 0.3 }); Ch.ike.action = 'sit_slump'; DV.UI.subtitle('', '[His head goes down. Then it comes up again, and his eyes are open, and there\'s nobody behind them.]', 4.4); return 4.6; },
         () => { Ch.shot([6.6, 1.7, 3.0], [8.5, 1.3, 9.5], false); Ch.say(Ch.techB, '[Into a microphone, bored:] Subject: stand up.', 2.6); return 2.2; },
         () => { Ch.ike.action = 'idle'; Ch.ike.place(6, 8.2, Math.PI); return 1.8; },
@@ -147,7 +147,7 @@
         () => { Ch.say(Ch.techB, 'Raise your right hand. Say your name.', 2.8); Ch.ike.action = 'point'; return 2.6; },
         () => { Ch.say(Ch.ike, '[Flat, the way you\'d read a list:] Ike Moreno. The Steadfast.', 3); return 3.2; },
         () => { Ch.say(Ch.techA, 'Response ninety-eight percent. He\'s awake. He\'ll remember a nap.', 3.4); return 3.6; },
-        () => { Ch.shot([3.8, 1.75, 1.6], [4.6, 1.6, 3.2], false); Ch.park.face(DV.Player.x, DV.Player.z); Ch.say(Ch.park, '[Low:] A simulation draught with a transmitter in it. One signal, and whoever has had a dose does as they\'re told. Wide awake. I was asked to measure how long it keeps. Nobody asked me what it was for.', 6.2); return 6.4; },
+        () => { Ch.shot([3.8, 1.75, 1.6], [4.6, 1.6, 3.2], false); Ch.park.face(DV.Player.x, DV.Player.z); Ch.say(Ch.park, '[Low:] A thread-cap. Read someone once under one of those and the Loom can reach them again from anywhere in the city: a drone overhead is enough. One signal, and they do as they\'re told. Wide awake. I was asked to measure how long the thread holds. Nobody asked me what it was for.', 6.2); return 6.4; },
         () => { Ch.cut(false); Ch.setFlag('free'); DV.UI.notify('Look round the gallery: the tray, the monitor, the delivery book. Then talk to Dr. Park.', 'info'); this.things(Ch); },
       ], 'watch');
     },
@@ -156,9 +156,9 @@
         DV.UI.showReading(title, text);
         if (!Ch.seen[id]) { Ch.seen[id] = true; if (fx) fx(); if (Object.keys(Ch.seen).length === 2) Ch.after(4, () => this.intercom(Ch)); }
       } });
-      look('sl_vials', 6.2, 1.25, 'The tray of vials', 'A Tray of Vials', 'Two dozen vials, Acumen blue, in a foam rack. Each one labelled in the same typed hand:\n\nS-9 · TRANSMITTER SUSPENSION\nALLOCATION: STEADFAST (ALL MEMBERS)\nLABEL FOR DISTRIBUTION AS: "TRACKER"\n\nThe rack holds twenty-four. The delivery slip under it says 1,400.', () => { DV.State.setFlag('saw_transmitter_serum'); if (K()) K().clue('s9_tracker', 'Series Nine — a simulation draught with a transmitter in it — is being sent to Steadfast labelled "tracker", one for every member.', {}); });
-      look('sl_monitor', 2.4, 1.4, 'The monitor', 'The Monitor', 'Columns of subjects and responses, most of them 95, 97, 99 percent.\n\nOne line is different:\n\nSUBJECT 7 — RESPONSE: NONE (0%)\nNOTE: subject also on the Protocol D list. Non-response consistent with the anomaly. RECOMMEND: CALIBRATION.\n\n"Calibration" is underlined twice, in pencil.', () => { DV.State.setFlag('saw_divergent_nonresponse'); if (K()) K().clue('s9_divergent', 'The transmitter draught does nothing to people on the Protocol D list. Acumen\'s notes call that an anomaly to be "calibrated".', {}); });
-      look('sl_log', 9.6, 1.6, 'The delivery book', 'The Delivery Book', 'Signed out, signed for:\n\nDauntless compound, infirmary stores — 400 — signed D.C.\nDauntless compound, infirmary stores — 400 — signed D.C.\nOffice of Public Order — 600 — signed (illegible), for the Directorate.\n\nThe column for "purpose" says MEDICAL every time, in the same pen.', () => { if (K()) K().clue('s9_dc', 'The transmitter draught was signed into the Steadfast infirmary by "D.C.", twice.', { suspect: 'dana' }); });
+      look('sl_vials', 6.2, 1.25, 'The rack of caps', 'A Rack of Thread-Caps', 'Two dozen wire caps, fine as hair, in a foam rack, each with a tag in the same typed hand:\n\nS-9 · THREADED CAP (LOOM-TUNED)\nALLOCATION: STEADFAST (ALL MEMBERS)\nISSUE AS: "WATCH HELMET LINER"\n\nThe rack holds twenty-four. The delivery slip under it says 1,400.', () => { DV.State.setFlag('saw_transmitter_serum'); if (K()) K().clue('s9_tracker', 'Series Nine — wire caps that let the Loom reach whoever is Read under them — is being issued to the Steadfast as "helmet liners", one for every member.', {}); });
+      look('sl_monitor', 2.4, 1.4, 'The monitor', 'The Monitor', 'Columns of subjects and responses, most of them 95, 97, 99 percent.\n\nOne line is different:\n\nSUBJECT 7 — RESPONSE: NONE (0%)\nNOTE: subject also on the Protocol D list. Non-response consistent with the anomaly. RECOMMEND: CALIBRATION.\n\n"Calibration" is underlined twice, in pencil.', () => { DV.State.setFlag('saw_divergent_nonresponse'); if (K()) K().clue('s9_divergent', 'The thread-caps take no thread from people on the Protocol D list. Acumen\'s notes call that an anomaly to be "calibrated".', {}); });
+      look('sl_log', 9.6, 1.6, 'The delivery book', 'The Delivery Book', 'Signed out, signed for:\n\nDauntless compound, infirmary stores — 400 — signed D.C.\nDauntless compound, infirmary stores — 400 — signed D.C.\nOffice of Public Order — 600 — signed (illegible), for the Directorate.\n\nThe column for "purpose" says MEDICAL every time, in the same pen.', () => { if (K()) K().clue('s9_dc', 'The thread-caps were signed into the Steadfast stores by "D.C.", twice.', { suspect: 'dana' }); });
       FW().talkTo(Ch, Ch.park, 'tr_park', { id: 'talk_park', cond: () => Object.keys(Ch.seen).length >= 1 && !DV.Dialogue.isActive() });
     },
     // the intercom: someone upstairs has noticed the gallery isn't empty
@@ -174,7 +174,7 @@
       Ch.ike.place(6, 8.7, Math.PI); Ch.ike.action = 'sit';
     },
     onDialogueEnd(Ch, e) {
-      if (e.tree === 'tr_park' && Ch.flag('talked')) T.finish(Ch, 'erudite', T.st().erudite_cover || 'saw', 'THE SERUM IN THE BLUE VIALS · ' + (DV.State.flag('saw_divergent_nonresponse') ? 'IT DOES NOTHING TO SOME PEOPLE' : 'ONE FOR EVERY MEMBER'));
+      if (e.tree === 'tr_park' && Ch.flag('talked')) T.finish(Ch, 'erudite', T.st().erudite_cover || 'saw', 'THE CAPS ON THE RACK · ' + (DV.State.flag('saw_divergent_nonresponse') ? 'IT DOES NOTHING TO SOME PEOPLE' : 'ONE FOR EVERY MEMBER'));
     },
   });
   const pk = (o) => Object.assign({ speaker: 'Dr. Helen Park', faction: 'erudite' }, o);
@@ -207,7 +207,7 @@
       }),
       leash: pk({ text: 'It\'s both. It\'s whatever the person holding the signal wants it to be. That\'s the trouble with a good instrument. [She closes her notebook.] Don\'t say that word upstairs.', next: 'start', nextText: 'I won\'t.', onEnter: () => DV.State.setFlag('park_leash') }),
       why: pk({ text: 'Because I\'m a scientist, and a scientist needs a witness. And because you look at the room before you look at the target. [A thin smile.] Somebody told me Steadfast instructors say that too.', next: 'start', nextText: '...' }),
-      seven: pk({ text: 'Subject seven is on a list I\'m not supposed to know exists. Anyone on it... the draught simply doesn\'t find them. Upstairs, that makes them a problem. [Quietly:] Down here, it makes them interesting. Be one or the other carefully.', next: 'start', nextText: '...', onEnter: () => { if (K()) K().trust('park', 1, 'She told you about subject seven.'); } }),
+      seven: pk({ text: 'Subject seven is on a list I\'m not supposed to know exists. Anyone on it... the caps simply don\'t take a thread from them. Upstairs, that makes them a problem. [Quietly:] Down here, it makes them interesting. Be one or the other carefully.', next: 'start', nextText: '...', onEnter: () => { if (K()) K().trust('park', 1, 'She told you about subject seven.'); } }),
     },
   });
 
