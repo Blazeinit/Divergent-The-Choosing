@@ -125,6 +125,11 @@
         if (outside) { if (o.door) spill = Math.max(spill, near * (0.15 + 0.85 * open)); }
         else bleed = Math.max(bleed, near * (o.window ? 0.3 : 0.25 + 0.75 * open));
       }
+      // the rooms in the city's buildings (js/game/interiors.js): the street in through their glass and their
+      // open door; out on the pavement, a little of the room out of it
+      const I = DV.Interiors, inRoom = room && room.interior && I ? I.current() : null;
+      if (inRoom) bleed = Math.max(bleed, inRoom.segs && inRoom.segs.length ? 0.22 : 0, U.clamp(1 - Math.hypot(inRoom.door[0] - p.x, inRoom.door[1] - p.z) / 6, 0, 1) * (0.25 + 0.75 * inRoom.doorOpen));
+      else if (outside && I && I.built) for (const it of I.built) { const d = Math.hypot(it.door[0] - p.x, it.door[1] - p.z); if (d < 6) spill = Math.max(spill, (1 - d / 6) * it.doorOpen * (it.people.length ? 1 : 0.3)); }
       const L = {
         indoor: outside ? spill * 0.45 : 1,
         // (indoors the street is a low murmur through the walls, until you're by an open door)
@@ -133,7 +138,13 @@
         crowd: Math.min(0.09, A.crowdLevel * 0.012) * (outside ? 0.5 : 1),
         buzz: 0, hum: 0, boiler: 0, server: 0, vend: 0,
       };
-      if (room && !outside) {
+      if (inRoom) {
+        // a café's talk and cups, a bar's louder, the hush of the library; the tubes in an office, the cake case humming
+        const k = { cafe: 0.012, bar: 0.018, library: 0.002, lobby: 0.006, office: 0.005, store: 0.006, depot: 0.004 }[inRoom.kind] || 0.003;
+        L.crowd = Math.min(0.11, k * (1 + inRoom.people.length));
+        if (inRoom.kind === 'office' || inRoom.kind === 'lobby') L.buzz = 0.35;
+        if (inRoom.kind === 'cafe' && !inRoom.closed) L.vend = 0.3;
+      } else if (room && !outside) {
         const li = room.light || {};
         if (li.fixture === 'tube' || li.flicker) L.buzz = li.flicker ? 0.9 : 0.55;
         L.hum = HUM_ROOMS[room.id] || 0;
