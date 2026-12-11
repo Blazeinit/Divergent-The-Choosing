@@ -1,7 +1,7 @@
 /* ==========================================================================
-   DIVERGENT — simulation scene trees
-   Choices carry hidden `apt` weights (factions / traits / div). Labels are
-   deliberately free of faction names — behaviour is tracked invisibly.
+   OATHBOUND — simulation scene trees
+   Choices carry hidden `apt` weights (Houses / traits / div). Labels are
+   deliberately free of House names — behaviour is tracked invisibly.
    Effects call into the running simulation script via DV.Sim.call().
    ========================================================================== */
 (function () {
@@ -298,9 +298,9 @@
         ],
       },
       q2: {
-        speaker: 'The Tribunal', text: (c) => '"Someone has tampered with the serum supply in this facility. Lot thirty-three. You were seen in the ' + DV.Sim.call('accusePlace') + ' this morning at nine-forty. Explain yourself."',
+        speaker: 'The Tribunal', text: (c) => '"Someone has tampered with the draught supply in this facility. Lot thirty-three. You were seen in the ' + DV.Sim.call('accusePlace') + ' this morning at nine-forty. Explain yourself."',
         choices: [
-          { text: '"That\'s true. I was there. But I didn\'t touch any serum."', to: 'q3', apt: { honesty: 2 }, aptLabel: 'admitted where you had been' },
+          { text: '"That\'s true. I was there. But I didn\'t touch any draught."', to: 'q3', apt: { honesty: 2 }, aptLabel: 'admitted where you had been' },
           { text: '"I was never there."', to: 'q3', apt: { deception: 1.5 }, aptLabel: 'denied being where you had been' },
           { text: '"Nine-forty? I was in the waiting hall then, in front of a dozen witnesses."', check: { attr: 'perception', dc: 6 }, to: 'q3', apt: { logic: 1, observation: 2 }, aptLabel: 'picked apart the accusation' },
           { text: '"Prove it."', to: 'q3', apt: { resistance: 1, logic: 0.5 } },

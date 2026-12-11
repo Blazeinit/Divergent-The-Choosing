@@ -1,21 +1,21 @@
 /* ==========================================================================
-   DIVERGENT — the city's own stories
-   Side quests out on the streets, between the Testing Center and the Fence.
+   OATHBOUND — the city's own stories
+   Side quests out on the streets, between the Lantern House and the Wall.
    The stories themselves (who, what they say, what it costs) are data in
    js/data/cityquests.js and js/data/dialogue/city.js; this is what puts
    the people on the pavement and the things in the alleys, and lets you
    out of your headquarters to find them.
 
-   The people are ordinary NPCs of the Testing Center's zone (DV.NPCData,
+   The people are ordinary NPCs of the Lantern House's zone (DV.NPCData,
    with a dialogue tree, memory and a relationship), but nobody schedules
    them: each stands where its story puts it (`at`), when its story says
    (`when`), built only when you're near enough to see them, and gone again
    when you've walked on. They turn to you when you talk, and call out to
    you now and then if they've something to ask.
 
-   When is the city yours? Once your results are in on Aptitude Day (the
+   When is the city yours? Once your results are in on Reading Day (the
    gate opens and the bus waits), and again between cases in the Chalk
-   Year: your mentor (or the stairs up from the Pit) lets you go out, and
+   Year: your mentor (or the stairs up from the Hollow) lets you go out, and
    you come back through your own sector's door.
 
      DV.CityQuests.person(id, { at: [x, z, rot], act, when(), barks, barkIf() })
@@ -34,8 +34,8 @@
   const BUILD = 110, DROP = 170; // (a person's model is made this near, and let go this far)
   const FROT = { n: Math.PI, s: 0, e: Math.PI / 2, w: -Math.PI / 2 };
   const FOOD = ['ration_bar', 'bread_roll', 'apple'];
-  // the door back to each faction's headquarters, from the street outside its sector's homes
-  const BACK = { dauntless: 'The Dauntless Compound', erudite: 'Erudite Headquarters', candor: 'The Merciless Mart', abnegation: 'Abnegation Sector', amity: 'Amity Truck' };
+  // the door back to each House's headquarters, from the street outside its sector's homes
+  const BACK = { dauntless: 'The Warden Compound', erudite: 'Lumen Headquarters', candor: 'The Register Hall', abnegation: 'Hearth Sector', amity: 'Tiller Truck' };
 
   const propMat = () => new THREE.MeshBasicMaterial({ vertexColors: true, fog: true });
 
@@ -102,7 +102,7 @@
       // (after the vote, in the endings that leave you in the city, it's yours again: js/game/epilogue.js)
       return !!(C && C.started() && (!C.st().ending || (DV.Epilogue && DV.Epilogue.roams())) && DV.State.data.player.faction);
     },
-    // your own sector's front door (the Amity truck, for Amity), and which way the street is
+    // your own sector's front door (the Tiller truck, for the Tillers), and which way the street is
     door(f) {
       const h = DV.CityMap.homes[f] || DV.CityMap.homes.abnegation;
       return { x: h.x, z: h.z, rot: h.gate ? Math.PI / 2 : FROT[h.face] !== undefined ? FROT[h.face] : 0 };
@@ -224,7 +224,7 @@
     }
   }
 
-  // a clue held over from Aptitude Day: the Casebook gets it when the Chalk Year opens
+  // a clue held over from Reading Day: the Casebook gets it when the Chalk Year opens
   DV.Events.on('campaign:begin', () => {
     const C = DV.Campaign;
     for (const id in CQ.clues) if (DV.State.flag('cq_clue_' + id)) C.clue('cq_' + id, CQ.clues[id].text, { suspect: CQ.clues[id].suspect || null, silent: true });

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — soundscape
+   OATHBOUND — soundscape
    Decides what the player should hear where they stand and hands the levels
    to DV.Audio: the room's reverb, indoor room tone vs. outdoor air (muffled
    through walls, bleeding in through open doors and windows), room accents
@@ -19,7 +19,7 @@
     lobby: 'atrium', hall: 'hall', courtyard: 'yard', plaza: 'exterior', street: 'exterior',
     tc_corr: 'corridor', acorr: 'corridor', scorr: 'corridor', wpass: 'corridor', epass: 'corridor',
     restroom: 'tiled', checkpoint: 'concrete', storage: 'concrete', maint: 'concrete', closet: 'concrete',
-    // the Dauntless compound
+    // the Warden compound
     the_pit: 'atrium', training: 'hall', dining: 'hall', dorm: 'concrete', dorm_wash: 'tiled', net_room: 'concrete',
     pit_tunnel: 'corridor', dorm_corr: 'corridor', tr_corr: 'corridor', quarters: 'corridor', tattoo: 'office', infirmary: 'office', sim_room: 'office',
   };
@@ -144,7 +144,7 @@
         // the simulation core door hums through the corridor
         L.hum = Math.max(L.hum, U.clamp(1 - Math.hypot(70 - p.x, 18 - p.z) / 10, 0, 1) * (room.id === 'tc_corr' || room.id === 'closet' ? 1 : 0.35));
       }
-      // underground: no sky, but a river at the bottom of the chasm you can hear from anywhere in the Pit
+      // underground: no sky, but a river at the bottom of the rift you can hear from anywhere in the Hollow
       if (zone.def.underground) {
         L.outdoor = 0;
         const ch = zone.def.chasm;

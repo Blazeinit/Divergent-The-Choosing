@@ -1,9 +1,9 @@
 /* ==========================================================================
-   DIVERGENT — Build 3: Stage One, the story of the week
-   The Dauntless compound as a district (DV.District), and everything that
+   OATHBOUND — Build 3: Stage One, the story of the week
+   The Warden compound as a district (DV.District), and everything that
    happens in it besides training: the morning calls, the rankings going
-   up, teaching the weakest initiate to fight, Nina's needle, Mark's knife
-   lesson, Josh Miller deciding someone should fall into the chasm, the
+   up, teaching the weakest novice to fight, Nina's needle, Mark's knife
+   lesson, Josh Miller deciding someone should fall into the rift, the
    cut, and the door to Stage Two.
    Scenes in the district are directed here: NPCs are borrowed from their
    schedules ("puppets"), the camera takes shots, and a small sequencer
@@ -37,8 +37,8 @@
       }
       if (!flag('arrived')) {
         setFlag('arrived');
-        DV.UI.notify('The Dauntless compound is yours to explore. Your bunk is in the dormitory, west of the Pit.', 'info');
-        this.after(2.5, () => { const m = npc('d_mark'); if (m && m.present && m.dist < 25) { m.say('Initiates! Bunks are west, past the noticeboard. Training Room\'s north. Eight sharp.', 5); } });
+        DV.UI.notify('The Warden compound is yours to explore. Your bunk is in the dormitory, west of the Hollow.', 'info');
+        this.after(2.5, () => { const m = npc('d_mark'); if (m && m.present && m.dist < 25) { m.say('Novices! Bunks are west, past the noticeboard. Training Room\'s north. Eight sharp.', 5); } });
       }
       // a load in the middle of a scene: put everyone back on their schedules
       for (const n of DV.NPCs.all) if (n.def.zone === 'd_compound') { n.scripted = false; const s = DV.State.npc(n.id); if (s.override && !s.override.keep) delete s.override; }
@@ -64,7 +64,7 @@
       // the cut: the class is waiting for you in the training room
       if (d === 6 && m >= T('08:00') && m < T('09:30') && !flag('cut_done') && roomId() === 'training' && !this.seqs.length) this.cutScene();
       if (d === 6 && m >= T('09:30') && !flag('cut_done')) this.cutScene(true);
-      // the chasm at night
+      // the rift at night
       if (this.ambushReady() && roomId() === 'the_pit') this.ambush();
       // the zip line: Bo's waiting
       if (DV.Quests.obj('zip_line', 'meet') === 'active' && m >= T('21:20') && m < T('22:40') && Math.hypot(DV.Player.x - 24.5, DV.Player.z + 12.5) < 3.2 && !this.seqs.length) this.zipLine();
@@ -83,7 +83,7 @@
         setFlag('posted_d' + d);
         I().post('RANKINGS · DAY ' + d, false);
         DV.Audio.play('chime');
-        setTimeout(() => DV.UI.subtitle('PA', 'Initiates: the rankings are up in the Training Room.', 5), 1000);
+        setTimeout(() => DV.UI.subtitle('PA', 'Novices: the rankings are up in the Training Room.', 5), 1000);
         const r = I().rankOf('player'), n = I().rankings().length;
         DV.UI.notify('Rankings posted. You\'re ' + I().ordinal(r) + ' of ' + n + (r > n - I().CUT ? ' — below the line.' : '.'), r > n - I().CUT ? 'quest_fail' : 'info');
       }
@@ -92,7 +92,7 @@
       // someone's watching the railing for you
       if (d === 5 && m >= T('21:00') && !flag('warned_night') && DV.Quests.started('bad_blood') && I().here('d_josh')) {
         setFlag('warned_night');
-        DV.UI.notify('Josh, Bryce and Marcus left the dining hall together. Nobody saw where they went.', 'info');
+        DV.UI.notify('Josh, Bryce and Garrick left the dining hall together. Nobody saw where they went.', 'info');
       }
     },
     onNewDay(day, info) {
@@ -165,7 +165,7 @@
       return out;
     },
     beforeSleep() {
-      // (nothing stops you sleeping — but on the night of the ambush, getting to bed means crossing the Pit)
+      // (nothing stops you sleeping — but on the night of the ambush, getting to bed means crossing the Hollow)
       return false;
     },
 
@@ -319,7 +319,7 @@
       if (mode === 'all') {
         s.expelled.d_josh = true;
         I().award('d_bryce', -120, 'Disciplined'); I().award('d_marcus', -120, 'Disciplined');
-        DV.Quests.setObj('bad_blood', 'after', 'done', 'You named all three. Josh was gone by morning; Bryce and Marcus lost a day\'s ranking.');
+        DV.Quests.setObj('bad_blood', 'after', 'done', 'You named all three. Josh was gone by morning; Bryce and Garrick lost a day\'s ranking.');
       } else if (mode === 'josh') {
         s.expelled.d_josh = true;
         DV.Quests.setObj('bad_blood', 'after', 'done', 'You named Josh. He was gone by morning, and nobody said where.');
@@ -355,7 +355,7 @@
         this.seq([
           () => { DV.UI.subtitle('', '[A hand over your mouth. Two more on your arms. They walk you to the railing before your feet find the floor.]', 4.6); return 4.8; },
           () => { this.say('d_josh', 'Shh. Shh. Look down. Go on — look how far it is.', 3.4); this.shot([40.4, 2.5, 18.7], [40, -9, 24], false); DV.Audio.play('heartbeat'); return 3.8; },
-          () => { this.say('d_josh', 'Bottom two goes factionless. Or — accidents happen. Every year somebody slips. Right, Marcus?', 4); return 4.2; },
+          () => { this.say('d_josh', 'Bottom two goes unsworn. Or — accidents happen. Every year somebody slips. Right, Garrick?', 4); return 4.2; },
           () => { this.say('d_marcus', 'Statistically.', 2); return 2.2; },
           () => { this.struggle(); },
         ], 'ambush');
@@ -380,7 +380,7 @@
       this.puppet('d_marcus', 41.9, 17.6, -0.9, 'idle');
       this.shot([44, 1.9, 15.5], [40, 1.1, 18.2], true);
       this.seq([
-        () => { DV.Audio.play('punch_heavy'); DV.Game.rig.shake = 0.3; DV.UI.subtitle('', '[You drive an elbow back into Bryce and he folds. Marcus lets go — calculating, already stepping away.]', 4); return 4; },
+        () => { DV.Audio.play('punch_heavy'); DV.Game.rig.shake = 0.3; DV.UI.subtitle('', '[You drive an elbow back into Bryce and he folds. Garrick lets go — calculating, already stepping away.]', 4); return 4; },
         () => { this.say('d_josh', 'Fine. FINE. Let\'s do this properly, then.', 2.8); return 2.6; },
         () => {
           this.cut(false);
@@ -435,7 +435,7 @@
           }
           return 3.4;
         },
-        () => { this.say(who, who === 'd_mark' ? 'Infirmary. Now. Don\'t argue.' : who === 'd_shay' ? 'You\'re bleeding. Infirmary, initiate. Go.' : 'Are you — you\'re okay. You\'re okay. Infirmary. Come on.', 3); return 3; },
+        () => { this.say(who, who === 'd_mark' ? 'Infirmary. Now. Don\'t argue.' : who === 'd_shay' ? 'You\'re bleeding. Infirmary, novice. Go.' : 'Are you — you\'re okay. You\'re okay. Infirmary. Come on.', 3); return 3; },
         () => this.infirmary(who),
       ], 'rescue');
       if (how === 'won') DV.Stats.addXP(40, 'Beat Josh at the railing');
@@ -453,7 +453,7 @@
         this.puppet('d_ama', 66.4, 6.3, 2.6, 'arms_crossed');
         this.puppet('d_mark', 64.4, 6.6, Math.PI * 0.75, 'arms_crossed');
         if (who === 'd_nate' || who === 'd_kat') this.puppet(who, 63.2, 5.8, 0.6, 'arms_crossed');
-        DV.Quests.setObj('bad_blood', 'chasm', 'done', 'You survived the night at the chasm.');
+        DV.Quests.setObj('bad_blood', 'chasm', 'done', 'You survived the night at the rift.');
         DV.Quests.activate('bad_blood', 'after');
         this.cut(false);
         DV.Game.rig.follow(true);
@@ -568,7 +568,7 @@
       const beats = [
         () => { this.say('d_dana', 'Stage One is over. The rankings are final. Rivera?', 3); return 3.2; },
         () => { this.say('d_mark', 'Final rankings, Stage One.', 2.2); this.shot([28.4, 1.95, -24.8], [28.4, 1.95, -22.1], false); return 3.6; },
-        () => { this.shot([26.5, 2.0, -24.5], [28.4, 1.3, -27], false); this.say('d_dana', 'Two of you will leave the compound today. You won\'t be Dauntless. You won\'t be anything else either.', 4.2); return 4.4; },
+        () => { this.shot([26.5, 2.0, -24.5], [28.4, 1.3, -27], false); this.say('d_dana', 'Two of you will leave the compound today. You won\'t be a Warden. You won\'t be anything else either.', 4.2); return 4.4; },
       ];
       cut.forEach((id, k) => beats.push(() => {
         DV.Audio.play('murmur', { secs: 1.2, volume: 0.5 });
@@ -614,7 +614,7 @@
         DV.State.setFlag('cut_stage_one');
         DV.Reputation.add('dauntless', -20, true);
         DV.Reputation.add('factionless', 10, true);
-        DV.Quests.fail('stage_one', 'You were cut at the end of Stage One. Factionless.');
+        DV.Quests.fail('stage_one', 'You were cut at the end of Stage One. Unsworn.');
         DV.UI.letterbox(false);
         G.state = 'banner';
         if (!DV.Cursor.enabled()) DV.Input.exitLock();
@@ -622,7 +622,7 @@
           DV.UI.modalOpen = null;
           G.state = 'playing';
           DV.UI.fade(0, 1200);
-          // out into the city: the grey streets, where the factionless wait for Abnegation's bread
+          // out into the city: the grey streets, where the unsworn wait for Hearth's bread
           DV.Chapter.start('factionless_epilogue', { instant: true });
         });
       });
@@ -637,7 +637,7 @@
       this.shot([32.4, 2.0, -17.2], [30.5, 1.0, -19.3], true);
       const tech = npc('d_greg') && npc('d_greg').present ? 'd_greg' : 'd_mark';
       this.seq([
-        () => { this.say(tech, tech === 'd_greg' ? 'Serum. Your neck, please. You\'ll feel a pinch, and then you\'ll feel a great deal more than a pinch.' : 'Serum. Neck. It\'ll be over before you know it. That\'s a lie. Lie back.', 4.6); return 4.8; },
+        () => { this.say(tech, tech === 'd_greg' ? 'Draught. Your neck, please. You\'ll feel a pinch, and then you\'ll feel a great deal more than a pinch.' : 'Draught. Neck. It\'ll be over before you know it. That\'s a lie. Lie back.', 4.6); return 4.8; },
         () => { DV.Audio.play('whoosh'); DV.Audio.setMusic('sim'); DV.UI.fade(1, 2200, true).then(() => { this.cut(false); DV.Chapter.start('fear_sim', { instant: true, noFadeIn: false }); }); },
       ], 'chair');
     },
@@ -658,7 +658,7 @@
         : res.secs < 240 ? 'Under four minutes. That\'s good. That\'s very good. [Mark doesn\'t smile, but nearly.]' : 'You got there. That\'s all it asks. Next time, faster.';
       DV.UI.subtitle(aware ? '' : 'Mark Rivera', line, 7);
       if (mark && mark.present) mark.lookYaw = 0;
-      DV.Quests.setObj('stage_one', 'stage2', 'done', 'Your first fear simulation: ' + (res.fear || 'something') + '.');
+      DV.Quests.setObj('stage_one', 'stage2', 'done', 'Your first night trial: ' + (res.fear || 'something') + '.');
       DV.Quests.complete('stage_one', aware ? 'aware' : 'normal');
       DV.Stats.addXP(80, 'Stage Two, first simulation');
       this.after(7.5, () => this.buildComplete());
@@ -727,7 +727,7 @@
 
   /* ------------------------------ the district ------------------------------ */
   DV.District.define('dauntless', {
-    zone: 'd_compound', name: 'Dauntless Compound',
+    zone: 'd_compound', name: 'Warden Compound',
     spawn: { x: 3, z: -4, rot: Math.PI },
     bed: { x: 1.75, z: -2.3, rot: 0 },
     wake: '06:30',

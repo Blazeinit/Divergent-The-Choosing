@@ -1,13 +1,13 @@
 /* ==========================================================================
-   DIVERGENT — the city map
-   One canonical layout of the city, in the Testing Center's coordinates
-   (metres; +x east, +z south; the Testing Center's front gate is at 40, 76).
-   The city outside the Testing Center's gate is generated from this, the HUD
+   OATHBOUND — the city map
+   One canonical layout of the city, in the Lantern House's coordinates
+   (metres; +x east, +z south; the Lantern House's front gate is at 40, 76).
+   The city outside the Lantern House's gate is generated from this, the HUD
    names the street and the district you're in from it, and the world map in
    the menu draws it. Every other place in the game (the Hub, the compounds,
-   the faction homes) has a spot on it.
+   the House homes) has a spot on it.
 
-   Districts: the faction sectors. Each has a centre and a radius (where its
+   Districts: the House sectors. Each has a centre and a radius (where its
    look fades out), what its blocks are built like, and who walks its streets.
    ========================================================================== */
 (function () {
@@ -24,7 +24,7 @@
   // east–west streets (z = const), north to south; Lake Street runs past the gate
   const STREETS = [
     [-716, 'Addison St'], [-652, 'Roscoe St'], [-588, 'Diversey Pkwy'], [-524, 'Belmont Ave'], [-460, 'Fullerton Ave'], [-396, 'Armitage Ave'], [-332, 'North Ave'], [-268, 'Division St'],
-    [-204, 'Chicago Ave'], [-140, 'Grand Ave'], [-76, 'Kinzie St'], [-12, 'Fulton St'], [83.5, 'Lake St', 17],
+    [-204, 'Halcyon Ave'], [-140, 'Grand Ave'], [-76, 'Kinzie St'], [-12, 'Fulton St'], [83.5, 'Lake St', 17],
     [150, 'Randolph St'], [214, 'Washington St'], [278, 'Madison St'], [342, 'Monroe St'], [406, 'Adams St'],
     [470, 'Jackson Blvd'], [534, 'Van Buren St'], [598, 'Harrison St'], [662, 'Roosevelt Rd'], [726, 'Cermak Rd'], [790, 'Pershing Rd'],
   ];
@@ -33,9 +33,9 @@
     seed: 1871,
     centre: [40, 35],
     radius: 770, // where the blocks stop (the outer wards out to here: a bigger city than it was)
-    // where the city's streets end and Amity's farmland begins
+    // where the city's streets end and the Tillers' farmland begins
     edge: 830,
-    // the Fence: a wall round the city and its farmland (the centre line of it), and the cordon in
+    // the Wall: a wall round the city and its farmland (the centre line of it), and the cordon in
     // front of it that nobody goes past (a security fence, a patrol road, floodlights)
     fence: 1400,
     wall: { inner: 1396, outer: 1404, height: 18, top: 34.5, towers: 24, cordon: 1378 },
@@ -44,10 +44,10 @@
     ferris: [458, 84],
     street: 12, // default street width, kerb to kerb
     sidewalk: 3.2, // pavement between the kerb and the building fronts
-    // the Testing Center's own grounds (the city leaves them to the zone; round them, pavement)
+    // the Lantern House's own grounds (the city leaves them to the zone; round them, pavement)
     campus: [-2, 0, 82, 76],
     // the old L along Lake Street: the line is gone from the city (the Circle Line runs underground); its route
-    // is kept for the Dauntless ride, which builds its own city round it
+    // is kept for the Warden ride, which builds its own city round it
     track: { x0: -720, x1: 720, z0: 86.6, z1: 91.2, y: 7.4, span: 15 },
     avenues: AVENUES.map(([x, name, w]) => ({ x, name, w: w || 12 })),
     streets: STREETS.map(([z, name, w]) => ({ z, name, w: w || 12 })),
@@ -60,18 +60,18 @@
         peds: { abnegation: 3, erudite: 3, candor: 2, amity: 2, dauntless: 2, factionless: 1 }, density: 0.7 },
       { id: 'downtown', name: 'Downtown', short: 'The Hub', faction: null, c: [96, 360], r: 170, label: [96, 452], color: '#6a7480',
         peds: { erudite: 3, candor: 3, abnegation: 2, dauntless: 2, amity: 1, factionless: 1 }, density: 1.0 },
-      { id: 'erudite', name: 'Erudite Sector', short: 'Erudite', faction: 'erudite', c: [290, 300], r: 125, label: [318, 386], color: '#2f5f9a',
+      { id: 'erudite', name: 'Lumen Sector', short: 'Lumen', faction: 'erudite', c: [290, 300], r: 125, label: [318, 386], color: '#2f5f9a',
         peds: { erudite: 8, candor: 1, abnegation: 1 }, density: 0.8 },
-      { id: 'candor', name: 'Candor Sector', short: 'Candor', faction: 'candor', c: [-130, 300], r: 115, label: [-110, 214], color: '#d8d8d0',
+      { id: 'candor', name: 'Teller Sector', short: 'Tellers', faction: 'candor', c: [-130, 300], r: 115, label: [-110, 214], color: '#d8d8d0',
         peds: { candor: 8, erudite: 1, abnegation: 1 }, density: 0.8 },
-      { id: 'abnegation', name: 'Abnegation Sector', short: 'Abnegation', faction: 'abnegation', c: [-320, -60], r: 210, label: [-330, -176], color: '#9a968c',
+      { id: 'abnegation', name: 'Hearth Sector', short: 'Hearth', faction: 'abnegation', c: [-320, -60], r: 210, label: [-330, -176], color: '#9a968c',
         peds: { abnegation: 9, factionless: 1 }, density: 0.55 },
-      { id: 'factionless', name: 'The Factionless Ruins', short: 'Ruins', faction: 'factionless', c: [-300, 360], r: 150, label: [-300, 440], color: '#5a5048',
+      { id: 'factionless', name: 'The Unsworn Ruins', short: 'Ruins', faction: 'factionless', c: [-300, 360], r: 150, label: [-300, 440], color: '#5a5048',
         peds: { factionless: 9, abnegation: 1 }, density: 0.4 },
-      { id: 'dauntless', name: 'Dauntless Sector', short: 'Dauntless', faction: 'dauntless', c: [330, -130], r: 140, label: [318, -232], color: '#a03024',
+      { id: 'dauntless', name: 'Warden Sector', short: 'Wardens', faction: 'dauntless', c: [330, -130], r: 140, label: [318, -232], color: '#a03024',
         peds: { dauntless: 9, factionless: 1 }, density: 0.55 },
 
-      // the outer wards: the city past where the factions keep it up. Empty streets, squats, old works
+      // the outer wards: the city past where the Houses keep it up. Empty streets, squats, old works
       { id: 'northside', name: 'The North Wards', short: 'North Wards', faction: null, look: 'factionless', c: [-60, -620], r: 230, label: [-60, -690], color: '#4e4a44',
         peds: { factionless: 8, dauntless: 1, abnegation: 1 }, density: 0.25 },
       { id: 'westyards', name: 'The West Yards', short: 'West Yards', faction: null, look: 'factionless', c: [-640, -120], r: 190, label: [-650, -40], color: '#52483e',
@@ -82,31 +82,31 @@
 
     // places worth a name on the map (and a building to go with most of them)
     landmarks: [
-      { id: 'testing_center', name: 'Aptitude Testing Center', x: 40, z: 35, icon: 'seal' },
+      { id: 'testing_center', name: 'Reading Lantern House', x: 40, z: 35, icon: 'seal' },
       { id: 'hub', name: 'The Hub', x: 132, z: 374, icon: 'hub' },
-      { id: 'merciless_mart', name: 'Merciless Mart', x: -128, z: 310, w: 50, d: 40, icon: 'candor' },
-      { id: 'erudite_hq', name: 'Erudite Headquarters', x: 284, z: 310, w: 52, d: 40, icon: 'erudite' },
-      { id: 'abnegation_hall', name: 'Abnegation Council Hall', x: -280, z: -108, w: 34, d: 26, icon: 'abnegation' },
-      { id: 'dauntless_compound', name: 'The Dauntless Compound', x: 356, z: -108, w: 48, d: 30, icon: 'dauntless' }, // (with the roof they jump from on its west side)
+      { id: 'merciless_mart', name: 'Register Hall', x: -128, z: 310, w: 50, d: 40, icon: 'candor' },
+      { id: 'erudite_hq', name: 'Lumen Headquarters', x: 284, z: 310, w: 52, d: 40, icon: 'erudite' },
+      { id: 'abnegation_hall', name: 'Hearth Council Hall', x: -280, z: -108, w: 34, d: 26, icon: 'abnegation' },
+      { id: 'dauntless_compound', name: 'The Warden Compound', x: 356, z: -108, w: 48, d: 30, icon: 'dauntless' }, // (with the roof they jump from on its west side)
       { id: 'ferris', name: 'The Old Pier', x: 458, z: 84, icon: 'wheel' },
-      { id: 'hancock', name: 'The Hancock Building', x: 208, z: 246, w: 30, d: 30, icon: 'tower' },
-      // across Madison Street from Erudite's steps: what used to be a park, bare ground and old steel (dressed by the zone)
-      { id: 'millennium', name: 'Millennium', x: 284, z: 246, icon: 'park' },
-      { id: 'fence_gate', name: 'The Fence Gate', x: -1338.7, z: 278, icon: 'gate' },
-      { id: 'amity', name: 'Amity Headquarters', x: -850, z: 534, w: 84, d: 64, icon: 'amity', farm: true },
-      // the Office of Public Order: Erudite's police, Dauntless guards under Erudite command (js/game/order.js);
+      { id: 'hancock', name: 'The Needle Building', x: 208, z: 246, w: 30, d: 30, icon: 'tower' },
+      // across Madison Street from Lumen's steps: what used to be a park, bare ground and old steel (dressed by the zone)
+      { id: 'millennium', name: 'Jubilee', x: 284, z: 246, icon: 'park' },
+      { id: 'fence_gate', name: 'The Wall Gate', x: -1338.7, z: 278, icon: 'gate' },
+      { id: 'amity', name: 'Tiller Headquarters', x: -850, z: 534, w: 84, d: 64, icon: 'amity', farm: true },
+      // the Office of Public Order: Lumen's police, the Wardens guard under Lumen command (js/game/order.js);
       // its front faces Armitage Avenue
       { id: 'order_station', name: 'Order Station', x: 208, z: -428, w: 54, d: 42, icon: 'order', face: 1 },
     ],
 
-    // where each faction's families live: the point on the pavement outside the front door, and
+    // where each House's families live: the point on the pavement outside the front door, and
     // which way the door faces (the house stands behind it). The walk home ends there.
     homes: {
       abnegation: { x: -309.6, z: -27.5, face: 'w', kind: 'house', row: -1, street: 'California Ave' },
       erudite: { x: 237.6, z: 252, face: 'e', kind: 'flats', street: 'Wells St' },
       candor: { x: -157.6, z: 256, face: 'w', kind: 'flats', street: 'Damen Ave' },
       dauntless: { x: 254.4, z: -118, face: 'w', kind: 'flats', street: 'Wells St' },
-      amity: { x: -701, z: 278, gate: true, street: 'Madison St' }, // the Amity truck back to the farms waits where Madison Street leaves the city
+      amity: { x: -701, z: 278, gate: true, street: 'Madison St' }, // the Tiller truck back to the farms waits where Madison Street leaves the city
     },
 
     // every zone's place on the map (zones not listed have none: simulations, the menu)
@@ -123,7 +123,7 @@
     /* ---------------- lookups ---------------- */
     // the district at (x, z): the one whose centre you're deepest inside, with how deep (0..1)
     district(x, z) {
-      // out past the city's edge: Amity's farmland
+      // out past the city's edge: the Tillers' farmland
       if (x < this.marshX - 4 && Math.hypot(x - this.centre[0], z - this.centre[1]) > this.edge) return { d: null, k: 0, farm: true };
       let best = null, bk = 0;
       for (const d of this.districts) {
@@ -150,9 +150,9 @@
       const lm = this.nearestLandmark(x, z, 34);
       const { ns, ew } = this.streetAt(x, z);
       const dd = this.district(x, z);
-      const sub = dd.marsh ? 'The Marsh' : dd.farm ? 'Amity Farmland' : dd.d && dd.k > 0.08 ? dd.d.name : 'The City';
+      const sub = dd.marsh ? 'The Marsh' : dd.farm ? 'Tiller Farmland' : dd.d && dd.k > 0.08 ? dd.d.name : 'The City';
       let name;
-      if (Math.hypot(x - this.centre[0], z - this.centre[1]) > this.wall.cordon - 26) name = 'The Fence';
+      if (Math.hypot(x - this.centre[0], z - this.centre[1]) > this.wall.cordon - 26) name = 'The Wall';
       else if (dd.farm) name = lm ? lm.name : 'The Farms';
       else if (lm && !lm.outside) name = lm.name;
       else if (ns && ew) name = ew.name + ' & ' + ns.name;
@@ -180,7 +180,7 @@
       const c = line.x !== undefined ? line.x : line.z;
       return [c - line.w / 2, c + line.w / 2];
     },
-    // the Fence's watchtowers: their angles round the ring (none at the gate, which has its own)
+    // the Wall's watchtowers: their angles round the ring (none at the gate, which has its own)
     towerAngles() {
       const gate = this.fenceGate, ga = Math.atan2(gate.z - this.centre[1], gate.x - this.centre[0]);
       const out = [];
@@ -190,7 +190,7 @@
       }
       return out;
     },
-    // Amity's farmland, between the city's edge and the Fence (worked out once, the same for the
+    // The Tillers' farmland, between the city's edge and the Wall (worked out once, the same for the
     // generator and the map): section roads carrying on every other line of the city's grid, the
     // parcels between them in quarters, each one strips of crops, an orchard, or a farmstead
     farms() {
@@ -261,7 +261,7 @@
       }
       return (this._farms = { roads, fields, orchards, steads, hedges, gate: G });
     },
-    // Madison Street on out of the city to the Fence's gate: from the last junction it reaches
+    // Madison Street on out of the city to the Wall's gate: from the last junction it reaches
     // (Pulaski Road) to the checkpoint at the cordon
     gateRoad() {
       if (this._gate) return this._gate;

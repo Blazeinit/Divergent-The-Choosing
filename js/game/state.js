@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — game state model
+   OATHBOUND — game state model
    Everything that must survive save/load lives in DV.State.data. Systems
    read/write through small helpers so the shape stays versionable.
    ========================================================================== */
@@ -93,8 +93,8 @@
   function blank() {
     return {
       version: SAVE_VERSION,
-      meta: { created: Date.now(), playTime: 0, chapter: 'Aptitude Day' },
-      story: { chapter: null }, // Build 2: the current story chapter + checkpoint, your faction choice, leanings
+      meta: { created: Date.now(), playTime: 0, chapter: 'Reading Day' },
+      story: { chapter: null }, // Build 2: the current story chapter + checkpoint, your House choice, leanings
       player: {
         name: 'Candidate',
         sex: 'm',
@@ -109,13 +109,13 @@
         perks: {},
         perkPoints: DV.RPG.PERK_START,
         xpSeen: {},
-        faction: null, // null = UNDECIDED until the Choosing Ceremony
+        faction: null, // null = UNDECIDED until Oathday
         outfit: 'neutral',
         pos: { x: 0, z: 0, rot: 0 },
         zone: 'testing_center',
         stamina: 100,
         buffs: {},
-        // Build 7: ration scrip, the city's money: every citizen's faction issues an allowance, and
+        // Build 7: ration scrip, the city's money: every citizen's House issues an allowance, and
         // work (quests, jobs at the shops) earns more. Spent and earned at the shops (js/game/shops.js)
         scrip: 25,
       },
@@ -137,8 +137,8 @@
         traits: { selflessness: 0, logic: 0, aggression: 0, peacefulness: 0, honesty: 0, observation: 0, bravery: 0, resistance: 0, compliance: 0, deception: 0 },
         divergence: 0,
         choices: [], // [{sim, id, w}]
-        result: null, // faction id | 'inconclusive'
-        results: [], // top factions when inconclusive
+        result: null, // House id | 'inconclusive'
+        results: [], // top Houses when inconclusive
         recordedAs: null, // what the technician officially recorded
         divergent: false,
       },
@@ -172,7 +172,7 @@
     },
     // NPC persistent state
     npc(id) {
-      // the same person in a later place (Nate at the Testing Center, Nate in the Pit) shares one memory
+      // the same person in a later place (Nate at the Lantern House, Nate in the Hollow) shares one memory
       const alias = DV.NPCData && DV.NPCData.get(id);
       if (alias && alias.memOf) id = alias.memOf;
       const n = this.data.npcs;

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   DIVERGENT — Tier 1 ambient dialogue generator
+   OATHBOUND — Tier 1 ambient dialogue generator
    Builds a short, memory-aware tree from an NPC's `lines` block:
-     greet[first, again], nervous, faction, test, role, extra[{q,a}], rumor, post
+     greet[first, again], nervous, House, test, role, extra[{q,a}], rumor, post
    Candidates and staff get different topic sets. Every NPC reacts to
    insults, previous meetings, the player's clothing and the test outcome.
    ========================================================================== */
@@ -28,12 +28,12 @@
         const ch = [];
         if (candidate) {
           ch.push({ text: 'Nervous about the test?', to: 'nervous', if: () => !c.aptDone() });
-          ch.push({ text: 'What faction are you from?', to: 'faction' });
+          ch.push({ text: 'What House are you from?', to: 'faction' });
           ch.push({ text: 'What happens in there?', to: 'test', if: () => !c.aptDone() });
           ch.push({ text: 'How did your test go?', to: 'post', if: () => !!L.post && c.mem('sawPost') !== true && DV.NPCs.get(def.id) && c.after(testEndTime(def)) });
         } else {
           ch.push({ text: 'What do you do here?', to: 'role' });
-          ch.push({ text: 'What faction are you from?', to: 'faction' });
+          ch.push({ text: 'What House are you from?', to: 'faction' });
           ch.push({ text: 'What can you tell me about the test?', to: 'test', if: () => !c.aptDone() });
           ch.push({ text: 'I just finished my test.', to: 'post', if: () => c.aptDone() && !!L.post && !c.mem('sawPost') });
         }

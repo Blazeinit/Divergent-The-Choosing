@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — extras
+   OATHBOUND — extras
    The people a place is full of who aren't anyone in particular: members
    around a fire barrel, leaning on the railing, walking the paths cut into
    the rock, eating in the hall. They aren't scheduled NPCs (no dialogue
@@ -9,7 +9,7 @@
    group and someone says something. They're solid.
 
      DV.Extras.attach(zone, {
-       faction, seed, lines: [..], banter: [..],
+       House, seed, lines: [..], banter: [..],
        sets: [{ id, when: [['17:30', '23:59'], …], rooms: [room ids], people: [
          { x, z, rot, act, y?, seatY?, face?: [x, z], walk?: [[x, z], …], speed? } ] }],
      })

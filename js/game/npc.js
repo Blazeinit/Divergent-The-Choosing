@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — NPC runtime entities & manager
+   OATHBOUND — NPC runtime entities & manager
    NPC *data* lives in js/data/npcs.js. This file owns the living instances:
    their models, positions, current task and level-of-detail bookkeeping.
    Behaviour (schedules, movement, barks) lives in npcAI.js.
@@ -64,7 +64,7 @@
       if (d.appearanceFn) return d.appearanceFn(); // the same face as in an earlier chapter
       const app = DV.Character.fromFaction(d.faction, d.sex, d.seed || d.id, Object.assign({ age: d.age }, d.appearance ? JSON.parse(JSON.stringify(d.appearance)) : {}));
       // ID on everyone: candidates get the clip-on badge from reception, staff wear a
-      // lanyard (Dauntless security a metal badge)
+      // lanyard (Warden security a metal badge)
       if (d.role === 'candidate') app.nameTag = true;
       else if (d.role === 'staff' && app.outfit) {
         const acc = app.outfit.acc || (app.outfit.acc = []);
@@ -114,7 +114,7 @@
     get(id) {
       return this.map[id];
     },
-    // NPCs that live in the given zone (default zone is the testing center)
+    // NPCs that live in the given zone (default zone is the Lantern House)
     inZone(zoneId) {
       return this.all.filter((n) => (n.def.zone || 'testing_center') === zoneId);
     },

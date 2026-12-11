@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — the city's mood: the things that make it feel watched
+   OATHBOUND — the city's mood: the things that make it feel watched
    - the public address: a chime and a calm voice, every few minutes, when
      you're out of doors (curfew reminders by day; scan notices by night);
    - searchlights: after dark, slow beams sweep the cloud from the top of the
@@ -15,18 +15,18 @@
   const DAY = [
     'Citizens: the curfew begins at twenty-one hundred hours. Plan your journeys accordingly.',
     'Report unusual behaviour to the Order. A quiet city is a safe city.',
-    'Faction before blood. Your faction is your family. Your city is your faction.',
-    'The Directorate reminds you: aptitude is not destiny. Choice is.',
-    'Ration collection for the Abnegation sector: Thursday, eight hundred hours, Wacker Street depot.',
+    'Oath over kin. Your House is your family. Your city is your House.',
+    'The Directorate reminds you: Reading is not destiny. Choice is.',
+    'Ration collection for the Hearth sector: Thursday, eight hundred hours, Wacker Street depot.',
     'Sector scans continue tonight in Sectors three to nine. Remain indoors after curfew.',
-    'Amity harvest tonics are available at your faction dispensary. Sleep well. Work well.',
+    'Tiller harvest tonics are available at your House dispensary. Sleep well. Work well.',
     'Lost or unattended packages must be reported. Do not touch them.',
   ];
   const NIGHT = [
-    'Curfew is in effect. Return to your faction housing.',
+    'Curfew is in effect. Return to your House housing.',
     'Drones are scanning this sector. If approached, remain where you are.',
     'A dangerous individual remains at large. Do not travel alone. Do not open your door to strangers.',
-    'Patrols are operating in this area. Carry your faction identification.',
+    'Patrols are operating in this area. Carry your House identification.',
   ];
 
   const A = {
@@ -96,7 +96,7 @@
       if (m >= 20 * 60 + 40 && m < 21 * 60 && st.warned !== DV.Clock.day()) {
         st.warned = DV.Clock.day();
         DV.Audio.play('siren', { volume: out ? 1 : 0.4 });
-        if (out) setTimeout(() => DV.UI.subtitle('City PA', 'Citizens: twenty minutes to curfew. Return to your faction housing.', 7), 1500);
+        if (out) setTimeout(() => DV.UI.subtitle('City PA', 'Citizens: twenty minutes to curfew. Return to your House housing.', 7), 1500);
         DV.Events.emit('city:siren', { curfew: true });
       }
       // sirens, far off, at night

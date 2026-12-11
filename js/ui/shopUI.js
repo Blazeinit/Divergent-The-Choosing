@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — Build 7: the trading panel
+   OATHBOUND — Build 7: the trading panel
    What opens when you ask a shopkeeper "let me see what you have": the
    shop's name and hours across the top, your scrip, two lists side by side —
    what's on their shelves (with the price, and how many are left) and what

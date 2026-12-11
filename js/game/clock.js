@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — in-game clock
+   OATHBOUND — in-game clock
    Minutes since midnight (float) stored in DV.State.data.world.time.
    ========================================================================== */
 (function () {

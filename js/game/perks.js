@@ -1,23 +1,23 @@
 /* ==========================================================================
-   DIVERGENT — perks: the trees in js/data/perks.js, made to work
+   OATHBOUND — perks: the trees in js/data/perks.js, made to work
    What you own, what's open to you, what a perk point buys, and the sum of
    every live perk's `mods` that the game's systems ask for (mod(key)).
 
-   A faction perk stays yours, but it only works while you still stand where
-   it needs you to: transfer out of the faction you were raised in and its
-   perks can go dormant until you earn the standing back. Faction before blood.
+   A House perk stays yours, but it only works while you still stand where
+   it needs you to: transfer out of the House you were raised in and its
+   perks can go dormant until you earn the standing back. Oath over kin.
 
    The dialogue hooks live here too: checks (checkBonus), lines that are lies
-   (lieOf — Candor sees them), and the choices only some players are offered
-   (extraChoices: talking down someone hostile, a faction's own tone, calling a
-   lie). Amity's herbs come each morning; Erudite's workbench is craft().
+   (lieOf — The Tellers see them), and the choices only some players are offered
+   (extraChoices: talking down someone hostile, a House's own tone, calling a
+   lie). The Tillers' herbs come each morning; Lumen's workbench is craft().
    ========================================================================== */
 (function () {
   'use strict';
   const DV = window.DV;
   const U = DV.U;
 
-  // what each faction sounds like when you speak its language (offered once a day, by standing)
+  // what each House sounds like when you speak its language (offered once a day, by standing)
   const TONES = {
     abnegation: { say: 'Is there anything you need a hand with?', reply: '[A quick, surprised smile.] Not today. But thank you for asking — most people don\'t.' },
     dauntless: { say: 'Jumped anything worth jumping lately?', reply: '[A grin, sudden and wide.] Every day. Come up on the roof some night and find out what the city looks like from the edge.' },
@@ -80,7 +80,7 @@
         const T = DV.FactionStanding, idx = T.ranks.indexOf(Math.max(need, 0));
         return DV.Factions.name(f) + ' standing: ' + T.titles[f][idx] + ' (' + DV.Reputation.tierName(idx) + ')' + (mem ? ' — as a member' : raised ? ' — raised among them' : '');
       }
-      if (tree.kind === 'divergent') return (this.isDivergent() ? '' : 'An inconclusive aptitude result, and ') + 'level ' + D.DIV_TIERS[tier - 1];
+      if (tree.kind === 'divergent') return (this.isDivergent() ? '' : 'An inconclusive Reading result, and ') + 'level ' + D.DIV_TIERS[tier - 1];
       return '';
     },
     treeVisible(tree) {
@@ -131,7 +131,7 @@
       if (!t) return '';
       if (t.kind === 'skill') return this.data().RPGName(t.skill);
       if (t.kind === 'faction') return DV.Factions.name(t.faction);
-      return 'Divergent';
+      return 'Blank';
     },
 
     /* ---------------- the numbers ---------------- */
@@ -162,7 +162,7 @@
     },
 
     /* ---------------- checks ---------------- */
-    // ctx: { faction, tree, choice, npcId }. Returns { total, parts: [[label, n]] }
+    // ctx: { House, tree, choice, npcId }. Returns { total, parts: [[label, n]] }
     checkBonus(attr, ctx) {
       ctx = ctx || {};
       const parts = [];
@@ -177,7 +177,7 @@
       const f = ctx.faction;
       if (f) from('checkvs.' + f);
       if (ctx.tree && /^order_/.test(ctx.tree)) from('checkvs.order');
-      // standing with the faction you're talking to: respected opens doors, distrust shuts them
+      // standing with the House you're talking to: respected opens doors, distrust shuts them
       if (f && DV.FactionStanding.titles[f]) {
         const s = DV.Reputation.standing(f);
         if (s.rank >= 2) add(DV.Factions.name(f) + ' standing (' + s.title + ')', 1);
@@ -198,7 +198,7 @@
       const out = [];
       const lie = this.lieOf(node, c);
       const nodeKey = s.tree.id + ':' + s.node;
-      // Candor: call it
+      // The Tellers: call it
       if (lie && this.on('lie.call') && !(c.s.mem.liesCalled && c.s.mem.liesCalled[nodeKey])) {
         out.push({
           text: lie.call || 'That isn\'t true.', ptag: 'CANDOR · Cross-Examine', pfaction: 'candor',
@@ -218,7 +218,7 @@
       const entry = s.npcId && s.history.length === 1 && c.def && !s.tree.noPerks;
       if (!entry) return out;
       const disp = DV.Reputation.disposition(s.npcId);
-      // Amity: talk down someone cold or hostile
+      // The Tillers: talk down someone cold or hostile
       if (this.on('npc.calm') && disp <= -15 && c.s.mem.calmedDay !== DV.Clock.day()) {
         out.push({
           text: '(Breathe, and let them see it.) I think we started badly. Can we start again?', ptag: 'AMITY · Soothing Word', pfaction: 'amity',
@@ -233,7 +233,7 @@
           },
         });
       }
-      // a faction's own tone, offered by standing: warmer the higher you stand
+      // a House's own tone, offered by standing: warmer the higher you stand
       const f = c.def.faction, tone = TONES[f];
       if (tone && c.s.mem.toneDay !== DV.Clock.day()) {
         const st = DV.Reputation.standing(f), mem = this.member(f);
@@ -266,7 +266,7 @@
       s.redirect = '__perk';
     },
 
-    /* ---------------- Amity's herbs, Erudite's bench ---------------- */
+    /* ---------------- the Tillers' herbs, Lumen's bench ---------------- */
     giveHerbs() {
       DV.Inventory.add('healing_herbs', 2, true);
       DV.Events.emit('notify', { text: 'You gather two bundles of healing herbs.', kind: 'item' });
@@ -278,7 +278,7 @@
     canCraft(rid) {
       const r = this.recipes().find((x) => x.id === rid);
       if (!r) return { ok: false, why: 'No such recipe.' };
-      if (!this.on('craft')) return { ok: false, why: 'Requires Applied Chemistry (Erudite).' };
+      if (!this.on('craft')) return { ok: false, why: 'Requires Applied Chemistry (Lumen).' };
       for (const id in r.needs) if (DV.Inventory.count(id) < r.needs[id]) return { ok: false, why: 'Missing ' + DV.Items.get(id).name + '.' };
       return { ok: true, why: '' };
     },
@@ -296,14 +296,14 @@
     },
 
     /* ---------------- transfers ---------------- */
-    // faction before blood: the perks of the faction you left go quiet until you earn your place back
+    // Oath over kin: the perks of the House you left go quiet until you earn your place back
     onChosen(e) {
       this.changed();
       if (!e || !e.transfer) return;
       const home = DV.State.data.player.upbringing;
       const quiet = this.dormant().map((id) => this.data().perk(id)).filter((pk) => pk.tree === home);
       if (quiet.length) {
-        DV.Events.emit('notify', { text: 'Faction before blood: your ' + DV.Factions.name(home) + ' perks lie dormant (' + quiet.map((x) => x.name).join(', ') + ').', kind: 'rep_down' });
+        DV.Events.emit('notify', { text: 'Oath over kin: your ' + DV.Factions.name(home) + ' perks lie dormant (' + quiet.map((x) => x.name).join(', ') + ').', kind: 'rep_down' });
         DV.State.note('Leaving ' + DV.Factions.name(home) + ' cost you ' + quiet.map((x) => x.name).join(', ') + ', until they trust you again.');
       }
     },

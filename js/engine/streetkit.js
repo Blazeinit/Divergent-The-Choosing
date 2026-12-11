@@ -1,12 +1,12 @@
 /* ==========================================================================
-   DIVERGENT — street furniture for a walkable city
+   OATHBOUND — street furniture for a walkable city
    Every block of a walkable city (DV.City with o.walk) gets what a street has
    along its kerbs: lamp posts with their arms over the road, trees in their
    pits (bare ones too), hydrants, benches and bins, newspaper boxes, the old
    traffic signals that went dark years ago, a street-name sign on the corners
    (the names are real: they're the city map's), and cars parked along the
    kerb facing the way the traffic goes. Each sector dresses differently:
-   Abnegation has neat trees and no cars to speak of, the factionless ruins
+   Hearth has neat trees and no cars to speak of, the unsworn ruins
    have stumps and wrecks, downtown has newspapers and parked cars.
 
    It's all placed up front (just data), and built in 96 m chunks — one mesh
@@ -282,7 +282,7 @@
     return glowMats;
   }
   // heads: [[x, y, z, colour?, noPool?], …] → a THREE.Group of the halos and the pools under them
-  // (a lamp high up, a red beacon on the Fence, has no pool)
+  // (a lamp high up, a red beacon on the Wall, has no pool)
   const WARM = [1, 0.84, 0.63];
   function glowGroup(heads) {
     const M = mats(), pos = [], col = [], q = [], uv = [];
@@ -582,7 +582,7 @@
         else if (q < dz.planter + dz.rack + dz.phone) put('phonebooth', t, 2.5, 0.55, 0.55);
         else if (q < dz.planter + dz.rack + dz.phone + dz.bollards) put('bollards', t, 0.35, 1.65, 0.15);
       }
-      // the ruins and the Dauntless sector: rubbish bags and crates against the walls
+      // the ruins and the Warden sector: rubbish bags and crates against the walls
       if (dz.crates || dz.bags > 0.25) for (let t = sd.a + 8 + r() * 6; t < sd.b - 6; t += 11 + r() * 8) {
         if (r() < (dz.crates || 0)) {
           const rot = face + (r() - 0.5) * 0.6, one = put('crate', t, 2.6, 0.35, 0.35, rot);

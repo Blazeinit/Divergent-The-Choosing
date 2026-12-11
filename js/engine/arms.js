@@ -1,6 +1,6 @@
 /* ==========================================================================
-   DIVERGENT — arms
-   The Dauntless pistol, their rifle, and a throwing knife, built the way the
+   OATHBOUND — arms
+   The Warden pistol, their rifle, and a throwing knife, built the way the
    vehicles are: low-poly solids with vertex colours shaded by a fixed sun,
    one mesh (one draw call) each, so they sit in the world like everything
    else instead of looking like grey boxes. +z is the muzzle (the point, for
@@ -50,7 +50,7 @@
       M.pop();
       M.box(0, 0.042, -0.06, 0.012, 0.012, 0.012, BLUED); // hammer
     },
-    // a carbine for the armoury racks and the guards on the Fence
+    // a carbine for the armoury racks and the guards on the Wall
     rifle(M) {
       M.box(0, 0.0, 0.2, 0.04, 0.07, 0.32, BLUED); // receiver
       M.box(0, 0.045, 0.22, 0.03, 0.02, 0.22, STEEL); // top rail

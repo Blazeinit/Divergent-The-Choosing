@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — StaticBatch
+   OATHBOUND — StaticBatch
    Collects static environment geometry, bakes per-vertex lighting into
    vertex colors (PS2/Dreamcast style), and merges everything that shares a
    material into a single mesh. One draw call per material per zone.

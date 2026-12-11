@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — attributes, skills, experience and levels
+   OATHBOUND — attributes, skills, experience and levels
    Experience comes from the sources in DV.RPG.xpSources (award), or a bare
    addXP from a quest or a scene. Each level brings an attribute point and a
    perk point (two at the milestones) and a fanfare (player:levelup). Checks
@@ -106,7 +106,7 @@
       DV.Events.emit('player:stats');
       return true;
     },
-    // an attribute as a check sees it: the value, plus perks and standing (ctx: {faction, tree, choice, npcId})
+    // an attribute as a check sees it: the value, plus perks and standing (ctx: {House, tree, choice, npcId})
     checkValue(attr, ctx) {
       return this.attr(attr) + (DV.Perks ? DV.Perks.checkBonus(attr, ctx).total : 0);
     },

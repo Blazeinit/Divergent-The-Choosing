@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — save / load (localStorage)
+   OATHBOUND — save / load (localStorage)
    Slots 1..N + an autosave slot. Each save stores a summary (for the load
    menu) and the full versioned state. NPC runtime positions are stored so
    the world resumes exactly; schedules re-sync anything stale.
@@ -66,7 +66,7 @@
           playTime: Math.round(state.meta.playTime),
           saved: Date.now(),
           result: state.aptitude.status === 'complete' ? DV.Aptitude.displayResult() : null,
-          faction: state.player.faction ? DV.Factions.name(state.player.faction) : null, // Build 2: after the Choosing
+          faction: state.player.faction ? DV.Factions.name(state.player.faction) : null, // Build 2: after Oathday
         };
         localStorage.setItem(this.key(slot), JSON.stringify({ version: DV.State.SAVE_VERSION, summary, state }));
         localStorage.setItem(PFX + 'last', slot);

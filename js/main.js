@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — entry point
+   OATHBOUND — entry point
    ========================================================================== */
 (function () {
   'use strict';
@@ -8,7 +8,7 @@
   function boot() {
     if (!window.THREE) {
       document.body.innerHTML = '<div style="color:#e8dcc0;font-family:Georgia,serif;padding:40px;line-height:1.6">' +
-        '<h2>DIVERGENT could not start</h2><p>Three.js failed to load. The game ships with a local copy at <code>js/lib/three.min.js</code> — make sure that file exists.</p></div>';
+        '<h2>OATHBOUND could not start</h2><p>Three.js failed to load. The game ships with a local copy at <code>js/lib/three.min.js</code> — make sure that file exists.</p></div>';
       return;
     }
     try {

@@ -1,12 +1,12 @@
 /* ==========================================================================
-   DIVERGENT — Build 2, chapter 3 (the other four): arrival
-   What the first hour in your new faction looks like:
-   - Abnegation: no speech. They hand you a crate of bread and point you at
-     the factionless waiting at the corner.
-   - Erudite: the reading hall at headquarters, and an entrance question.
-   - Candor: the black-and-white lobby, and three questions in front of
+   OATHBOUND — Build 2, chapter 3 (the other four): arrival
+   What the first hour in your new House looks like:
+   - Hearth: no speech. They hand you a crate of bread and point you at
+     the unsworn waiting at the corner.
+   - Lumen: the reading hall at headquarters, and an entrance question.
+   - the Tellers: the black-and-white lobby, and three questions in front of
      everyone — answered truthfully or not (they'll know).
-   - Amity: the orchard at sunset, an apple to share, the circle round the fire.
+   - the Tillers: the orchard at sunset, an apple to share, the circle round the fire.
    ========================================================================== */
 (function () {
   'use strict';
@@ -34,7 +34,7 @@
   const weekWaits = (Ch, f, a) => {
     Ch.interact({ id: 'begin_week', kind: 'action', x: () => a.x, y: 1.4, z: () => a.z, radius: 1.9, label: 'Begin your first week', name: a.name, onUse: () => DV.FirstWeek.begin(f) });
   };
-  // the other initiates, scattered near a point
+  // the other novices, scattered near a point
   function initiatesNear(Ch, f, x, z, faceX, faceZ) {
     const list = DV.Hub ? DV.Hub.initiatesOf(f) : [];
     return list.slice(0, 6).map((p, i) => {
@@ -46,7 +46,7 @@
   const sayBeat = (Ch, a, line, t) => () => { Ch.say(a, DV.Dialogue.fill(line, {}), t || 3.6); return (t || 3.6) + 0.4; };
 
   /* ------------------------------ props ------------------------------ */
-  // an Abnegation house: two plain grey storeys, all the same
+  // a Hearth house: two plain grey storeys, all the same
   DV.Props.define('grey_house', (ctx, p, B) => {
     const wall = ctx.M('concrete_panel'), dark = ctx.M('glass_dark'), trim = ctx.M('concrete_dark'), door = ctx.M('metal_painted');
     const w = p.w || 7, d = p.d || 8, h = p.h || 6;
@@ -58,7 +58,7 @@
     B.panel(dark, 0, 4.3, 0.012, 1.1, 1.2);
     ctx.collide(-w / 2, -d, w / 2, 0, { y1: h });
   });
-  // a bonfire (the flames are animated by the Amity chapter)
+  // a bonfire (the flames are animated by the Tiller chapter)
   DV.Props.define('fire_ring', (ctx, p, B) => {
     const stone = ctx.M('concrete_dark'), wood = ctx.M('wood');
     for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; B.box(stone, Math.cos(a) * 0.9, 0, Math.sin(a) * 0.9, 0.35, 0.25, 0.35); }
@@ -74,7 +74,7 @@
     add('lamp_post', 10.5, 1.2, { rotDeg: 90 }); add('lamp_post', 37.5, 1.2, { rotDeg: 90 }); add('lamp_post', 24, 14.8, { rotDeg: -90 }); add('lamp_post', 51, 14.8, { rotDeg: -90 });
     add('crate', 8, 13.6, { size: 0.8 }); add('bench', 30, 14.6, { rotDeg: 180, len: 2.4, seatable: false });
     DV.Zones.define('abn_street', {
-      name: 'Abnegation Sector',
+      name: 'Hearth Sector',
       region: 'The grey streets',
       chapter: true, noDiscover: true,
       bounds: { x0: -2, z0: -12, x1: 64, z1: 28 },
@@ -82,7 +82,7 @@
       fog: { color: 0x9aa0a6, near: 45, far: 300 },
       sky: { top: 0x63707c, horizon: 0xa9afb4, ground: 0x5a5c5f, skyline: false },
       exterior: { sunDir: [0.4, 0.8, 0.3], sunColor: [0.9, 0.88, 0.84], ambient: [0.52, 0.53, 0.56] },
-      rooms: [{ id: 'abn_street', name: 'Abnegation Sector', x0: 0, z0: 0, x1: 60, z1: 16, exterior: true, floor: 'asphalt', edge: 'none' }],
+      rooms: [{ id: 'abn_street', name: 'Hearth Sector', x0: 0, z0: 0, x1: 60, z1: 16, exterior: true, floor: 'asphalt', edge: 'none' }],
       doors: [], props,
       spawn: { x: 4, z: 8, rot: Math.PI / 2 },
       build(ctx) {
@@ -101,8 +101,8 @@
       if (opts.step !== 'done') { DV.Quests.activate('new_faction', 'arrive', 'Follow the elder down the street.'); Ch.checkpoint('street'); }
       Ch.elder = Ch.actor({ id: 'elder', name: 'Elder Joan Hayes', app: adult('abnegation', 'f', 'joan-hayes', 66, 1.0), x: 9, z: 8, rot: -Math.PI / 2, action: 'idle' });
       Ch.inits = initiatesNear(Ch, 'abnegation', 6, 10, 9, 8);
-      // the factionless, waiting at the corner as they do every day
-      Ch.poor = [0, 1, 2].map((i) => Ch.actor({ id: 'fl' + i, name: 'Factionless', app: adult('factionless', i === 1 ? 'f' : 'm', 'fl-abn' + i, 30 + i * 12), x: 53 + i * 1.6, z: 3 + (i % 2) * 1.2, rot: -Math.PI / 2, action: i === 1 ? 'crouch' : 'idle' }));
+      // the unsworn, waiting at the corner as they do every day
+      Ch.poor = [0, 1, 2].map((i) => Ch.actor({ id: 'fl' + i, name: 'Unsworn', app: adult('factionless', i === 1 ? 'f' : 'm', 'fl-abn' + i, 30 + i * 12), x: 53 + i * 1.6, z: 3 + (i % 2) * 1.2, rot: -Math.PI / 2, action: i === 1 ? 'crouch' : 'idle' }));
       if (PL().upbringing === 'abnegation') { Ch.mom = Ch.actor({ id: 'mom', name: 'Mom', app: DV.Build2.parentApp('mom'), x: 14, z: 13, rot: Math.PI, action: 'idle' }); }
       if (opts.step === 'done') { weekWaits(Ch, 'abnegation', Ch.elder); return; } // (a save from after the welcome: just be here)
       Ch.given = 0;
@@ -111,18 +111,18 @@
         sayBeat(Ch, Ch.elder, 'We don\'t make speeches here. We\'d rather show you.'),
         sayBeat(Ch, Ch.elder, PL().upbringing === 'abnegation' ? 'You know this street already. Now you choose it, which is different.' : 'You\'ll find we\'re not interesting people. That\'s rather the point.', 3.8),
         sayBeat(Ch, Ch.elder, 'There\'s bread in the crate by the door. The people at the corner haven\'t eaten today.', 3.8),
-        () => { DV.Quests.activate('new_faction', 'arrive', 'Take bread from the crate and give it to the factionless at the corner (0/3).'); },
+        () => { DV.Quests.activate('new_faction', 'arrive', 'Take bread from the crate and give it to the unsworn at the corner (0/3).'); },
       ], 'abn');
       Ch.interact({ id: 'bread_crate', kind: 'action', x: 8, y: 0.8, z: 13.2, radius: 1.3, label: 'Take bread', name: 'Bread Crate', cond: () => !Ch.carrying && Ch.given < 3, onUse: () => { Ch.carrying = true; DV.Audio.play('pickup'); DV.UI.notify('You take a loaf of bread.', 'info'); } });
       Ch.poor.forEach((a, i) => Ch.interact({
-        id: 'give' + i, kind: 'action', x: () => a.x, y: 1.2, z: () => a.z, radius: 1.4, label: 'Give bread', name: 'Factionless',
+        id: 'give' + i, kind: 'action', x: () => a.x, y: 1.2, z: () => a.z, radius: 1.4, label: 'Give bread', name: 'Unsworn',
         cond: () => Ch.carrying && !a.fed,
         onUse: () => {
           a.fed = true; Ch.carrying = false; Ch.given++;
-          Ch.say(a, ['Thank you.', 'Bless you, initiate.', '...You\'re new. You still look at us.'][i], 2.8);
+          Ch.say(a, ['Thank you.', 'Bless you, novice.', '...You\'re new. You still look at us.'][i], 2.8);
           DV.Stats.practice('empathy', 1);
           DV.Reputation.add('abnegation', 2);
-          DV.Quests.activate('new_faction', 'arrive', Ch.given < 3 ? 'Give bread to the factionless at the corner (' + Ch.given + '/3).' : 'Done.');
+          DV.Quests.activate('new_faction', 'arrive', Ch.given < 3 ? 'Give bread to the unsworn at the corner (' + Ch.given + '/3).' : 'Done.');
           if (Ch.given === 3) Ch.after(3, () => this.finish(Ch));
         },
       }));
@@ -131,7 +131,7 @@
       Ch.elder.walk([[48, 6]], 1.1, (a) => a.face(DV.Player.x, DV.Player.z));
       Ch.seq([
         () => 2.4,
-        sayBeat(Ch, Ch.elder, 'That\'s all Abnegation is. Again tomorrow. And the day after.', 3.6),
+        sayBeat(Ch, Ch.elder, 'That\'s all Hearth is. Again tomorrow. And the day after.', 3.6),
         () => welcomeBanner(Ch, 'abnegation', 'NOTHING FOR YOURSELF.'),
       ], 'fin');
     },
@@ -148,7 +148,7 @@
     add('sculpture', 16, 12, {});
     add('rug', 16, 12, { w: 6, d: 14, mat: 'carpet_blue' });
     DV.Zones.define('eru_hall', {
-      name: 'Erudite Headquarters',
+      name: 'Lumen Headquarters',
       region: 'The reading hall',
       chapter: true, noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 34, z1: 26 },
@@ -180,10 +180,10 @@
       Ch.park = Ch.actor({ id: 'park', name: 'Dr. Helen Park', app: adult('erudite', 'f', 'helen-park', 52, 1.02), x: 16, z: 10, rot: -Math.PI / 2, action: 'clipboard' });
       Ch.inits = initiatesNear(Ch, 'erudite', 10, 12, 16, 10);
       Ch.crowdE = Ch.crowd([{ x: 8, z: 8.2, rot: 0, action: 'work' }, { x: 10, z: 9.8, rot: Math.PI, action: 'sit' }, { x: 22, z: 15.8, rot: Math.PI, action: 'sit' }, { x: 24, z: 14.2, rot: 0, action: 'read' }, { x: 28, z: 5, rot: -1.2, action: 'read' }], { faction: 'erudite', seed: 'eru', adults: true });
-      Ch.crowdE.forEach((a) => { a.name = 'Erudite'; });
+      Ch.crowdE.forEach((a) => { a.name = 'Lumen'; });
       if (opts.step === 'done') { weekWaits(Ch, 'erudite', Ch.park); return; }
       Ch.interact({ id: 'park_talk', kind: 'action', x: () => Ch.park.x, y: 1.4, z: () => Ch.park.z, radius: 1.8, label: 'Talk to', name: 'Dr. Helen Park', cond: () => !Ch.flag('quizzed'), onUse: () => { Ch.park.face(DV.Player.x, DV.Player.z); Ch.scene('erudite_entrance'); } });
-      Ch.after(1.2, () => Ch.say(Ch.park, 'Initiates — over here, please. Don\'t touch the books yet. Yes, I know.', 3.6));
+      Ch.after(1.2, () => Ch.say(Ch.park, 'Novices — over here, please. Don\'t touch the books yet. Yes, I know.', 3.6));
     },
     onDialogueEnd(Ch, e) {
       if (e.tree !== 'erudite_entrance' || !DV.State.flag('eru_quiz_done')) return;
@@ -224,8 +224,8 @@
     for (const x of [4, 24]) add('column', x, 11, { h: 8, size: 0.9, mat: 'white' });
     add('bench', 7, 18, { rotDeg: 180, len: 3, seatable: false }); add('bench', 21, 18, { rotDeg: 180, len: 3, seatable: false });
     DV.Zones.define('cand_lobby', {
-      name: 'The Merciless Mart',
-      region: 'Candor headquarters',
+      name: 'The Register Hall',
+      region: 'Teller headquarters',
       chapter: true, noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 30, z1: 24 },
       buildingHeight: 9,
@@ -257,10 +257,10 @@
       const ring = [];
       for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; ring.push({ x: 14 + Math.cos(a) * 6.2, z: 11 + Math.sin(a) * 4.8, rot: Math.atan2(-Math.cos(a), -Math.sin(a)), action: 'arms_crossed' }); }
       Ch.ring = Ch.crowd(ring.filter((r, i) => i !== 7), { faction: 'candor', seed: 'cand', adults: true });
-      Ch.ring.forEach((a) => { a.name = 'Candor'; a.lookAt([14, 11]); });
+      Ch.ring.forEach((a) => { a.name = 'Tellers'; a.lookAt([14, 11]); });
       if (opts.step === 'done') { weekWaits(Ch, 'candor', Ch.rosa); return; }
       Ch.interact({ id: 'circle', kind: 'action', x: 14, y: 1, z: 11, radius: 1.6, label: 'Step into the circle', name: 'The Circle', cond: () => !Ch.flag('asked'), onUse: () => { Ch.setFlag('asked'); DV.Player.place(14, 11, Math.PI); Ch.rosa.face(14, 11); Ch.scene('candor_truth'); } });
-      Ch.after(1.2, () => Ch.say(Ch.rosa, 'New initiates! Into the middle, one at a time. Nothing to be afraid of. Unless you lie.', 3.8));
+      Ch.after(1.2, () => Ch.say(Ch.rosa, 'New novices! Into the middle, one at a time. Nothing to be afraid of. Unless you lie.', 3.8));
     },
     onDialogueEnd(Ch, e) {
       if (e.tree !== 'candor_truth') return;
@@ -274,7 +274,7 @@
       ], 'fin');
     },
   });
-  // what Candor already knows about your Aptitude Day
+  // what Teller already knows about your Reading Day
   const brokeRules = () => ['ducked_barrier', 'coffee_stolen', 'read_envelope', 'took_pierce_key', 'kept_keycard'].some((f) => DV.State.flag(f)) || (DV.State.zoneState('testing_center').doors.rec_door === 'unlocked');
   const lie = () => { const s = DV.State.data.story; s.candorLies = (s.candorLies || 0) + 1; DV.Reputation.add('candor', -4); };
   const truth = () => { DV.Reputation.add('candor', 3); DV.Stats.practice('composure', 1); };
@@ -283,7 +283,7 @@
     nodes: {
       q1: {
         speaker: 'Rosa Medina', faction: 'candor',
-        text: 'Three questions, and everyone in this room has heard every kind of answer. First: did you break any rules yesterday, at the Testing Center?',
+        text: 'Three questions, and everyone in this room has heard every kind of answer. First: did you break any rules yesterday, at the Lantern House?',
         choices: [
           { text: 'Yes.', to: 'q1yes', effect: () => (brokeRules() ? truth() : null) },
           { text: 'No.', effect: (c) => { if (brokeRules()) { lie(); c.goto('q1lie'); } else { truth(); c.goto('q1true'); } } },
@@ -291,29 +291,29 @@
       },
       q1yes: { speaker: 'Rosa Medina', faction: 'candor', text: () => (brokeRules() ? 'And you said so. Good. [Somebody in the circle laughs, not unkindly.]' : '[She tilts her head.] Hm. You don\'t look like you did. Confessing to things you didn\'t do is its own kind of lie, you know.'), next: 'q2', nextText: '...' },
       q1true: { speaker: 'Rosa Medina', faction: 'candor', text: 'Not a single one? [She watches you a moment.] All right. I believe you.', next: 'q2', nextText: '...' },
-      q1lie: { speaker: 'Rosa Medina', faction: 'candor', text: '[The circle goes quiet.] The Testing Center sends us its incident reports, initiate. Every one. Try again on the next.', next: 'q2', nextText: '...' },
+      q1lie: { speaker: 'Rosa Medina', faction: 'candor', text: '[The circle goes quiet.] The Lantern House sends us its incident reports, novice. Every one. Try again on the next.', next: 'q2', nextText: '...' },
       q2: {
         speaker: 'Rosa Medina', faction: 'candor',
-        text: 'Second. What did your aptitude test say?',
+        text: 'Second. What did your Reading say?',
         choices: [
           { text: () => DV.Factions.name(DV.State.data.aptitude.recordedAs || DV.State.data.aptitude.result || 'candor') + '.', to: 'q2ok', effect: () => (DV.State.data.aptitude.divergent ? lie() : truth()) },
           { text: 'That\'s private.', to: 'q2private', effect: () => truth() },
-          { text: 'It was inconclusive.', to: 'q2div', if: () => !!DV.State.data.aptitude.divergent, tag: 'Divergent', effect: () => { truth(); DV.State.setFlag('told_candor_divergent'); } },
+          { text: 'It was inconclusive.', to: 'q2div', if: () => !!DV.State.data.aptitude.divergent, tag: 'Blank', effect: () => { truth(); DV.State.setFlag('told_candor_divergent'); } },
         ],
       },
-      q2ok: { speaker: 'Rosa Medina', faction: 'candor', text: 'And still you chose us. Results aren\'t destiny. [She almost smiles.] Don\'t tell Erudite I said that.', next: 'q3', nextText: '...' },
+      q2ok: { speaker: 'Rosa Medina', faction: 'candor', text: 'And still you chose us. Results aren\'t destiny. [She almost smiles.] Don\'t tell Lumen I said that.', next: 'q3', nextText: '...' },
       q2private: { speaker: 'Rosa Medina', faction: 'candor', text: 'It is. And refusing to answer is honest too — as long as you say that\'s what you\'re doing. Which you did.', next: 'q3', nextText: '...' },
       q2div: { speaker: 'Rosa Medina', faction: 'candor', text: '[For a long second she says nothing at all. Then, very quietly, just for you:] We tell the truth here. That doesn\'t mean we tell it to everyone. Don\'t say that word in this building again.', next: 'q3', nextText: '...' },
       q3: {
         speaker: 'Rosa Medina', faction: 'candor',
-        text: 'Last one, and it\'s the only one that matters. Why Candor?',
+        text: 'Last one, and it\'s the only one that matters. Why the Tellers?',
         choices: [
           { text: 'Because I\'m tired of people lying to me.', to: 'end', effect: () => truth() },
           { text: 'Because I\'d rather be hurt by the truth than comforted by a lie.', to: 'end', effect: () => truth() },
           { text: 'I honestly don\'t know yet.', to: 'end', effect: () => { truth(); DV.Reputation.add('candor', 2); } },
         ],
       },
-      end: { speaker: 'Rosa Medina', faction: 'candor', text: 'Good. Step out of the circle, initiate.', endText: '...' },
+      end: { speaker: 'Rosa Medina', faction: 'candor', text: 'Good. Step out of the circle, novice.', endText: '...' },
     },
   });
 
@@ -328,8 +328,8 @@
     add('car', 8, 22, { rotDeg: 70, mat: 'metal_painted' });
     add('barrel', 33, 23, {}); add('crate', 34, 22, { size: 0.8, stack: true });
     DV.Zones.define('amity_farm', {
-      name: 'Amity Orchards',
-      region: 'The farmland, inside the Fence',
+      name: 'Tiller Orchards',
+      region: 'The farmland, inside the Wall',
       chapter: true, noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 48, z1: 36 },
       buildingHeight: 1,
@@ -370,7 +370,7 @@
       const circle = [];
       for (let k = 0; k < 9; k++) { const a = (k / 9) * Math.PI * 2; circle.push({ x: 23 + Math.cos(a) * 3.0, z: 17 + Math.sin(a) * 3.0, rot: Math.atan2(-Math.cos(a), -Math.sin(a)), action: k % 3 === 0 ? 'clap' : 'sit', seatY: 0.25 }); }
       Ch.circle = Ch.crowd(circle, { faction: 'amity', seed: 'amity', adults: true });
-      Ch.circle.forEach((a) => { a.name = 'Amity'; });
+      Ch.circle.forEach((a) => { a.name = 'Tillers'; });
       Ch.fireT = 0;
       if (opts.step === 'done') { weekWaits(Ch, 'amity', Ch.mary); return; }
       Ch.interact({ id: 'apple_tree', kind: 'action', x: 16, y: 1.4, z: 30.5, radius: 2.2, label: 'Pick an apple', name: 'Apple Tree', cond: () => !Ch.apple && !Ch.shared, onUse: () => { Ch.apple = true; DV.Audio.play('pickup'); DV.UI.notify('You pick a red apple. It\'s warm from the sun.', 'info'); } });

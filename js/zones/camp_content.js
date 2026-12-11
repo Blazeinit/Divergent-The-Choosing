@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — The Chalk Year: what happens in each episode
+   OATHBOUND — The Chalk Year: what happens in each episode
    Data for the engine in camp_episodes.js. Voices and facts: docs/CAMPAIGN.md.
    ========================================================================== */
 (function () {
@@ -19,29 +19,29 @@
     zone: { id: 'camp_yard', name: 'The Old Rail Yard', region: 'Sector 3, under the L', w: 36, d: 22, outdoor: true, sky: 'night', floor: 'gravel', edgeMat: 'brick', spawn: { x: 3, z: 11, rot: Math.PI / 2 },
       lamps: [[6, 3, 1], [30, 3, 1], [6, 19, 1], [30, 19, 1], [18, 11, 0.8]],
       props: [{ type: 'wall_block', x: 18, z: 1.6, w: 14, d: 2.4, h: 3.2, mat: 'metal_dark' }, { type: 'crate', x: 31, z: 18, size: 0.9 }, { type: 'crate', x: 32.2, z: 17.4, size: 0.8, stack: true }, { type: 'barrel', x: 4, z: 18 }, { type: 'chalk_circle', x: 22, z: 11, r: 1.4 }] },
-    music: 'tense', start: 'Dana Cole has put you on the night patrol. The Order has asked for Dauntless at the sixth circle.',
+    music: 'tense', start: 'Dana Cole has put you on the night patrol. The Order has asked for the Wardens at the sixth circle.',
     goal: 'Look over the scene with Bo and Tess before the Order arrives', goalAt: { x: 22, z: 11 },
     endGoal: 'Speak to the Lieutenant', done: 'You stood in the circle and came out with your own account of it.',
     hint: 'A body in a circle of chalk. Look it over before anyone else arrives.', banner: 'THE CHALK WAS DRY BEFORE THE BODY WAS COLD.',
     actors: {
       bo: { name: 'Bo Kaminski', faction: 'dauntless', sex: 'm', age: 23, x: 7, z: 9, rot: 1.2, talk: { intro: '[Bo has his hands in his jacket and his eyes on the sky. A drone is turning slowly over the L.] Dana says it is an honour, the night duty. She has said it twice. She never says anything twice.', opts: [
         { q: 'What did the Order tell you?', a: 'A murderer. Singular. [He nods at the yard.] I count three sets of boots in the gravel and a van that was here and gone before we were.', fx: { trust: [['bo', 1]] } },
-        { q: 'Why is a faction of jumpers doing police work?', a: 'The Order asked. Dana said yes before they finished asking. We take the nights; they keep the days. Somebody decided that for us, and it was not a Dauntless somebody.', fx: { clue: ['night_duty_deal', 'Dauntless took the Order\'s night duty at Dana Cole\'s word, before the Order had finished asking.', 'dana'] } },
+        { q: 'Why is a House of jumpers doing police work?', a: 'The Order asked. Dana said yes before they finished asking. We take the nights; they keep the days. Somebody decided that for us, and it was not a Warden somebody.', fx: { clue: ['night_duty_deal', 'The Wardens took the Order\'s night duty at Dana Cole\'s word, before the Order had finished asking.', 'dana'] } },
         { q: 'You scared?', a: 'Of dead people? No. Of how tidy this is? Yes.' }] } },
       tess: { name: 'Tess Navarro', faction: 'dauntless', sex: 'f', age: 21, x: 7, z: 13, rot: 1.9, talk: { intro: '[Tess keeps her torch low and her voice lower.] Don\'t step in the circle. Whatever else you do.', opts: [
-        { q: 'Who is he?', a: 'No one has said. No wound. No bag. He is wearing a paper band like the ones the Testing Center hands out. [She does not touch it.]', fx: { clue: ['red_folder_names', 'The dead are people the Testing Center flagged: this one still wears a candidate band.'] } },
+        { q: 'Who is he?', a: 'No one has said. No wound. No bag. He is wearing a paper band like the ones the Lantern House hands out. [She does not touch it.]', fx: { clue: ['red_folder_names', 'The dead are people the Lantern House flagged: this one still wears a candidate band.'] } },
         { q: 'How long has he been here?', a: 'The ground under him is dry. Everything else is damp. You work it out; I would rather not.' }] } },
       body: { name: 'The dead man', faction: 'neutral', sex: 'm', age: 34, x: 22, z: 11, rot: 0, action: 'lie', seatY: 0.04 },
     },
     things: [
       { id: 'circle', name: 'The chalk circle', x: 22, z: 8.2, text: 'A ring, drawn in one careful sweep, exactly as wide as the five before it. The chalk is dry. The gravel inside the ring is damp from the rain that stopped at dusk. Whoever drew it did so long after the man stopped breathing, and without a hurry.', fx: { clue: ['chalk_dry', 'The chalk was dry before the body was cold: the circle was drawn long after he died.'] } },
-      { id: 'body', name: 'The dead man', x: 19.8, z: 11, text: 'He looks asleep. No blood, no bruising, no sign of a fight. A grey paper band on the left wrist: SECTOR 4 · APTITUDE · ROOM 3. His pupils are pinned, and there is a faint sweetness on his breath that you have smelled somewhere before: a clinic corridor.', fx: { clue: ['red_folder_names', 'The dead are people the Testing Center flagged: this one still wears a candidate band.'] } },
+      { id: 'body', name: 'The dead man', x: 19.8, z: 11, text: 'He looks asleep. No blood, no bruising, no sign of a fight. A grey paper band on the left wrist: SECTOR 4 · APTITUDE · ROOM 3. His pupils are pinned, and there is a faint sweetness on his breath that you have smelled somewhere before: a clinic corridor.', fx: { clue: ['red_folder_names', 'The dead are people the Lantern House flagged: this one still wears a candidate band.'] } },
       { id: 'tin', name: 'A tin in the gutter', x: 28, z: 13.6, text: 'A flat tin the size of a hand, stamped CAL. TEAM · ORDER STORES. Three sticks of chalk, one used down to a stub. It was not dropped. It was put down, the way you put down something you will be back for.', fx: { clue: ['chalk_tin', 'A tin of chalk stamped CAL. TEAM stands where the van was: the Order\'s own people draw the circles.'], flag: 'camp_d_saw_tin' } },
       { id: 'tracks', name: 'Tyre tracks', x: 30, z: 8, text: 'Two vans, one behind the other, backed up to the circle and gone before you came. The second set is deeper: it carried more. Perception tells you the first van did not leave a body. It took something away.', fx: { clue: ['two_vans', 'Two Order vans stood at the circle before the patrol arrived. One left with something.'] } },
     ],
     need: ['circle', 'body', 'tin', 'bo'],
     risk: { actor: { name: 'Lt. Corbin Dray', faction: 'erudite', sex: 'm', age: 41, seed: 'dray' }, from: [35, 11], to: [27, 11], area: [14, 6, 28, 16], speed: 1.2, delay: 2, warn: 'Headlights at the yard gate. The Order. Get away from the circle.', clearLine: 'Patrol. Thank you for waiting at the fence.',
-      caught: { text: '[A tall man in a plain coat with a very good voice.] You are standing in a crime scene, initiate. Nobody blames you. It is only that the circle must stay as it was drawn.', q: 'I was looking for what happened.', a: 'And what did you find? [He smiles, and writes nothing down.]', fx: {} }, caughtFx: { trust: [['bo', -1, 'you were standing in the circle when the Order arrived']] } },
+      caught: { text: '[A tall man in a plain coat with a very good voice.] You are standing in a crime scene, novice. Nobody blames you. It is only that the circle must stay as it was drawn.', q: 'I was looking for what happened.', a: 'And what did you find? [He smiles, and writes nothing down.]', fx: {} }, caughtFx: { trust: [['bo', -1, 'you were standing in the circle when the Order arrived']] } },
     finale: { x: 26, z: 11, actor: 'risk', label: 'Speak to the Lieutenant', name: 'Lt. Corbin Dray', speaker: 'Lt. Corbin Dray', faction: 'erudite',
       text: '[He has the look of a man who listens to everything and answers one thing in three.] Lieutenant Dray. Calibration Team: we help with the paperwork. You are the transfer. Dana speaks well of you. [He nods at the circle.] Did you see anything before we arrived?',
       options: [
@@ -52,7 +52,7 @@
 
   E('camp_d2', {
     where: 'THE LEADER\'S OFFICE · THE COMPOUND',
-    zone: { id: 'camp_office', name: 'Dana Cole\'s Office', region: 'Dauntless compound', w: 14, d: 10, floor: 'carpet_dark', wall: 'concrete_dark', ceiling: 'ceiling_concrete', amb: [0.3, 0.3, 0.32], spawn: { x: 7, z: 8.4, rot: Math.PI },
+    zone: { id: 'camp_office', name: 'Dana Cole\'s Office', region: 'Warden compound', w: 14, d: 10, floor: 'carpet_dark', wall: 'concrete_dark', ceiling: 'ceiling_concrete', amb: [0.3, 0.3, 0.32], spawn: { x: 7, z: 8.4, rot: Math.PI },
       props: [{ type: 'desk', x: 7, z: 2.4, w: 2.2, d: 0.9, wood: true }, { type: 'filing_cabinet', x: 12.5, z: 2.2, rotDeg: -90, n: 3 }, { type: 'file_shelf', x: 1, z: 3.6, rotDeg: 90, len: 3 }, { type: 'rug', x: 7, z: 5.2, w: 4, d: 2.4, mat: 'carpet_dark' }] },
     music: 'tense', start: 'The night log is in Dana\'s desk. Mark has agreed to look the other way for ten minutes.',
     goal: 'Find the night-duty log in Dana\'s office', goalAt: { x: 7, z: 3.2 }, endGoal: 'Decide what to do with the log', done: 'You went into Dana Cole\'s desk and came out with a decision.',
@@ -60,17 +60,17 @@
     actors: {
       mark: { name: 'Mark Rivera', faction: 'dauntless', sex: 'm', age: 21, x: 3.4, z: 7.2, rot: 2.6, talk: { intro: '[Mark keeps one eye on the door.] Ten minutes. If she comes back early I never saw you, and you never saw me. That is the whole arrangement.', opts: [
         { q: 'Why are you helping me?', a: 'Because I finished first in my year and I have never once been asked what I thought about the cut. [A short breath.] And because I read the last two night logs. Somebody signs them in her pen.', fx: { trust: [['mark', 1]] } },
-        { q: 'Does Dana ask about me?', if: () => K().trustOf('mark') >= 2, a: 'Where you go in the evenings. Who you eat with. Whether you speak to the Erudite initiates. She asks it like a friend would. [He does not smile.]', fx: { clue: ['mark_dana', 'Mark says Dana asks where I go in the evenings, and who I speak to.', 'dana'] } },
+        { q: 'Does Dana ask about me?', if: () => K().trustOf('mark') >= 2, a: 'Where you go in the evenings. Who you eat with. Whether you speak to the Lumen novices. She asks it like a friend would. [He does not smile.]', fx: { clue: ['mark_dana', 'Mark says Dana asks where I go in the evenings, and who I speak to.', 'dana'] } },
         { q: 'What happens if she finds us?', a: 'You are cut. I am a very good instructor of nobody.' }] } },
     },
     things: [
       { id: 'desk', name: 'The night-duty log', x: 7, z: 3.5, text: 'A black ledger: DATE · SECTOR · CALLED BY · RELEASED TO. The last six entries are the circles. Under CALLED BY, in a small upright hand: D.C. Under RELEASED TO, the same words every time: CAL. TEAM. The pen is a good one, green ink. It is lying on the blotter.', fx: { clue: ['night_log_dc', 'The night-duty log is initialled D.C. beside every circle: Dana Cole called each one in.', 'dana'], flag: 'camp_d_found_log' } },
-      { id: 'cabinet', name: 'The contract drawer', x: 11.6, z: 3.2, text: 'The Order\'s night-duty contract, stamped by the Directorate and signed in two places: for the Order, Lt. C. Dray; for Dauntless, D. Cole. It runs for a year and has a clause that says Dauntless will not discuss "calibration activity" with anyone outside the contract.', fx: { clue: ['contract_dc', 'The Order\'s night-duty contract carries Dana Cole\'s signature and a gag clause about "calibration activity".', 'dana'] } },
-      { id: 'shelf', name: 'The requisitions', x: 2.2, z: 3.6, text: 'A neat run of forms: chalk, torches, ten drums of something "for Stage Two", a cold store at the Erudite end of the compound. Every one countersigned by the Directorate\'s liaison. The liaison is not named. A line is left blank, as if the name was too well known to need writing.', fx: { clue: ['stage_two_drums', 'Stage Two\'s drums come from the Directorate through a liaison whose name is left blank.'] } },
+      { id: 'cabinet', name: 'The contract drawer', x: 11.6, z: 3.2, text: 'The Order\'s night-duty contract, stamped by the Directorate and signed in two places: for the Order, Lt. C. Dray; for the Wardens, D. Cole. It runs for a year and has a clause that says the Wardens will not discuss "calibration activity" with anyone outside the contract.', fx: { clue: ['contract_dc', 'The Order\'s night-duty contract carries Dana Cole\'s signature and a gag clause about "calibration activity".', 'dana'] } },
+      { id: 'shelf', name: 'The requisitions', x: 2.2, z: 3.6, text: 'A neat run of forms: chalk, torches, ten drums of something "for Stage Two", a cold store at the Lumen end of the compound. Every one countersigned by the Directorate\'s liaison. The liaison is not named. A line is left blank, as if the name was too well known to need writing.', fx: { clue: ['stage_two_drums', 'Stage Two\'s drums come from the Directorate through a liaison whose name is left blank.'] } },
     ],
     need: ['desk', 'cabinet', 'mark'],
     risk: { actor: { name: 'Dana Cole', faction: 'dauntless', sex: 'f', age: 34, seed: 'dana' }, from: [7, 9.5], to: [7, 5.6], area: [0.5, 0.5, 13.5, 4.6], speed: 1.4, delay: 2, warn: 'Steps in the corridor. Dana. Get away from the desk.', clearLine: 'Mark. Still here? Good. I have been looking for my pen.',
-      caught: { text: '[Dana stops in the doorway, pleasantly.] Initiate. Looking for something? [She looks at the open drawer, and then at you. She smiles like she is grading you.]', q: 'I was looking for Mark.', a: 'He is behind you. [She waits a moment too long.] Run along.', fx: {} }, caughtFx: { trust: [['mark', -1, 'Dana found you at her desk']], flag: 'camp_dana_suspects' } },
+      caught: { text: '[Dana stops in the doorway, pleasantly.] Novice. Looking for something? [She looks at the open drawer, and then at you. She smiles like she is grading you.]', q: 'I was looking for Mark.', a: 'He is behind you. [She waits a moment too long.] Run along.', fx: {} }, caughtFx: { trust: [['mark', -1, 'Dana found you at her desk']], flag: 'camp_dana_suspects' } },
     finale: { x: 3.4, z: 7.2, actor: 'mark', label: 'Tell Mark what you will do with it', name: 'Mark Rivera', speaker: 'Mark Rivera', faction: 'dauntless',
       text: '[Mark has the log in his hands. He does not open it.] It is evidence of something. I do not know what. You can carry it. I can carry it. Or it can go back, and we both go to bed.',
       options: [
@@ -86,7 +86,7 @@
       props: [{ type: 'bed', x: 3, z: 1.8, rotDeg: 0 }, { type: 'bed', x: 8, z: 1.8, rotDeg: 0 }, { type: 'bed', x: 13, z: 1.8, rotDeg: 0 }, { type: 'table', x: 9, z: 6.2, w: 1.8, d: 0.9, chairs: 2, top: 'wood' }, { type: 'shelf', x: 16.6, z: 6, rotDeg: -90, len: 2, h: 1.8, d: 0.35, levels: 3 }] },
     start: 'Dale Hollis stole medicine for a sister nobody had heard of. Rosa wants her found, and she wants you to do it.',
     goal: 'Find where Dale Hollis\'s sister lives', goalAt: { x: 9, z: 6 }, endGoal: 'Speak to Marta Hollis', done: 'You found Marta Hollis, and she agreed to speak.',
-    hint: 'A boarding house on the Candor side of Sector 3. One of these doors is a Hollis.', banner: 'SHE WAS NOT HIDING. SHE WAS WAITING.',
+    hint: 'A boarding house on the Teller side of Sector 3. One of these doors is a Hollis.', banner: 'SHE WAS NOT HIDING. SHE WAS WAITING.',
     actors: {
       odette: { name: 'Odette Marsh', faction: 'candor', sex: 'f', age: 58, x: 5.6, z: 6, rot: 0.6, talk: { intro: '[A landlady in a cardigan that has seen better years.] If you are from the tribunal, I did not cause it. If you are from the Order, I have not seen anyone. If you are neither, I will tell you the rent.', opts: [
         { q: 'I am looking for someone called Marta Hollis.', a: 'No Hollis here. [She looks at the third bed.] There is a Marta Sloane in the back who pays on time and never goes out. Her brother brings groceries. Tall, tired, takes his hat off to the cat.', fx: { clue: ['marta_alias', 'Marta Hollis lives under the name Marta Sloane in the back of a boarding house in Sector 3.'] } },
@@ -100,7 +100,7 @@
     },
     things: [
       { id: 'mail', name: 'The letter slots', x: 9, z: 9.5, text: 'Five slots with brass numbers. Number 4 has two names on a card: M. HOLLIS, struck through in pencil, and under it, in careful capitals, M. SLOANE. Somebody wanted to be hard to find, and not very hard.', fx: { clue: ['marta_alias', 'Marta Hollis lives under the name Marta Sloane in the back of a boarding house in Sector 3.'] } },
-      { id: 'bottles', name: 'The brown bottles', x: 3, z: 3.6, text: 'A tray of little brown bottles on the washstand, each with a paper cross and a stamp: ERUDITE DISPENSARY · W/D · SERIES 7. Withdrawal. Somebody is being weaned off a thing that was not meant to be taken for long.', fx: { clue: ['series7_wd', 'The bottles are labelled "W/D · SERIES 7": withdrawal from a serum.'], flag: 'camp_c_saw_bottles' } },
+      { id: 'bottles', name: 'The brown bottles', x: 3, z: 3.6, text: 'A tray of little brown bottles on the washstand, each with a paper cross and a stamp: ERUDITE DISPENSARY · W/D · SERIES 7. Withdrawal. Somebody is being weaned off a thing that was not meant to be taken for long.', fx: { clue: ['series7_wd', 'The bottles are labelled "W/D · SERIES 7": withdrawal from a draught.'], flag: 'camp_c_saw_bottles' } },
       { id: 'letters', name: 'Dale\'s letters', x: 9, z: 5.2, text: 'A bundle tied with a bootlace. Every one begins "Tilly is better" or "Tilly is worse". There is no Tilly. Tilly is the name they use for her, so that the postman does not learn it. The last letter says: "They are asking about the Hollis name again. Move on the first."', fx: { clue: ['tilly_code', '"Tilly" is Dale\'s code for his sister; the last letter says the Order is asking about the Hollis name.'] } },
     ],
     need: ['mail', 'bottles', 'odette'],
@@ -113,21 +113,21 @@
 
   E('camp_c2', {
     where: 'THE TRIBUNAL ROOM · CANDOR HEADQUARTERS',
-    zone: { id: 'camp_tribunal', name: 'The Tribunal', region: 'Candor headquarters', w: 18, d: 12, floor: 'marble_check', wall: 'paint_white', ceiling: 'paint_white', amb: [0.46, 0.46, 0.46], spawn: { x: 9, z: 10.4, rot: Math.PI },
+    zone: { id: 'camp_tribunal', name: 'The Tribunal', region: 'Teller headquarters', w: 18, d: 12, floor: 'marble_check', wall: 'paint_white', ceiling: 'paint_white', amb: [0.46, 0.46, 0.46], spawn: { x: 9, z: 10.4, rot: Math.PI },
       props: [{ type: 'table', x: 9, z: 3.2, w: 4.4, d: 1.1, chairs: 0, top: 'black' }, { type: 'bench', x: 4.5, z: 7.4, len: 3, seatable: false }, { type: 'bench', x: 13.5, z: 7.4, len: 3, seatable: false }, { type: 'floor_emblem', x: 9, z: 7.4, size: 2.4 }] },
     start: 'Marta Hollis will give her statement to the tribunal and to no one else. The tribunal has its seal on more than her statement.',
     goal: 'Read what the tribunal holds about the Order\'s contract', goalAt: { x: 9, z: 3 }, endGoal: 'Decide who keeps the statement', done: 'The statement was given, and it was sealed.',
     hint: 'A room built for the truth. Marta waits on the bench. Rosa is at the table.', banner: 'THE SEAL IS ON THE WRONG PAPER.',
     actors: {
       rosa: { name: 'Rosa Medina', faction: 'candor', sex: 'f', age: 45, x: 9, z: 5.2, rot: 0, talk: { intro: '[Rosa does not look up from the table.] The tribunal records everything. That is its purpose and its fault. Say what you have to say.', opts: [
-        { q: 'Whose seal is that on the Order\'s contract?', a: 'Ours. The tribunal stamps any contract a faction asks it to witness: we do not read them. [Her jaw sets.] I read this one this morning. I did not like what I read.', fx: { trust: [['rosa', 1]] } },
+        { q: 'Whose seal is that on the Order\'s contract?', a: 'Ours. The tribunal stamps any contract a House asks it to witness: we do not read them. [Her jaw sets.] I read this one this morning. I did not like what I read.', fx: { trust: [['rosa', 1]] } },
         { q: 'Will you protect her?', a: 'I will protect what she says. That is different, and you know the difference. [She looks at you for a long moment.] I will do what I can for the woman.', fx: { trust: [['rosa', 1]] } }] } },
       marta: { name: 'Marta Hollis', faction: 'candor', sex: 'f', age: 34, x: 13.5, z: 8.6, rot: 3.6 },
       louise: { name: 'Louise Pratt', faction: 'candor', sex: 'f', age: 50, x: 3.6, z: 4.4, rot: 0.8, talk: { intro: '[The clerk\'s pen never stops.] Do not read the order book, do not breathe on the order book, and if you read it, I did not see you.', opts: [
-        { q: 'Who signed the night-duty contract for Dauntless?', a: 'D. Cole. Five weeks ago, in the presence of a Directorate liaison and the Lieutenant. I wrote it down myself.', fx: { clue: ['clerk_dc', 'The tribunal clerk witnessed Dana Cole sign the night-duty contract five weeks ago.', 'dana'] } }] } },
+        { q: 'Who signed the night-duty contract for the Wardens?', a: 'D. Cole. Five weeks ago, in the presence of a Directorate liaison and the Lieutenant. I wrote it down myself.', fx: { clue: ['clerk_dc', 'The tribunal clerk witnessed Dana Cole sign the night-duty contract five weeks ago.', 'dana'] } }] } },
     },
     things: [
-      { id: 'seal', name: 'The tribunal seal', x: 9, z: 2.6, text: 'The tribunal\'s seal in black wax on a two-page contract: ORDER NIGHT-DUTY AGREEMENT. For the Order, Lt. C. Dray. For Dauntless, D. Cole. Nobody at the tribunal was asked to read it. The seal went on, as it goes on to every paper brought to it.', fx: { clue: ['rosa_seal', 'The tribunal seal is on the Order\'s night-duty contract; D. Cole signed for Dauntless.', 'dana'] } },
+      { id: 'seal', name: 'The tribunal seal', x: 9, z: 2.6, text: 'The tribunal\'s seal in black wax on a two-page contract: ORDER NIGHT-DUTY AGREEMENT. For the Order, Lt. C. Dray. For the Wardens, D. Cole. Nobody at the tribunal was asked to read it. The seal went on, as it goes on to every paper brought to it.', fx: { clue: ['rosa_seal', 'The tribunal seal is on the Order\'s night-duty contract; D. Cole signed for the Wardens.', 'dana'] } },
       { id: 'ledger', name: 'The Hollis ledger', x: 5.2, z: 3.4, text: 'The dispensary ledger from the Hollis case, the one Dale\'s crate was taken from. Beside the stolen line, in another hand: "Replacement lot 33. Authorised: A. P." A. P. is on every second page. Pierce signs for medicine that does not exist.', fx: { clue: ['lot33_ledger', 'The dispensary ledger shows "lot 33" replacement stock authorised by A. P.: Pierce.'] } },
       { id: 'statement', name: 'The sealed statement', x: 13.6, z: 7.2, text: 'Four pages in Marta\'s writing, very straight. The white room. The drink. The woman beside her, whose name she knew for a day. "I was told I was a gift," she writes. "I was told the others were a cost." At the bottom, the date and a line: "Read in the presence of Rosa Medina."', fx: { flag: 'camp_c_read_statement' } },
     ],
@@ -144,7 +144,7 @@
   /* ======================================================================== ACT II · ERUDITE */
   E('camp_e1', {
     where: 'THE DIRECTORATE ARCHIVE · LOWER LEVELS',
-    zone: { id: 'camp_archive', name: 'The Archive', region: 'Erudite headquarters, lower levels', w: 20, d: 12, floor: 'tile_floor', wall: 'paint_white', ceiling: 'ceiling_tile', amb: [0.34, 0.35, 0.4], lightColor: [0.92, 0.96, 1], spawn: { x: 3, z: 10.4, rot: Math.PI },
+    zone: { id: 'camp_archive', name: 'The Archive', region: 'Lumen headquarters, lower levels', w: 20, d: 12, floor: 'tile_floor', wall: 'paint_white', ceiling: 'ceiling_tile', amb: [0.34, 0.35, 0.4], lightColor: [0.92, 0.96, 1], spawn: { x: 3, z: 10.4, rot: Math.PI },
       props: [{ type: 'file_shelf', x: 4, z: 2.4, len: 4 }, { type: 'file_shelf', x: 10, z: 2.4, len: 4 }, { type: 'file_shelf', x: 16, z: 2.4, len: 4 }, { type: 'file_shelf', x: 6.5, z: 5.6, len: 4 }, { type: 'file_shelf', x: 13.5, z: 5.6, len: 4 }, { type: 'table', x: 10, z: 9.6, w: 1.8, d: 0.8, chairs: 0, top: 'metal' }] },
     start: 'Dr. Park wants her calibration notes checked before the Directorate sees them. They are in a records cage, three floors down.',
     goal: 'Get the calibration notes out of the records cage', goalAt: { x: 17, z: 10.2 }, endGoal: 'Take the notes to Dr. Park', done: 'You got the notes out without anyone noticing, or noticing enough.',
@@ -154,12 +154,12 @@
         { q: 'What are the notes?', a: 'A calibration run. Series 7. It is not what I thought I was measuring. I would like someone else to read the numbers and tell me I am wrong.', fx: { trust: [['park', 1]] } },
         { q: 'Why me?', a: 'Because you are the only person in the building who has been in the red folder and is still in the building. That is a qualification of a kind.', if: () => flag('read_red_folder') } ] } },
       voss: { name: 'Mr. Voss', faction: 'erudite', sex: 'm', age: 61, x: 10, z: 8.4, rot: 3.1, talk: { intro: '[The archivist squints over his spectacles.] The rule is simple. Nothing leaves. Nothing enters. Everything is logged. Which of those do you wish to break?', opts: [
-        { q: 'Who comes here after nine at night?', a: 'The cleaner. The Lieutenant, with the key to the calibration shelves. And the Dauntless liaison, twice a week, to sign for deliveries.', fx: { clue: ['voss_liaison', 'The archivist says a Dauntless liaison visits the Directorate archive twice a week to sign for deliveries.', 'dana'] } },
+        { q: 'Who comes here after nine at night?', a: 'The cleaner. The Lieutenant, with the key to the calibration shelves. And the Warden liaison, twice a week, to sign for deliveries.', fx: { clue: ['voss_liaison', 'The archivist says a Warden liaison visits the Directorate archive twice a week to sign for deliveries.', 'dana'] } },
         { q: 'I am here for Dr. Park.', a: 'Dr. Park is always here for Dr. Park. [He relaxes a little.] The cage, then. Mind the log.', fx: {} }] } },
     },
     things: [
-      { id: 'stacks', name: 'The calibration shelf', x: 9.6, z: 3.8, text: 'Binders marked SERIES 7 in a neat run. Lot 31, lot 32. A gap. Lot 33 has been removed from the shelf and recorded as "returned to source". The dosing sheet in the binder next to it has a line inked over three times: "raise to 3x until response." The response column is blank for every Divergent subject; the others have a number.', fx: { clue: ['lot33_dose', 'The dose was raised to three times standard "until response": the response column is blank for the Divergent.'] } },
-      { id: 'cage', name: 'The records cage', x: 17, z: 10.2, text: 'Park\'s notes, in her small hand. A table of subject codes. A paragraph that ends: "Lot 33 produced no tolerance in subjects with the A-pattern and fatal sedation in four of nine. Recommend withdrawal. D.C. advises proceeding: Dauntless liaison, Series 7 supply, authorised to request further lots." The paper is warm: someone used it today.', fx: { clue: [['lot33_note', 'Dr. Park\'s notes: lot 33 was fatal in four of nine subjects; the recommendation to withdraw it was overruled.'], ['park_dc', 'Park\'s notes name "D.C., Dauntless liaison, Series 7 supply".', 'dana']] } },
+      { id: 'stacks', name: 'The calibration shelf', x: 9.6, z: 3.8, text: 'Binders marked SERIES 7 in a neat run. Lot 31, lot 32. A gap. Lot 33 has been removed from the shelf and recorded as "returned to source". The dosing sheet in the binder next to it has a line inked over three times: "raise to 3x until response." The response column is blank for every Blank subject; the others have a number.', fx: { clue: ['lot33_dose', 'The dose was raised to three times standard "until response": the response column is blank for the Blank.'] } },
+      { id: 'cage', name: 'The records cage', x: 17, z: 10.2, text: 'Park\'s notes, in her small hand. A table of subject codes. A paragraph that ends: "Lot 33 produced no tolerance in subjects with the A-pattern and fatal sedation in four of nine. Recommend withdrawal. D.C. advises proceeding: Warden liaison, Series 7 supply, authorised to request further lots." The paper is warm: someone used it today.', fx: { clue: [['lot33_note', 'Dr. Park\'s notes: lot 33 was fatal in four of nine subjects; the recommendation to withdraw it was overruled.'], ['park_dc', 'Park\'s notes name "D.C., Warden liaison, Series 7 supply".', 'dana']] } },
       { id: 'log', name: 'The archive log', x: 10, z: 10.4, text: 'A ledger on a chain. KEY · TIME · NAME. The last line says: "17: 21:07: H. PARK". Under it a blank line waiting for you. You take the pen, and for a long moment you think of writing nothing.', fx: { flag: 'camp_e_saw_log' } },
     ],
     need: ['stacks', 'cage', 'voss'],
@@ -187,9 +187,9 @@
       park: { name: 'Dr. Helen Park', faction: 'erudite', sex: 'f', age: 52, x: 1.8, z: 8.4, rot: 0.5, talk: { intro: '[She is very pale and standing very straight.] I followed you in. I should not have. I wrote the numbers that put these people in this room, and I have never seen it.', opts: [{ q: 'Are you all right?', a: 'No. [A breath.] Ask me later.', fx: { trust: [['park', 1]] } }] } },
     },
     things: [
-      { id: 'monitor', name: 'The monitor wall', x: 11.2, z: 2.2, text: () => 'Three screens of green: heart, breath, a flat trace labelled RESPONSE. The code on the centre screen is a subject list. ' + (div() ? 'The third name down is yours, and next to it the word PENDING, and a time that is tomorrow.' : 'The names are strangers. The fourth is a girl from the Testing Center waiting room; you remember her coat.'), fx: { clue: ['red_folder_names', 'The dead are people the Testing Center flagged: this one still wears a candidate band.'], flag: 'camp_e_saw_monitor' } },
-      { id: 'chart', name: 'The dosing chart', x: 11.2, z: 5.2, text: 'A chart on a clipboard. Standard dose, then a heavier one, then a note in a fine hand: "3x for A-pattern. Subjects 2 and 5 failed to sedate. Increase." A second hand has written, smaller: "this is wrong." It has been scratched out.', fx: { clue: ['lot33_dose', 'The dose was raised to three times standard "until response": the response column is blank for the Divergent.'] } },
-      { id: 'names', name: 'The subject book', x: 1.8, z: 6, text: 'A book of names with dates. The same names, in the same order, appear in a different book you have seen: the red folder. Each has a line: ALIVE · TRANSFERRED · NOT RECOVERED. The last category is the longest. Six circles; six lines; the seventh name is already written, in pencil.', fx: { clue: ['red_folder_names', 'The dead are people the Testing Center flagged: this one still wears a candidate band.'] } },
+      { id: 'monitor', name: 'The monitor wall', x: 11.2, z: 2.2, text: () => 'Three screens of green: heart, breath, a flat trace labelled RESPONSE. The code on the centre screen is a subject list. ' + (div() ? 'The third name down is yours, and next to it the word PENDING, and a time that is tomorrow.' : 'The names are strangers. The fourth is a girl from the Lantern House waiting room; you remember her coat.'), fx: { clue: ['red_folder_names', 'The dead are people the Lantern House flagged: this one still wears a candidate band.'], flag: 'camp_e_saw_monitor' } },
+      { id: 'chart', name: 'The dosing chart', x: 11.2, z: 5.2, text: 'A chart on a clipboard. Standard dose, then a heavier one, then a note in a fine hand: "3x for A-pattern. Subjects 2 and 5 failed to sedate. Increase." A second hand has written, smaller: "this is wrong." It has been scratched out.', fx: { clue: ['lot33_dose', 'The dose was raised to three times standard "until response": the response column is blank for the Blank.'] } },
+      { id: 'names', name: 'The subject book', x: 1.8, z: 6, text: 'A book of names with dates. The same names, in the same order, appear in a different book you have seen: the red folder. Each has a line: ALIVE · TRANSFERRED · NOT RECOVERED. The last category is the longest. Six circles; six lines; the seventh name is already written, in pencil.', fx: { clue: ['red_folder_names', 'The dead are people the Lantern House flagged: this one still wears a candidate band.'] } },
     ],
     need: ['monitor', 'chart', 'ana'],
     risk: { actor: { name: 'Dr. Alan Pierce', faction: 'erudite', sex: 'm', age: 48, seed: 'pierce-risk' }, from: [7, 9.6], to: [7, 6.4], area: [0.5, 0.5, 13.5, 5], speed: 1.1, delay: 2, warn: 'Dr. Pierce is at the door. Get away from the cots and the monitor.', clearLine: 'Ms. Reyes. Comfortable? Good. [He writes a number on a clipboard and leaves.]',
@@ -204,7 +204,7 @@
   /* ======================================================================== ACT II · ABNEGATION */
   E('camp_a1', {
     where: 'JOAN\'S CELLAR · THE GREY STREET',
-    zone: { id: 'camp_cellar', name: 'The Cellar', region: 'Abnegation sector', w: 10, d: 8, floor: 'concrete', wall: 'concrete', ceiling: 'ceiling_concrete', amb: [0.22, 0.22, 0.24], lightColor: [1, 0.84, 0.6], intensity: 0.7, fixture: 'bulb', spawn: { x: 5, z: 6.6, rot: Math.PI },
+    zone: { id: 'camp_cellar', name: 'The Cellar', region: 'Hearth sector', w: 10, d: 8, floor: 'concrete', wall: 'concrete', ceiling: 'ceiling_concrete', amb: [0.22, 0.22, 0.24], lightColor: [1, 0.84, 0.6], intensity: 0.7, fixture: 'bulb', spawn: { x: 5, z: 6.6, rot: Math.PI },
       props: [{ type: 'table', x: 5, z: 3.4, w: 2.4, d: 1.0, chairs: 2, top: 'wood' }, { type: 'shelf', x: 9.4, z: 3.4, rotDeg: -90, len: 3, h: 1.8, d: 0.35, levels: 3 }, { type: 'crate', x: 1, z: 1.2, size: 0.8 }, { type: 'crate', x: 1.9, z: 1.5, size: 0.7 }, { type: 'barrel', x: 8.8, z: 1 }] },
     start: 'Joan has a list of forty names, a cellar to keep it in and a plan that needs another pair of hands.',
     goal: 'Read Joan\'s list', goalAt: { x: 5, z: 3.4 }, endGoal: 'Decide how to carry it', done: 'You read Joan\'s tally and agreed what to do with it.',
@@ -212,14 +212,14 @@
     actors: {
       joan: { name: 'Elder Joan Hayes', faction: 'abnegation', sex: 'f', age: 66, x: 2.6, z: 5.4, rot: 0.6, talk: { intro: '[Joan does not sit. Joan never sits when there is work.] I will tell you three things and I will not tell you a fourth. They are collecting people who test strange. They have a list of their own. This is mine.', opts: [
         { q: 'What is the list?', a: 'Forty names. A tick where we have moved them. A cross where we were late. [She meets your eyes.] The crosses are the circles.', fx: { trust: [['joan', 1]] } },
-        { q: 'Why not go to the council?', a: 'Because the council meets in public and Erudite reads the minutes. Aaron will hear it, because he is my brother-in-law and does not know yet that I am asking him. [A faint dry smile.]', fx: { clue: ['abn_council', 'Joan will not go to the council: Erudite reads the minutes.'] } }] } },
+        { q: 'Why not go to the council?', a: 'Because the council meets in public and Lumen reads the minutes. Aaron will hear it, because he is my brother-in-law and does not know yet that I am asking him. [A faint dry smile.]', fx: { clue: ['abn_council', 'Joan will not go to the council: Lumen reads the minutes.'] } }] } },
       aaron: { name: 'Aaron Hayes', faction: 'abnegation', sex: 'm', age: 68, x: 6.5, z: 5.4, rot: -0.6, when: () => true, talk: { intro: '[A council member in a grey coat, very still.] Joan has told me nothing and I have understood all of it. Ask me one thing.', opts: [
         { q: 'Will the council hear this?', a: 'The council will hear what it can bear. Some of them will listen with their hearts. The ones who vote, with their coats on. [A long breath.] I will ask.', fx: { trust: [['aaron', 1]] } },
-        { q: 'Who on the council is with Erudite?', a: 'Three. One knowingly. I will not say who.', fx: { clue: ['abn_three', 'Three of the council are with Erudite; one knowingly.'] } }] } },
+        { q: 'Who on the council is with Lumen?', a: 'Three. One knowingly. I will not say who.', fx: { clue: ['abn_three', 'Three of the council are with Lumen; one knowingly.'] } }] } },
     },
     things: [
-      { id: 'list', name: 'Joan\'s tally', x: 5, z: 3.4, text: 'Forty names in a plain hand, in two columns. Ticks in blue pencil; crosses in black. Beside twenty-three of the names, the same small note: "Sector 4 · manual". The red folder has the same manual entries. You do not need to see the red folder to know it.', fx: { clue: ['tally_names', 'Joan\'s forty names match the Testing Center\'s "manual" results: the dead are the flagged.'], flag: 'camp_a_read_list' } },
-      { id: 'transfers', name: 'The book of transfers', x: 9, z: 4.4, text: 'A faction ledger of anyone who changed faction in the last ten years, with whom they spoke and who signed. Under the Dauntless pages, a line: "Cole, D. · b. Erudite · transferred Dauntless · reference: Directorate (O. Vance)". The reference is underlined in pencil, twice.', fx: { clue: ['joan_born', 'Dana Cole was born Erudite and transferred to Dauntless on a Directorate reference signed O. Vance.', 'dana'] } },
+      { id: 'list', name: 'Joan\'s tally', x: 5, z: 3.4, text: 'Forty names in a plain hand, in two columns. Ticks in blue pencil; crosses in black. Beside twenty-three of the names, the same small note: "Sector 4 · manual". The red folder has the same manual entries. You do not need to see the red folder to know it.', fx: { clue: ['tally_names', 'Joan\'s forty names match the Lantern House\'s "manual" results: the dead are the flagged.'], flag: 'camp_a_read_list' } },
+      { id: 'transfers', name: 'The book of transfers', x: 9, z: 4.4, text: 'A House ledger of anyone who changed House in the last ten years, with whom they spoke and who signed. Under the Warden pages, a line: "Cole, D. · b. Lumen · transferred the Wardens · reference: Directorate (O. Vance)". The reference is underlined in pencil, twice.', fx: { clue: ['joan_born', 'Dana Cole was born Lumen and transferred to the Wardens on a Directorate reference signed O. Vance.', 'dana'] } },
       { id: 'map', name: 'A map of doors', x: 1.2, z: 3.6, text: 'A hand-drawn map of the grey streets with a pencilled door in each block: the places that will take a family in for a night. Eleven doors. Nine are ticked. Two have a small black mark: the Pells and the Rowes. "Late, if the Order comes before Thursday."', fx: { flag: 'camp_a_saw_map' } },
     ],
     need: ['list', 'transfers', 'joan'],
@@ -235,7 +235,7 @@
 
   E('camp_a2', {
     where: 'THE GREY STREET · BEFORE CURFEW',
-    zone: { id: 'camp_grey', name: 'The Grey Street', region: 'Abnegation sector', w: 40, d: 12, outdoor: true, sky: 'night', floor: 'asphalt', edgeMat: 'brick', spawn: { x: 3, z: 6, rot: Math.PI / 2 },
+    zone: { id: 'camp_grey', name: 'The Grey Street', region: 'Hearth sector', w: 40, d: 12, outdoor: true, sky: 'night', floor: 'asphalt', edgeMat: 'brick', spawn: { x: 3, z: 6, rot: Math.PI / 2 },
       lamps: [[8, 1.8, 1], [22, 1.8, 1], [36, 1.8, 1], [14, 10.2, 1], [30, 10.2, 1]],
       props: [{ type: 'crate', x: 11, z: 10.6, size: 0.8 }, { type: 'barrel', x: 36, z: 10.4 }, { type: 'wall_block', x: 20, z: 0.5, w: 9, d: 1, h: 3, mat: 'brick' }, { type: 'wall_block', x: 31, z: 0.5, w: 5, d: 1, h: 3, mat: 'brick' }] },
     music: 'tense', start: 'The Order comes down the grey street with a clipboard before curfew. One family on the list has not been moved.',
@@ -264,7 +264,7 @@
   /* ======================================================================== ACT II · AMITY */
   E('camp_m1', {
     where: 'THE DISPENSARY · AMITY HEADQUARTERS',
-    zone: { id: 'camp_store', name: 'The Dispensary Store', region: 'Amity headquarters', w: 14, d: 9, floor: 'wood', wall: 'paint_warm', ceiling: 'paint_white', amb: [0.42, 0.4, 0.34], lightColor: [1, 0.92, 0.74], spawn: { x: 7, z: 7.8, rot: Math.PI },
+    zone: { id: 'camp_store', name: 'The Dispensary Store', region: 'Tiller headquarters', w: 14, d: 9, floor: 'wood', wall: 'paint_warm', ceiling: 'paint_white', amb: [0.42, 0.4, 0.34], lightColor: [1, 0.92, 0.74], spawn: { x: 7, z: 7.8, rot: Math.PI },
       props: [{ type: 'shelf', x: 3, z: 0.6, len: 4, h: 2.0, d: 0.4, levels: 4 }, { type: 'shelf', x: 8, z: 0.6, len: 4, h: 2.0, d: 0.4, levels: 4 }, { type: 'shelf', x: 12.6, z: 0.6, len: 2.4, h: 2.0, d: 0.4, levels: 4 }, { type: 'table', x: 7, z: 4.6, w: 1.8, d: 0.9, chairs: 0, top: 'wood' }, { type: 'crate', x: 12.6, z: 6.4, size: 0.8 }] },
     start: 'Mary lets you into the dispensary store, because you asked about the bread and she cannot lie to a face she likes.',
     goal: 'Look at the dispensary store', goalAt: { x: 7, z: 1.6 }, endGoal: 'Speak to Mary about what you found', done: 'You looked at the shelves and Mary let you.',
@@ -272,7 +272,7 @@
     actors: {
       mary: { name: 'Mary Ellis', faction: 'amity', sex: 'f', age: 54, x: 3.4, z: 5.8, rot: 0.8, talk: { intro: '[Mary folds a cloth she does not need to fold.] I told you the bread was from the dispensary. I did not tell you the dispensary got it from somewhere else. You would have asked, and I would have had to answer.', opts: [
         { q: 'Where does the peace tin come from?', a: 'It comes in on a truck on the second Thursday. The paper says it is a tonic for "a calm temper". Ruth has never had a bad word since. Neither have I. [She stops.] Neither have I.', fx: { trust: [['mary', 1]] } },
-        { q: 'Who collects the empties?', a: 'A Dauntless woman. Always the same one, quite young, in a very good coat. She signs and she smiles and she asks if the circle is calm. I have never known a Dauntless to care so much.', fx: { clue: ['mary_tin', 'A Dauntless woman in a very good coat collects the empty tins from Amity\'s dispensary.', 'dana'] } }] } },
+        { q: 'Who collects the empties?', a: 'A Warden woman. Always the same one, quite young, in a very good coat. She signs and she smiles and she asks if the circle is calm. I have never known a Warden to care so much.', fx: { clue: ['mary_tin', 'A Warden woman in a very good coat collects the empty tins from the Tillers\' dispensary.', 'dana'] } }] } },
       ruth: { name: 'Ruth Calder', faction: 'amity', sex: 'f', age: 60, x: 11, z: 4.6, rot: -1.2, talk: { intro: '[Ruth, who argued with Tom for a week, is smiling in a way that does not reach her eyes.] Mary says you are asking after the tonic. It is lovely. I have never slept so well in my life.', opts: [
         { q: 'Do you remember the water dispute?', a: 'Of course. [A small pause.] I was very cross. I do not remember why.', fx: { clue: ['ruth_forgot', 'Ruth Calder cannot remember why she was angry about the sluice.'] } }] } },
     },
@@ -292,7 +292,7 @@
 
   E('camp_m2', {
     where: 'THE FARM GATE · AFTER TEN',
-    zone: { id: 'camp_farm_gate', name: 'The Farm Gate', region: 'Amity farmland', w: 30, d: 14, outdoor: true, sky: 'night', floor: 'gravel', edgeMat: 'brick', spawn: { x: 3, z: 7, rot: Math.PI / 2 },
+    zone: { id: 'camp_farm_gate', name: 'The Farm Gate', region: 'Tiller farmland', w: 30, d: 14, outdoor: true, sky: 'night', floor: 'gravel', edgeMat: 'brick', spawn: { x: 3, z: 7, rot: Math.PI / 2 },
       lamps: [[5, 2, 1], [24, 2, 1], [5, 12, 1], [24, 12, 1], [16, 7, 0.8]],
       props: [{ type: 'crate', x: 24, z: 3, size: 0.9 }, { type: 'crate', x: 25.2, z: 3.8, size: 0.9, stack: true }, { type: 'barrel', x: 27, z: 11 }],
       build(ctx) { if (DV.Vehicles && DV.Vehicles.park) DV.Vehicles.park(ctx.zone, 'van', 18, 8, Math.PI / 2); } },
@@ -308,7 +308,7 @@
     },
     things: [
       { id: 'crates', name: 'The crates', x: 24.8, z: 4.6, text: 'Ten crates stencilled AMITY DISPENSARY · TONIC. Each holds four tins, each tin stamped with a lot number. LOT 34, LOT 34, LOT 35. Under the stencil, painted over but not well: SERIES 7 · FIELD GRADE. It is being given to people in their bread.', fx: { clue: ['lot_numbers', 'The dispensary\'s lots carry the same numbers as the Directorate\'s Series 7 binders.'], flag: 'camp_m_saw_crates' } },
-      { id: 'cab', name: 'The van\'s cab', x: 18, z: 5.6, text: 'On the dashboard: delivery manifests with the same lot numbers as the calibration room, the destinations in two columns: AMITY · CANDOR (tribunal canteen) · DAUNTLESS (compound kitchen) · ERUDITE (dining hall). Four factions. The fifth, Abnegation, has a line: "TO FOLLOW".', fx: { clue: ['manifest_all', 'The manifests send Series 7 to four factions\' kitchens: Abnegation is marked "to follow".'] } },
+      { id: 'cab', name: 'The van\'s cab', x: 18, z: 5.6, text: 'On the dashboard: delivery manifests with the same lot numbers as the calibration room, the destinations in two columns: AMITY · CANDOR (tribunal canteen) · DAUNTLESS (compound kitchen) · ERUDITE (dining hall). Four Houses. The fifth, Hearth, has a line: "TO FOLLOW".', fx: { clue: ['manifest_all', 'The manifests send Series 7 to four Houses\' kitchens: Hearth is marked "to follow".'] } },
     ],
     need: ['crates', 'cab', 'mary'],
     risk: { actor: { name: 'Officer Brandt', faction: 'erudite', sex: 'm', age: 36, seed: 'brandt-guard' }, from: [29, 12], to: [22, 6], area: [14, 2, 28, 10], speed: 1.2, delay: 1.5, warn: 'The Order guard is walking the truck. Get away from the cab and the crates.', clearLine: 'Truck is clear. Gate shut.',
@@ -340,7 +340,7 @@
     things: [
       { id: 'circle', name: 'The circle', x: 17, z: 3.4, text: 'The seventh. The ring is as wide as the others, drawn in the same single sweep. This time the chalk is still damp at the start of the line where the hand was slow. Someone was careless; or someone was in a hurry for the first time.', fx: { clue: ['seventh_circle', 'The seventh circle\'s chalk was still damp: this one was drawn in a hurry.'] } },
       { id: 'stub', name: 'A stub of chalk', x: 29, z: 8.4, text: 'In the gutter: a chalk stub, with the end bitten. A stamp on the flat side: CAL. TEAM · ORDER STORES. A tin lid beside it, the same make as the one in the rail yard. The Order does not even trouble to take its own things home.', fx: { clue: ['chalk_tin', 'A tin of chalk stamped CAL. TEAM stands where the van was: the Order\'s own people draw the circles.'] } },
-      { id: 'victim', name: 'The seventh', x: 15, z: 6, text: () => (flag('pd_shared') ? 'Jenna Morales. She went to Erudite to chase a word she heard in the Testing Center corridor, and she found it. Her notebook is on the step: "Protocol D" on the first page, underlined twice, and underneath, "D for what?"' : 'Daniel Webb, who chose the coals and was never meant for them. A paper band on his wrist from the Testing Center. His hands, which never hit anyone, are folded. His glasses are by the step. Someone has placed them carefully.'), after: () => { const jen = flag('pd_shared'); DV.State.setFlag(jen ? 'camp_seventh_jenna' : 'camp_seventh_daniel'); C.prog('camp_x1').outcome = jen ? 'jenna' : 'daniel'; C.fx({ trust: [] }); } },
+      { id: 'victim', name: 'The seventh', x: 15, z: 6, text: () => (flag('pd_shared') ? 'Jenna Morales. She went to Lumen to chase a word she heard in the Lantern House corridor, and she found it. Her notebook is on the step: "Protocol D" on the first page, underlined twice, and underneath, "D for what?"' : 'Daniel Webb, who chose the coals and was never meant for them. A paper band on his wrist from the Lantern House. His hands, which never hit anyone, are folded. His glasses are by the step. Someone has placed them carefully.'), after: () => { const jen = flag('pd_shared'); DV.State.setFlag(jen ? 'camp_seventh_jenna' : 'camp_seventh_daniel'); C.prog('camp_x1').outcome = jen ? 'jenna' : 'daniel'; C.fx({ trust: [] }); } },
     ],
     need: ['circle', 'stub', 'victim', 'edith'],
     finale: { x: 22, z: 6.6, actor: 'dray', label: 'Speak to the Lieutenant', name: 'Lt. Corbin Dray', speaker: 'Lt. Corbin Dray', faction: 'erudite',
@@ -382,7 +382,7 @@
       };
     })(),
     things: [
-      { id: 'table', name: 'The map table', x: 13, z: 2.6, label: 'Lay out the proof', text: () => 'The table is a city map with pins. You lay out what you hold: ' + (Object.keys(K().st().pieces).map((k) => K().PIECES[k].name).join('; ') || 'nothing yet') + '. Somebody told Pierce about the meetings. A pin stands over the Dauntless compound. Another over the Testing Center. A third has been moved, by someone, and not put back.', after: () => { C.mark('camp_x2', 'table'); DV.Chapter.scene('camp_x2_deduce', { speaker: 'The table', faction: '' }); } },
+      { id: 'table', name: 'The map table', x: 13, z: 2.6, label: 'Lay out the proof', text: () => 'The table is a city map with pins. You lay out what you hold: ' + (Object.keys(K().st().pieces).map((k) => K().PIECES[k].name).join('; ') || 'nothing yet') + '. Somebody told Pierce about the meetings. A pin stands over the Warden compound. Another over the Lantern House. A third has been moved, by someone, and not put back.', after: () => { C.mark('camp_x2', 'table'); DV.Chapter.scene('camp_x2_deduce', { speaker: 'The table', faction: '' }); } },
     ],
     need: ['table', 'deduce', 'ezra'],
     risk: { actor: { name: 'Lt. Corbin Dray', faction: 'erudite', sex: 'm', age: 41, seed: 'dray' }, from: [13, 9.6], to: [13, 6], area: [3, 0.5, 23, 4.6], speed: 1.2, delay: 1.5, warn: 'The Order is on the stairs. Lights out. Get away from the table: draw them off, or hide.', clearLine: '[He stands at the table with a lantern, looking at a map he cannot read, and then at the stove, still warm.]',
@@ -397,7 +397,7 @@
       DV.DialogueDB.add('camp_x2_deduce', { entry: 'start', nodes: {
         start: { speaker: 'The table', faction: '', text: () => 'Somebody told Pierce where you would be. ' + (Object.entries(K().suspects()).map(([k, v]) => (K().ALLIES[k] ? K().ALLIES[k].name : k) + ': ' + v + ' clue' + (v > 1 ? 's' : '')).join(' · ') || 'You have nothing pointing at anyone.') + ' Who was it?', choices: [
           { text: 'Dana Cole.', to: 'dana' }, { text: 'Mary Ellis.', to: 'wrong', effect: () => K().trust('mary', -2, 'you accused her at the table') }, { text: 'Dr. Park.', to: 'wrong', effect: () => K().trust('park', -2, 'you accused her at the table') }, { text: 'Rosa Medina.', to: 'wrong', effect: () => K().trust('rosa', -2, 'you accused her at the table') }, { text: 'Mark Rivera.', to: 'wrong', effect: () => K().trust('mark', -2, 'you accused him at the table') }, { text: 'I cannot say.', to: 'unsure' }] },
-        dana: { speaker: 'Ezra', faction: 'factionless', text: () => (K().suspectScore('dana') >= 2 ? 'Two clues and a good argument. [He looks round the table.] Dana Cole. Erudite-born, and the only one with a reason to be in all four kitchens. I will take your word, and the others will take mine.' : 'It might be. [He shakes his head.] You do not have enough to say so out loud. But I will keep it in mind.'), onEnter: () => { if (K().suspectScore('dana') >= 2) { DV.State.setFlag('camp_leak_named'); K().clue('leak_dana', 'The leak is Dana Cole: named at the table under the tracks.', { suspect: 'dana' }); } else DV.State.setFlag('camp_leak_accused_thin'); C.mark('camp_x2', 'deduce'); }, next: '', endText: 'Go on.' },
+        dana: { speaker: 'Ezra', faction: 'factionless', text: () => (K().suspectScore('dana') >= 2 ? 'Two clues and a good argument. [He looks round the table.] Dana Cole. Lumen-born, and the only one with a reason to be in all four kitchens. I will take your word, and the others will take mine.' : 'It might be. [He shakes his head.] You do not have enough to say so out loud. But I will keep it in mind.'), onEnter: () => { if (K().suspectScore('dana') >= 2) { DV.State.setFlag('camp_leak_named'); K().clue('leak_dana', 'The leak is Dana Cole: named at the table under the tracks.', { suspect: 'dana' }); } else DV.State.setFlag('camp_leak_accused_thin'); C.mark('camp_x2', 'deduce'); }, next: '', endText: 'Go on.' },
         wrong: { speaker: 'Ezra', faction: 'factionless', text: 'No. [He is certain, and gentle about it.] Look again. You have clues that point at one person, and she is not in this room. It will cost you someone\'s good opinion to say it wrong.', onEnter: () => C.mark('camp_x2', 'deduce'), endText: 'I will look again.' },
         unsure: { speaker: 'Ezra', faction: 'factionless', text: 'Then keep your eyes open and your mouth shut. That is also an answer.', onEnter: () => C.mark('camp_x2', 'deduce'), endText: 'Yes.' },
       } });
@@ -408,7 +408,7 @@
 
   E('camp_x3', {
     where: 'THE GREY STREET · THE NIGHT OF THE SCAN',
-    zone: { id: 'camp_scan', name: 'The Night of the Scan', region: 'Abnegation sector, under the drones', w: 50, d: 12, outdoor: true, sky: 'night', floor: 'asphalt', edgeMat: 'brick', spawn: { x: 3, z: 6, rot: Math.PI / 2 },
+    zone: { id: 'camp_scan', name: 'The Night of the Scan', region: 'Hearth sector, under the drones', w: 50, d: 12, outdoor: true, sky: 'night', floor: 'asphalt', edgeMat: 'brick', spawn: { x: 3, z: 6, rot: Math.PI / 2 },
       lamps: [[10, 1.8, 0.7], [26, 1.8, 0.7], [42, 1.8, 0.7], [18, 10.4, 0.7], [34, 10.4, 0.7]],
       props: [{ type: 'crate', x: 14, z: 10.6, size: 0.8 }, { type: 'barrel', x: 38, z: 10.6 }, { type: 'wall_block', x: 24, z: 0.5, w: 7, d: 1, h: 3, mat: 'brick' }] },
     music: 'tense', start: 'The Order sweeps the grey street for the list. The drones are out. Every family you save is one the Directorate does not have.',
@@ -444,12 +444,12 @@
   function rollCredits(def, then) {
     const K2 = K(), st = K2.st();
     const cast = Object.keys(K2.ALLIES).map((id) => K2.ALLIES[id].name + (K2.isDead(id) ? '  ·  in memory' : ''));
-    const L = [['h', 'DIVERGENT'], ['s', 'THE CHOOSING'], ['g', ''], ['h2', 'THE CHALK YEAR'], ['s', def.name], ['g', ''],
+    const L = [['h', 'OATHBOUND'], ['s', 'THE CHOOSING'], ['g', ''], ['h2', 'THE CHALK YEAR'], ['s', def.name], ['g', ''],
       ['t', 'You, as yourself'], ['t', DV.State.data.player.name], ['g', ''], ['t', 'With'], ...cast.map((c) => ['n', c]), ['g', ''],
       ['t', 'And'], ['n', 'Dean Ottoline Vance'], ['n', 'Dr. Alan Pierce'], ['n', 'Lt. Corbin Dray'], ['n', 'Dana Cole'], ['g', ''],
       ['t', 'The families who got out on the night of the scan'], ['n', String(st.saved || 0)], ['g', ''],
       ['t', 'The proof on the table'], ...Object.keys(st.pieces).map((k) => ['n', K2.PIECES[k].name]), ['g', ''],
-      ['q', 'Faction before blood.'], ['g', ''], ['s', 'To be continued']];
+      ['q', 'Oath over kin.'], ['g', ''], ['s', 'To be continued']];
     const el = document.createElement('div');
     el.id = 'endcredits';
     el.innerHTML = '<div class="roll">' + L.map(([k, t]) => '<div class="c-' + k + '">' + DV.U.esc(t) + '</div>').join('') + '</div><div class="skip">Click or press any key to skip</div>';
@@ -476,7 +476,7 @@
     where: 'THE COUNCIL CHAMBER · THE HUB',
     zone: { id: 'camp_council', name: 'The Council Chamber', region: 'The Hub, 20th floor', w: 30, d: 20, floor: 'terrazzo', wall: 'concrete_panel', ceiling: 'ceiling_concrete', amb: [0.5, 0.5, 0.52], lightColor: [1, 0.97, 0.9], intensity: 0.85, spawn: { x: 15, z: 18.2, rot: Math.PI },
       props: [{ type: 'lectern', x: 15, z: 4.7 }, { type: 'table', x: 15, z: 6.6, w: 5.2, d: 1.0, chairs: 0, top: 'metal_dark' }, { type: 'bench', x: 6, z: 11, rotDeg: 90, len: 5, seatable: false }, { type: 'bench', x: 6, z: 15, rotDeg: 90, len: 5, seatable: false }, { type: 'bench', x: 24, z: 11, rotDeg: -90, len: 5, seatable: false }, { type: 'bench', x: 24, z: 15, rotDeg: -90, len: 5, seatable: false }, { type: 'floor_emblem', x: 15, z: 11, size: 5 }] },
-    music: 'ceremony', start: 'The Council votes on the Continuity Act in the Choosing Hall. Dean Vance will speak first. You will have a minute.',
+    music: 'ceremony', start: 'The Council votes on the Continuity Act in Oathday Hall. Dean Vance will speak first. You will have a minute.',
     goal: 'Take your place before the Council', goalAt: { x: 15, z: 8 }, endGoal: 'Speak to the Dean', done: 'The vote was taken.',
     hint: 'The Council chamber. The Dean is at the lectern. Everyone has come.', banner: '',
     actors: {

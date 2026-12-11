@@ -1,9 +1,9 @@
-// Faction storylines (js/game/chains.js): five three-part stories out in the city; each first person stands on
+// House storylines (js/game/chains.js): five three-part stories out in the city; each first person stands on
 // a pavement (not in a wall); talking takes the story on (a journal quest); a choice that costs scrip can't be
 // made without it; the choice changes the last part; done, it pays and leaves the journal; the map marks who's
 // next. One story walked through each way it can go.
 const L = require('./lib.js');
-L.run('faction storylines: five stories, choices that matter', async (p, T, errs) => {
+L.run('House storylines: five stories, choices that matter', async (p, T, errs) => {
   const ev = (fn, a) => p.evaluate(fn, a);
   await L.quickStart(p);
   await L.b3(p);
@@ -19,7 +19,7 @@ L.run('faction storylines: five stories, choices that matter', async (p, T, errs
   });
   T.ok(placed.length === 10 && placed.every((q) => !q.solid && !q.road), 'five storylines and five friends, each first person on a pavement (' + placed.map((q) => q.id).join(', ') + ')', placed.filter((q) => q.solid || q.road));
 
-  // the Abnegation story, paying back the coats
+  // the Hearth story, paying back the coats
   const abn = await ev(() => {
     const talk = (id) => DV.Dialogue.startScene('chain:' + id, { speaker: id, faction: 'abnegation' });
     const out = {};
@@ -40,7 +40,7 @@ L.run('faction storylines: five stories, choices that matter', async (p, T, errs
   T.ok(/^ok/.test(abn.b) && abn.paid === 18, 'with it, you pay them back (18 scrip)');
   T.ok(/paid them back yourself/.test(abn.last) && abn.done && abn.after === 'complete', 'and Elias\'s last word is about what you did; the story done');
 
-  // the Dauntless story, the other way: listen instead of climbing
+  // the Warden story, the other way: listen instead of climbing
   const dau = await ev(() => {
     const talk = (id) => DV.Dialogue.startScene('chain:' + id, { speaker: id, faction: 'dauntless' });
     const marks0 = DV.MapMarks.list().filter((m) => /Flag on Addison/.test(m.label)).length;

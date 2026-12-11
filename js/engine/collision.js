@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — collision world
+   OATHBOUND — collision world
    Axis aligned boxes in a spatial hash. Characters are circles in XZ.
    Also provides 3D ray casts for camera collision.
    ========================================================================== */

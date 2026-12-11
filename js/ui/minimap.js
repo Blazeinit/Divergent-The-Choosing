@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — the minimap, and waypoints
+   OATHBOUND — the minimap, and waypoints
    A round map in the corner of the HUD that turns with the camera: the
    streets, the blocks, every building's footprint (drawn once from the
    city, a metre to the pixel), the Circle Line's stations, the landmarks,
@@ -23,7 +23,7 @@
   let SIZE = 180, R = SIZE / 2 - 4; // the dial, and the radius of what it shows (px): Settings → Minimap size
   const SIZES = { small: 150, medium: 180, large: 240 };
   const CITY_PPM = 1.15, ROOM_PPM = 7; // pixels per metre: out in the city, indoors
-  const BASE_HALF = 1200; // the base image covers the Fence and a little more (1 px a metre)
+  const BASE_HALF = 1200; // the base image covers the Wall and a little more (1 px a metre)
 
   /* ---------------- waypoints ---------------- */
   const Waypoint = {
@@ -121,11 +121,11 @@
         if (q[4] < 2.4 || q[2] - q[0] < 1.5 || q[3] - q[1] < 1.5) continue;
         rect(q, q[4] > 20 ? '#8a8578' : '#79756a');
       }
-      // the Testing Center's grounds
+      // the Lantern House's grounds
       const cp = CM.campus;
       rect(cp, '#8a7650');
       g.restore();
-      // the Fence
+      // the Wall
       g.strokeStyle = '#a8946a'; g.lineWidth = 6;
       g.beginPath(); g.arc(X(CM.centre[0]), Y(CM.centre[1]), CM.fence, 0, Math.PI * 2); g.stroke();
       this.base = { cv, ox, oz };

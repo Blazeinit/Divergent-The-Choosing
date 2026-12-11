@@ -1,14 +1,14 @@
 /* ==========================================================================
-   DIVERGENT — talking to the city, by topics
+   OATHBOUND — talking to the city, by topics
    Walk up to anyone in the street and press E: they stop, and you talk the
    way you would in Morrowind — a greeting that depends on what they think of
-   you, then topics (the news, rumours, the council, the Erudite reports, the
-   factionless, the Fence, the Order, their faction, their work, directions;
-   'Divergent' once you've heard the word; a secret if they like you enough),
+   you, then topics (the news, rumours, the council, the Lumen reports, the
+   unsworn, the Wall, the Order, their House, their work, directions;
+   'Blank' once you've heard the word; a secret if they like you enough),
    and Persuade: admire (Charisma), intimidate (Strength), bribe (scrip).
-   Each faction says it its own way (js/data/topics.js).
+   Each House says it its own way (js/data/topics.js).
 
-   Their disposition is what their faction thinks of you plus what they do
+   Their disposition is what their House thinks of you plus what they do
    (DV.Lives keeps each person's memory of you): under 20 they won't talk;
    at 70 they'll tell you a secret — and mark it on your map.
 
@@ -100,7 +100,7 @@
               const T = DV.TopicData.T;
               const topics = ['news', 'rumours', 'council', 'reports', 'factionless', 'fence', 'order', 'faction', 'work', 'directions'];
               for (const t of topics) out.push({ text: typeof T[t].label === 'function' ? T[t].label(p.f) : T[t].label, to: 't_' + t });
-              if (this.knowsDivergent()) out.push({ text: 'Divergent', to: 't_divergent', tag: 'danger' });
+              if (this.knowsDivergent()) out.push({ text: 'Blank', to: 't_divergent', tag: 'danger' });
               if (DV.Epilogue && DV.Epilogue.ending()) out.push({ text: 'The vote', to: 't_after' });
               if (d >= 70 && (DV.TopicData.T.secret[p.f] || []).length) out.push({ text: 'A little secret', to: 't_secret' });
             }
@@ -123,7 +123,7 @@
           speaker: p.name, faction: p.f,
           onEnter: () => {
             // asking out loud is noticed: the Office of Public Order hears what the street hears (js/game/order.js);
-            // an Erudite notes it down, a Dauntless mentions it to somebody, an Abnegation only tells you to hush
+            // a Lumen notes it down, a Warden mentions it to somebody, a Hearth only tells you to hush
             const n = p.f === 'erudite' ? 8 : p.f === 'dauntless' ? 5 : p.f === 'candor' ? 3 : p.f === 'factionless' ? 0 : 2;
             const O = DV.Order && DV.Order.current;
             if (n) { if (O) O.addNotice(n, p.f === 'erudite' ? p.first + ' wrote something down.' : null); else { const w = DV.State.data.world; w.order = w.order || { notice: 0, stops: 0, scans: 0, detained: 0, cleared: 0 }; w.order.notice = U.clamp(w.order.notice + n, 0, 100); } }

@@ -22,7 +22,7 @@ L.run('sky: fog, drizzle, wind, cold, cloud; night lights', async (p, T, errs) =
     return out;
   });
   T.ok(days.same, 'a day\'s sky is the same every time it\'s asked for');
-  T.ok(!days.first.fog && !days.first.drizzle && !days.first.cold, 'Aptitude Day is clear and still');
+  T.ok(!days.first.fog && !days.first.drizzle && !days.first.cold, 'Reading Day is clear and still');
   T.ok(['fog', 'drizzle', 'windy', 'cold', 'overcast'].every((k) => days.kinds[k] >= 3), 'over the weeks: fog, drizzle, wind, cold snaps and grey days all come round', days.kinds);
 
   // a foggy morning: the fog lifts by midday

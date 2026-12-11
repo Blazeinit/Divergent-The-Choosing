@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — HUD & shared UI services
+   OATHBOUND — HUD & shared UI services
    HUD (location, clock, compass, quest tracker, stamina, prompt), toast
    notifications, subtitles, overhead NPC barks, reading panels, confirm
    dialogs, screen fades, narration text and the completion banner.
@@ -79,7 +79,7 @@
       if (latest) btn('Load last save', () => { b.remove(); this.errors = []; DV.Game.loadSlot(latest.slot); });
       btn('Copy report', (x) => {
         const st = DV.State && DV.State.data, z = DV.World && DV.World.current;
-        const rep = ['Divergent: The Choosing — error report', 'When: ' + new Date().toISOString(), 'Where: ' + (z ? z.id : '?') + (st && st.world ? ' · day ' + st.world.day + ' ' + DV.U.formatTime(st.world.time) : ''), 'Browser: ' + navigator.userAgent, '', this.errors.join('\n\n')].join('\n');
+        const rep = ['OATHBOUND — error report', 'When: ' + new Date().toISOString(), 'Where: ' + (z ? z.id : '?') + (st && st.world ? ' · day ' + st.world.day + ' ' + DV.U.formatTime(st.world.time) : ''), 'Browser: ' + navigator.userAgent, '', this.errors.join('\n\n')].join('\n');
         const ok = () => { x.textContent = 'Copied'; };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(rep).then(ok, () => { det.open = true; });
         else det.open = true;
@@ -257,7 +257,7 @@
         e.style.top = ((1 - v.y) / 2) * h + 'px';
         e.style.opacity = U.clamp((n.bark.until - now) / 600, 0, 1) * U.clamp((16 - n.dist) / 4, 0.3, 1);
       }
-      // chapter actors (ceremony speakers, family, initiates) and people in the street
+      // chapter actors (ceremony speakers, family, novices) and people in the street
       const others = (list, prefix, range) => {
         for (const a of list) {
           const d = Math.hypot(a.x - cam.position.x, a.z - cam.position.z);

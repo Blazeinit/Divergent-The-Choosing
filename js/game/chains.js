@@ -1,9 +1,9 @@
 /* ==========================================================================
-   DIVERGENT — faction storylines (js/data/chains.js): a three-part story for
-   each faction, out in the city once it's yours (after results day). Each
+   OATHBOUND — House storylines (js/data/chains.js): a three-part story for
+   each House, out in the city once it's yours (after results day). Each
    part is a person somewhere (on the nearest pavement to their place, in their
    hours), and what you say to them: choices that cost or pay, move your name
-   with the factions, and change how the last part goes. In the journal as a
+   with the Houses, and change how the last part goes. In the journal as a
    side quest each; on the map, whoever you're looking for next.
      DV.Chains.attach(zone)    the city, before DV.CityQuests.attach
      DV.Chains.st(id)          { step, done }

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — inventory
+   OATHBOUND — inventory
    ========================================================================== */
 (function () {
   'use strict';
@@ -99,7 +99,7 @@
     },
   };
 
-  /* Build 7: ration scrip. Paper chits, stamped by your faction's ration office: what the city's
+  /* Build 7: ration scrip. Paper chits, stamped by your House's ration office: what the city's
      shops take (js/game/shops.js). Every citizen draws an allowance; quests and odd jobs pay more. */
   DV.Wallet = {
     get() { return Math.max(0, Math.floor(DV.State.data.player.scrip || 0)); },

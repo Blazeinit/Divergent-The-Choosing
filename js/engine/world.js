@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — zone builder & world manager
+   OATHBOUND — zone builder & world manager
    A zone is pure data (rooms, doors, windows, props, spots, triggers).
    This file turns that data into: baked-lit static geometry, walls with
    door/window openings, colliders, a navigation grid, a light grid for
@@ -410,7 +410,7 @@
         }
       }
       if (o.kit !== false) this.roofKit(o, rects, top, slab);
-      this.roofDeck = { rects }; // (not zone.roof: that is the roof the Dauntless jump onto)
+      this.roofDeck = { rects }; // (not zone.roof: that is the roof the Warden jump onto)
       return this.roofDeck;
     }
 
@@ -1177,7 +1177,7 @@
     cullDetails(cam) {
       this.detailT = (this.detailT || 0) + 1;
       if (this.detailT % 6) return;
-      // far out in the open (the farms, the Fence), the building you started in is a smudge in the haze:
+      // far out in the open (the farms, the Wall), the building you started in is a smudge in the haze:
       // don't draw all of it (hundreds of draw calls) for that; from the street, only its shell
       this.coreLod(cam);
       for (const door of this.doors) {
@@ -1726,7 +1726,7 @@
         city.shared.hazeK.value = city.baseHazeK * (1 + 9 * fgc * fgc + 1.5 * fgc);
         if (fgc > 0 && fb) city.shared.hazeColor.value.lerp(fb.b.c, 0.85 * fgc);
         city.shared.ambient.value.setScalar(0.38 + 0.62 * T.sky);
-        // the lights ordinance: at midnight the city's windows go dark (all but a few — and Erudite's, js/game/cityplaces.js)
+        // the lights ordinance: at midnight the city's windows go dark (all but a few — and Lumen's, js/game/cityplaces.js)
         const ord = m >= 1430 ? 1 - 0.85 * (m - 1430) / 10 : m < 315 ? 0.15 : m < 330 ? 0.15 + 0.85 * (m - 315) / 15 : 1;
         city.shared.litAmt.value = T.lit * ord;
       }

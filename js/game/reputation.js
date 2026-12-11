@@ -1,7 +1,7 @@
 /* ==========================================================================
-   DIVERGENT — faction reputation & individual relationships
-   Reputation (-100..100) per faction. NPC disposition = personal relationship
-   + a share of the player's standing with that NPC's faction.
+   OATHBOUND — House reputation & individual relationships
+   Reputation (-100..100) per House. NPC disposition = personal relationship
+   + a share of the player's standing with that NPC's House.
    ========================================================================== */
 (function () {
   'use strict';
@@ -25,7 +25,7 @@
     add(f, delta, silent) {
       const r = DV.State.data.reputation;
       if (!(f in r)) return;
-      // Abnegation's Service Before Self: good opinion grows faster
+      // Hearth's Service Before Self: good opinion grows faster
       if (delta > 0 && DV.Perks) delta = Math.round(delta * (1 + DV.Perks.mod('rep.gain')));
       const before = this.standing(f).idx;
       r[f] = U.clamp(r[f] + delta, -100, 100);
@@ -43,7 +43,7 @@
       return 'Admired';
     },
     tierName(idx) { return TIERS[U.clamp(idx, 0, TIERS.length - 1)][1]; },
-    /* Where you stand with a faction: the tier (0..6, Hostile..Admired), its rank (-3..3, Neutral 0),
+    /* Where you stand with a House: the tier (0..6, Hostile..Admired), its rank (-3..3, Neutral 0),
        what they call you (a member is called by the member's title once they're at least Neutral),
        and how far to the next title. */
     standing(f) {
@@ -81,7 +81,7 @@
       const s = DV.State.npc(npcId);
       let d = s.rel;
       if (def && def.faction && DV.State.data.reputation[def.faction] !== undefined) d += DV.State.data.reputation[def.faction] / 4;
-      // same upbringing → slight warmth; outfit matching the NPC's faction → slight warmth
+      // same upbringing → slight warmth; outfit matching the NPC's House → slight warmth
       const p = DV.State.data.player;
       if (def && p.upbringing === def.faction) d += 4;
       if (def && p.outfit === def.faction) d += 3;

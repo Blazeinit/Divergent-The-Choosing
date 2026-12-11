@@ -1,12 +1,12 @@
-// The main menu: the game's own bronze-and-serif front end and the factions' highlights reel behind
-// it. The menu has its logo and oath, a framed plate of buttons, the bowls of the Choosing (one for
-// the city and each faction, with the reel's progress) and the keys along the foot; the reel opens on the city
-// with the Dauntless coming out onto the roofs across the street; the free-running line keeps to
+// The main menu: the game's own bronze-and-serif front end and the Houses' highlights reel behind
+// it. The menu has its logo and oath, a framed plate of buttons, the bowls of Oathday (one for
+// the city and each House, with the reel's progress) and the keys along the foot; the reel opens on the city
+// with the Warden coming out onto the roofs across the street; the free-running line keeps to
 // what's there (every step on a roof or an obstacle, nothing run through, everything cleared,
 // three lanes that never meet) and has every move in it (vault, leap, roll, kong, climb, flip),
-// and the flip turns the body right over; each faction's highlight plays in its own place, with
+// and the flip turns the body right over; each House's highlight plays in its own place, with
 // its people at their routine, inside the draw-call budget; the dip to black covers the screen (with
-// the next faction's mark) before a place is swapped (and built, the first time); a bowl cuts to its faction; the reel goes on by
+// the next House's mark) before a place is swapped (and built, the first time); a bowl cuts to its House; the reel goes on by
 // itself; New Game from the middle of it puts you on the rooftop for the creator, with nothing of
 // the reel left behind; and quitting back to the menu starts it again. The theme song streams in
 // SoundCloud's own player, in view, waiting for the first click, with the menu's music stepping
@@ -38,9 +38,9 @@ L.run('main menu: the front end and the highlights reel', async (p, T, errs) => 
       leftovers: m.querySelectorAll('.orb, .reel-dots, .ticker, .scan, .y2k, .band').length,
     };
   });
-  T.ok(ui.title === 'DIVERGENT' && /faction before blood/i.test(ui.motto) && ui.items.join('|') === 'New Game|Continue|Load Game|Settings|Credits', 'the menu: the logo, the oath and its five buttons', ui);
+  T.ok(ui.title === 'OATHBOUND' && /faction before blood/i.test(ui.motto) && ui.items.join('|') === 'New Game|Continue|Load Game|Settings|Credits', 'the menu: the logo, the oath and its five buttons', ui);
   T.ok(ui.framed && ui.serif && !ui.leftovers, 'in the game\'s own style: serif capitals on a bronze-framed plate, nothing left of the Y2K skin', ui);
-  T.ok(ui.bowls === 'city dauntless abnegation erudite candor amity' && ui.drawn && ui.keys === 3 && /Build 4/.test(ui.foot), 'the bowls of the Choosing (the city\'s mark and each faction\'s, drawn), the keys and the version line', ui);
+  T.ok(ui.bowls === 'city dauntless abnegation erudite candor amity' && ui.drawn && ui.keys === 3 && /Build 4/.test(ui.foot), 'the bowls of Oathday (the city\'s mark and each House\'s, drawn), the keys and the version line', ui);
   T.ok(ui.cap === 'The City' && ui.capOn, 'the reel opens on the city: "' + ui.cap + '"');
 
   // the theme song. Opened from disk, as here, nothing streams: the menu keeps its own music
@@ -116,9 +116,9 @@ L.run('main menu: the front end and the highlights reel', async (p, T, errs) => 
   await ev(() => DV.Settings.set('menuTheme', true));
   T.ok(await ev(() => !document.querySelector('.mm-theme') && DV.Settings.get('menuTheme')), 'and Settings turns it back on (here, from disk, that still means the menu\'s own music)');
 
-  // the city, and the Dauntless coming out onto the roofs
+  // the city, and the Warden coming out onto the roofs
   const city = await ev(() => ({ info: DV.Reel.info(), cam: DV.Game.camera.position.toArray() }));
-  T.ok(city.info.running && city.info.zone === 'menu_bg' && city.info.actors === 3, 'over the city from the rooftop, three Dauntless on the roofs across the street', city.info);
+  T.ok(city.info.running && city.info.zone === 'menu_bg' && city.info.actors === 3, 'over the city from the rooftop, three the Wardens on the roofs across the street', city.info);
 
   // the line itself
   const line = await ev(() => {
@@ -174,7 +174,7 @@ L.run('main menu: the front end and the highlights reel', async (p, T, errs) => 
   });
   T.ok(acts.length === 0, 'the routines (handing out, carrying, picking, playing, arguing, dancing, shelving) all animate', acts);
 
-  // each faction's highlight
+  // each House's highlight
   const budget = 230;
   for (const [id, zone, minActors] of [['dauntless', 'menu_bg', 3], ['abnegation', 'abn_street', 9], ['erudite', 'eru_hall', 12], ['candor', 'cand_lobby', 11], ['amity', 'amity_farm', 8]]) {
     const built = await ev((z) => !!DV.World.zones[z], zone);
@@ -214,14 +214,14 @@ L.run('main menu: the front end and the highlights reel', async (p, T, errs) => 
   }
   // a bowl, clicked
   await p.click('#mainmenu .bowl[data-f="candor"]');
-  T.ok(await ev(() => !!DV.Reel.trans && DV.Reel.trans.to === DV.Reel.SEGMENTS.findIndex((s) => s.id === 'candor')), 'clicking Candor\'s bowl (the glass) cuts to Candor');
+  T.ok(await ev(() => !!DV.Reel.trans && DV.Reel.trans.to === DV.Reel.SEGMENTS.findIndex((s) => s.id === 'candor')), 'clicking the Tellers\' bowl (the glass) cuts to the Tellers');
   await settle();
   // and on by itself, round to the start
   const next = await ev(() => { DV.Reel.t = DV.Reel.SEGMENTS[DV.Reel.i].dur - 0.1; return DV.Reel.info().id; });
   const after = await spin(30, () => DV.Reel.info().id !== 'candor' && !DV.Reel.trans);
   T.ok(next === 'candor' && after.id === 'amity', 'when a highlight ends the reel goes on to the next by itself (' + next + ' → ' + after.id + ')');
   const wrap = await ev(() => { DV.Reel.t = DV.Reel.SEGMENTS[DV.Reel.i].dur - 0.1; return 1; }).then(() => spin(30, () => DV.Reel.info().id !== 'amity' && !DV.Reel.trans));
-  T.ok(wrap.id === 'city' && wrap.zone === 'menu_bg', 'and after Amity, back to the city');
+  T.ok(wrap.id === 'city' && wrap.zone === 'menu_bg', 'and after the Tillers, back to the city');
 
   // New Game from the middle of it, away from the rooftop
   await ev(() => DV.Reel.jump('erudite'));

@@ -1,4 +1,4 @@
-// Everyone sleeps the right way round: in the Dauntless dormitory at two in the morning every initiate is
+// Everyone sleeps the right way round: in the Warden dormitory at two in the morning every novice is
 // lying along their bunk, head at the pillow end, and stays that way (talked to, or after a while).
 const L = require('./lib.js');
 L.run('beds: sleepers lie along the bed, head to the pillow', async (p, T, errs) => {
@@ -30,7 +30,7 @@ L.run('beds: sleepers lie along the bed, head to the pillow', async (p, T, errs)
   });
   await p.evaluate(() => { DV.NPCAI.syncAll(); QA.step(20, [-1, -9]); });
   const a = await probe();
-  T.ok(a.n >= 10 && a.bad.length === 0, a.n + ' initiates asleep, every one along the bunk with the head at the pillow end', a);
+  T.ok(a.n >= 10 && a.bad.length === 0, a.n + ' novices asleep, every one along the bunk with the head at the pillow end', a);
   // talk to one: they don't turn over to face you
   const b = await p.evaluate(() => {
     const n = DV.NPCs.all.find((x) => x.present && x.action === 'lie');

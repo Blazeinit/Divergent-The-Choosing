@@ -1,13 +1,13 @@
 /* ==========================================================================
-   DIVERGENT — pastimes (js/data/pastimes.js): the ring, the tribunal's files,
+   OATHBOUND — pastimes (js/data/pastimes.js): the ring, the tribunal's files,
    the problem board. And the map's marks for all the city's things to do.
      The ring: a chalk square on an empty lot by Gaines' Repairs in the ruins,
        Moss Okafor's book, evenings from seven. A ladder of five; your stake buys
        the lot's bread, the purse is yours. Closed from Act III (the sweeps count
-       crowds). Abnegation frown on it; the Dauntless and the factionless don't.
+       crowds). Hearth frown on it; the Wardens and the unsworn don't.
      The files: Iris Achterberg on the Mart's steps, a case a day: the facts on
        file and three statements, and one of them doesn't fit. Closed from Act III.
-     The board: Ansel Brightwater on Erudite's steps, a problem a day.
+     The board: Ansel Brightwater on Lumen's steps, a problem a day.
      DV.MapMarks.add(fn) / list()   fn() → [{ x, z, icon, label, color }]: the world map draws them
      DV.Pastimes.attach(zone, city)  the city, before DV.CityQuests.attach
    Saved in DV.State.data.world.pastimes.
@@ -145,7 +145,7 @@
       this.zone = zone;
       this.register();
       const B = D().BOUTS;
-      // the clerk and the fellow: on the nearest pavement to the Mart's and Erudite's steps
+      // the clerk and the fellow: on the nearest pavement to the Mart's and Lumen's steps
       for (const o of [D().CASES.clerk, D().PUZZLES.fellow]) {
         const q = DV.Activities && DV.Activities.snap ? DV.Activities.snap(o.at[0], o.at[1], 30) : null;
         if (q) DV.CityQuests.people[o.id].at = [q[0], q[1], 0];
@@ -224,14 +224,14 @@
         s.lost++;
         DV.UI.subtitle(B.bookie.name, 'That\'s the fight. Stake buys the bread. Come back when you\'ve healed.', 3.6);
       }
-      // (Abnegation don't fight for money; the Dauntless rather admire it)
+      // (Hearth don't fight for money; the Warden rather admire it)
       const f = DV.State.data.player.faction;
       if (f === 'abnegation') DV.Reputation.add('abnegation', -2);
       if (f === 'dauntless' && won) DV.Reputation.add('dauntless', 1);
       DV.Events.emit('past:bout:done', { id: n.id, won });
       setTimeout(() => this.crowdDown(), 5000);
     },
-    // the onlookers round the square (factionless, out for the evening)
+    // the onlookers round the square (unsworn, out for the evening)
     crowdUp() {
       this.crowdDown();
       const r = this.ring, A = DV.ChapterActor;
@@ -286,7 +286,7 @@
       const p = st(), B = D().BOUTS;
       return '\n\nTHE RING — by Gaines\' Repairs, evenings: ' + p.ring.won + ' won, ' + p.ring.lost + ' lost' + (p.ring.rung >= B.ladder.length ? '; the whole board beaten' : p.ring.rung ? '; next on the board: ' + B.ladder[p.ring.rung].name : '') + (act3() ? ' (closed since the sweeps)' : '') + '.' +
         '\n\nTRIBUNAL FILES — Iris Achterberg on the Mart\'s steps: ' + p.cases.right + ' right, ' + p.cases.wrong + ' wrong.' +
-        '\n\nTHE PROBLEM BOARD — Erudite\'s steps: ' + p.board.right + ' solved, ' + p.board.wrong + ' missed.';
+        '\n\nTHE PROBLEM BOARD — Lumen\'s steps: ' + p.board.right + ' solved, ' + p.board.wrong + ' missed.';
     },
 
     update(dt) {

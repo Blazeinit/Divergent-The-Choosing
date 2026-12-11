@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — faction data
+   OATHBOUND — House data
    Visual language, values, colors. Used by character generation, UI,
    reputation and dialogue.
    ========================================================================== */
@@ -13,73 +13,73 @@
     list: {
       abnegation: {
         id: 'abnegation',
-        name: 'Abnegation',
+        name: 'Hearth',
         virtue: 'The Selfless',
         motto: 'Service before self.',
         color: '#8d8d86',
         accent: '#b9b8ae',
         description:
-          'Abnegation believes that selfishness is the root of all conflict. Its members dress plainly in grey, govern the city, ' +
+          'Hearth believes that selfishness is the root of all conflict. Its members dress plainly in grey, govern the city, ' +
           'and dedicate their lives to the service of others. Mirrors are covered. Vanity is discouraged.',
         future: 'Community, government, service, resources, responsibility.',
       },
       dauntless: {
         id: 'dauntless',
-        name: 'Dauntless',
+        name: 'Wardens',
         virtue: 'The Brave',
         motto: 'Fear is a choice.',
         color: '#2a2a2a',
         accent: '#c4432c',
         description:
-          'Dauntless believes cowardice is the root of all conflict. They guard the fence, keep order in the city, ride the trains and ' +
+          'The Wardens believe cowardice is the root of all conflict. They guard the fence, keep order in the city, ride the trains and ' +
           'train relentlessly. Black clothing, tattoos and piercings are common. They are loud, physical and unafraid.',
-        future: 'Combat, parkour, physical initiation, fear simulations, security, trains.',
+        future: 'Combat, parkour, physical novitiate, night trial, security, trains.',
       },
       erudite: {
         id: 'erudite',
-        name: 'Erudite',
+        name: 'Lumen',
         virtue: 'The Intelligent',
         motto: 'Knowledge is order.',
         color: '#2f5f9e',
         accent: '#8fb6e3',
         description:
-          'Erudite believes ignorance is the root of all conflict. They run the city\'s research, medicine, technology and education ' +
-          '— including the aptitude simulations. They dress in blue, which is said to calm the mind.',
+          'Lumen believes ignorance is the root of all conflict. They run the city\'s research, medicine, technology and education ' +
+          '— including the Reading simulations. They dress in blue, which is said to calm the mind.',
         future: 'Research, technology, puzzles, information, simulation manipulation.',
       },
       candor: {
         id: 'candor',
-        name: 'Candor',
+        name: 'Tellers',
         virtue: 'The Honest',
         motto: 'The truth sets order.',
         color: '#e8e6e0',
         accent: '#1b1b1b',
         description:
-          'Candor believes duplicity is the root of all conflict. Black and white, like the truth. They run the courts and value ' +
+          'The Tellers believe duplicity is the root of all conflict. Black and white, like the truth. They run the courts and value ' +
           'blunt honesty — even when it hurts. Their members can be startlingly direct.',
-        future: 'Investigation, interrogation, lie detection, legal disputes, truth serum.',
+        future: 'Investigation, interrogation, lie detection, legal disputes, truthwater.',
       },
       amity: {
         id: 'amity',
-        name: 'Amity',
+        name: 'Tillers',
         virtue: 'The Peaceful',
         motto: 'Peace is a harvest.',
         color: '#c9762a',
         accent: '#e2b23f',
         description:
-          'Amity believes aggression is the root of all conflict. They farm the land outside the city, settle disputes by consensus, ' +
+          'The Tillers believe aggression is the root of all conflict. They farm the land outside the city, settle disputes by consensus, ' +
           'and dress in warm reds and yellows. Kindness is their law.',
         future: 'Agriculture, community, mediation, peace, production.',
       },
       factionless: {
         id: 'factionless',
-        name: 'Factionless',
+        name: 'Unsworn',
         virtue: 'The Forgotten',
         motto: '—',
         color: '#6b5a48',
         accent: '#9a8873',
         description:
-          'Those who failed initiation or left their faction. They live in the ruins between sectors, do the work no one else will, ' +
+          'Those who failed novitiate or left their House. They live in the ruins between sectors, do the work no one else will, ' +
           'and are mostly ignored. They wear whatever they can find.',
         future: 'Survival, scavenging, underground networks, black markets.',
       },
@@ -101,8 +101,8 @@
     },
   };
 
-  /* Clothing palettes per faction. The character generator samples from these so
-     that faction determines visual language without producing clones. */
+  /* Clothing palettes per House. The character generator samples from these so
+     that House determines visual language without producing clones. */
   DV.FactionStyle = {
     abnegation: {
       tops: ['robe', 'robe', 'shirt', 'tunic'],
@@ -222,8 +222,8 @@
   ];
   DV.EyeColors = ['#3a2a1a', '#4d3520', '#2d4d6b', '#3f6b4a', '#5a5a5a', '#6b4a2a'];
 
-  /* Standing: what each faction calls you, tier by tier. The seven tiers line up with
-     DV.Reputation's (Hostile .. Admired); rank 0 is Neutral. A member of the faction is
+  /* Standing: what each House calls you, tier by tier. The seven tiers line up with
+     DV.Reputation's (Hostile .. Admired); rank 0 is Neutral. A member of the House is
      addressed by the member's title instead once they're at least Neutral. */
   DV.FactionStanding = {
     // reputation thresholds: below each one, that tier (the last is open-ended)
@@ -231,7 +231,7 @@
     ranks: [-3, -2, -1, 0, 1, 2, 3],
     titles: {
       abnegation: ['Selfish', 'Self-Regarding', 'Stranger', 'Neighbour', 'Helper', 'Servant', 'Pillar of Service'],
-      dauntless: ['Coward', 'Deadweight', 'Outsider', 'Hopeful', 'Daredevil', 'Brave', 'Legend of the Pit'],
+      dauntless: ['Coward', 'Deadweight', 'Outsider', 'Hopeful', 'Daredevil', 'Brave', 'Legend of the Hollow'],
       erudite: ['Agitator', 'Ignorant', 'Layman', 'Pupil', 'Scholar', 'Fellow', 'Luminary'],
       candor: ['Liar', 'Equivocator', 'Unknown Quantity', 'Witness', 'Plain Speaker', 'Truth-Teller', 'Voice of the Mart'],
       amity: ['Troublemaker', 'Discordant', 'Stranger at the Gate', 'Guest', 'Friend of the Orchard', 'Peacekeeper', 'Heart of the Grove'],
@@ -239,42 +239,42 @@
     },
     // what a member is called as they rise (Neutral, Liked, Respected, Admired)
     member: {
-      abnegation: ['Initiate in Grey', 'Neighbour in Service', 'Elder\'s Hand', 'Council Hopeful'],
-      dauntless: ['Initiate', 'Member of the Pit', 'Veteran', 'Leader in Waiting'],
-      erudite: ['Initiate', 'Associate', 'Researcher', 'Senior Fellow'],
-      candor: ['Initiate', 'Speaker', 'Advocate', 'Judge in Waiting'],
-      amity: ['Initiate', 'Hand of the Harvest', 'Grove Steward', 'Voice of Consensus'],
-      factionless: ['Factionless', 'Factionless', 'Factionless', 'Factionless'],
+      abnegation: ['Novice in Grey', 'Neighbour in Service', 'Elder\'s Hand', 'Council Hopeful'],
+      dauntless: ['Novice', 'Member of the Hollow', 'Veteran', 'Leader in Waiting'],
+      erudite: ['Novice', 'Associate', 'Researcher', 'Senior Fellow'],
+      candor: ['Novice', 'Speaker', 'Advocate', 'Judge in Waiting'],
+      amity: ['Novice', 'Hand of the Harvest', 'Grove Steward', 'Voice of Consensus'],
+      factionless: ['Unsworn', 'Unsworn', 'Unsworn', 'Unsworn'],
     },
   };
 
-  /* The manifestos: what each faction tells its children, in its own voice. Read in the
-     Codex (and the Factions page) — the founding words every initiate is made to learn. */
+  /* The manifestos: what each House tells its children, in its own voice. Read in the
+     Codex (and the Houses page) — the founding words every novice is made to learn. */
   DV.Factions.list.abnegation.manifesto =
     'We do not ask what the city owes us. We ask what we owe the city, and we pay it before breakfast.\n\n' +
     'The founders saw that every war began with someone who wanted more: more food, more room, more of other people\'s attention. ' +
     'So we keep less. We wear grey so no one is looked at longer than anyone else. We cover our mirrors so we do not forget the faces across the table. ' +
     'We govern because no one else would take a job with no reward in it.\n\n' +
-    'An Abnegation house is never locked. If you come to our door hungry, you will leave fed, and nobody will write down your name.\n\n' +
+    'A Hearth house is never locked. If you come to our door hungry, you will leave fed, and nobody will write down your name.\n\n' +
     'Service before self. Not because the self is nothing — because it is never the only one in the room.';
   DV.Factions.list.dauntless.manifesto =
     'Bravery is not the absence of fear. It is what you do with your hands while the fear is talking.\n\n' +
     'Fear does not go away. You learn to stand next to it. You jump off the train because the train will not stop for you; you climb because the ledge is there; ' +
     'you walk the beam in the simulation because one day there will be a real one and nobody to tell you it isn\'t real.\n\n' +
-    'We guard the Fence so the rest of the city can sleep. We are loud because silence is where cowardice hides. ' +
-    'We fight each other in the Pit so that we never have to wonder what we would do.\n\n' +
+    'We guard the Wall so the rest of the city can sleep. We are loud because silence is where cowardice hides. ' +
+    'We fight each other in the Hollow so that we never have to wonder what we would do.\n\n' +
     'Fear is a choice. Choose again, every day, and keep choosing.';
   DV.Factions.list.erudite.manifesto =
     'Ignorance is the root of every cruelty. A man who does not understand his neighbour fears him; a city that does not understand itself tears itself apart.\n\n' +
     'So we read. We measure. We test everything twice, and the second time we test the test. ' +
-    'We built the water plant, the clinics, the serums and the simulations, and we will build what comes after them.\n\n' +
+    'We built the water plant, the clinics, the draughts and the simulations, and we will build what comes after them.\n\n' +
     'We wear blue because it calms the mind, and a calm mind sees further. We keep our libraries open because knowledge locked away is only another kind of ignorance.\n\n' +
     'Knowledge is order. Order is peace. Whoever understands the most must be trusted to decide the most — and we intend to understand everything.';
   DV.Factions.list.candor.manifesto =
     'Lies are the first weapon. Every betrayal, every war, every cruelty hides behind something someone said that was not true.\n\n' +
     'So we say what is true. When it is kind and when it is not. When it costs us and when it costs you. ' +
     'Black and white, because the truth does not come in shades; only the excuses do.\n\n' +
-    'We keep the courts because a judge who can lie is not a judge. We drink the serum in front of our own families so they know we have nothing in our pockets.\n\n' +
+    'We keep the courts because a judge who can lie is not a judge. We drink the draught in front of our own families so they know we have nothing in our pockets.\n\n' +
     'Say it plainly. Say it to their face. If you would not say it to their face, ask yourself why — and then say that.';
   DV.Factions.list.amity.manifesto =
     'Aggression is a weed. Pull it while it is small, before it roots in the heart and chokes everything else.\n\n' +
@@ -285,7 +285,7 @@
     'Peace is a harvest. Nobody can bring it in alone, and nobody goes hungry while it lasts.';
   DV.Factions.list.factionless.manifesto =
     'Nobody wrote this down for us. Nobody had to.\n\n' +
-    'We are the ones who failed initiation, or left, or were never wanted. We drive the buses and clear the rubble and mop the floors of buildings that pretend we are not in them. ' +
-    'The Abnegation bring us bread on Tuesdays. Everyone else looks at the pavement.\n\n' +
+    'We are the ones who failed novitiate, or left, or were never wanted. We drive the buses and clear the rubble and mop the floors of buildings that pretend we are not in them. ' +
+    'The Hearth bring us bread on Tuesdays. Everyone else looks at the pavement.\n\n' +
     'But there are a lot of us now. More every year. And people who have nothing left to lose are the only people in this city who are truly free to choose.';
 })();

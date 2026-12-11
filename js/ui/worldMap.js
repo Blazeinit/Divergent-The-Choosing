@@ -1,7 +1,7 @@
 /* ==========================================================================
-   DIVERGENT — the world map
+   OATHBOUND — the world map
    The whole city on one page, drawn from the city map (DV.CityMap): the
-   Fence and its gate, the farmland outside, the marsh where the lake was,
+   Wall and its gate, the farmland outside, the marsh where the lake was,
    every block (tinted by the sector it's in), the main streets by name, the
    L along Lake Street, the landmarks, your family's home, and you.
 
@@ -15,19 +15,19 @@
   const DV = window.DV;
   const U = DV.U;
 
-  const MAIN_STREETS = { 'Lake St': 1, 'Madison St': 1, 'North Ave': 1, 'Chicago Ave': 1, 'Van Buren St': 1, 'Halsted St': 1, 'State St': 1, 'Ashland Ave': 1, 'Western Ave': 1, 'Michigan Ave': 1, 'Kedzie Ave': 1 };
+  const MAIN_STREETS = { 'Lake St': 1, 'Madison St': 1, 'North Ave': 1, 'Halcyon Ave': 1, 'Van Buren St': 1, 'Halsted St': 1, 'State St': 1, 'Ashland Ave': 1, 'Western Ave': 1, 'Michigan Ave': 1, 'Kedzie Ave': 1 };
   const FACTIONS = ['abnegation', 'amity', 'candor', 'dauntless', 'erudite'];
   const ICON = { seal: '◎', hub: '▲', candor: '⚖', erudite: '◉', abnegation: '✋', dauntless: '✦', wheel: '❂', tower: '▮', gate: '⛩', amity: '❀', order: '⛨', park: '♣' };
 
   const WM = {
-    zoom: 1.7, // (it opens on the city; Fit shows everything to the Fence)
+    zoom: 1.7, // (it opens on the city; Fit shows everything to the Wall)
     cx: null,
     cz: null,
     T: null, // the last transform: { s, cx, cz, w, h }
     // what's shown (the buttons along the bottom of the map)
     filters: { acts: true, shops: true, transit: true, land: true, route: true, fog: true },
 
-    reset() { this.zoom = 1; this.cx = null; this.cz = null; }, // (Fit: everything, out to the Fence)
+    reset() { this.zoom = 1; this.cx = null; this.cz = null; }, // (Fit: everything, out to the Wall)
     // where you are on the map: [x, z, rot|null, label]
     you() {
       const zone = DV.World.current;
@@ -65,9 +65,9 @@
       const C = CM.centre, F = CM.fence;
       const visited = DV.State.data.world.visited || {};
 
-      // outside the Fence: the waste nobody farms
+      // outside the Wall: the waste nobody farms
       g.fillStyle = '#121109'; g.fillRect(0, 0, w, h);
-      // inside it: Amity's farmland, then the city
+      // inside it: the Tillers' farmland, then the city
       g.save();
       g.beginPath(); g.arc(X(C[0]), Y(C[1]), F * s, 0, Math.PI * 2); g.clip();
       g.fillStyle = '#1b2114'; g.fillRect(0, 0, w, h);
@@ -113,7 +113,7 @@
           g.fillRect(X(q[0]), Y(q[1]), Math.max(1, (q[2] - q[0]) * s), Math.max(1, (q[3] - q[1]) * s));
         }
       }
-      // the Testing Center's grounds
+      // the Lantern House's grounds
       const cp = CM.campus;
       g.fillStyle = '#6a5a38';
       g.fillRect(X(cp[0]), Y(cp[1]), (cp[2] - cp[0]) * s, (cp[3] - cp[1]) * s);
@@ -133,7 +133,7 @@
       }
       g.restore();
 
-      // the Fence: the wall (as thick as it is), its watchtowers, the cordon in front of it (dashed)
+      // the Wall: the wall (as thick as it is), its watchtowers, the cordon in front of it (dashed)
       const WL = CM.wall;
       g.strokeStyle = '#c9b27a'; g.lineWidth = Math.max(2, (WL.outer - WL.inner) * s);
       g.beginPath(); g.arc(X(C[0]), Y(C[1]), F * s, 0, Math.PI * 2); g.stroke();
@@ -278,7 +278,7 @@
       for (const st of CM.streets) {
         if (!all && !MAIN_STREETS[st.name]) continue;
         const half = Math.sqrt(Math.max(0, F * F - (st.z - C[1]) * (st.z - C[1])));
-        // along the street, a little in from where it leaves the Fence (or the left edge, zoomed)
+        // along the street, a little in from where it leaves the Wall (or the left edge, zoomed)
         const x0 = Math.max(X(C[0] - half + 30), 60);
         label(st.name.toUpperCase(), x0 + 40, Y(st.z) + 4, sp, false, 'rgba(230,220,200,0.55)');
       }
@@ -309,7 +309,7 @@
       if (!T) return '';
       const x = T.cx + (mx - T.w / 2) / T.s, z = T.cz + (my - T.h / 2) / T.s;
       const CM = DV.CityMap;
-      if (Math.hypot(x - CM.centre[0], z - CM.centre[1]) > CM.fence) return 'Outside the Fence';
+      if (Math.hypot(x - CM.centre[0], z - CM.centre[1]) > CM.fence) return 'Outside the Wall';
       // (an office under the cursor: what it is — js/game/purposes.js)
       const pu = DV.Purposes && DV.Purposes.at(x, z, Math.max(6, 10 / T.s));
       if (pu) return pu.name + ' · ' + pu.street + ' — ' + pu.use;
@@ -362,7 +362,7 @@
         }
         if (!(DV.Dev && DV.Dev.on()) || !shift || !this.T) return;
         const zone = DV.World.current;
-        if (!zone || zone.id !== 'testing_center') { DV.UI.notify('Dev: the city map only goes places from the Testing Center\'s streets.'); return; }
+        if (!zone || zone.id !== 'testing_center') { DV.UI.notify('Dev: the city map only goes places from the Lantern House\'s streets.'); return; }
         const p = pos(e), x = this.T.cx + (p[0] - this.T.w / 2) / this.T.s, z = this.T.cz + (p[1] - this.T.h / 2) / this.T.s;
         if (DV.Dev.go(x, z)) DV.Game.closeOverlay();
       };

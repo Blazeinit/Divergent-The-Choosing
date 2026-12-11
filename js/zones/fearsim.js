@@ -1,18 +1,18 @@
 /* ==========================================================================
-   DIVERGENT — Build 3: Stage Two, the first fear simulation
-   The serum finds the fear that's already yours:
-     THE TANK — if you went under in your aptitude test's flood: a glass
+   OATHBOUND — Build 3: Stage Two, the first night trial
+   The draught finds the fear that's already yours:
+     THE TANK — if you went under in your Reading's flood: a glass
                 box in the dark, filling, with faces outside watching.
      THE BEAM — otherwise: a steel beam a hundred metres up, in the wind,
                 between two roofs.
    The technician measures one thing: your heart (js/game/fear.js). It ends
    when you calm down, or when you do the thing the fear says you can't
-   (the crack in the glass, the far roof). And if you're Divergent you
+   (the crack in the glass, the far roof). And if you're Blank you
    might notice it isn't real: a fingertip on the glass, and the glass
    remembers it was never there. That is exactly what they're watching for.
    Both are fears of the engine too (DV.Fear: 'tank', 'beam'), so Stage
    Three's landscape (js/zones/fearscape.js) can chain them with the rest.
-   Also: the factionless epilogue, for anyone cut at the end of Stage One.
+   Also: the unsworn epilogue, for anyone cut at the end of Stage One.
    ========================================================================== */
 (function () {
   'use strict';
@@ -312,7 +312,7 @@
   });
 
   /* ============================== the first simulation ============================== */
-  // Day 6: one fear, the one the serum finds first. (Later sessions and Stage Three run as 'fear_land'.)
+  // Day 6: one fear, the one the draught finds first. (Later sessions and Stage Three run as 'fear_land'.)
   DV.Chapter.define('fear_sim', {
     zone: () => (variant() === 'tank' ? 'fear_tank' : 'fear_beam'),
     start(Ch, zone, opts) {
@@ -355,7 +355,7 @@
     },
   });
 
-  /* ============================== cut: the factionless epilogue ============================== */
+  /* ============================== cut: the unsworn epilogue ============================== */
   DV.Chapter.define('factionless_epilogue', {
     zone: 'abn_street',
     title: 'FACTIONLESS\nTHE GREY STREETS',
@@ -364,14 +364,14 @@
       DV.Audio.setMusic('calm');
       const P = DV.Player;
       P.place(44, 6, Math.PI / 2);
-      Ch.poor = [0, 1, 2, 3].map((i) => Ch.actor({ id: 'fl' + i, name: 'Factionless', app: (() => { const a = DV.Character.fromFaction('factionless', i % 2 ? 'f' : 'm', 'fle' + i, { age: 24 + i * 11 }); a.height = (a.height || 1) * 1.04; return a; })(), x: 52 + (i % 2) * 1.6, z: 3 + i * 0.9, rot: -Math.PI / 2, action: i === 2 ? 'crouch' : 'idle' }));
-      Ch.elder = Ch.actor({ id: 'elder', name: 'Abnegation Volunteer', app: DV.Character.fromFaction('abnegation', 'f', 'volunteer', { age: 52 }), x: 49, z: 8, rot: Math.PI / 2, action: 'idle' });
+      Ch.poor = [0, 1, 2, 3].map((i) => Ch.actor({ id: 'fl' + i, name: 'Unsworn', app: (() => { const a = DV.Character.fromFaction('factionless', i % 2 ? 'f' : 'm', 'fle' + i, { age: 24 + i * 11 }); a.height = (a.height || 1) * 1.04; return a; })(), x: 52 + (i % 2) * 1.6, z: 3 + i * 0.9, rot: -Math.PI / 2, action: i === 2 ? 'crouch' : 'idle' }));
+      Ch.elder = Ch.actor({ id: 'elder', name: 'Hearth Volunteer', app: DV.Character.fromFaction('abnegation', 'f', 'volunteer', { age: 52 }), x: 49, z: 8, rot: Math.PI / 2, action: 'idle' });
       Ch.checkpoint('done');
-      Ch.after(2.5, () => Ch.say(Ch.poor[0], 'Dauntless black. You\'re new. Everybody\'s new once. Come on — there\'s bread at the corner if you\'re quick.', 5));
+      Ch.after(2.5, () => Ch.say(Ch.poor[0], 'Warden black. You\'re new. Everybody\'s new once. Come on — there\'s bread at the corner if you\'re quick.', 5));
       Ch.after(8.5, () => Ch.say(Ch.elder, 'Here. [She presses half a loaf into your hands without looking at your clothes.] Tomorrow too.', 4));
       DV.Inventory.add && DV.Items.get('bread_loaf') && DV.Inventory.add('bread_loaf', 1);
       DV.Quests.isActive('stage_one') && DV.Quests.fail('stage_one', 'Cut.');
-      DV.UI.notify('You are factionless. The story of the factionless continues in a later build.', 'info');
+      DV.UI.notify('You are unsworn. The story of the unsworn continues in a later build.', 'info');
     },
   });
 

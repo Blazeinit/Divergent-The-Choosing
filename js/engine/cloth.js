@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — cloth
+   OATHBOUND — cloth
    A garment that hangs free, simulated: the skirts of a long coat as a grid of
    points (rings round the body, from the waist down to the hem), the top two
    rings held at the hips, the rest falling under gravity, each tied to its

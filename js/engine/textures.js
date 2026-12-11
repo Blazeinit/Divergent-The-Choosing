@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — procedural texture library
+   OATHBOUND — procedural texture library
    Every texture is painted on a canvas at load (lazily, the first time
    something asks for it), so the game needs no external image assets.
    The surfaces are painted the way a texture artist of the day would have
@@ -214,7 +214,7 @@
     blotches(c, w, h, r, 4, 'rgba(16,16,15,0.3)', 10, 26); // oil, old spills
     for (let i = 0; i < 6; i++) crack(c, w, h, r, r() * w, r() * h, r() * 6.3, 20 + r() * 60, 'rgba(18,18,16,0.6)', 1 + r() * 0.6);
   });
-  // raw cut rock (the Dauntless Pit): bedding planes run across it, warped, with ledges catching the
+  // raw cut rock (the Warden Pit): bedding planes run across it, warped, with ledges catching the
   // light above and the dark of the seams under them; fractures down through the layers, wet seeps
   def('rock', 512, 512, 3.2, (c, w, h, r) => {
     const warp = fbm(w, h, r, 2, 5, 0.55), body = fbm(w, h, r, 4, 6, 0.6), fine = fbm(w, h, r, 32, 2, 0.5);
@@ -269,7 +269,7 @@
     grain(c, w, h, r, 0.3, 0.05, 0.05);
     stainBy(c, w, h, fbm(w, h, r, 3, 4, 0.6), 0.68, 0.18, [80, 92, 60], 0.45); // moss
   });
-  // board-formed concrete panels (the Testing Center, the lobby): one 3 m panel a tile, the joint
+  // board-formed concrete panels (the Lantern House, the lobby): one 3 m panel a tile, the joint
   // round it set back, the faint print of the formwork boards, two rows of tie holes plugged with a
   // darker cone, rust bled from the ties, water runs from the joint, a lighter cast skin in places
   def('concrete_panel', 512, 512, 3.0, (c, w, h, r) => {
@@ -711,7 +711,7 @@
     brickWall(c, w, h, r, { rows: 32, cols: 10, mortar: 3, soot: 30, bloom: 0.3, grime: 0.32 });
   });
 
-  // the Testing Center's outside wall: board-formed concrete, a ribbon of windows on each upper floor
+  // the Lantern House's outside wall: board-formed concrete, a ribbon of windows on each upper floor
   // (v = 0 is the ground)
   def('facade', 256, 256, 9.0, (c, w, h, r) => {
     concreteBody(c, w, h, r, '#8c887f', { mottle: 0.12, stain: [60, 56, 50], stainA: 0.35, grain: 0.1, pores: 0.02 });
@@ -969,7 +969,7 @@
   }, { alpha: true, wrap: 'repeatX' });
 
   /* ---------------------------- emblems ------------------------------ */
-  // Simple original faction sigils.
+  // Simple original House sigils.
   function emblem(id, c, w, h, color, bg) {
     const cx = w / 2, cy = h / 2, R = w * 0.44;
     if (bg) { c.fillStyle = bg; c.fillRect(0, 0, w, h); } else c.clearRect(0, 0, w, h);
@@ -1035,7 +1035,7 @@
     } else if (id === 'factionless') {
       c.beginPath(); c.moveTo(cx - R * 0.5, cy - R * 0.5); c.lineTo(cx + R * 0.5, cy + R * 0.5); c.stroke();
     } else {
-      // five-faction seal: five dots on a ring
+      // five-House seal: five dots on a ring
       for (let k = 0; k < 5; k++) {
         const a = -Math.PI / 2 + (k * Math.PI * 2) / 5;
         c.beginPath(); c.arc(cx + Math.cos(a) * R * 0.55, cy + Math.sin(a) * R * 0.55, R * 0.16, 0, Math.PI * 2); c.fill();
@@ -1145,7 +1145,7 @@
     drawEmblem(ctx, id, size, color, bg) {
       emblem(id, ctx, size, size, color, bg);
     },
-    // Faction banner (tall cloth)
+    // House banner (tall cloth)
     banner(faction) {
       const key = 'banner:' + faction;
       if (cache[key]) return cache[key];

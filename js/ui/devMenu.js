@@ -1,12 +1,12 @@
 /* ==========================================================================
-   DIVERGENT — the developer menu
+   OATHBOUND — the developer menu
    For testing, not for playing: Settings → Developer → "Dev menu" turns it
    on. Then ` (the key under Esc) or Pause → Developer opens it.
 
    - Go to: the city's landmarks, sectors and front doors (or the rooms of
      wherever you are). Shift+click on the City map goes there too.
    - Story: jump into a point of the story (the gate open after your results,
-     the evening at home, the Choosing, a Dauntless day, a first week). A jump
+     the evening at home, Oathday, a Warden day, a first week). A jump
      patches the game you have loaded: don't save it over one you care about.
    - Time: the hour and the day, freeze the clock, run it fast.
    - You: noclip (fly through anything: V in game), run faster, never tire.
@@ -67,26 +67,26 @@
 
       // the story
       section('Story (patches this game: don\'t save over a real one)');
-      let r = row('Aptitude Day');
+      let r = row('Reading Day');
       btn(r, 'Results in, gate open', () => this.jump('gate'));
       btn(r, 'Evening at home', () => this.jump('home'));
-      btn(r, 'The Choosing', () => this.jump('ceremony'));
-      r = row('Dauntless');
+      btn(r, 'Oathday', () => this.jump('ceremony'));
+      r = row('Wardens');
       for (const d of [2, 3, 4, 5, 6]) btn(r, 'Day ' + d, () => this.jump('dauntless', d));
       r = row('First week');
       for (const f of ['candor', 'erudite', 'abnegation', 'amity']) btn(r, DV.Factions.name(f), () => this.jump('week', f));
-      r = row('Trials: Dauntless');
+      r = row('Trials: the Wardens');
       btn(r, 'Stage Two · Day 7', () => this.jump('stage2', 2));
       btn(r, 'Stage Two · Day 8', () => this.jump('stage2', 3));
       btn(r, 'Stage Three', () => this.jump('stage2', 'final'));
       btn(r, 'Capture the Flag', () => this.jump('ctf'));
       r = row('One fear');
       for (const f of ['crows', 'box', 'fire', 'family', 'own', 'tank', 'beam']) btn(r, DV.Fear.NAMES[f], () => this.jump('fear', f));
-      r = row('Trials: factions');
-      btn(r, 'Candor · the serum', () => this.jump('trial', 'candor'));
-      btn(r, 'Erudite · the serum lab', () => this.jump('trial', 'erudite'));
-      btn(r, 'Abnegation · the bread line', () => this.jump('trial', 'abnegation'));
-      btn(r, 'Amity · the bread', () => this.jump('trial', 'amity'));
+      r = row('Trials: Houses');
+      btn(r, 'The Tellers · the draught', () => this.jump('trial', 'candor'));
+      btn(r, 'Lumen · the draught lab', () => this.jump('trial', 'erudite'));
+      btn(r, 'Hearth · the bread line', () => this.jump('trial', 'abnegation'));
+      btn(r, 'The Tillers · the bread', () => this.jump('trial', 'amity'));
 
       // time
       section('Time');
@@ -138,7 +138,7 @@
       if (!zone) return [];
       if (zone.id === 'testing_center' && zone.city && zone.city.walk) {
         const CM = DV.CityMap, out = [];
-        out.push({ label: 'Testing Center', list: [{ name: 'Lobby', x: zone.def.spawn.x, z: zone.def.spawn.z, rot: zone.def.spawn.rot }, { name: 'Front gate', x: 40, z: 74, rot: 0 }, { name: 'Bus stop', x: 47, z: 77.6, rot: 0 }] });
+        out.push({ label: 'Lantern House', list: [{ name: 'Lobby', x: zone.def.spawn.x, z: zone.def.spawn.z, rot: zone.def.spawn.rot }, { name: 'Front gate', x: 40, z: 74, rot: 0 }, { name: 'Bus stop', x: 47, z: 77.6, rot: 0 }] });
         out.push({ label: 'Landmarks', list: CM.landmarks.filter((l) => !l.outside && l.id !== 'testing_center').map((l) => ({ name: l.name.replace(/^The /, ''), x: l.x, z: l.z + (l.d ? l.d / 2 + 6 : 14) })) });
         out.push({ label: 'Front doors', list: Object.keys(CM.homes).map((f) => ({ name: DV.Factions.name(f), x: CM.homes[f].x, z: CM.homes[f].z })) });
         out.push({ label: 'Sectors', list: CM.districts.map((d) => ({ name: d.short, x: d.c[0], z: d.c[1] })) });
@@ -243,7 +243,7 @@
           st.story.dauntlessName = st.story.dauntlessName || st.player.name;
           DV.District.enter('dauntless', { day: arg, time: arg === 2 ? '11:20' : '07:30', spawn: [34, 9, 0.2], instant: true, noSave: true });
           break;
-        // the trials (js/game/stagetwo.js, js/zones/ctf.js, the faction weeks)
+        // the trials (js/game/stagetwo.js, js/zones/ctf.js, the House weeks)
         case 'stage2': {
           const n = arg;
           DV.StageTwo.devSetup(n === 'final' ? 9 : n === 3 ? 8 : 7, { sessions: n === 'final' ? 3 : n === 3 ? 2 : 1 });

@@ -53,12 +53,12 @@ L.run('visual audit', async (p, T, errs) => {
   for (const [name, x, z, tx, tz] of city) {
     await shot(name, ([x, z, tx, tz]) => { const q = AU.pave(x, z); QA.shotAt(q[0], q[1], tx, tz, 0.6); DV.Game.rig.pitch = 0.06; QA.step(1.2); }, [x, z, tx, tz]);
   }
-  // inside the Testing Center
+  // inside the Lantern House
   await shot('tc_lobby', () => { QA.tp(40, 57, Math.PI); DV.Game.rig.yaw = Math.PI; DV.Game.rig.pitch = 0.1; QA.step(1); });
   await shot('tc_hall', () => { QA.tp(40, 34, Math.PI); DV.Game.rig.yaw = Math.PI; DV.Game.rig.pitch = 0.1; QA.step(1); });
   // a shop
   await shot('shop_bookshop', () => { const S = DV.Shops.get ? DV.Shops.get('bookshop') : null; if (DV.Shops.enter) DV.Shops.enter('bookshop'); QA.step(1); });
-  // the Dauntless compound
+  // the Warden compound
   await ev(() => { DV.Dev.jump('dauntless', 3); });
   await L.until(p, () => DV.World.current && DV.World.current.id === 'd_compound' && DV.Game.state === 'playing', 30000);
   await ev(() => { AU.hud(false); DV.Clock.skipTo(17 * 60); QA.step(0.5); });

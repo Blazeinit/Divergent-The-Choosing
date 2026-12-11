@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — Build 3: Dauntless initiation, Stage One
+   OATHBOUND — Build 3: Warden novitiate, Stage One
    The rules of the week: who is in the class, what happens when (the
    training plan), how a session runs when you show up for it, how
    everything you do turns into points, the rankings board, and the cut.
@@ -10,7 +10,7 @@
    turn up and it costs you more. Everyone else in the class is training
    too, on their own schedules, and their scores are worked out from who
    they are (with a little luck). Day 6, 08:00: the final rankings, and the
-   bottom two are cut — factionless. Then Stage Two begins.
+   bottom two are cut — unsworn. Then Stage Two begins.
    ========================================================================== */
 (function () {
   'use strict';
@@ -19,7 +19,7 @@
   const T = U.parseTime;
 
   /* ------------------------------ the class ------------------------------ */
-  // `base`: who they were on Aptitude Day (they're only here if they chose Dauntless)
+  // `base`: who they were on Reading Day (they're only here if they chose the Wardens)
   const CLASS = [
     { id: 'd_ella', base: 'young_ella', range: 84, knives: 80, power: 0.86, style: 'boxer', born: true, bunk: 'bunk_n1_lo' },
     { id: 'd_kat', base: 'kat_malone', range: 78, knives: 72, power: 0.74, style: 'boxer', born: true, bunk: 'bunk_n0_hi' },
@@ -29,7 +29,7 @@
     { id: 'd_bryce', base: null, range: 50, knives: 44, power: 0.6, style: 'brawler', bunk: 'bunk_n4_lo' },
     { id: 'd_joey', base: 'joey_brennan', range: 46, knives: 50, power: 0.5, style: 'novice', born: true, bunk: 'bunk_n2_lo' },
     { id: 'd_daniel', base: 'daniel_webb', range: 36, knives: 42, power: 0.3, style: 'novice', bunk: 'bunk_s3_lo' },
-    // the rest of the class: transfers and the born, from the same Choosing
+    // the rest of the class: transfers and the born, from the same Oathday
     { id: 'd_ruben', base: 'wo_castillo', range: 55, knives: 52, power: 0.62, style: 'brawler', bunk: 'bunk_n1_hi' },
     { id: 'd_saskia', base: 'wo_brandt', range: 64, knives: 70, power: 0.45, style: 'cautious', bunk: 'bunk_n2_hi' },
     { id: 'd_tomas', base: 'wo_ibarra', range: 44, knives: 40, power: 0.4, style: 'novice', bunk: 'bunk_n4_hi' },
@@ -379,17 +379,17 @@
     },
     call(b) {
       const lines = {
-        range: 'Initiates! Training Room, ten minutes. Bring your eyes and leave your nerves.',
+        range: 'Novices! Training Room, ten minutes. Bring your eyes and leave your nerves.',
         bags: 'Bags in ten. Wrap your hands or don\'t — your knuckles, your problem.',
         spar: 'Training Room! Sparring in ten minutes. Pair up and nobody gets hurt. Much.',
-        knives: 'Knife wall in ten minutes, initiates. Count your fingers now so you can count them again after.',
+        knives: 'Knife wall in ten minutes, novices. Count your fingers now so you can count them again after.',
         fight: 'Training Room! The ring, ten minutes. The pairings are on the board. These count.',
-        cut: 'All initiates to the Training Room. Final rankings.',
-        fear: 'Initiates: the Simulation Room. Stage Two.',
-        final: 'Initiates: the Simulation Room. Stage Three. The leaders are watching today.',
+        cut: 'All novices to the Training Room. Final rankings.',
+        fear: 'Novices: the Simulation Room. Stage Two.',
+        final: 'Novices: the Simulation Room. Stage Three. The leaders are watching today.',
       };
       DV.Audio.play('chime');
-      setTimeout(() => DV.UI.subtitle('PA', lines[b.kind] || ('Initiates — ' + b.title + '.'), 6), 1200);
+      setTimeout(() => DV.UI.subtitle('PA', lines[b.kind] || ('Novices — ' + b.title + '.'), 6), 1200);
     },
 
     /* ---------------- everyone's schedules ---------------- */
@@ -542,7 +542,7 @@
       const rows = I.rankings();
       if (!p) return { read: { title: 'Rankings Board', text: 'Chalk dust and nothing else yet. The first rankings go up after the first fights.\n\nRight now, counting everything you\'ve done, you\'d be ' + ordinal(I.rankOf('player')) + ' of ' + rows.length + '.' } };
       const lines = p.rows.map((r, i) => (i === p.cutAt ? '— — — — — — — — the cut — — — — — — — —\n' : '') + String(i + 1).padStart(2, ' ') + '.  ' + I.nameOf(r.id) + (r.id === 'player' ? '   ◄ you' : '') + '   ' + r.pts);
-      return { read: { title: p.title, text: lines.join('\n') + '\n\n' + (p.cutAt !== null && p.cutAt !== undefined ? 'Below the line is factionless.' : 'Stage One ends with a ranking. The ranking ends with a cut.') } };
+      return { read: { title: p.title, text: lines.join('\n') + '\n\n' + (p.cutAt !== null && p.cutAt !== undefined ? 'Below the line is unsworn.' : 'Stage One ends with a ranking. The ranking ends with a cut.') } };
     },
   });
   function ordinal(n) { return n + (n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th'); }

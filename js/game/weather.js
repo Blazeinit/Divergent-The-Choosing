@@ -1,9 +1,9 @@
 /* ==========================================================================
-   DIVERGENT — the weather
+   OATHBOUND — the weather
    Rain off the lake, now and then. Each day's weather is settled from the
    day itself (the same day always rains at the same hour, so people's plans
    can allow for it): most days are dry; on some, a shower or two comes in
-   for an hour or so in the afternoon or the evening. Aptitude Day is dry.
+   for an hour or so in the afternoon or the evening. Reading Day is dry.
 
    Out of doors in the city you see it (streaks round the camera, one draw
    call) and the people in the streets hurry, and keep off the benches.
@@ -57,7 +57,7 @@
       this._sky = this._sky || new Map();
       if (this._sky.has(day)) return this._sky.get(day);
       const r = U.rng('sky:' + day), out = { cloud: 0.1, fog: null, nightFog: null, drizzle: null, wind: 0.25, cold: 0 };
-      if (day > 1) { // (Aptitude Day: clear and still)
+      if (day > 1) { // (Reading Day: clear and still)
         out.cold = r() < 0.14 ? 0.6 + r() * 0.4 : 0;
         out.cloud = r() < 0.35 ? 0.45 + r() * 0.5 : r() * 0.25;
         if (r() < 0.2 + 0.3 * out.cold) out.fog = [4 * 60 + r() * 60, (8 + r() * 2.5) * 60, 0.55 + r() * 0.45];

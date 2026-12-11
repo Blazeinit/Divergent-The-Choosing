@@ -1,14 +1,14 @@
 /* ==========================================================================
-   DIVERGENT — public order
-   Erudite's police. The Office of Public Order keeps the Order Station on
-   Armitage Avenue (the building is js/engine/city.js's); Erudite runs it and
-   the Dauntless walk it. Guards in black with the Office's blue armband walk
-   the pavements in twos, an Erudite supervisor with a tablet behind some of
-   them; Erudite's drones go over the streets on their rounds, and now and
+   OATHBOUND — public order
+   Lumen's police. The Office of Public Order keeps the Order Station on
+   Armitage Avenue (the building is js/engine/city.js's); Lumen runs it and
+   the Warden walk it. Guards in black with the Office's blue armband walk
+   the pavements in twos, a Lumen supervisor with a tablet behind some of
+   them; Lumen's drones go over the streets on their rounds, and now and
    then stop over somebody and look at them (a blue light, a second or two).
 
    Talk to a patrol and they'll talk back (about the drones, about who gives
-   the orders). Walk past one and they may stop you: name and faction. Tell
+   the orders). Walk past one and they may stop you: name and House. Tell
    them, and you're on your way. Stall, lie badly, walk off, or be out after
    curfew, and the Office takes notice (the HUD shows it when it's up); push
    it far enough and you spend a couple of hours in a white room at the
@@ -30,7 +30,7 @@
   const BLUE = '#3a78d8';
 
   // what they say on their rounds
-  const BEAT = ['Keep it moving.', 'Papers ready, citizens.', 'Curfew\'s at ten. Don\'t make us remind you.', 'Unit four. Armitage and Clinton. All quiet.', 'Stay on the pavement.', 'Faction before blood.', 'Nothing to see. Go on.'];
+  const BEAT = ['Keep it moving.', 'Papers ready, citizens.', 'Curfew\'s at ten. Don\'t make us remind you.', 'Unit four. Armitage and Clinton. All quiet.', 'Stay on the pavement.', 'Oath over kin.', 'Nothing to see. Go on.'];
   const NIGHT = ['It\'s after ten. Where are you going?', 'Curfew. Home. Now.', 'Unit four. One out after curfew, checking.'];
   const SUP = ['Note the time.', 'That\'s the third today on this street.', 'Keep up, please.', 'The figures don\'t lie. People do.'];
   const DRONE = { scan: 'CITIZEN, REMAIN STILL. SCANNING.', ok: 'IDENTITY CONFIRMED. THANK YOU FOR YOUR COOPERATION.', hold: 'IDENTITY... CONFIRMED.', curfew: 'CURFEW IS IN EFFECT. RETURN TO YOUR SECTOR.' };
@@ -49,12 +49,12 @@
   const scanHours = () => { const m = DV.Clock.minutes(); return m >= SCAN_HOURS[0] || m < SCAN_HOURS[1]; };
   const factionWord = () => {
     const p = DV.State.data.player;
-    return p.faction ? DV.Factions.name(p.faction) : 'no faction yet (tested today)';
+    return p.faction ? DV.Factions.name(p.faction) : 'no House yet (tested today)';
   };
 
   /* ---------------- the uniforms ---------------- */
-  // a Dauntless guard on Order duty: black vest and boots, the Office's blue armband, a badge;
-  // or the Erudite supervisor walking behind them: blue coat, glasses, a tablet
+  // a Warden guard on Order duty: black vest and boots, the Office's blue armband, a badge;
+  // or the Lumen supervisor walking behind them: blue coat, glasses, a tablet
   function uniform(sup, sex, seed, age) {
     const app = DV.Character.fromFaction(sup ? 'erudite' : 'dauntless', sex, 'order:' + seed, { age });
     const o = app.outfit;
@@ -349,7 +349,7 @@
       if (DV.Heat && this.r() < 0.5) DV.Heat.crime('flee');
     }
 
-    /* ---- stops: name and faction, please ---- */
+    /* ---- stops: name and House, please ---- */
     mayStop() {
       const G = DV.Game;
       if (G.state !== 'playing' || DV.Dialogue.isActive() || (DV.Chapter && DV.Chapter.active)) return false;
@@ -642,7 +642,7 @@
         G.rig.yaw = DV.Player.rot; G.rig.follow(true);
       }
       DV.Reputation.add('erudite', -3); DV.Reputation.add('dauntless', -1);
-      DV.State.note('Held at the Order Station on Armitage for two hours. The same questions, over and over: name, faction, where were you going.');
+      DV.State.note('Held at the Order Station on Armitage for two hours. The same questions, over and over: name, House, where were you going.');
       this.life.first = true; // (the street round you, afresh)
       for (const sq of this.squads) for (const m of sq.members) this.release(m);
       this.squads = [];
@@ -657,7 +657,7 @@
     /* ---- every frame ---- */
     update(dt) {
       const P = DV.Player, px = P.x, pz = P.z;
-      // inside a building (the Testing Center's lobby included), or the dev menu emptied the streets:
+      // inside a building (the Lantern House's lobby included), or the dev menu emptied the streets:
       // nobody about, nothing overhead (and nothing drawn)
       const room = this.zone.roomAt(px, pz), away = this.life.shown !== true || (room && !room.exterior);
       this.show(!away);
@@ -713,33 +713,33 @@
   /* ---------------- what they say ---------------- */
   const T = (id, tree) => DV.DialogueDB.add(id, tree);
   const notice = (n) => (c) => { if (DV.Order.current) DV.Order.current.addNotice(n, null); else { const st = state(); st.notice = U.clamp(st.notice + scaleNotice(n), 0, 100); } void c; };
-  const ofWhom = () => (DV.State.data.player.faction ? '{name}. ' + DV.Factions.name(DV.State.data.player.faction) + '.' : '{name}. No faction yet — I tested today.');
+  const ofWhom = () => (DV.State.data.player.faction ? '{name}. ' + DV.Factions.name(DV.State.data.player.faction) + '.' : '{name}. No House yet — I tested today.');
 
-  // a stop: name and faction
+  // a stop: name and House
   T('order_stop', {
     entry: (c) => (curfew() ? 'night' : 'start'),
     nodes: {
       start: {
-        text: '[He holds up a gloved hand. Behind him the other one\'s watching your hands.] Name and faction.',
+        text: '[He holds up a gloved hand. Behind him the other one\'s watching your hands.] Name and House.',
         choices: [
           { text: () => '[Tell him] ' + ofWhom(), to: 'check' },
           { text: 'What\'s this about?', check: { attr: 'resolve', dc: 5 }, to: 'why_ok', fail: 'why_bad' },
           { text: '[Give a false name]', check: { attr: 'charisma', dc: 7 }, to: 'lie_ok', fail: 'lie_bad', skill: 'deception' },
-          // (a Divergent eye sees what the wrist unit is listening for, and gives it exactly that)
+          // (a Blank eye sees what the wrist unit is listening for, and gives it exactly that)
           { text: '(Answer the way the wrist unit expects: flat, quick, bored.) ' + ofWhom(), to: 'seam_ok', seam: true },
           { text: '[Say nothing]', to: 'silent' },
         ],
       },
       night: {
-        text: 'It\'s after ten. Curfew. [His torch finds your face.] Name, faction, and where you\'re going at this hour.',
+        text: 'It\'s after ten. Curfew. [His torch finds your face.] Name, House, and where you\'re going at this hour.',
         choices: [
           { text: () => '[Tell him] ' + ofWhom() + ' I\'m on my way home.', to: 'night_home' },
           { text: 'I lost track of the time.', check: { attr: 'charisma', dc: 6 }, to: 'night_home', fail: 'night_warn' },
           { text: '[Say nothing]', to: 'silent' },
         ],
       },
-      why_ok: { text: 'Routine. Everyone gets asked, every day. The quicker you answer, the quicker you\'re walking. Name and faction.', next: 'start2', nextText: 'All right.' },
-      why_bad: { text: 'It\'s about you answering the question. [He steps closer.] Name. Faction.', onEnter: notice(4), next: 'start2', nextText: 'All right.' },
+      why_ok: { text: 'Routine. Everyone gets asked, every day. The quicker you answer, the quicker you\'re walking. Name and House.', next: 'start2', nextText: 'All right.' },
+      why_bad: { text: 'It\'s about you answering the question. [He steps closer.] Name. House.', onEnter: notice(4), next: 'start2', nextText: 'All right.' },
       start2: {
         text: 'Go on.',
         choices: [
@@ -750,7 +750,7 @@
       check: {
         text: (c) => {
           const div = c.divergent() && !DV.Perks.on('div.hide'), st = state();
-          if (div && st.notice > 50) return '[The supervisor reads her tablet for a long time.] Your aptitude record is... incomplete. [She looks up.] Go home. Stay there. We\'ll know if you don\'t.';
+          if (div && st.notice > 50) return '[The supervisor reads her tablet for a long time.] Your Reading record is... incomplete. [She looks up.] Go home. Stay there. We\'ll know if you don\'t.';
           return '[He reads it off his wrist unit, then reads your face.] ...Fine. You\'re clear. Move along.';
         },
         onEnter: (c) => { const st = state(); if (c.divergent() && !DV.Perks.on('div.hide') && st.notice > 50) notice(10)(c); else { st.cleared++; notice(-6)(c); c.xp(5); } },
@@ -780,10 +780,10 @@
           { text: 'Nothing. Sorry.', end: true },
         ],
       },
-      why: { text: 'Order. Erudite\'s figures say the streets are quieter when we\'re seen on them. So we\'re seen on them.', next: 'start', nextText: 'I see.' },
-      orders: { text: 'The Office of Public Order. Erudite runs it; Dauntless walks it. [A nod up at the sky.] They do the thinking. We do the walking.', onEnter: (c) => c.setFlag('order_asked_orders'), next: 'start', nextText: 'Right.' },
-      drones: { text: 'Erudite\'s. They see more than we do and they never get tired. [Dry.] Smile for them. They like that.', next: 'start', nextText: 'Noted.' },
-      doubt: { text: '[He looks at the drone over the junction before he answers.] ...Faction before blood. That\'s all I\'ll say about it. [Quieter.] Watch what you say under those things.', onEnter: (c) => { c.setFlag('order_doubter'); c.rep('dauntless', 1); }, next: 'start', nextText: 'I will.' },
+      why: { text: 'Order. Lumen\'s figures say the streets are quieter when we\'re seen on them. So we\'re seen on them.', next: 'start', nextText: 'I see.' },
+      orders: { text: 'The Office of Public Order. Lumen runs it; Warden walks it. [A nod up at the sky.] They do the thinking. We do the walking.', onEnter: (c) => c.setFlag('order_asked_orders'), next: 'start', nextText: 'Right.' },
+      drones: { text: 'Lumen\'s. They see more than we do and they never get tired. [Dry.] Smile for them. They like that.', next: 'start', nextText: 'Noted.' },
+      doubt: { text: '[He looks at the drone over the junction before he answers.] ...Oath over kin. That\'s all I\'ll say about it. [Quieter.] Watch what you say under those things.', onEnter: (c) => { c.setFlag('order_doubter'); c.rep('dauntless', 1); }, next: 'start', nextText: 'I will.' },
       doubt_no: { text: 'I like my job fine. Move along.', next: 'start', nextText: 'Sorry.' },
       report: { text: 'The Order Station. Armitage Avenue, up past Clinton Street, at the north end. They\'ll take it down. They take everything down.', next: 'start', nextText: 'Thanks.' },
       wary: { text: 'You again. [He doesn\'t smile.] Your name\'s come up today. Keep walking, and keep it to your own sector.', end: true },
@@ -791,7 +791,7 @@
     },
   });
 
-  // the Erudite behind them, with the tablet
+  // the Lumen behind them, with the tablet
   T('order_supervisor', {
     entry: 'start',
     nodes: {
@@ -799,13 +799,13 @@
         text: '[She doesn\'t look up from the tablet.] If you\'ve been stopped, answer the officer. If you haven\'t, I\'m busy.',
         choices: [
           { text: 'What are you writing?', to: 'writing', once: true },
-          { text: 'Why is Erudite running the police?', check: { attr: 'intelligence', dc: 6 }, to: 'why_ok', fail: 'why_no' },
+          { text: 'Why is Lumen running the police?', check: { attr: 'intelligence', dc: 6 }, to: 'why_ok', fail: 'why_no' },
           { text: 'What happens if the drones see something?', to: 'drones', once: true },
           { text: 'Sorry to bother you.', end: true },
         ],
       },
       writing: { text: 'Everything. Who\'s out, where, at what time. [Now she looks at you.] Patterns. People are very predictable, once you have enough of them written down.', next: 'start', nextText: 'I see.' },
-      why_ok: { text: '[A thin smile.] Because someone has to think about it. Dauntless are brave; bravery isn\'t a method. Abnegation runs the council, and kindness isn\'t a method either. We measure. Then we act.', onEnter: (c) => c.rep('erudite', 1), next: 'start', nextText: 'And the drones measure.' },
+      why_ok: { text: '[A thin smile.] Because someone has to think about it. The Wardens are brave; bravery isn\'t a method. Hearth runs the council, and kindness isn\'t a method either. We measure. Then we act.', onEnter: (c) => c.rep('erudite', 1), next: 'start', nextText: 'And the drones measure.' },
       why_no: { text: 'Because we\'re good at it. [Back to the tablet.] Was there anything else?', next: 'start', nextText: 'No.' },
       drones: { text: 'Then it\'s written down, and someone like me reads it. [She tilts her head.] Is there something you\'d like me to read about you?', onEnter: notice(3), next: 'start', nextText: 'No.' },
     },

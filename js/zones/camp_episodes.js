@@ -1,6 +1,6 @@
 /* ==========================================================================
-   DIVERGENT — the campaign's episodes (Build 5): "The Chalk Year"
-   Fourteen short chapters (docs/CAMPAIGN.md): the five factions' cases (two
+   OATHBOUND — the campaign's episodes (Build 5): "The Chalk Year"
+   Fourteen short chapters (docs/CAMPAIGN.md): the five Houses' cases (two
    chapters each; you play your own), then the seventh circle, the meeting
    under the tracks, the night of the scan and the hearing.
 
@@ -19,7 +19,7 @@
   const adult = (f, sex, seed, age, h) => { const a = DV.Character.fromFaction(f, sex, seed, { age: age || 40 }); a.height = (a.height || 1) * (h || 1.04); return a; };
   const flag = (n) => !!DV.State.flag(n);
 
-  const ACTS = { 2: 'ACT II\nFACTION BEFORE BLOOD', 3: 'ACT III\nTHE CIRCLE CLOSES', 4: 'ACT IV\nTHE CONTINUITY VOTE' };
+  const ACTS = { 2: 'ACT II\nOath over kin', 3: 'ACT III\nTHE CIRCLE CLOSES', 4: 'ACT IV\nTHE CONTINUITY VOTE' };
 
   /* ------------------------------ what you've seen ------------------------------ */
   const prog = (id) => { const s = K().st(); s.prog = s.prog || {}; return s.prog[id] || (s.prog[id] = { seen: {}, risk: null, outcome: null }); };

@@ -1,7 +1,7 @@
-// Visiting Day (js/game/visiting.js): Day 4 in the Dauntless compound, after the fights, the families come down
-// into the Pit — Dana Cole's warning over the speakers; your mother (an Abnegation transfer's, alone: her
+// Visiting Day (js/game/visiting.js): Day 4 in the Warden compound, after the fights, the families come down
+// into the Hollow — Dana Cole's warning over the speakers; your mother (a Hearth transfer's, alone: her
 // husband stays away) with how you're ranked, the warning to stay in the middle, and your father's word from
-// his Erudite days; Marcus Reed's sister with the Report's apples, answered with Candor's ledger if you've read
+// his Lumen days; Garrick Reed's sister with the Report's apples, answered with the Tellers' ledger if you've read
 // it; Daniel alone at the railing; and at supper, everyone gone.
 const L = require('./lib.js');
 L.run('Visiting Day', async (p, T, errs) => {
@@ -23,7 +23,7 @@ L.run('Visiting Day', async (p, T, errs) => {
   T.ok(await L.until(p, () => DV.World.current && DV.World.current.id === 'd_compound' && DV.Game.state === 'playing', 30000), 'Day 4 in the compound, 16:20');
   const before = await ev(() => DV.Visiting.active);
   const on = await ev(() => { DV.Clock.skipTo(DV.U.parseTime('16:45')); QA.step(1); return { active: DV.Visiting.active, mom: !!DV.Visiting.mom, dad: !!DV.Visiting.dad, n: DV.Visiting.actors.length, its: DV.World.current.interactables.filter((i) => /^visit:/.test(i.id)).map((i) => i.id) }; });
-  T.ok(!before && on.active && on.mom && !on.dad && on.n >= 5, 'at 16:45 the families are in the Pit: your mother (alone — your father stays away), and ' + (on.n - 1) + ' others', on);
+  T.ok(!before && on.active && on.mom && !on.dad && on.n >= 5, 'at 16:45 the families are in the Hollow: your mother (alone — your father stays away), and ' + (on.n - 1) + ' others', on);
   await ev(() => { QA.shotAt(34.5, 7.5, 30.6, 4.2, 0.8); QA.step(1); });
   await L.shot(p, 'visiting_day');
   // your mother
@@ -41,14 +41,14 @@ L.run('Visiting Day', async (p, T, errs) => {
     return { out, done: !!DV.State.flag('visit_family_done'), lot: !!DV.State.flag('visit_lot_warning') };
   });
   T.ok(mom.done && mom.lot && /hand on your shoulder/.test(mom.out[0]) && /Don\'t say the word/.test(mom.out[3]) && /lot number/.test(mom.out[4]), 'your mother: a hand on your shoulder; "' + mom.out[3].slice(0, 70) + '…"; and your father\'s word: "' + mom.out[4].slice(0, 70) + '…"', mom);
-  // Marcus's sister, answered with the ledger (if you've read Candor's Day 3 paper)
+  // Garrick's sister, answered with the ledger (if you've read the Tellers' Day 3 paper)
   const vera = await ev(() => {
     DV.Codex.open('news_daily_3', true);
     const v = VT.use('visit:v_vera'); const has = v.choices.some((c) => /ledger/.test(c));
     const r = VT.pick(/ledger/); DV.Dialogue.end();
     return { first: v.text, has, after: r.text, flag: !!DV.State.flag('visit_vera_ledger') };
   });
-  T.ok(vera.has && vera.flag && /apples/.test(vera.first), 'Vera Reed on the Report\'s apples; answered with Candor\'s ledger: "' + vera.after.slice(0, 80) + '…"', vera);
+  T.ok(vera.has && vera.flag && /apples/.test(vera.first), 'Vera Reed on the Report\'s apples; answered with the Tellers\' ledger: "' + vera.after.slice(0, 80) + '…"', vera);
   // Daniel, alone at the railing
   const dan = await ev(() => { const v = VT.use('visit:daniel'); const r = VT.pick(/Lean on the railing/); DV.Dialogue.end(); return { text: v && v.text, after: r && r.text, flag: !!DV.State.flag('visit_daniel') }; });
   T.ok(dan.flag && /won\'t come/.test(dan.text || ''), 'Daniel at the railing: "' + (dan.text || '').slice(0, 80) + '…"', dan);

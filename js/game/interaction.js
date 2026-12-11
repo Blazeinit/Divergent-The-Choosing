@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — interaction
+   OATHBOUND — interaction
    Finds the best interactable in front of the player (NPCs, doors, seats,
    pickups, examine points, actions), exposes the prompt to the HUD, and
    executes it on [E].

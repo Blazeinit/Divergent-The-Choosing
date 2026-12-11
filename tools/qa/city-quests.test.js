@@ -39,7 +39,7 @@ L.run('city side quests', async (p, T, errs) => {
     const out = { far: null, near: null, solid: [] };
     QA.tp(40, 80, 0); QA.step(0.3);
     out.far = Object.keys(DV.CityQuests.active().info()).length;
-    // (built only near you: none of those further off than the build distance has a model yet — the Amity duty
+    // (built only near you: none of those further off than the build distance has a model yet — the Tiller duty
     // officer at the Commons allotments is near the gate)
     out.models = DV.NPCs.all.filter((n) => n.def.role === 'city' && n.model && Math.hypot(n.x - 40, n.z - 80) > 110).length;
     const z = DV.World.current;
@@ -149,7 +149,7 @@ L.run('city side quests', async (p, T, errs) => {
   // home to headquarters through the door on Damen Avenue, then the mentor lets you back out
   await ev(() => { const it = DV.World.current.interactables.find((i) => i.id === 'cq_back_candor'); window._backOk = !!(it && it.cond()); it.onUse(); });
   T.ok(await ev(() => window._backOk), 'between cases, your sector\'s door takes you back to headquarters');
-  T.ok(await L.until(p, () => DV.Chapter.active && DV.Chapter.id === 'week_candor' && DV.Game.state === 'playing', 150000), 'back at the Merciless Mart, where Rosa is');
+  T.ok(await L.until(p, () => DV.Chapter.active && DV.Chapter.id === 'week_candor' && DV.Game.state === 'playing', 150000), 'back at the Register Hall, where Rosa is');
   const mentor = await ev(() => { DV.Dialogue.startScene('cand_rosa', { speaker: 'Rosa Medina', faction: 'candor' }); const v = QA.view(); const res = QA.pick('out into the city'); return [v, res]; });
   T.ok(/out into the city/i.test(mentor[0]) && /^ok/.test(mentor[1]), 'Rosa lets you go out into the city', mentor);
   // (the whole city is put back up round you: give it time in software GL)

@@ -1,8 +1,8 @@
 // Talking to the city by topics (js/game/topics.js) and the papers (js/game/news.js): anyone in the street
-// stops and talks — the news (today's headlines), rumours, the council, their faction, directions (marked on
-// the map) — persuade them, and someone who likes you tells you a secret (marked too); 'Divergent' only once
+// stops and talks — the news (today's headlines), rumours, the council, their House, directions (marked on
+// the map) — persuade them, and someone who likes you tells you a secret (marked too); 'Blank' only once
 // you've heard it, and asking is noticed; the newspaper boxes on the pavement and the kiosks in the Commons
-// hold today's Erudite Report and Candor Daily, and what you read is kept in the Codex.
+// hold today's Lumen Report and Daily Tell, and what you read is kept in the Codex.
 const L = require('./lib.js');
 L.run('talking to the city, and the papers', async (p, T, errs) => {
   const ev = (fn, a) => p.evaluate(fn, a);
@@ -57,17 +57,17 @@ L.run('talking to the city, and the papers', async (p, T, errs) => {
     return { has, f: a.f, text: v && v.text, wp: !!DV.Waypoint.get() };
   });
   T.ok(sec.has && sec.wp && /lowers their voice/.test(sec.text || ''), 'a ' + sec.f + ' who likes you tells you a secret, and it\'s on your map: "' + (sec.text || '').slice(0, 90) + '…"', sec);
-  // 'Divergent': not until you've heard it; asking is noticed
+  // 'Blank': not until you've heard it; asking is noticed
   const div = await ev(() => {
     DV.Dialogue.end();
     const a = __a; DV.State.data.aptitude.divergent = false; DV.State.data.aptitude.result = 'dauntless'; DV.State.setFlag('heard_divergent', false);
-    a.it.onUse(); const before = TP.view().choices.includes('Divergent'); DV.Dialogue.end();
+    a.it.onUse(); const before = TP.view().choices.includes('Blank'); DV.Dialogue.end();
     DV.State.data.aptitude.divergent = true; const s0 = DV.Order.notice();
-    a.it.onUse(); const after = TP.view().choices.includes('Divergent');
-    const v = TP.pick(/^Divergent/);
+    a.it.onUse(); const after = TP.view().choices.includes('Blank');
+    const v = TP.pick(/^Blank/);
     return { before, after, text: v.text, s0, s1: DV.Order.notice(), f: a.f };
   });
-  T.ok(!div.before && div.after && (div.s1 > div.s0 || div.f === 'factionless'), '"Divergent" only once you know the word; asking it is noticed by the Order (' + div.s0 + ' → ' + div.s1 + '): "' + div.text.slice(0, 80) + '"', div);
+  T.ok(!div.before && div.after && (div.s1 > div.s0 || div.f === 'factionless'), '"Blank" only once you know the word; asking it is noticed by the Order (' + div.s0 + ' → ' + div.s1 + '): "' + div.text.slice(0, 80) + '"', div);
   await ev(() => DV.Dialogue.end());
 
   // the papers: a newspaper box on the pavement downtown
@@ -85,14 +85,14 @@ L.run('talking to the city, and the papers', async (p, T, errs) => {
   const read = await ev(() => new Promise((res) => {
     DV.Interaction.use(DV.Game);
     const v = TP.view();
-    TP.pick(/Erudite Report/);
+    TP.pick(/Lumen Report/);
     setTimeout(() => {
       const el = document.querySelector('#reading, .reading, #readbox');
       const id = 'news_report_' + DV.State.data.world.day;
       res({ scene: v && v.text, open: DV.UI.modalOpen, codex: DV.Codex.isOpen(id), doc: !!DV.Codex.get(id), title: el ? el.textContent.slice(0, 80) : null });
     }, 200);
   }));
-  T.ok(read.open === 'reading' && read.codex && read.doc, 'read the Erudite Report off the box; it\'s kept in the Codex (Documents)', read);
+  T.ok(read.open === 'reading' && read.codex && read.doc, 'read the Lumen Report off the box; it\'s kept in the Codex (Documents)', read);
   await L.shot(p, 'news_report');
   await ev(() => DV.UI.closeReading());
   // the kiosks in the Commons
@@ -106,7 +106,7 @@ L.run('talking to the city, and the papers', async (p, T, errs) => {
     const ids = DV.BookIds, stocked = ids.filter((id) => DV.ShopData ? true : true);
     const shelves = (DV.Shops && DV.Shops.list ? DV.Shops.list() : []).reduce((n, S) => n + (S.stock || []).filter((q) => /^book_/.test(q[0])).length, 0);
     DV.Inventory.add('book_fence_notes'); DV.Inventory.use ? DV.Inventory.use('book_fence_notes') : null; DV.UI.closeReading && DV.UI.closeReading();
-    return { n: ids.length, shelves, doc: !!(DV.Codex.get('doc_book_fence_notes') || DV.Codex.entries().find((e) => /Fence/.test(DV.Codex.title(e)) && e.cat === 'documents')) };
+    return { n: ids.length, shelves, doc: !!(DV.Codex.get('doc_book_fence_notes') || DV.Codex.entries().find((e) => /Wall/.test(DV.Codex.title(e)) && e.cat === 'documents')) };
   });
   T.ok(books.n >= 8, books.n + ' books written for the city' + (books.shelves ? ', ' + books.shelves + ' on the shops\' shelves' : ''), books);
   T.noErrors(errs);

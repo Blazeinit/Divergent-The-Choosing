@@ -1,9 +1,9 @@
 /* ==========================================================================
-   DIVERGENT — Build 3: Amity, the first week ("Common Ground")
+   OATHBOUND — Build 3: the Tillers, the first week ("Common Ground")
    Day 3   Ruth Calder's orchard is drying out at the bottom of the hill, and
            she says it's because Tom Asher opened the sluice for his new
-           seedbeds. Tom says he barely touched it. Amity has no judges; it
-           has the circle, and tonight the new initiate is going to help.
+           seedbeds. Tom says he barely touched it. The Tillers have no judges; it
+           has the circle, and tonight the new novice is going to help.
            Listen to them both. Walk the channel and see the water for
            yourself — all the way down. Then dig.
    Evening The circle under the big tree, with the whole orchard watching.
@@ -30,8 +30,8 @@
     for (const z of [21, 24, 27]) props.push({ type: 'garden_bed', x: 35.5, z, w: 4, d: 1.4 });
     props.push({ type: 'crate', x: 38.6, z: 19.2, size: 0.7 }, { type: 'barrel', x: 32.4, z: 26.4 });
     DV.Zones.define('amity_day', Object.assign({}, base, {
-      name: 'Amity Orchards',
-      region: 'The farmland, inside the Fence',
+      name: 'Tiller Orchards',
+      region: 'The farmland, inside the Wall',
       fog: { color: 0xc8d0c0, near: 60, far: 420 },
       sky: { top: 0x5a7aa8, horizon: 0xd8e0d8, ground: 0x5a5a40, skyline: false },
       exterior: { sunDir: [0.45, 0.75, 0.35], sunColor: [0.95, 0.9, 0.78], ambient: [0.5, 0.52, 0.5] },
@@ -244,7 +244,7 @@
       const ring = [];
       for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2; if (k === 9 || k === 3 || k === 0 || k === 6) continue; ring.push({ x: 23 + Math.cos(a) * 3.2, z: 17 + Math.sin(a) * 3.2, rot: Math.atan2(-Math.cos(a), -Math.sin(a)), action: 'sit', seatY: 0.25 }); }
       Ch.circle = Ch.crowd(ring, { faction: 'amity', seed: 'amity-circle', adults: true });
-      Ch.circle.forEach((a) => { a.name = 'Amity'; });
+      Ch.circle.forEach((a) => { a.name = 'Tillers'; });
       const at = (k) => { const a = (k / 12) * Math.PI * 2; return [23 + Math.cos(a) * 3.2, 17 + Math.sin(a) * 3.2, Math.atan2(-Math.cos(a), -Math.sin(a))]; };
       const r0 = at(0), r6 = at(6), r3 = at(3);
       Ch.ruth.place(r0[0], r0[1], r0[2]); Ch.ruth.action = 'sit'; Ch.ruth.seatY = 0.25;
@@ -305,11 +305,11 @@
       DV.Quests.setObj('week_amity', 'supper', 'done');
       const pct = FW().pct();
       const st = FW().standings('amity', pct, Ch.peers);
-      // Amity doesn't rank: the circle raises hands
+      // The Tillers don't rank: the circle raises hands
       const hands = Math.round(U.clamp(pct / 100, 0.2, 1) * 30);
       FW().note('hands', hands);
       const out = FW().was('mediated');
-      DV.UI.showReading('The Circle', '[At the end of the week the circle sits once more, and Mary asks the question she asks every initiate: "Is this one of us?"]\n\n' + hands + ' of 30 hands go up.' + (hands >= 24 ? ' Ruth\'s is first. Tom\'s is a moment behind, and higher.' : hands >= 15 ? ' Enough. Not everybody — but enough.' : ' Not many. Mary smiles anyway: "Then we\'ll ask again next week. That\'s allowed."'), () => {
+      DV.UI.showReading('The Circle', '[At the end of the week the circle sits once more, and Mary asks the question she asks every novice: "Is this one of us?"]\n\n' + hands + ' of 30 hands go up.' + (hands >= 24 ? ' Ruth\'s is first. Tom\'s is a moment behind, and higher.' : hands >= 15 ? ' Enough. Not everybody — but enough.' : ' Not many. Mary smiles anyway: "Then we\'ll ask again next week. That\'s allowed."'), () => {
         const l2 = (hands >= 15 ? hands + ' HANDS RAISED · ' : 'NOT YET · ') + (out === 'consensus' ? 'COMMON GROUND.' : out === 'compromise' ? 'A COMPROMISE, FOR NOW.' : 'THE ORCHARD IS DIVIDED.') + (FW().was('bread') === 'immune' ? ' THE BREAD DID NOTHING TO YOU.' : '');
         void st;
         FW().complete(Ch, 'amity', l2, out);
@@ -357,7 +357,7 @@
       },
       when: { speaker: 'Ruth Calder', faction: 'amity', text: 'Two weeks ago. Right when he dug his new beds. [She says it like it proves everything.] It was never good down here, mind, not since the spring flood. But it was never this.', next: 'start', nextText: '...', onEnter: () => { FW().note('ruth_flood'); } },
       mother: { speaker: 'Ruth Calder', faction: 'amity', text: '[Her arms come uncrossed.] ...She grafted every one of them herself. When they go, she goes, a bit. That\'s silly, isn\'t it. [It isn\'t, and you don\'t say it is.]', next: 'start', nextText: '...', onEnter: () => { md().heard.ruthDeep = true; heat('ruth', -1)(); } },
-      talked: { speaker: 'Ruth Calder', faction: 'amity', text: 'Talked! I told him. He smiled at me. Amity smile. [She does an impression, and it\'s not kind.] "I\'m sure it\'ll sort itself out, Ruth."', next: 'start', nextText: '...' },
+      talked: { speaker: 'Ruth Calder', faction: 'amity', text: 'Talked! I told him. He smiled at me. Tiller smile. [She does an impression, and it\'s not kind.] "I\'m sure it\'ll sort itself out, Ruth."', next: 'start', nextText: '...' },
     },
     onEnd: () => { md().heard.ruth = true; },
   });

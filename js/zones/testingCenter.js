@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — ZONE: Aptitude Testing Center, Sector 4 (Testing District)
+   OATHBOUND — ZONE: Reading Lantern House, Sector 4 (Testing District)
    Pure data: rooms, doors, windows, props, named spots, pickups, triggers.
    Coordinates in meters. +X east, +Z south. Grid = 0.5m.
 
@@ -29,7 +29,7 @@
     grim: { ambient: [0.18, 0.17, 0.16], color: [1, 0.8, 0.55], intensity: 0.95, spacing: 4.5, range: 6, fixture: 'bulb' },
   };
 
-  // The Testing Center seen from the city: everything inside its grounds that isn't a room (or a
+  // The Lantern House seen from the city: everything inside its grounds that isn't a room (or a
   // neighbour's building) becomes solid concrete up to the grounds' edge, so the street sees a
   // building's face instead of the backs of the rooms' walls. Bays stay open outside the windows
   // that look out. Returns boxes for the city's extras.
@@ -146,7 +146,7 @@
     { id: 'main_doors', x: 40, z: 60, dir: 'x', w: 4, type: 'glass', h: 2.8, label: 'APTITUDE TESTING CENTER' },
     { id: 'lobby_w', x: 26, z: 47, dir: 'z', w: 1.5, type: 'sealed', label: 'STAFF ENTRANCE', lockMsg: 'STAFF ENTRANCE — USE MAIN CHECKPOINT.' },
     { id: 'lobby_e', x: 54, z: 47, dir: 'z', w: 1.5, type: 'sealed', label: 'MAINTENANCE ACCESS', lockMsg: 'Locked from the other side.' },
-    { id: 'gate', x: 40, z: 76, dir: 'x', w: 4, type: 'gate', lock: 'npc', lockMsg: 'The gate is closed. A Dauntless guard would have to open it — and nobody leaves before testing is finished.' },
+    { id: 'gate', x: 40, z: 76, dir: 'x', w: 4, type: 'gate', lock: 'npc', lockMsg: 'The gate is closed. A Warden guard would have to open it — and nobody leaves before testing is finished.' },
     // administration
     { id: 'copy_door', x: 18.5, z: 28, dir: 'x', w: 1.5, type: 'slide', label: 'COPY ROOM' },
     { id: 'off_n', x: 21, z: 32, dir: 'x', w: 2, type: 'opening', frame: true, h: 2.5, label: 'ADMINISTRATION OFFICE' },
@@ -200,7 +200,7 @@
   add('whiteboard', 14.12, 10.5, { rotDeg: 90, y: 1.55, w: 2.4 });
   add('table', 22.8, 12, { w: 1.2, d: 0.6, chairs: 0 });
   add('coffee_machine', 22.8, 12, { elev: 0.74, id: 'proc_coffee' });
-  add('noticeboard', 23.88, 11, { rotDeg: -90, title: 'Proctor Notes', text: 'TODAY: Rooms 1, 2, 4, 5 active. Room 3 offline (serum lot 33 recalled). Room 6 reserved.\n\nREMINDER from Dr. Pierce: ALL irregular readings are to be escalated to me in person. No exceptions. Do not discuss irregular readings with technicians from other factions.\n\n— I.C.' });
+  add('noticeboard', 23.88, 11, { rotDeg: -90, title: 'Proctor Notes', text: 'TODAY: Rooms 1, 2, 4, 5 active. Room 3 offline (draught lot 33 recalled). Room 6 reserved.\n\nREMINDER from Dr. Pierce: ALL irregular readings are to be escalated to me in person. No exceptions. Do not discuss irregular readings with technicians from other Houses.\n\n— I.C.' });
 
   /* ---------------- observation gallery ---------------- */
   for (const t of TR) {
@@ -359,7 +359,7 @@
   }
   add('bench', 50.5, 73.2, { id: 'pb3', len: 2.4, rotDeg: 180 });
   add('bench', 45.6, 69, { id: 'pb4', len: 2.2, rotDeg: -90 });
-  add('noticeboard', 36.2, 74.4, { rotDeg: 180, w: 1.4, h: 0.9, y: 1.5, id: 'plaza_notice', title: 'Notice — Aptitude Day', text: 'ALL SIXTEEN-YEAR-OLDS OF THE SECTOR REPORT TODAY FOR APTITUDE TESTING.\n\nCheck in at Reception. Badges must be worn at all times inside the Center.\n\nResults are confidential. Do not discuss your result with anyone, including your family.\n\nThe Choosing Ceremony takes place tomorrow at the Hub.\n\n— Issued by the Council, administered by Abnegation.' });
+  add('noticeboard', 36.2, 74.4, { rotDeg: 180, w: 1.4, h: 0.9, y: 1.5, id: 'plaza_notice', title: 'Notice — Reading Day', text: 'ALL SIXTEEN-YEAR-OLDS OF THE SECTOR REPORT TODAY FOR APTITUDE TESTING.\n\nCheck in at Reception. Badges must be worn at all times inside the Center.\n\nResults are confidential. Do not discuss your result with anyone, including your family.\n\nThe Oathday takes place tomorrow at the Hub.\n\n— Issued by the Council, administered by Hearth.' });
 
   /* ---------------- Lake Street, outside the gate ----------------
      The city lays the street itself (asphalt, the pavement along the fence, the kerbs, the far
@@ -379,17 +379,17 @@
   // parked along the kerbs (the bus itself only waits here once testing is over: see build)
   add('car', 20.2, 79.85, { rotDeg: -90, kind: 'sedan', seed: 3 });
   add('car', 26.4, 79.85, { rotDeg: -90, kind: 'hatch', seed: 8 });
-  add('vehicle', 63.4, 79.95, { rotDeg: -90, kind: 'van', color: 0xd6d8d8, stripe: 0x2a4a8a }); // an Erudite lab van
+  add('vehicle', 63.4, 79.95, { rotDeg: -90, kind: 'van', color: 0xd6d8d8, stripe: 0x2a4a8a }); // a Lumen lab van
   add('car', 9.5, 85.45, { rotDeg: -90, kind: 'sedan', seed: 5 });
-  add('vehicle', 72.5, 85.4, { rotDeg: -90, kind: 'pickup' }); // Amity, with apples
+  add('vehicle', 72.5, 85.4, { rotDeg: -90, kind: 'pickup' }); // The Tillers, with apples
   add('rubble', 15.5, 87.6, { n: 6 });
   add('rubble', 66, 77.2, { n: 5 });
   /* ---------------- the Commons, across Lake Street ----------------
-     The block opposite the Testing Center (x -8..88, z 86..144) was a vacant lot; it's the Commons
-     now, a park the factions share and nobody quite keeps up. On the axis of the Center's gate and
+     The block opposite the Lantern House (x -8..88, z 86..144) was a vacant lot; it's the Commons
+     now, a park the Houses share and nobody quite keeps up. On the axis of the Center's gate and
      the crossing: an avenue of trees to the memorial (Unity of the Five) in a round paved court,
-     and a path across. Round it: Amity's allotments and fruit trees (NW), a lawn with picnic tables
-     and old trees (NE), Abnegation's ration market under canvas (SW), and the factionless camp at
+     and a path across. Round it: the Tillers' allotments and fruit trees (NW), a lawn with picnic tables
+     and old trees (NE), Hearth's ration market under canvas (SW), and the unsworn camp at
      the back (SE). An iron railing along the street, open at the paths. (The trees shed on the wind:
      js/game/leaves.js) */
   // the railing along Lake Street, open where the paths come in (x 14-17, 37.5-42.5, 63-66)
@@ -400,26 +400,26 @@
   for (const z of [97, 109, 121, 133]) { add('lamp_post', 36.6, z, { rotDeg: 90 }); add('lamp_post', 43.4, z, { rotDeg: -90 }); }
   // the court: the city's seal, the memorial, benches round it facing in
   add('floor_emblem', 40, 115, { size: 7, top: true });
-  add('sculpture', 40, 115, { text: 'UNITY OF THE FIVE\n\nRaised by the five factions together, in the first year of peace.\n\nAbnegation · Amity · Candor · Dauntless · Erudite\n\n(Someone has scratched a sixth line into the base, and someone else has tried to scrub it out.)' });
+  add('sculpture', 40, 115, { text: 'UNITY OF THE FIVE\n\nRaised by the five Houses together, in the first year of peace.\n\nAbnegation · the Tillers · the Tellers · the Wardens · Lumen\n\n(Someone has scratched a sixth line into the base, and someone else has tried to scrub it out.)' });
   [[34.6, 115, 90], [45.4, 115, -90], [40, 109.6, 0], [40, 120.4, 180]].forEach(([x, z, rd], i) => add('bench', x, z, { id: 'cmb' + i, len: 2.4, rotDeg: rd }));
   // and today's papers, at the gate into the Commons and by the court (js/game/news.js)
   add('news_kiosk', 33.2, 92.4, { id: 'commons_gate', rotDeg: 90 });
   add('news_kiosk', 48.4, 111.2, { id: 'commons_court', rotDeg: -90 });
 
-  /* ---- Millennium: across Madison Street from Erudite's steps, what used to be a park. Bare ground and
+  /* ---- Jubilee: across Madison Street from Lumen's steps, what used to be a park. Bare ground and
      two lawns gone to seed, the paving cracked, and the old steel: a great polished bean on the plaza that
-     you can walk under and see yourself in, warped, and a rusted mammoth of riveted plates. The Erudite
+     you can walk under and see yourself in, warped, and a rusted mammoth of riveted plates. The Lumen
      sit round it with their books and their papers. ---- */
   add('lawn', 263, 246, { w: 14, d: 40, worn: 0 }); // (no worn patches: a material of their own out here, and a draw call from the Center's lobby)
   add('lawn', 305, 252, { w: 14, d: 28, worn: 0 });
-  add('bean', 284, 251, { id: 'millennium', title: 'The Bean', text: 'A bean of polished steel the size of a house, resting on the plaza as if someone set it down and forgot it. The sky is in it, and the towers round the park, and you — bent, small, stretched along its curve.\n\nWalk under the arch and the hollow overhead throws back a dozen of you at once, each a little wrong.\n\nNobody knows who made it or why. Erudite say it was a mirror for a city that wanted to see itself. The factionless say it\'s the only thing in Millennium nobody\'s managed to sell for scrap.' });
+  add('bean', 284, 251, { id: 'millennium', title: 'The Bean', text: 'A bean of polished steel the size of a house, resting on the plaza as if someone set it down and forgot it. The sky is in it, and the towers round the park, and you — bent, small, stretched along its curve.\n\nWalk under the arch and the hollow overhead throws back a dozen of you at once, each a little wrong.\n\nNobody knows who made it or why. Lumen say it was a mirror for a city that wanted to see itself. The unsworn say it\'s the only thing in Jubilee nobody\'s managed to sell for scrap.' });
   add('mammoth', 305, 237, { id: 'millennium', rotDeg: 180, title: 'Plaque, on the plinth', text: 'MAMMOTH\nsteel, riveted\n\nThe rest of the plaque has been prised off. Someone has chalked underneath: "EXTINCT. LIKE US." Someone else has added, in neater writing: "Not yet."' });
   for (const [x, z] of [[258, 228], [258, 238], [258, 254], [258, 264], [270, 226], [298, 226], [312, 228], [312, 262], [298, 268], [270, 268]]) add('tree', x, z, { size: 0.95 + ((x * 7 + z) % 5) * 0.06 });
   [[276, 242, 0], [292, 242, 0], [276, 260.5, 180], [292, 260.5, 180], [266.5, 251, 90], [301.5, 251, -90]].forEach(([x, z, rd], i) => add('bench', x, z, { id: 'mil' + i, len: 2.4, rotDeg: rd }));
   for (const [x, z] of [[272, 236], [296, 236], [272, 266], [296, 266]]) add('lamp_post', x, z, {});
   add('trash_bin', 279.5, 241.3); add('trash_bin', 288.5, 261.2);
   add('news_kiosk', 300, 268.6, { id: 'millennium', rotDeg: 0 });
-  // NW: Amity's allotments, and their fruit trees
+  // NW: the Tillers' allotments, and their fruit trees
   add('lawn', 16, 101.5, { w: 37, d: 21, worn: 3 });
   for (const x of [2.5, 8.5, 14.5, 20.5]) for (const z of [95.5, 100, 104.5]) add('garden_bed', x, z, { w: 4.2, d: 1.5 });
   for (const [x, z] of [[27.5, 95.5], [31.5, 99.5], [27.5, 103.5], [31.5, 107.5], [2.5, 109], [9, 109]]) add('tree', x, z, { size: 0.72 });
@@ -433,13 +433,13 @@
   add('picnic_table', 66, 105.5, { id: 'cpic3', rotDeg: 90 }); // (square to the grid: a table's collider is its box round the axes, and turned it would cover its own seats)
   add('bench', 50, 101, { id: 'cmb_lawn', len: 2.4, rotDeg: -90 });
   add('trash_bin', 47.4, 97.5); add('trash_bin', 76.8, 99.2);
-  // SW: Abnegation's ration market, two rows of stalls across an aisle, a line kept by stanchions
+  // SW: Hearth's ration market, two rows of stalls across an aisle, a line kept by stanchions
   for (const x of [3.5, 10, 16.5, 23, 29.5]) { add('market_stall', x, 122.4, { rotDeg: 0, canvas: x === 16.5 ? 'fabric_blue' : 'fabric_grey' }); add('market_stall', x, 134.6, { rotDeg: 180, canvas: x === 10 ? 'plastic_orange' : 'fabric_grey' }); }
   for (const [x, z] of [[6.8, 128.5], [19.5, 128.6], [26.2, 128.3]]) add('pallet', x, z, {});
   add('crate', 6.6, 128.4, { size: 0.7, stack: true }); add('crate', 19.8, 128.4, { size: 0.8 }); add('barrel', 26, 128.5, {});
   add('stanchions', 32.6, 126, { len: 5, rotDeg: 90 });
   add('noticeboard', 1.2, 128.5, { rotDeg: -90, w: 1.6, h: 1.0, y: 1.4, id: 'commons_rations', title: 'Ration Distribution', text: 'RATIONS ARE GIVEN OUT HERE BY ABNEGATION, MORNINGS FROM EIGHT.\n\nOne parcel each. Bring your card if you have one. If you have none, come anyway.\n\nDo not push. There is enough.' });
-  // SE: the factionless camp: tents and tarps, fires in drums, what's been dragged in
+  // SE: the unsworn camp: tents and tarps, fires in drums, what's been dragged in
   for (const [x, z, r, m] of [[52, 125, 20, 'fabric_grey'], [57.5, 131.5, -15, 'fabric_blue'], [63, 124.5, 75, 'fabric_grey'], [69, 133, 5, 'fabric_grey'], [75.5, 126, -40, 'fabric_blue'], [80.5, 135.5, 60, 'fabric_grey'], [51.5, 137.5, 95, 'fabric_grey']]) add('tent', x, z, { rotDeg: r, mat: m });
   add('barrel_fire', 60.5, 128.5, {}); add('barrel_fire', 73, 130, {});
   add('car', 81, 121.5, { rotDeg: -70, wreck: true, kind: 'hatch', seed: 6 });
@@ -447,7 +447,7 @@
   add('pallet', 64.5, 131.5, {}); add('crate', 77, 131, { size: 0.7 }); add('barrel', 55, 128, {});
   add('chainlink_fence', 66, 141.2, { len: 38, lean: true });
   // and the billboard, at the back on the axis, where the Center's gate looks across at it
-  add('billboard', 40, 141, { rotDeg: 180, w: 9, h: 3.4, y: 4.6, text: 'FACTION BEFORE BLOOD', bg: '#3b3430', color: '#d9cbb0' });
+  add('billboard', 40, 141, { rotDeg: 180, w: 9, h: 3.4, y: 4.6, text: 'Oath over kin', bg: '#3b3430', color: '#d9cbb0' });
   add('lamp_post', 70, 86.95, { rotDeg: 90 });
   add('lamp_post', 8, 86.95, { rotDeg: 90 });
 
@@ -459,7 +459,7 @@
   add('paper_stack', 25.4, 21, { n: 6 });
   add('paper_stack', 25.5, 26.6, { n: 4 });
   add('plant', 15, 31.3, { size: 0.9 });
-  add('noticeboard', 23, 28.12, { title: 'Staff Bulletin', text: 'COPY ROOM RULES\n- Toner is rationed. Abnegation volunteers have priority for printing ration lists.\n- Do not leave candidate files on the copier.\n\n"Whoever keeps taking the good stapler: Candor knows it\'s you." — N.C.' });
+  add('noticeboard', 23, 28.12, { title: 'Staff Bulletin', text: 'COPY ROOM RULES\n- Toner is rationed. Hearth volunteers have priority for printing ration lists.\n- Do not leave candidate files on the copier.\n\n"Whoever keeps taking the good stapler: the Tellers know it\'s you." — N.C.' });
   add('sign', 20, 30, { text: 'ADMINISTRATION', y: 2.55, w: 2.0, h: 0.3, hanging: 0.6, bg: '#1f3d68' });
   add('poster', 13.88, 26, { rotDeg: -90, kind: 'quiet' });
   add('poster', 13.88, 44, { rotDeg: -90, kind: 'safety' });
@@ -477,7 +477,7 @@
   add('water_cooler', 22.5, 43.55, { rotDeg: 180, id: 'adm_water' });
   add('plant', 15, 43.2);
   add('whiteboard', 14.12, 42, { rotDeg: 90, w: 2.0 });
-  add('noticeboard', 20, 43.88, { rotDeg: 180, title: 'Ration Roster', text: 'SECTOR 4 RATION DISTRIBUTION — ABNEGATION VOLUNTEERS\nMon: Factionless kitchens, east\nTue: Factionless kitchens, south\nWed: Testing District\n\nThe handwriting is small and very even. Someone has added: "We need more hands. — R.C."' });
+  add('noticeboard', 20, 43.88, { rotDeg: 180, title: 'Ration Roster', text: 'SECTOR 4 RATION DISTRIBUTION — ABNEGATION VOLUNTEERS\nMon: Unsworn kitchens, east\nTue: Unsworn kitchens, south\nWed: Testing District\n\nThe handwriting is small and very even. Someone has added: "We need more hands. — R.C."' });
   // director
   add('desk', 4.6, 24.5, { id: 'dir_desk', rotDeg: 90, wood: true, screen: 'crt_blue' });
   add('chair', 6.3, 23.8, { id: 'dir_chair1', style: 'wood', rotDeg: -90 });
@@ -523,7 +523,7 @@
   add('boxes', 59.8, 36.6, { n: 3 });
   // staff corridor
   add('mop_bucket', 65.5, 33.4);
-  add('noticeboard', 62.12, 41, { rotDeg: 90, title: 'Staff Notices', text: 'STAFF NOTICES\n\n• Technicians: serum lot 33 is RECALLED. Do not use.\n• Break room fridge will be emptied Friday. Abnegation volunteers will distribute leftovers.\n• Security reminds staff: candidates may NOT enter staff areas.\n• From the Director: "Irregular results are to be reported to me, personally, within the hour."' });
+  add('noticeboard', 62.12, 41, { rotDeg: 90, title: 'Staff Notices', text: 'STAFF NOTICES\n\n• Technicians: draught lot 33 is RECALLED. Do not use.\n• Break room fridge will be emptied Friday. Hearth volunteers will distribute leftovers.\n• Security reminds staff: candidates may NOT enter staff areas.\n• From the Director: "Irregular results are to be reported to me, personally, within the hour."' });
   add('sign', 64, 23, { text: 'STAFF AREA — AUTHORIZED PERSONNEL', y: 2.6, w: 2.8, h: 0.3, hanging: 0.6, bg: '#3a1a14' });
   add('exit_sign', 64, 47.88, { rotDeg: 180, y: 2.6 });
   // break room
@@ -564,7 +564,7 @@
   add('picnic_table', 62.8, 55.5, { id: 'ct_picnic1', rotDeg: 90 });
   add('picnic_table', 75.4, 55.5, { id: 'ct_picnic2', rotDeg: 90 });
   add('bench', 72.6, 48.75, { id: 'ct_b1', len: 3 });
-  add('sculpture', 67.0, 51.2, { text: 'UNITY OF THE FIVE\n\nErected in the founding year of the faction system.\n"Five virtues. One city. Each necessary; none sufficient."\n\nBeneath it, scratched small into the base by some anonymous hand: "AND THE ONES WHO FIT NONE?"' });
+  add('sculpture', 67.0, 51.2, { text: 'UNITY OF THE FIVE\n\nErected in the founding year of the House system.\n"Five virtues. One city. Each necessary; none sufficient."\n\nBeneath it, scratched small into the base by some anonymous hand: "AND THE ONES WHO FIT NONE?"' });
   add('lamp_post', 79.3, 61.2, { rotDeg: 180 });
   add('trash_bin', 64.8, 49.0);
 
@@ -671,7 +671,7 @@
   ];
 
   DV.Zones.define('testing_center', {
-    name: 'Aptitude Testing Center',
+    name: 'Reading Lantern House',
     region: 'Testing District — Sector 4',
     bounds: { x0: -2, z0: 0, x1: 82, z1: 86 },
     buildingHeight: 9,
@@ -739,11 +739,11 @@
       DV.Reception.attach(zone);
       ctx.update((dt) => { DV.Checkpoint.update(dt); DV.Reception.update(dt); });
 
-      // the city around the Testing Center: Sector 4 is on the quiet north-west edge of the
+      // the city around the Lantern House: Sector 4 is on the quiet north-west edge of the
       // city; downtown and the Hub are to the south, the dried-up marsh and the old Ferris
       // wheel to the east at the far end of the street, the L right across the street
       // (the layout is the city map's: the same streets, sectors and landmarks the world map shows)
-      // Once your results are in you can walk out of the gate into it, all the way to the Fence.
+      // Once your results are in you can walk out of the gate into it, all the way to the Wall.
       const CM = DV.CityMap;
       const neighbours = [[-1, 61.5, 19, 76], [60, 63.5, 86, 76]];
       const shell = outerShell(zone, CM.campus, neighbours);
@@ -765,7 +765,7 @@
         hub: CM.hub,
         marshX: CM.marshX,
         ferris: CM.ferris, ferrisModel: false,
-        keepClear: [[-8, 92, 88, 144], [252, 220, 316, 272]], // (the Commons; Millennium, across from Erudite)
+        keepClear: [[-8, 92, 88, 144], [252, 220, 316, 272]], // (the Commons; Jubilee, across from Lumen)
         extras: [
           // (their cornices stop at the plaza's fence line, z 76)
           { x: 9, z: 68.625, w: 20, d: 14.25, h: 9.6, style: 'brick', tint: [0.95, 0.92, 0.9], seed: 11 },
@@ -794,17 +794,17 @@
       zone.city = city;
       // Lake Street outside the gate, laid again: one surface, its paint in it (js/game/gateroad.js)
       DV.GateRoad.attach(zone, city);
-      // everything standing out there is solid, the Testing Center's outside included (so you slide
+      // everything standing out there is solid, the Lantern House's outside included (so you slide
       // along its walls instead of stopping dead at the edge of the grounds)
       for (const q of city.walk.solids) zone.colliders.add(q[0], q[1], q[2], q[3], { y1: q[4], tag: 'city' });
-      // the Fence's floodlights and red lamps come on at dusk with the street lamps
+      // the Wall's floodlights and red lamps come on at dusk with the street lamps
       zone.lamps = (zone.lamps || []).concat(city.walk.lamps);
-      // the walk home: your own front door, out in your sector (for Amity: the truck out to the farms, at the city's edge)
+      // the walk home: your own front door, out in your sector (for the Tillers: the truck out to the farms, at the city's edge)
       for (const f in CM.homes) {
         const h = CM.homes[f];
         ctx.interact({
           id: 'home_door_' + f, kind: 'action', x: h.x, y: 1.2, z: h.z, radius: 2.4,
-          label: h.gate ? 'Ride home' : 'Go inside', name: h.gate ? 'Amity Truck' : 'Home',
+          label: h.gate ? 'Ride home' : 'Go inside', name: h.gate ? 'Tiller Truck' : 'Home',
           cond: () => DV.State.data.player.upbringing === f && DV.Build2.canGoHome(),
           onUse: () => DV.Build2.walkHome(),
         });
@@ -818,7 +818,7 @@
       // the farms, and the ragged edge between them and the city, dressed (js/engine/farms.js)
       const farms = DV.Farms.attach(zone, city);
       const life = DV.StreetLife.attach(zone, city, kit);
-      // Erudite's police: the patrols, the guards at the Order Station, the drones (js/game/order.js)
+      // Lumen's police: the patrols, the guards at the Order Station, the drones (js/game/order.js)
       const order = DV.Order.attach(zone, city, life);
       // and people stopped doing something: stalls, buskers, a bread line, children playing (js/game/citylife.js)
       const scenes = DV.CityLife.attach(zone, city, life);
@@ -827,7 +827,7 @@
       const metro = DV.Metro.attachCity(zone, city);
       // the lake that's left: the water, boats, the jetty and its anglers (js/game/waterfront.js)
       const waterfront = DV.Waterfront.attach(zone, city);
-      // Erudite's machinery: pylons, cameras and cables, the screens, the turbines on the Fence (js/game/citytech.js)
+      // Lumen's machinery: pylons, cameras and cables, the screens, the turbines on the Wall (js/game/citytech.js)
       const tech = DV.CityTech.attach(zone, city);
       // the light at night on the street: lamp beams, the windows' spill, headlights (js/engine/nightlights.js)
       const nightLights = DV.NightLights.attach(zone, city);
@@ -835,7 +835,7 @@
       const acts = DV.Activities.attach(zone, city, life);
       const pastimes = DV.Pastimes.attach(zone, city);
       const markets = DV.Markets.attach(zone, city); // (the night markets: js/game/markets.js)
-      DV.Chains.attach(zone); // (each faction's storyline: js/game/chains.js) // (the ring, the tribunal's files, the problem board: js/game/pastimes.js) // (runs, relics, the snatch, the night work: js/game/activities.js; before the city's stories, which draw its things)
+      DV.Chains.attach(zone); // (each House's storyline: js/game/chains.js) // (the ring, the tribunal's files, the problem board: js/game/pastimes.js) // (runs, relics, the snatch, the night work: js/game/activities.js; before the city's stories, which draw its things)
       const stories = DV.CityQuests.attach(zone, city);
       // the shops: their fronts on the buildings (one mesh), their doors in (js/game/shops.js)
       const shops = DV.Shops.attachCity(zone, city);
@@ -843,7 +843,7 @@
       const lives = DV.Lives.attach(zone, city, life);
       DV.News.attach(zone, kit);
       const places = DV.CityPlaces.attach(zone, city); // (the lights ordinance, and the tower that ignores it)
-      const duties = DV.Duties.attach(zone, city); // (the work each faction hands out at its door: js/game/duties.js)
+      const duties = DV.Duties.attach(zone, city); // (the work each House hands out at its door: js/game/duties.js)
       // and now and then, rain (js/game/weather.js)
       const rain = DV.Weather.attach(zone);
       // and the trees shed on the wind (js/game/leaves.js)

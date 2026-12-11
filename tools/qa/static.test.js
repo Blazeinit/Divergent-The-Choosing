@@ -4,7 +4,7 @@ L.run('static data validation', async (p, T, errs) => {
   const r = await p.evaluate(() => {
     const out = { missing: [], noPath: [], conflicts: [], dlg: [], quests: [], interact: [], zones: [] };
     const zone = DV.World.getZone('testing_center');
-    // every person lives somewhere: the Testing Center (Build 1) or the Dauntless compound (Build 3)
+    // every person lives somewhere: the Lantern House (Build 1) or the Warden compound (Build 3)
     const zones = {};
     const Z = (id) => zones[id] || (zones[id] = DV.World.getZone(id));
     const zoneOf = (d) => Z(d.zone || 'testing_center');

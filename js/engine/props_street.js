@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — street furniture
+   OATHBOUND — street furniture
    What a city street has on it: a proper bus shelter (roof, glass, a lit
    advertising panel, a bench, the timetable), the stop's pole and sign,
    street-name signs on the corners, hydrants, newspaper boxes, the traffic
@@ -111,7 +111,7 @@
     ctx.collide(-0.18, -0.18, 0.18, 0.18, { y1: 0.75, camera: false });
   });
 
-  // newspaper boxes: the Candor daily, free
+  // newspaper boxes: the Teller daily, free
   def('news_box', (ctx, p, B) => {
     const n = p.n || 2;
     for (let k = 0; k < n; k++) {

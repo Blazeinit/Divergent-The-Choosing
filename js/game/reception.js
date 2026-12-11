@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — reception line
+   OATHBOUND — reception line
    Arriving candidates (and the odd staff member signing in) join a single
    line at the lobby reception desk. Everyone holds a slot and steps forward
    as the line moves. At the front, the clerk (Martha, or Denise if Martha is

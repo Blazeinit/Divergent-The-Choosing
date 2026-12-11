@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — the campaign (Build 5): "The Chalk Year"
+   OATHBOUND — the campaign (Build 5): "The Chalk Year"
    What happens after the first week (or Stage One and Two): the murders the
    city blames on a man with chalk, the Quiet, the red folder, and a vote at
    the Hub. The full story is in docs/CAMPAIGN.md.
@@ -31,15 +31,15 @@
   const PIECES = {
     chalk: { name: 'The night log and the chalk', from: 'Night Duty', faction: 'dauntless', hard: true, text: 'A night-duty log initialled "D.C." and a tin of the chalk the circles are drawn with. The Order\'s Calibration Team draws them after the dead are found, not before.' },
     ledger: { name: 'Marta\'s statement and the Hollis ledger', from: 'The Sister', faction: 'candor', hard: true, text: 'A sealed statement from a living victim of the Quiet, and the dispensary ledger that shows what her brother had to steal to keep her breathing. It names who signed for lot 33.' },
-    lot33: { name: 'Dr. Park\'s calibration notes', from: 'Lot Thirty-Three', faction: 'erudite', hard: true, text: 'Series 7 calibration notes. The dose that was raised on purpose, the failure rate in the Divergent, and the lot number the Directorate pulled when it went wrong.' },
+    lot33: { name: 'Dr. Park\'s calibration notes', from: 'Lot Thirty-Three', faction: 'erudite', hard: true, text: 'Series 7 calibration notes. The dose that was raised on purpose, the failure rate in the Blank, and the lot number the Directorate pulled when it went wrong.' },
     tally: { name: 'Joan\'s tally', from: 'The Tally', faction: 'abnegation', hard: true, text: 'Forty names in a plain hand, each ticked or crossed. Set against the red folder it is the same list, and every one of the crossed names is a circle in the road.' },
-    manifest: { name: 'The dispensary manifests', from: 'The Bread', faction: 'amity', hard: true, text: 'Delivery manifests with the same lot numbers as the calibration room, on their way into Amity\'s peace tin. It is in the food.' },
-    page: { name: 'Your own page of the red folder', from: 'Erudite week', hard: false, text: 'The page you tore out of the red folder in Dr. Park\'s office: your name, "access: EASY", "follow-up recommended".' },
-    witness: { name: 'Claire Dawson\'s word', from: 'The Testing Center', hard: false, text: 'The proctor who warned you will say, in front of anyone, that results are overridden by hand at Sector 4.' },
+    manifest: { name: 'The dispensary manifests', from: 'The Bread', faction: 'amity', hard: true, text: 'Delivery manifests with the same lot numbers as the calibration room, on their way into the Tillers\' peace tin. It is in the food.' },
+    page: { name: 'Your own page of the red folder', from: 'Lumen week', hard: false, text: 'The page you tore out of the red folder in Dr. Park\'s office: your name, "access: EASY", "follow-up recommended".' },
+    witness: { name: 'Claire Dawson\'s word', from: 'The Lantern House', hard: false, text: 'The proctor who warned you will say, in front of anyone, that results are overridden by hand at Sector 4.' },
   };
 
   /* ------------------------------ the allies ------------------------------ */
-  // name, which faction they belong to, and the flags that start them off trusting you
+  // name, which House they belong to, and the flags that start them off trusting you
   // (the cq_ flags are the city's side quests, js/data/cityquests.js: what you did out on the streets)
   const ALLIES = {
     rosa: { name: 'Rosa Medina', faction: 'candor', seed: { rosa_protects: 2, rosa_knows: 0, lied_to_rosa: -1, cq_scan_printed: 1 } },
@@ -59,10 +59,10 @@
   };
 
   /* ------------------------------ the episodes ------------------------------ */
-  // `faction`: whose case it is (null = everyone). The chapter of the same id is defined in js/zones/camp_*.js.
+  // `House`: whose case it is (null = everyone). The chapter of the same id is defined in js/zones/camp_*.js.
   // `needs`: the ids that must be done first (all of them). `day`/`time`: when it is (the chapter sets the clock).
   const EPISODES = [
-    { id: 'camp_d1', act: 2, faction: 'dauntless', title: 'Night Duty', day: 7, time: '21:30', needs: [], summary: 'Dana Cole has put you on the night patrol, and the Order has asked for Dauntless on the sixth circle. Ride out with Bo under the drones.' },
+    { id: 'camp_d1', act: 2, faction: 'dauntless', title: 'Night Duty', day: 7, time: '21:30', needs: [], summary: 'Dana Cole has put you on the night patrol, and the Order has asked for the Wardens on the sixth circle. Ride out with Bo under the drones.' },
     { id: 'camp_d2', act: 2, faction: 'dauntless', title: 'The Night Log', day: 8, time: '22:30', needs: ['camp_d1'], summary: 'The chalk was dry before the body was cold. Somebody signs the night log. Find out whose initials they are, and what to do with them.' },
     { id: 'camp_c1', act: 2, faction: 'candor', title: 'The Sister', day: 7, time: '09:00', needs: [], summary: 'Dale Hollis stole medicine for a sister nobody had heard of. Rosa wants her found, and she wants you to do it, because you are the one he told.' },
     { id: 'camp_c2', act: 2, faction: 'candor', title: 'Sealed', day: 8, time: '15:00', needs: ['camp_c1'], summary: 'Marta Hollis will give her statement to the tribunal and to no one else. The tribunal has its seal on more than the statement.' },
@@ -75,14 +75,14 @@
     { id: 'camp_x1', act: 3, faction: null, title: 'The Seventh Circle', day: 10, time: '06:10', needs: ['@case'], summary: 'The seventh circle is on a pavement you know, and someone you know is inside it. A lieutenant in a plain coat is already there.' },
     { id: 'camp_x2', act: 3, faction: null, title: 'Under the Tracks', day: 10, time: '20:00', needs: ['camp_x1'], summary: 'Ezra\'s refuge under the L: a stove, a map table and everyone who trusts you enough to come. Put the proof on the table. Then work out who told.' },
     { id: 'camp_x3', act: 3, faction: null, title: 'The Night of the Scan', day: 11, time: '21:00', needs: ['camp_x2'], summary: 'The Order sweeps the grey street for the list. The drones are out. Every family you save is one the Directorate does not have.' },
-    { id: 'camp_z1', act: 4, faction: null, title: 'The Hearing', day: 12, time: '10:00', needs: ['camp_x3'], summary: 'The Council votes on the Continuity Act in the Choosing Hall. Dean Vance will speak first. You will have a minute, and whatever is on the table.' },
+    { id: 'camp_z1', act: 4, faction: null, title: 'The Hearing', day: 12, time: '10:00', needs: ['camp_x3'], summary: 'The Council votes on the Continuity Act in Oathday Hall. Dean Vance will speak first. You will have a minute, and whatever is on the table.' },
   ];
   const ENDINGS = {
     open_air: { name: 'Open Air', line: 'The vote fails. The Directorate stands in the light, and the city starts to argue about it for the first time.' },
     the_quiet: { name: 'The Quiet', line: 'The Act passes. You are protected, and used. The city is calm, and well lit, and silent.' },
     under_the_tracks: { name: 'Under the Tracks', line: 'You vanish with Ezra. The Act passes without you. Down below, the circle keeps moving people out.' },
-    beyond_the_fence: { name: 'Beyond the Fence', line: 'You take the proof and the flagged through the gate. The Fence shuts behind you. What is on the other side is for another year.' },
-    the_quiet_passes: { name: 'The Quiet Passes', line: 'The Act passes. The Divergent are collected. A tin of bread on a doorstep, and a circle of chalk.' },
+    beyond_the_fence: { name: 'Beyond the Wall', line: 'You take the proof and the flagged through the gate. The Wall shuts behind you. What is on the other side is for another year.' },
+    the_quiet_passes: { name: 'The Quiet Passes', line: 'The Act passes. The Blank are collected. A tin of bread on a doorstep, and a circle of chalk.' },
   };
 
   /* ------------------------------ the director ------------------------------ */
@@ -128,7 +128,7 @@
       for (const id of Object.keys(ALLIES)) {
         let v = 1;
         for (const [fl, d] of Object.entries(ALLIES[id].seed || {})) if (DV.State.flag(fl)) v += d;
-        // your own faction's people start closer
+        // your own House's people start closer
         if (ALLIES[id].faction === this.faction()) v += 1;
         st.trust[id] = U.clamp(v, 0, 5);
       }
@@ -202,7 +202,7 @@
     open(e) {
       if (this.done(e.id)) return false;
       if (e.faction && e.faction !== this.faction()) return false;
-      if (e.gate && !e.gate()) return false; // (Dauntless: Stage Two and Three come first, js/game/stagetwo.js)
+      if (e.gate && !e.gate()) return false; // (the Wardens: Stage Two and Three come first, js/game/stagetwo.js)
       return (e.needs || []).every((n) => (n === '@case' ? this.caseDone() : this.done(n)));
     },
     // both chapters of the player's own case are done
@@ -306,8 +306,8 @@
       const st = this.st();
       const lines = [];
       lines.push('Six people have been found inside a circle of chalk, in five sectors. The Order says it is one man, and has put drones over the city between nine and six.');
-      if (this.hasClue('red_folder_names')) lines.push('The dead are on a list the Testing Center keeps: the red folder, "Protocol D".');
-      if (this.has('lot33') || this.hasClue('lot33_note')) lines.push('The Directorate has a serum, Series 7, "the Quiet". It was raised past the safe dose on purpose.');
+      if (this.hasClue('red_folder_names')) lines.push('The dead are on a list the Lantern House keeps: the red folder, "Protocol D".');
+      if (this.has('lot33') || this.hasClue('lot33_note')) lines.push('The Directorate has a draught, Series 7, "the Quiet". It was raised past the safe dose on purpose.');
       if (this.has('manifest')) lines.push('Its lot numbers are in the peace tin: it is going into the food.');
       if (this.has('chalk')) lines.push('The chalk is drawn afterwards, by the Order\'s own people.');
       if (st.act >= 3) lines.push('A vote at the Hub will make all of it law.');
@@ -322,7 +322,7 @@
     summary: 'Six people have been found inside a circle of chalk. The Order says it is one murderer. The dead have something in common, and so do you.',
     startText: 'The first weeks are over. The city has a murderer, a curfew and a sky full of drones.',
     objectives: [
-      { id: 'case', text: 'Work your faction\'s case (ask your mentor about the circles)' },
+      { id: 'case', text: 'Work your House\'s case (ask your mentor about the circles)' },
       { id: 'x1', text: 'The seventh circle', hidden: true },
       { id: 'x2', text: 'Meet the others under the tracks', hidden: true },
       { id: 'x3', text: 'The night of the scan', hidden: true },

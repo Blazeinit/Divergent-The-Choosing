@@ -1,7 +1,7 @@
-// The divergent path: awareness choices in all three simulations → INCONCLUSIVE,
+// The Blank path: awareness choices in all three simulations → INCONCLUSIVE,
 // Claire's warning, the manual record, the result slip, the character sheet.
 const L = require('./lib.js');
-L.run('divergent path', async (p, T, errs) => {
+L.run('Blank path', async (p, T, errs) => {
   await L.quickStart(p, { strength: 4, agility: 5, intelligence: 6, perception: 8, charisma: 5, resolve: 8 });
   const ev = (fn, a) => p.evaluate(fn, a);
   await ev(() => { QA.checkIn(); QA.clearSecurity(); DV.Game.beginAptitudeTest(); });
@@ -21,7 +21,7 @@ L.run('divergent path', async (p, T, errs) => {
   await ev(() => { QA.tp(10, 19.3); QA.step(4); });
   await p.waitForFunction(() => DV.World.current.id === 'testing_center' && DV.Dialogue.active, null, { timeout: 30000 });
   const a = await ev(() => ({ r: DV.State.data.aptitude.result, rs: DV.State.data.aptitude.results, div: DV.State.data.aptitude.divergence }));
-  T.eq(a.r, 'inconclusive', 'result is INCONCLUSIVE (divergence ' + a.div + ', ' + a.rs.join('/') + ')');
+  T.eq(a.r, 'inconclusive', 'result is INCONCLUSIVE (blankness ' + a.div + ', ' + a.rs.join('/') + ')');
   const path = await ev(() => {
     const seen = [];
     let recorded = false;
@@ -37,14 +37,14 @@ L.run('divergent path', async (p, T, errs) => {
     }
     return seen;
   });
-  T.ok(['d1', 'd2', 'd_record', 'd_final'].every((n) => path.includes(n)), 'Claire: inconclusive → "Divergent" warning → manual record → farewell', path);
+  T.ok(['d1', 'd2', 'd_record', 'd_final'].every((n) => path.includes(n)), 'Claire: inconclusive → "Blank" warning → manual record → farewell', path);
   await p.waitForTimeout(1200);
   const s = await ev(() => ({ div: DV.State.data.aptitude.divergent, rec: DV.State.data.aptitude.recordedAs, slip: DV.Inventory.has('result_slip'), q: QA.q('aptitude_day'), faction: DV.State.data.player.faction }));
-  T.ok(s.div, 'marked divergent (hidden)');
+  T.ok(s.div, 'marked Blank (hidden)');
   T.ok(!!s.rec && s.rec !== 'inconclusive', 'officially recorded as ' + s.rec);
   T.ok(s.slip, 'result slip in the inventory');
-  T.eq(s.q, 'complete', 'Aptitude Day complete');
-  T.eq(s.faction, null, 'current faction is still UNDECIDED');
+  T.eq(s.q, 'complete', 'Reading Day complete');
+  T.eq(s.faction, null, 'current House is still UNDECIDED');
   await p.waitForFunction(() => DV.Game.state === 'banner', null, { timeout: 10000 });
   await p.waitForTimeout(1800); // the banner ignores keys for its first 1.5s
   await p.keyboard.press('Space');

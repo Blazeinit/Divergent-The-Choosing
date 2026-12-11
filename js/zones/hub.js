@@ -1,11 +1,11 @@
 /* ==========================================================================
-   DIVERGENT — Build 2, chapter 2: the Choosing Ceremony
+   OATHBOUND — Build 2, chapter 2: Oathday
    The hall high up in the Hub, the city spread out below the windows. Five
    bowls on a table: grey stones, water, glass, earth, burning coals. The
-   factions sit in five sections around them, the candidates in front.
+   Houses sit in five sections around them, the candidates in front.
    Names are called in reverse alphabetical order; each candidate cuts a
    palm and lets the blood fall into one bowl. The people you met on
-   Aptitude Day choose too — and some of their choices depend on you.
+   Reading Day choose too — and some of their choices depend on you.
    Then it's your turn.
    ========================================================================== */
 (function () {
@@ -18,7 +18,7 @@
   const C = { x: 23, z: 13 }; // the centre of the dais
   const P = (r, deg) => [C.x + r * Math.sin(deg * R), C.z + r * Math.cos(deg * R)];
   const faceC = (x, z) => Math.atan2(C.x - x, C.z - z);
-  const SECTIONS = { abnegation: -68, amity: -34, candor: 0, dauntless: 34, erudite: 68 }; // centre angle of each faction's seats
+  const SECTIONS = { abnegation: -68, amity: -34, candor: 0, dauntless: 34, erudite: 68 }; // centre angle of each House's seats
   const ROWS = [9.0, 10.5, 12.0, 13.5]; // (four rows to a section: the hall is full, as in the film)
   const ROW_SEATS = [4, 5, 6, 7];
   const AISLES = [-48, -15, 15, 48];
@@ -29,7 +29,7 @@
   const CAND_SEGS = [[-45, -19], [-11, 11], [19, 45]];
   const INIT_R = 7.95;
 
-  // seats in a faction section (row, index) → {x,z,rot}
+  // seats in a House section (row, index) → {x,z,rot}
   function sectionSeats(f) {
     const c = SECTIONS[f], out = [];
     ROWS.forEach((r, ri) => {
@@ -55,7 +55,7 @@
     });
     return out;
   }
-  // where each faction's new initiates stand, in front of their section
+  // where each House's new novices stand, in front of their section
   function initiateSpot(f, k) {
     // two staggered rows in front of the section, fanning out from its middle
     const row = k % 2, j = Math.floor(k / 2);
@@ -70,7 +70,7 @@
     const pts = [P(seat.r, a), P(4.6, a), [bx, STAND_Z]];
     return pts;
   }
-  // table → initiate spot (via the aisle nearest the section)
+  // table → novice spot (via the aisle nearest the section)
   function routeToSection(bx, spot) {
     const a = nearestAisle(spot.deg);
     const pts = [[bx, STAND_Z + 0.4], P(4.6, a), P(INIT_R, a)];
@@ -84,7 +84,7 @@
   (function defineHall() {
     const props = [];
     const add = (type, x, z, o) => props.push(Object.assign({ type, x, z }, o || {}));
-    // benches for the factions (Dauntless stand) and the candidates
+    // benches for the Houses (Warden stand) and the candidates
     for (const f of Object.keys(SECTIONS)) {
       if (f === 'dauntless') continue;
       ROWS.forEach((r) => {
@@ -104,7 +104,7 @@
     add('floor_emblem', C.x, C.z + 0.6, { size: 7.5 });
     add('table', C.x, TABLE_Z, { w: 7.4, d: 1.0, chairs: 0, top: 'metal_dark', h: 0.86 });
     add('lectern', C.x, 10.2, {});
-    // faction banners high on the walls
+    // House banners high on the walls
     [['abnegation', 3], ['amity', 12.5], ['candor', 23], ['dauntless', 33.5], ['erudite', 43]].forEach(([f, x]) => add('banner', x, 33.9, { rotDeg: 180, faction: f, y: 6.4, h: 3 }));
     for (const x of [6, 40]) add('column', x, 26, { h: 9, size: 0.9, mat: 'concrete_panel' });
     add('plant', 2, 32.5, { size: 1.2 }); add('plant', 44, 32.5, { size: 1.2 });
@@ -112,7 +112,7 @@
 
     DV.Zones.define('hub_hall', {
       name: 'The Hub',
-      region: 'Choosing Hall · 20th floor',
+      region: 'Oathday Hall · 20th floor',
       chapter: true,
       noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 48, z1: 38 },
@@ -125,7 +125,7 @@
       charLight: { ambient: 0.55, hemi: 0.45, dir: 0.55 },
       rooms: [
         {
-          id: 'hub_hall', name: 'Choosing Hall', x0: 0, z0: 0, x1: 46, z1: 34, h: 9, floor: 'terrazzo', wall: 'concrete_panel', ceiling: 'ceiling_concrete',
+          id: 'hub_hall', name: 'Oathday Hall', x0: 0, z0: 0, x1: 46, z1: 34, h: 9, floor: 'terrazzo', wall: 'concrete_panel', ceiling: 'ceiling_concrete',
           light: { ambient: [0.5, 0.5, 0.52], color: [1, 0.97, 0.9], intensity: 0.8, spacing: 7, range: 11, extra: [
             { x: C.x, z: C.z, y: 7.5, intensity: 1.2, range: 9, color: [1, 0.95, 0.85] },
           ] },
@@ -238,14 +238,14 @@
   });
 
   /* ------------------------------ who chooses what ------------------------------ */
-  // reverse alphabetical by last name; `to` may depend on what happened on Aptitude Day
+  // reverse alphabetical by last name; `to` may depend on what happened on Reading Day
   const CANDIDATES = [
     { id: 'young_ella', name: 'Ella Young', last: 'Young', from: 'dauntless', to: 'dauntless', sex: 'f' },
     {
       id: 'daniel_webb', last: 'Webb', from: 'abnegation',
       to: (fl) => (fl.daniel_tested ? 'dauntless' : 'abnegation'),
       react: (fl, f) => (fl.daniel_tested
-        ? { line: 'He walks past the stones without looking at them. The coals hiss. Somewhere in the Abnegation section, a council member stands up — and sits back down.', nod: true, say: 'Thank you.' }
+        ? { line: 'He walks past the stones without looking at them. The coals hiss. Somewhere in the Hearth section, a council member stands up — and sits back down.', nod: true, say: 'Thank you.' }
         : { line: 'His hand shakes so badly the blood barely finds the stones. He doesn\'t look up.', say: null }),
     },
     { id: 'samuel_ward', last: 'Ward', from: 'abnegation', to: 'abnegation' },
@@ -260,7 +260,7 @@
     {
       id: 'jenna_morales', last: 'Morales', from: 'candor',
       to: (fl) => (fl.pd_shared ? 'erudite' : 'candor'),
-      react: (fl) => (fl.pd_shared ? { line: 'A Candor girl choosing water. The Candor section boos, cheerfully. Jenna finds you in the crowd and mouths two words: "Protocol D."', nod: true } : { say: 'Truth.' }),
+      react: (fl) => (fl.pd_shared ? { line: 'A Teller girl choosing water. The Teller section boos, cheerfully. Jenna finds you in the crowd and mouths two words: "Protocol D."', nod: true } : { say: 'Truth.' }),
     },
     { id: 'josh_miller', last: 'Miller', from: 'candor', to: 'dauntless' },
     { id: 'kat_malone', last: 'Malone', from: 'dauntless', to: 'dauntless' },
@@ -275,7 +275,7 @@
       react: (fl) => (fl.bird_returned ? { line: 'Lucy lets her blood fall on the earth — and then holds up a little carved bird, and finds you, and grins.', nod: true, say: 'Thank you!' } : { line: 'Lucy chooses the earth. Her free hand keeps closing on nothing, as if she\'s holding something that isn\'t there.' }),
     },
   ];
-  // the rest of the hall's candidates: sixteen more people from the same Aptitude Day, who go where their blood takes them
+  // the rest of the hall's candidates: sixteen more people from the same Reading Day, who go where their blood takes them
   const WALKONS = [
     ['castillo', 'Ruben Castillo', 'candor', 'dauntless', 'm'], ['brandt', 'Saskia Brandt', 'erudite', 'dauntless', 'f'], ['ibarra', 'Tomas Ibarra', 'amity', 'dauntless', 'm'],
     ['okafor', 'Imani Okafor', 'abnegation', 'dauntless', 'f'], ['doyle', 'Callum Doyle', 'dauntless', 'dauntless', 'm'], ['nair', 'Priya Nair', 'erudite', 'dauntless', 'f'],
@@ -298,7 +298,7 @@
       bird_returned: DV.Quests.isDone('lost_bird'),
     };
   }
-  // the same faces as on Aptitude Day (no name badges today)
+  // the same faces as on Reading Day (no name badges today)
   function appearanceOf(c) {
     const def = DV.NPCData.get(c.id);
     if (def) return DV.Character.fromFaction(def.faction, def.sex, def.id, Object.assign({ age: def.age }, JSON.parse(JSON.stringify(def.appearance || {}))));
@@ -311,15 +311,15 @@
 
   /* ------------------------------ the speech ------------------------------ */
   const SPEECH = [
-    'Good morning. Welcome to the Choosing.',
+    'Good morning. Welcome to Oathday.',
     'Generations ago, this city nearly destroyed itself — not from outside the fence, but from within.',
-    'Some said the cause was greed. They gave up wanting things for themselves, and became Abnegation.',
-    'Some said it was ignorance. They gave themselves to learning, and became Erudite.',
-    'Some said it was the lie. They swore off it for good, and became Candor.',
-    'Some said it was violence. They laid it down, and became Amity.',
-    'And some said it was fear. They walked straight into it, and became Dauntless.',
+    'Some said the cause was greed. They gave up wanting things for themselves, and became Hearth.',
+    'Some said it was ignorance. They gave themselves to learning, and became Lumen.',
+    'Some said it was the lie. They swore off it for good, and became a Teller.',
+    'Some said it was violence. They laid it down, and became a Tiller.',
+    'And some said it was fear. They walked straight into it, and became a Warden.',
     'Today, each of you will choose where you belong. Your blood marks the choice — and the choice is final.',
-    'Faction before blood.',
+    'Oath over kin.',
   ];
 
   /* ------------------------------ the ceremony ------------------------------ */
@@ -335,8 +335,8 @@
       const up = pl.upbringing;
       Ch.speed = 1;
       DV.Quests.setObj('the_choosing', 'sleep', 'done');
-      DV.Quests.activate('the_choosing', 'ceremony', 'The Choosing Ceremony has begun. Wait for your name.');
-      // the crowd, faction by faction (keeping two seats for your parents)
+      DV.Quests.activate('the_choosing', 'ceremony', 'Oathday has begun. Wait for your name.');
+      // the crowd, House by House (keeping two seats for your parents)
       Ch.sections = {};
       for (const f of Object.keys(SECTIONS)) {
         const seats = sectionSeats(f);
@@ -426,9 +426,9 @@
         beats.push(() => { Ch.say(sp, line, Math.max(3, line.length / 16)); sp.action = 'talk'; return Math.max(3, line.length / 16) + 0.4; });
         if (i === SPEECH.length - 1) beats.push(() => {
           sp.action = 'idle';
-          DV.UI.subtitle('Everyone', 'Faction before blood.', 2.6);
+          DV.UI.subtitle('Everyone', 'Oath over kin.', 2.6);
           DV.Audio.play('murmur', { secs: 2.4, volume: 1.4 });
-          for (const f in Ch.sections) for (const a of Ch.sections[f].slice(0, 3)) a.say('Faction before blood.', 2.2);
+          for (const f in Ch.sections) for (const a of Ch.sections[f].slice(0, 3)) a.say('Oath over kin.', 2.2);
           return 3;
         });
       });
@@ -482,7 +482,7 @@
       Ch.after(0.35, () => DV.Audio.play('drip', { into: f, x: bx, z: TABLE_Z, range: 30 }));
     },
 
-    // the hall reacts: the new faction welcomes them; a transfer's old faction goes quiet
+    // the hall reacts: the new House welcomes them; a transfer's old House goes quiet
     react(Ch, from, to, a, isPlayer) {
       const sec = Ch.sections[to] || [];
       const dauntless = to === 'dauntless';
@@ -576,14 +576,14 @@
           const k = (Ch.initCount[f] = (Ch.initCount[f] || 0) + 1) - 1;
           const spot = initiateSpot(f, k);
           Ch.mySpot = spot;
-          // point the compass at your place among the initiates
+          // point the compass at your place among the novices
           const obj = DV.QuestDB.get('the_choosing').objectives.find((o) => o.id === 'follow');
           obj.target = { x: spot.x, z: spot.z };
-          DV.Quests.activate('the_choosing', 'follow', 'Go and stand with the ' + DV.Factions.name(f) + ' initiates.');
+          DV.Quests.activate('the_choosing', 'follow', 'Go and stand with the ' + DV.Factions.name(f) + ' novices.');
           // the others are already standing shoulder to shoulder: get close and you're with them
           // (the last step is walked for you, through the crowd); or press E; or, if you dawdle, you're shown
           Ch.joinT = 0;
-          Ch.interact({ id: 'cer_join', kind: 'action', x: spot.x, y: 1.2, z: spot.z, radius: 3.2, label: 'Take your place', name: DV.Factions.name(f) + ' initiates', cond: () => !Ch.flag('joining'), onUse: () => this.joinInitiates(Ch) });
+          Ch.interact({ id: 'cer_join', kind: 'action', x: spot.x, y: 1.2, z: spot.z, radius: 3.2, label: 'Take your place', name: DV.Factions.name(f) + ' novices', cond: () => !Ch.flag('joining'), onUse: () => this.joinInitiates(Ch) });
           return () => {
             if (Ch.flag('joined')) return true;
             if (!Ch.flag('joining') && Math.hypot(DV.Player.x - spot.x, DV.Player.z - spot.z) < 2.6) this.joinInitiates(Ch);
@@ -602,7 +602,7 @@
         },
       ], 'mine');
     },
-    // the last step into your place among the initiates (a short walk the ceremony does for you)
+    // the last step into your place among the novices (a short walk the ceremony does for you)
     joinInitiates(Ch) {
       if (Ch.flag('joining') || !Ch.mySpot) return;
       Ch.setFlag('joining');
@@ -637,7 +637,7 @@
     finale(Ch, zone) {
       const sp = Ch.speaker;
       Ch.speed = 1;
-      Ch.say(sp, 'Please welcome — your initiates.', 3);
+      Ch.say(sp, 'Please welcome — your novices.', 3);
       return 0;
     },
 
@@ -645,8 +645,8 @@
       // still wandering after you chose? a reminder, then you're shown to your place
       if (Ch.mySpot && Ch.flag('chose') && !Ch.flag('joining') && !Ch.flag('placed') && DV.Game.state === 'playing') {
         Ch.joinT = (Ch.joinT || 0) + dt;
-        if (Ch.joinT > 25 && !Ch.flag('join_nudged')) { Ch.setFlag('join_nudged'); DV.UI.notify('Your new faction is waiting for you — go and stand with them (follow the compass).', 'info'); }
-        if (Ch.joinT > 60) { DV.UI.notify('A ' + DV.Factions.name(DV.Build2.chosen()) + ' initiate waves you over.', 'info'); this.joinInitiates(Ch); }
+        if (Ch.joinT > 25 && !Ch.flag('join_nudged')) { Ch.setFlag('join_nudged'); DV.UI.notify('Your new House is waiting for you — go and stand with them (follow the compass).', 'info'); }
+        if (Ch.joinT > 60) { DV.UI.notify('A ' + DV.Factions.name(DV.Build2.chosen()) + ' novice waves you over.', 'info'); this.joinInitiates(Ch); }
       }
       // hurry the names along (not during your own turn)
       const canHurry = !Ch.myTurn && !DV.Dialogue.isActive() && !Ch.flag('finale') && !Ch.cutscene;
@@ -658,7 +658,7 @@
         if (!walking) { Ch.setFlag('finale'); this.exodus(Ch, zone); }
       }
     },
-    // the factions file out — the Dauntless run for it
+    // the Houses file out — the Wardens run for it
     exodus(Ch, zone) {
       const mine = DV.Build2.chosen();
       Ch.setFlag('exitOpen');
@@ -667,7 +667,7 @@
       DV.Quests.start('new_faction');
       const door = [23, 33.2];
       const out = (a, delay, run) => Ch.after(delay, () => a.walk([[a.x, Math.max(a.z, 26)], [door[0] + (Math.random() - 0.5) * 2, 30.5], [door[0], 36.5]], run ? 4.4 : 1.4, (b) => { b.model.root.visible = false; b.ghost = true; }));
-      // Dauntless first, at a run, whooping
+      // The Wardens first, at a run, whooping
       let d = 0.3;
       for (const a of Ch.sections.dauntless || []) { a.action = 'cheer'; out(a, (d += 0.15), true); }
       for (const a of Ch.cands) if (a.cand && a.cand.to === 'dauntless') { out(a, (d += 0.2), true); }
@@ -676,7 +676,7 @@
       if (mine === 'dauntless') {
         DV.UI.subtitle('Nate Russo', 'Come ON, ' + DV.State.data.player.name + '! Run!', 3);
         DV.Player.pinned = false;
-        DV.Quests.activate('new_faction', 'arrive', 'Run with the Dauntless — out of the Hub and down to the tracks.');
+        DV.Quests.activate('new_faction', 'arrive', 'Run with the Wardens — out of the Hub and down to the tracks.');
       } else {
         // the others follow at a walk; yours includes you
         let t = 5;
@@ -687,13 +687,13 @@
         Ch.after(f2delay(mine), () => {
           DV.Player.pinned = false;
           DV.Quests.activate('new_faction', 'arrive', 'Follow the ' + DV.Factions.name(mine) + ' out of the Hub.');
-          DV.UI.notify('Follow your new faction out through the doors.', 'info');
+          DV.UI.notify('Follow your new House out through the doors.', 'info');
         });
       }
       Ch.checkpoint('exodus');
       // through the doors → the next chapter
       Ch.interact({
-        id: 'cer_leave', kind: 'action', x: 23, y: 1.2, z: 34.6, radius: 2.4, label: mine === 'dauntless' ? 'Run for it' : 'Leave with your faction', name: 'Stairs',
+        id: 'cer_leave', kind: 'action', x: 23, y: 1.2, z: 34.6, radius: 2.4, label: mine === 'dauntless' ? 'Run for it' : 'Leave with your House', name: 'Stairs',
         onUse: () => this.leave(Ch),
       });
     },
@@ -716,7 +716,7 @@
     erudite: 'The water is perfectly still. You can see your hand in it.',
     candor: 'The glass catches every light in the hall.',
     amity: 'The earth smells like rain on the orchard.',
-    dauntless: 'The coals hiss and spit. Behind you, the Dauntless are already on their feet.',
+    dauntless: 'The coals hiss and spit. Behind you, the Wardens are already on their feet.',
   };
   DV.DialogueDB.add('ceremony_bowl', {
     entry: 'start',
@@ -728,11 +728,11 @@
           const f = DV.Chapter.pendingBowl;
           const st = DV.State.data, apt = st.aptitude, pl = st.player;
           const lines = ['[Blood beads along the cut. Below your hand: ' + DV.Build2.BOWL[f].what + '. ' + BOWL_LINES[f] + ']'];
-          if (apt.divergent) lines.push('Divergent. Claire\'s word. ' + (apt.results && apt.results.indexOf(f) >= 0 ? 'This was one of the ones the test kept finding in you.' : 'The test couldn\'t make up its mind about you. Neither can you.'));
+          if (apt.divergent) lines.push('Blank. Claire\'s word. ' + (apt.results && apt.results.indexOf(f) >= 0 ? 'This was one of the ones the test kept finding in you.' : 'The test couldn\'t make up its mind about you. Neither can you.'));
           else if (apt.result === f) lines.push('Your test said ' + DV.Factions.name(f) + '. It would be the easy thing.');
           else if (apt.result) lines.push('Your test said ' + DV.Factions.name(apt.result) + '. Not this.');
           if (f === pl.upbringing) lines.push('Your parents are watching from the ' + DV.Factions.name(f) + ' section. You could stay. You could go home tonight.');
-          else lines.push('If you do this, you leave ' + DV.Factions.name(pl.upbringing) + ' — and your family — behind. Faction before blood.');
+          else lines.push('If you do this, you leave ' + DV.Factions.name(pl.upbringing) + ' — and your family — behind. Oath over kin.');
           if (st.story && st.story.leaning === f) lines.push('It\'s the one you kept coming back to, last night.');
           return lines.join('\n\n');
         },
@@ -744,12 +744,12 @@
     },
   });
 
-  // the initiates who chose faction f at the ceremony, dressed for their new faction
+  // the novices who chose House f at the ceremony, dressed for their new House
   function initiatesOf(f) {
     const fl = storyFlags();
     return CANDIDATES.filter((c) => (typeof c.to === 'function' ? c.to(fl) : c.to) === f).map((c) => {
       const def = DV.NPCData.get(c.id);
-      // same person (face, skin, hair, build), new faction's clothes
+      // same person (face, skin, hair, build), new House's clothes
       let app;
       if (def) {
         const keep = { age: def.age };
@@ -759,13 +759,13 @@
       return { id: c.id, name: def ? def.name : c.name, from: c.from, app };
     });
   }
-  // which faction a candidate chose at the ceremony (depends on Aptitude Day)
+  // which House a candidate chose at the ceremony (depends on Reading Day)
   function choiceOf(id) {
     const c = CANDIDATES.find((x) => x.id === id);
     if (!c) return null;
     return typeof c.to === 'function' ? c.to(storyFlags()) : c.to;
   }
-  // how a candidate looks in faction f's clothes (the same face as at the ceremony)
+  // how a candidate looks in House f's clothes (the same face as at the ceremony)
   function initiateApp(id, f) {
     const c = CANDIDATES.find((x) => x.id === id);
     const def = DV.NPCData.get(id);

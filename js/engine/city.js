@@ -1,6 +1,6 @@
 /* ==========================================================================
-   DIVERGENT — the city beyond the fence
-   A procedural Chicago-like city that fills the world outside a zone: street
+   OATHBOUND — the city beyond the fence
+   A procedural Halcyon-like city that fills the world outside a zone: street
    grid, brick walk-ups and concrete offices near by, glass towers downtown
    around the Hub, ruins and skeleton frames, the elevated L with a train
    that runs past, the dried-up marsh to the east with the old Ferris wheel.
@@ -160,7 +160,7 @@
       },
     },
   };
-  // the Testing Center's own outside: concrete panels, a ribbon of narrow windows on each floor
+  // the Lantern House's own outside: concrete panels, a ribbon of narrow windows on each floor
   STYLES.institution = {
     bay: 3.6, floor: 3.6, lit: 0.02, win: [0.06, 0.52, 0.94, 0.7], noShops: true,
     wall(g, r, W) {
@@ -178,7 +178,7 @@
       for (let k = 0; k <= 4; k++) { g.fillStyle = 'rgba(70,68,62,0.9)'; g.fillRect(k * 64 - 1, 0, 2, 256); g.fillRect(0, k * 64 - 1, 256, 2); g.fillStyle = 'rgba(255,255,250,0.12)'; g.fillRect(k * 64 + 1, 0, 0.75, 256); g.fillRect(0, k * 64 + 46, 256, 0.75); }
     },
   };
-  // Chicago greystone: pale limestone in courses of dressed blocks, tall windows with heavy lintels and
+  // Halcyon greystone: pale limestone in courses of dressed blocks, tall windows with heavy lintels and
   // sills, the stone dark with soot under every projection
   STYLES.stone = {
     bay: 3.0, floor: 3.4, lit: 0.08, win: [20 / 64, 12 / 64, 44 / 64, 50 / 64], blank: [0.64, 0.62, 0.56, 2, 4],
@@ -260,7 +260,7 @@
       }
     },
   };
-  // the Fence: poured concrete in 4 m formwork panels, tie holes in rows, pour lines, a hundred
+  // the Wall: poured concrete in 4 m formwork panels, tie holes in rows, pour lines, a hundred
   // years of weather running down it (rust from the ties, black from the top)
   STYLES.bastion = {
     bay: 4, floor: 4.5, lit: 0, win: [0, 0, 0, 0], noShops: true,
@@ -650,9 +650,9 @@
         // one turned at an angle would stand out past its bounding box's corners (an invisible wall
         // a metre out round a slab of rubble or a cabin): it goes in as a grid of small boxes, each the
         // square inside its cell (they overlap their neighbours, and stand out of it by a few
-        // centimetres at most). (The Fence is past the cordon: nobody gets that close.)
+        // centimetres at most). (The Wall is past the cordon: nobody gets that close.)
         const src = this.audit ? this.audit.length - 1 : -1; // (QA: which box it's for)
-        if (Math.abs(s * c) < 0.01 || this.part === 'the Fence') this.solids.push([Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs), y1, src]);
+        if (Math.abs(s * c) < 0.01 || this.part === 'the Wall') this.solids.push([Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs), y1, src]);
         else {
           let cell = 0.6;
           while (Math.ceil(w / cell) * Math.ceil(d / cell) > 256) cell *= 1.2;
@@ -741,7 +741,7 @@
     // ground: asphalt, block pads, marsh beyond the city (a walkable city lays its own,
     // textured, ground in build(): see walkGround)
     if (!walk) B.flat(-R - 400, -R - 400, marshX, R + 400, -0.08, o.ground || [0.27, 0.27, 0.27]);
-    const MZ = walk ? Math.max(R + 400, walk.fence + 260) : R + 400; // (the marsh runs on to the Fence)
+    const MZ = walk ? Math.max(R + 400, walk.fence + 260) : R + 400; // (the marsh runs on to the Wall)
     B.flat(marshX, -MZ, marshX + 1400, MZ, -0.08, [0.33, 0.32, 0.25]);
     for (let i = 0; i < 40; i++) {
       const x = marshX + 30 + r() * 900, z = -R + r() * R * 2, w = 20 + r() * 120, d = 10 + r() * 50;
@@ -821,7 +821,7 @@
     B.part = 'the Hub';
     if (hub && !o.noHubTower) theHub(B, hub[0], hub[1]); // (not when you're standing inside it)
     B.part = 'the Ferris wheel';
-    if (o.ferris && o.ferrisModel !== false) ferrisWheel(B, o.ferris[0], o.ferris[1], centre); // (the Testing Center's city has its own, alive: js/game/waterfront.js)
+    if (o.ferris && o.ferrisModel !== false) ferrisWheel(B, o.ferris[0], o.ferris[1], centre); // (the Lantern House's city has its own, alive: js/game/waterfront.js)
     B.part = 'the L';
     if (o.track) elevatedTrack(B, o.track, xs, walk ? walk.sidewalk || 3 : 0);
     B.part = 'other';
@@ -908,7 +908,7 @@
     if (alley) alleyway(B, b, ax, ld, r, big < 0.3);
   }
 
-  // one lot: a faction sector's own kind of building, an empty lot, or the city's: a walk-up, a
+  // one lot: a House sector's own kind of building, an empty lot, or the city's: a walk-up, a
   // loft, an office block or (downtown) a tower, sized to the neighbourhood and its neighbours
   function lot(B, x, z, w, d, ctx, info) {
     info = info || {};
@@ -918,7 +918,7 @@
     const dh = hub ? Math.hypot(x - hub[0], z - hub[1]) : 1e9;
     if (hub && dh < 50) return null; // the Hub's plaza
     if (B.avoid && B.avoid.some((q) => x + w / 2 > q[0] && x - w / 2 < q[2] && z + d / 2 > q[1] && z - d / 2 < q[3])) return null; // a landmark's ground
-    // a faction's sector builds its own way (fading out towards its edges)
+    // a House's sector builds its own way (fading out towards its edges)
     const dd = districtOf(ctx.o, x, z);
     const sid = dd && (dd.d.look || dd.d.id); // (the outer wards are built like the ruins)
     if (dd && SECTOR[sid] && r() < Math.min(1, dd.k * 2.4)) { B.part = 'sector:' + sid; SECTOR[sid](B, x, z, w, d, ctx); return null; }
@@ -1225,10 +1225,10 @@
     }
   }
 
-  /* ---------------- the faction sectors ---------------- */
+  /* ---------------- the House sectors ---------------- */
   const tintK = (r, k, spread) => { const a = k + (r() - 0.5) * spread; return [a, a, a]; };
   const SECTOR = {
-    // Abnegation: rows of small grey houses, all alike, each in its patch of yard, facing the street
+    // Hearth: rows of small grey houses, all alike, each in its patch of yard, facing the street
     abnegation(B, x, z, w, d, ctx) {
       const r = B.r, b = ctx.block;
       const pitch = 11.5;
@@ -1245,7 +1245,7 @@
         house(B, hx, hz, along ? hw : hd, along ? hd : hw, r() < 0.25 ? 6.2 : 3.4, rot, mul([0.62, 0.62, 0.6], 0.92 + r() * 0.1), Math.floor(r() * 1000));
       }
     },
-    // the factionless: what's left of the city nobody looks after; most lots burnt out or fallen in
+    // the unsworn: what's left of the city nobody looks after; most lots burnt out or fallen in
     factionless(B, x, z, w, d) {
       const r = B.r;
       if (r() < 0.28) {
@@ -1257,7 +1257,7 @@
       const style = r() < 0.72 ? 'derelict' : 'brick';
       building(B, x, z, bw, bd, 7 + r() * 22, style, tintK(r, 0.8, 0.1), seed + 5000, r() < 0.72); // (5000 up: a ruin's seed, boarded and broken)
     },
-    // Erudite: glass and clean stone, taller, a little blue
+    // Lumen: glass and clean stone, taller, a little blue
     erudite(B, x, z, w, d) {
       const r = B.r;
       const seed = Math.floor(r() * 1000);
@@ -1265,7 +1265,7 @@
       const k = 0.95 + r() * 0.08;
       building(B, x, z, bw, bd, 22 + r() * 58, r() < 0.55 ? 'glass' : 'office', [k * 0.94, k * 0.98, k * 1.06], seed, false);
     },
-    // Candor: offices in black and white, mid-height, everything squared off
+    // The Tellers: offices in black and white, mid-height, everything squared off
     candor(B, x, z, w, d) {
       const r = B.r;
       const seed = Math.floor(r() * 1000);
@@ -1273,7 +1273,7 @@
       const q = r();
       building(B, x, z, bw, bd, 16 + r() * 36, q < 0.55 ? 'office' : q < 0.8 ? 'brick' : 'glass', tintK(r, q < 0.5 ? 1.02 : 0.78, 0.06), seed, false);
     },
-    // Dauntless: the old industrial edge by the tracks: warehouses, loading docks, rust
+    // The Wardens: the old industrial edge by the tracks: warehouses, loading docks, rust
     dauntless(B, x, z, w, d) {
       const r = B.r;
       const seed = Math.floor(r() * 1000);
@@ -1327,7 +1327,7 @@
   }
 
   /* ---------------- landmarks (a walkable city only) ---------------- */
-  // a sign: a textured quad the build turns into its own little mesh (faction emblems, names)
+  // a sign: a textured quad the build turns into its own little mesh (House emblems, names)
   //   at: centre [x, y, z]; rot: facing (+z local); w, h; tex: () => THREE.Texture
   function sign(B, x, y, z, rot, w, h, tex, emit) { B.signs.push({ x, y, z, rot, w, h, tex, emit: !!emit }); }
   // a few indexed planes as one geometry (positions, normals, uvs; indices offset)
@@ -1348,7 +1348,7 @@
   }
   const ORDER_BANNER = () => DV.Tex.banner('erudite'); // (one picture, so the station's banners are one mesh)
   const LANDMARKS = {
-    // Amity's headquarters out on the farms: a long meeting hall of warm timber, the great
+    // The Tillers' headquarters out on the farms: a long meeting hall of warm timber, the great
     // greenhouse, cabins round a green with an old oak in the middle, and an arch over the road in
     // with its name on (it faces the city)
     amity(B, l) {
@@ -1369,7 +1369,7 @@
       sign(B, x + w / 2 + 2.32, 5.8, z, Math.PI / 2, 3.2, 0.72, () => DV.Tex.sign('AMITY', { w: 256, h: 64, bg: '#5a3e24', color: '#f0e0b0', size: 34 }));
       sign(B, x - 14 + 6.6, 4.4, z, Math.PI / 2, 3, 3, () => DV.Tex.emblem('amity', '#f0d890', '#4a3a24', 256));
     },
-    // Merciless Mart: Candor's headquarters, a dark block with the scales over the doors
+    // Register Hall: the Tellers' headquarters, a dark block with the scales over the doors
     merciless_mart(B, l) {
       const { x, z, w, d } = l;
       const f = l.face || -1, fr = f > 0 ? 0 : Math.PI; // the front: +z (1) or −z (−1)
@@ -1388,7 +1388,7 @@
       B.box(x, z + f * (d / 2 + 3.9), 17, 0.2, 6.4, 8.6, 0, null, [0.08, 0.08, 0.09], 0, { solid: false });
       sign(B, x, 7.5, z + f * (d / 2 + 4.06), fr, 16, 1.6, () => DV.Tex.sign('MERCILESS MART', { w: 512, h: 52, bg: '#101010', color: '#f2f0ea', size: 34, border: false }));
     },
-    // Erudite Headquarters: the old library: stone, a colonnade, a pediment, blue glass behind
+    // Lumen Headquarters: the old library: stone, a colonnade, a pediment, blue glass behind
     erudite_hq(B, l) {
       const { x, z, w, d } = l;
       const f = l.face || -1, fr = f > 0 ? 0 : Math.PI;
@@ -1405,7 +1405,7 @@
       sign(B, x, 17.65, z + f * (d / 2 + 0.33), fr, 2.9, 2.9, () => DV.Tex.emblem('erudite', '#dfe8f2', '#1f3d68', 256));
       sign(B, x, 15.3, z + f * (d / 2 + 0.33), fr, 22, 1.4, () => DV.Tex.sign('ERUDITE HEADQUARTERS', { w: 512, h: 36, bg: '#cfcac0', color: '#1f3d68', size: 26, border: false }));
     },
-    // the Abnegation council hall: a plain grey meeting house; nothing on it but the emblem
+    // the Hearth council hall: a plain grey meeting house; nothing on it but the emblem
     abnegation_hall(B, l) {
       const { x, z, w, d } = l;
       const grey = [0.64, 0.64, 0.62];
@@ -1416,7 +1416,7 @@
       g.quad([[x - 1.4, 0, z + d / 2 + 0.04], [x + 1.4, 0, z + d / 2 + 0.04], [x + 1.4, 3.2, z + d / 2 + 0.04], [x - 1.4, 3.2, z + d / 2 + 0.04]], null, [0.32, 0.3, 0.27], [0, 0, 1], 0);
       sign(B, x, 5.6, z + d / 2 + 0.06, 0, 2.6, 2.6, () => DV.Tex.emblem('abnegation', '#d8d4c8', '#5a5a56', 256));
     },
-    // the Dauntless compound: a glass building over the Pit; a hole in a roof next door
+    // the Warden compound: a glass building over the Hollow; a hole in a roof next door
     dauntless_compound(B, l) {
       // the glass front of the compound, and against its west wall the old block whose roof they
       // jump from (inside the block: State Street runs past it, not under it)
@@ -1426,8 +1426,8 @@
       B.box(x - w / 2 + R / 2, z, R, d, 0, 18, 0, 'derelict', [0.6, 0.58, 0.56], 707);
       sign(B, gx, 8.5, z + d / 2 + 0.06, 0, 6, 6, () => DV.Tex.emblem('dauntless', '#e8502a', '#151515', 256));
     },
-    // the Order Station: Erudite's police. A four-storey concrete office block with a
-    // band of blue glass, a glass porch under a canopy with PUBLIC ORDER on it, Erudite banners, a
+    // the Order Station: Lumen's police. A four-storey concrete office block with a
+    // band of blue glass, a glass porch under a canopy with PUBLIC ORDER on it, Lumen banners, a
     // radio mast and a drone pad on the roof; the motor pool behind a fence on the east (the vans,
     // the guards and the drones are js/game/order.js's), the drone shed on the west
     order_station(B, l) {
@@ -1458,7 +1458,7 @@
       }
       sign(B, x - 1, 7.3, mz + f * (md / 2 + 0.07), fr, 3.4, 3.4, () => DV.Tex.emblem('erudite', '#dfe8f2', '#1f3d68', 256));
       sign(B, x - 1, 4.72, pz + f * 5.03, fr, 12, 0.56, () => DV.Tex.sign('PUBLIC ORDER  ·  SECTOR ONE', { w: 512, h: 28, bg: '#14181e', color: '#cfe0f8', size: 20, border: false }), true);
-      // the notice board by the door: the curfew, in the Erudite way
+      // the notice board by the door: the curfew, in the Lumen way
       sign(B, x - 1 + 4.4, 1.9, pz + f * 1.7, fr, 1.6, 1.1, () => DV.Tex.sign('CURFEW\n22:00–06:00', { w: 128, h: 88, bg: '#1f3d68', color: '#eef3fa', size: 22 }));
       // on the roof: the radio mast, the drone pad, the plant
       const ry = H + 0.7, rx0 = x - 1 + mw / 2 - 4, rz0 = mz - f * (md / 2 - 4);
@@ -1497,7 +1497,7 @@
         B.box(lx, lz, 1.1, 0.5, 7, 7.5, 0, null, [0.2, 0.2, 0.22], 0, { solid: false });
       }
     },
-    // the Hancock: a dark tapering tower with two antennas, the zip line's top
+    // the Needle: a dark tapering tower with two antennas, the zip line's top
     hancock(B, l) {
       const { x, z, w, d } = l;
       const col = [0.42, 0.42, 0.45];
@@ -1540,12 +1540,12 @@
     B.box(h.x - fx * 0.3, h.z - fz * 0.3, Math.abs(fz) * 2.6 + Math.abs(fx) * 1.1, Math.abs(fx) * 2.6 + Math.abs(fz) * 1.1, 2.6, 2.75, 0, null, [0.25, 0.25, 0.26], 0, { solid: false });
   }
 
-  // the Fence: a ring of chain-link and concrete with watchtowers, and the gate out to Amity
+  // the Wall: a ring of chain-link and concrete with watchtowers, and the gate out to the Tillers
   //   (the chain-link itself is a textured band the build makes from B.fence)
-  // The Fence, the way the film shows it: not a fence at all but a wall round the whole city,
+  // The Wall, the way the film shows it: not a fence at all but a wall round the whole city,
   // eighteen metres of poured concrete with buttresses up its inner face, a walkway along the top,
   // and on it a steel frame carrying the electrified mesh another sixteen metres up, razor wire
-  // along the crest, red lamps on the posts. Watchtowers stand over it; the gate to Amity is a
+  // along the crest, red lamps on the posts. Watchtowers stand over it; the gate to the Tillers are a
   // gatehouse with two towers and doors you could drive a train through. In front of it, a
   // cordon nobody crosses: a security fence (signs every so often), a strip of open ground, the
   // patrol road, floodlights. You can walk up to the cordon and look; that's all.
@@ -1565,7 +1565,7 @@
       g.quad(q, null, mul(col, 0.8), [-nx, 0, -nz], 0);
     };
     const n = Math.round((Math.PI * 2 * R) / 30);
-    B.part = 'the Fence';
+    B.part = 'the Wall';
     for (let k = 0; k < n; k++) {
       const a0 = (k / n) * Math.PI * 2, a1 = ((k + 1) / n) * Math.PI * 2, mid = (a0 + a1) / 2;
       const chord = 2 * R * Math.sin(Math.PI / n) + 0.1;
@@ -1699,7 +1699,7 @@
     B.part = 'other';
   }
 
-  // Amity's farmland between the city and the Fence (the layout is DV.CityMap.farms(), which the
+  // The Tillers' farmland between the city and the Wall (the layout is DV.CityMap.farms(), which the
   // map draws too): the dirt section roads, with the ruts worn either side of a grass crown, and
   // the tracks that carry them on across the open ground by the city. The fields are ground
   // (walkMeshes); the farms and everything else out there are DV.Farms'.
@@ -1870,9 +1870,9 @@
 
   /* ------------------------------ walking the streets ------------------------------ */
   // The ground of a walkable city, as textured meshes lit like the zone's own outdoor floors:
-  // asphalt everywhere inside the Fence (not under the zone's grounds), pavement on every
-  // block with a kerb round it, the farmland outside the Fence, the chain-link band of the
-  // Fence itself, and the landmarks' signs. Returns what the zone and the street life need.
+  // asphalt everywhere inside the Wall (not under the zone's grounds), pavement on every
+  // block with a kerb round it, the farmland outside the Wall, the chain-link band of the
+  // Wall itself, and the landmarks' signs. Returns what the zone and the street life need.
   function walkMeshes(B, o, group) {
     const W = o.walk, L = W.light || [0.9, 0.9, 0.9];
     const c = o.centre || [(o.campus[0] + o.campus[2]) / 2, (o.campus[1] + o.campus[3]) / 2];
@@ -1892,7 +1892,7 @@
     const wOf = (key) => { const t = DV.Mat.get(key).map; return (t && t.userData.world) || 1; };
     const flatQ = (g, x0, z0, x1, z1, y, col, ws) => g.quad([[x0, y, z0], [x1, y, z0], [x1, y, z1], [x0, y, z1]], [[x0 / ws, -z0 / ws], [x1 / ws, -z0 / ws], [x1 / ws, -z1 / ws], [x0 / ws, -z1 / ws]], col, [0, 1, 0], 0);
     // asphalt: the city's streets (only where they run between blocks: DV.CityMap.roadNet), and the
-    // roads out of it; or, any other city, a square round the Fence less the zone's grounds and the marsh
+    // roads out of it; or, any other city, a square round the Wall less the zone's grounds and the marsh
     const ga = new Group(), wa = wOf('asphalt');
     const sq = [c[0] - R, c[1] - R, Math.min(c[0] + R, marshX), c[1] + R];
     const net = W.edge ? DV.CityMap.roadNet() : null;
@@ -1965,8 +1965,8 @@
     }
     mk(gk, 'concrete', { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
     // the ground past the city's edge: grass in rings (cut off cleanly at the marsh's shore), green
-    // up to the Fence and dry beyond it, in patches (lusher, sparer, a dry spot); the rough ground
-    // between the last streets and the farms; and Amity's fields, strip by strip
+    // up to the Wall and dry beyond it, in patches (lusher, sparer, a dry spot); the rough ground
+    // between the last streets and the farms; and the Tillers' fields, strip by strip
     const gf = new Group(), wg = wOf('grass');
     const fr = U.rng(9);
     for (const [ps, col] of yardQ) gf.quad(ps, ps.map((q) => [q[0] / wg, -q[2] / wg]), col, [0, 1, 0], 0);
@@ -1993,7 +1993,7 @@
         const a0 = (k / n) * Math.PI * 2, a1 = ((k + 1) / n) * Math.PI * 2, ra = r0 + ((r1 - r0) * m) / nr, rb = r0 + ((r1 - r0) * (m + 1)) / nr;
         const pt = (rr, a) => [c[0] + Math.cos(a) * rr, 0.12, c[1] + Math.sin(a) * rr];
         let ps = [pt(ra, a0), pt(ra, a1), pt(rb, a1), pt(rb, a0)];
-        // (inside the Fence the marsh takes over east of the shore; outside it, the ground runs on)
+        // (inside the Wall the marsh takes over east of the shore; outside it, the ground runs on)
         if (r1 <= wallOut) ps = clipX(ps, marshX);
         if (ps.length < 3) continue;
         const hue = fr(), col = (q) => mul(outside ? (hue < 0.5 ? DRY : DRY2) : patch(q[0], q[2], LUSH, SPARE), 0.8 * L[0]);
@@ -2053,7 +2053,7 @@
     const fields = mk(gf, 'grass');
     fields.renderOrder = -1;
     if (gr.n) { out.rows = mk(gr, 'field_rows'); out.rows.renderOrder = -1; }
-    // the Fence's chain-link
+    // the Wall's chain-link
     const gc = new Group(), wl = wOf('chainlink');
     let u = 0;
     for (const [ax, az, bx, bz, y0 = 1.3, y1 = 9.2] of B.fence) {
@@ -2063,7 +2063,7 @@
     }
     if (gc.n) mk(gc, 'chainlink', { alphaTest: 0.5, side: THREE.DoubleSide });
     // the landmarks' signs: one mesh for each picture, the ones close together that share it merged
-    // (the Testing Center's name on its three sides, a station's banners), drawn from their middle
+    // (the Lantern House's name on its three sides, a station's banners), drawn from their middle
     const sets = [];
     for (const sgn of B.signs) {
       const near = sets.find((q) => q.tex === sgn.tex && Math.hypot(q.at[0] - sgn.x, q.at[1] - sgn.z) < 70);
@@ -2153,7 +2153,7 @@
       };
       for (const m of B.meshes(material)) group.add(m);
 
-      // a city you can walk in: textured streets and pavements, the Fence, the fields beyond it
+      // a city you can walk in: textured streets and pavements, the Wall, the fields beyond it
       let walk = null;
       if (o.walk) walk = walkMeshes(B, o, group);
 
@@ -2270,7 +2270,7 @@
         mats,
         centre: o.centre || [(o.campus[0] + o.campus[2]) / 2, (o.campus[1] + o.campus[3]) / 2],
         walk,
-        // can you stand at (x, z)? (inside the Fence, this side of the marsh, outside the zone's
+        // can you stand at (x, z)? (inside the Wall, this side of the marsh, outside the zone's
         // own grounds: buildings and the like are colliders, see walk.solids)
         walkable(x, z) {
           if (!walk) return false;

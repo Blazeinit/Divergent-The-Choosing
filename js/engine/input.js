@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — input
+   OATHBOUND — input
    Keyboard state, edge-triggered presses, mouse deltas, pointer lock with a
    drag-to-look fallback so the camera never depends on pointer lock alone.
 

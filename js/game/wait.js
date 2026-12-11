@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — waiting
+   OATHBOUND — waiting
    T: let the time go by. Anywhere you're free to (not in a chapter or a
    simulation, not mid-fight, mid-jump or on a zip line), pick how long, or
    pick a time ("until the call", "until lunch"), and the day goes by in a
@@ -56,7 +56,7 @@
       const sc = DV.District.script();
       if (sc && sc.waitStops) for (const s of sc.waitStops(now) || []) stops.push(s);
       if (sc && sc.waitTargets) for (const t of sc.waitTargets(now) || []) targets.push(t);
-      // the Testing Center: the PA calls your name
+      // the Lantern House: the PA calls your name
       if (DV.District.currentId() === 'testing_center' && DV.Story.callTime) {
         const c = DV.Story.callTime();
         if (isFinite(c) && !DV.State.flag('tr4_open')) {

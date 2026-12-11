@@ -25,7 +25,7 @@ L.run('build 4: waiting and the clock', async (p, T, errs) => {
   T.ok(sp.def === 'normal' && sp.scale === 10 && sp.fast === 20 && sp.slow === 5, 'clock speed: an hour every 6 minutes by default (12 slow, 3 fast)', sp);
   T.ok(Math.abs(sp.fastMins - 1) < 0.15, 'on fast, 3 seconds is a minute of the day (' + sp.fastMins.toFixed(2) + ')');
 
-  // T, standing in the Testing Center courtyard
+  // T, standing in the Lantern House courtyard
   await ev(() => { QA.tp(30, 33); DV.Player.state = 'free'; QA.step(0.2); });
   const t0 = await ev(() => DV.Clock.minutes());
   await press('KeyT');
@@ -65,7 +65,7 @@ L.run('build 4: waiting and the clock', async (p, T, errs) => {
   T.ok(await ev((d) => DV.Clock.day() === d && DV.Clock.minutes() >= 1438, night.d), 'the wait stops at midnight, the same day');
   T.ok(await ev(() => /bed/.test(DV.Wait.can())), 'and you\'re told to find your bed: "' + await ev(() => DV.Wait.can()) + '"');
 
-  // Dauntless
+  // Wardens
   await L.b3(p);
   await ev(() => {
     DV.State.data.player.upbringing = 'erudite';

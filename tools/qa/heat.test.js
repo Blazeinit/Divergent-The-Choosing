@@ -1,7 +1,7 @@
 // Heat and money (js/game/heat.js): a crime the Office sees puts it on you (a star, a patrol after you at a
 // run), one it doesn't only adds to the notice; out of their sight long enough and they lose you; caught,
 // the station and a fine; walking off from a stop can start it. Allowance day every third morning (none for
-// Abnegation's members); shop prices follow your name with the shop's faction, and a bad enough name gets
+// Hearth's members); shop prices follow your name with the shop's House, and a bad enough name gets
 // no sale. Screenshot: heat_chase.
 const L = require('./lib.js');
 L.run('heat and money: the Order after you, fines, allowances, prices', async (p, T, errs) => {
@@ -70,7 +70,7 @@ L.run('heat and money: the Order after you, fines, allowances, prices', async (p
     const w2 = DV.Wallet.get(); DV.Economy.tick(); out.abnegation = DV.Wallet.get() - w2;
     return out;
   });
-  T.ok(pay.erudite === 20 && pay.twice === 0 && pay.abnegation === 0 && pay.day % 3 === 0, 'allowance day (Day ' + pay.day + '): Erudite\'s twenty scrip, once; Abnegation\'s members take none');
+  T.ok(pay.erudite === 20 && pay.twice === 0 && pay.abnegation === 0 && pay.day % 3 === 0, 'allowance day (Day ' + pay.day + '): Lumen\'s twenty scrip, once; Hearth\'s members take none');
 
   // prices and refusal
   const shop = await ev(() => {

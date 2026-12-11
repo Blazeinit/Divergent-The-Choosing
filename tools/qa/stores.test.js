@@ -5,7 +5,7 @@
 // back (or be told they don't buy), and walk back out through the door onto the pavement. Then: an odd
 // job for an hour's pay, a tattoo at Ortega's, the hours (shut doors after closing, and being shown out
 // at closing time), a save made in a shop loading on the pavement outside it, the map's shop marks, and
-// the draw calls: inside a shop, by a shopfront, and the Testing Center's lobby with the city built.
+// the draw calls: inside a shop, by a shopfront, and the Lantern House's lobby with the city built.
 const L = require('./lib.js');
 L.run('the shops: doors, keepers, trading, hours', async (p, T, errs) => {
   await L.quickStart(p);

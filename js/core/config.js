@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — configuration constants and persistent user settings
+   OATHBOUND — configuration constants and persistent user settings
    ========================================================================== */
 (function () {
   'use strict';

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — in-game cursor
+   OATHBOUND — in-game cursor
    A cursor drawn by the game, separate from the browser's. It appears
    whenever a window is up (dialogue, the Tab menu, the wait menu, reading,
    banners, pause, the main menu and the character creator).

@@ -2,7 +2,7 @@
 // bottom of Settings turns it on; then ` opens it and Pause has a Developer entry. Go to a
 // landmark; set the hour; walk through a wall with noclip and faster with ×4; the info readout,
 // hiding the HUD, emptying the streets; Shift+click on the City map; and the story jumps (a
-// Dauntless day, a first week, the Choosing).
+// Warden day, a first week, Oathday).
 const L = require('./lib.js');
 L.run('the developer menu', async (p, T, errs) => {
   await L.quickStart(p);
@@ -35,9 +35,9 @@ L.run('the developer menu', async (p, T, errs) => {
   T.ok(await ev(() => !!document.querySelector('.devmenu') && DV.Game.state === 'paused'), '` opens it too');
 
   // go to a landmark
-  T.eq(await click('Merciless Mart'), 'ok', 'Go to: the Merciless Mart');
+  T.eq(await click('Register Hall'), 'ok', 'Go to: the Register Hall');
   const at = await ev(() => ({ state: DV.Game.state, place: DV.World.current.placeName(DV.Player.x, DV.Player.z), d: Math.hypot(DV.Player.x + 128, DV.Player.z - 310) }));
-  T.ok(at.state === 'playing' && at.d < 40 && /Candor/.test(at.place.sub), 'you\'re there, back in the game (' + at.place.name + ' · ' + at.place.sub + ')', at);
+  T.ok(at.state === 'playing' && at.d < 40 && /Teller/.test(at.place.sub), 'you\'re there, back in the game (' + at.place.name + ' · ' + at.place.sub + ')', at);
 
   // the hour
   await press('Backquote');
@@ -50,13 +50,13 @@ L.run('the developer menu', async (p, T, errs) => {
   await ev(() => hit('.devmenu .btn', '×4'));
   await ev(() => { DV.Menus.closeSide(); DV.Game.resume(); });
   const wall = await ev(() => {
-    // the Testing Center's outside wall, from the pavement on Lake Street: walk north into it
+    // the Lantern House's outside wall, from the pavement on Lake Street: walk north into it
     DV.Dev.go(30, 77.5, Math.PI); QA.step(0.1);
     const z0 = DV.Player.z;
     DV.Game.rig.yaw = Math.PI; DV.Input.keys.KeyW = true; QA.step(2); DV.Input.keys.KeyW = false;
     return { z0, z1: DV.Player.z, speed: DV.Dev.flags.speed };
   });
-  T.ok(wall.z1 < 70, 'noclip ×4: straight through the Testing Center\'s wall (z ' + wall.z0.toFixed(1) + ' → ' + wall.z1.toFixed(1) + ')', wall);
+  T.ok(wall.z1 < 70, 'noclip ×4: straight through the Lantern House\'s wall (z ' + wall.z0.toFixed(1) + ' → ' + wall.z1.toFixed(1) + ')', wall);
   // flying: up with Space, and V lands you on the nearest ground you could stand on
   const fly = await ev(() => {
     DV.Dev.flags.speed = 1;
@@ -86,7 +86,7 @@ L.run('the developer menu', async (p, T, errs) => {
   await p.waitForFunction(() => DV.WorldMap.T, null, { timeout: 5000 }).catch(() => {});
   const mp = await ev(() => {
     const cv = document.getElementById('map-canvas'), M = DV.WorldMap, Tt = M.T;
-    // the screen point of the Erudite headquarters
+    // the screen point of the Lumen headquarters
     const x = 284, z = 310 + 26;
     const r = cv.getBoundingClientRect();
     const sx = (x - Tt.cx) * Tt.s + Tt.w / 2, sy = (z - Tt.cz) * Tt.s + Tt.h / 2;
@@ -98,15 +98,15 @@ L.run('the developer menu', async (p, T, errs) => {
   // story jumps
   await press('Backquote');
   await click('Day 3');
-  T.ok(await L.until(p, () => DV.World.current && DV.World.current.id === 'd_compound' && DV.Game.state === 'playing', 30000), 'Story → Dauntless Day 3: into the compound');
-  T.ok(await ev(() => DV.Clock.day() === 3 && DV.Clock.str() === '07:30' && DV.District.currentId() === 'dauntless'), 'Day 3, 07:30, in the Dauntless district');
+  T.ok(await L.until(p, () => DV.World.current && DV.World.current.id === 'd_compound' && DV.Game.state === 'playing', 30000), 'Story → Warden Day 3: into the compound');
+  T.ok(await ev(() => DV.Clock.day() === 3 && DV.Clock.str() === '07:30' && DV.District.currentId() === 'dauntless'), 'Day 3, 07:30, in the Warden district');
   await press('Backquote');
   T.ok(await ev(() => [...document.querySelectorAll('.devmenu .btn')].some((b) => /Transfer Dormitory|Dormitory/.test(b.textContent))), 'Go to lists the compound\'s rooms');
-  await click('Candor');
-  T.ok(await L.until(p, () => DV.Chapter.active && DV.Chapter.id === 'week_candor' && DV.Game.state === 'playing', 30000), 'Story → First week: Candor');
+  await click('Tellers');
+  T.ok(await L.until(p, () => DV.Chapter.active && DV.Chapter.id === 'week_candor' && DV.Game.state === 'playing', 30000), 'Story → First week: the Tellers');
   await press('Backquote');
-  await click('The Choosing');
-  T.ok(await L.until(p, () => DV.Chapter.active && DV.Chapter.id === 'ceremony', 30000), 'Story → the Choosing Ceremony');
+  await click('Oathday');
+  T.ok(await L.until(p, () => DV.Chapter.active && DV.Chapter.id === 'ceremony', 30000), 'Story → Oathday');
 
   // off again: the readout goes
   await ev(() => DV.Settings.set('devMenu', false));

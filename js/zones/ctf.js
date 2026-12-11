@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — Capture the Flag: the night game at the old pier
+   OATHBOUND — Capture the Flag: the night game at the old pier
    The night of Day 3, the class rides the train out to the dead fairground
    at the end of Lake Street, where the old Ferris wheel stands on its pier
    out in the marsh. Two teams: Mark Rivera's and Shay Morrow's. Paint
@@ -191,7 +191,7 @@
     award() {},
     rankings() { return []; },
   };
-  // (the initiation's quest only when it's the initiation's game)
+  // (the novitiate's quest only when it's the novitiate's game)
   const qObj = (...a) => { if (!CTF.lg) DV.Quests.setObj(...a); };
   const CTF = {
     st() { const s = st(); return s.ctf || (s.ctf = { done: false }); },
@@ -203,7 +203,7 @@
       if (m >= T('19:10') && !s.called) {
         s.called = true;
         DV.Audio.play('chime');
-        setTimeout(() => DV.UI.subtitle('Mark Rivera', 'Initiates! Tonight we play a game. Training Passage, nine o\'clock. Wear black. Everyone already does.', 6), 900);
+        setTimeout(() => DV.UI.subtitle('Mark Rivera', 'Novices! Tonight we play a game. Training Passage, nine o\'clock. Wear black. Everyone already does.', 6), 900);
         if (!DV.Quests.started('capture_flag')) { DV.Quests.start('capture_flag'); }
       }
       if (s.called && !s.missed && m >= T('20:40') && m < T('21:25') && Math.hypot(DV.Player.x - 24.5, DV.Player.z + 12.5) < 3.4 && DV.Game.state === 'playing' && !DV.StageOne.seqs.length) {
@@ -247,9 +247,9 @@
       if (!DV.Quests.started('capture_flag')) DV.Quests.start('capture_flag');
       DV.Chapter.start('ctf', { instant: true, step: o.play ? 'play' : undefined });
     },
-    /* ---- the paint league: after initiation, in the evenings, on the same pier (Act II, before the sweeps) ---- */
+    /* ---- the paint league: after novitiate, in the evenings, on the same pier (Act II, before the sweeps) ---- */
     lg: null,
-    // who's who: the initiation's class, or, in a league game, the league's members
+    // who's who: the novitiate's class, or, in a league game, the league's members
     I() { return this.lg ? LEAGUE_I : DV.Initiation; },
     league() { const w = DV.State.data.world || (DV.State.data.world = {}); return w.ctfLeague || (w.ctfLeague = { played: 0, won: 0, lost: 0, streak: 0, best: 0, flags: 0 }); },
     canLeague() {
@@ -531,7 +531,7 @@
         CTF.st().climbed = true;
         DV.Stats.addXP(40, 'Climbed the wheel in the dark');
       }
-      setTimeout(() => DV.UI.subtitle('', '[The whole city, dark inside the Fence. And down in the fairground, a smear of orange light: their flag, ' + SPOT_NAMES[CTF.st().flag] + '. Two of them guarding it.]', 6), 1400);
+      setTimeout(() => DV.UI.subtitle('', '[The whole city, dark inside the Wall. And down in the fairground, a smear of orange light: their flag, ' + SPOT_NAMES[CTF.st().flag] + '. Two of them guarding it.]', 6), 1400);
       setTimeout(() => DV.UI.subtitle('Mark Rivera', '[From the rung below, quiet, nearly smiling:] See it? Good. Now get down before I have to explain to Dana how I lost you off a Ferris wheel.', 5.5), 7600);
     },
     take(Ch) {
@@ -766,7 +766,7 @@
   /* ------------------------------ the quest ------------------------------ */
   DV.QuestDB.add({
     id: 'capture_flag', title: 'Capture the Flag', type: 'side', giver: 'd_mark',
-    summary: 'A Dauntless tradition: two teams, paint markers, the old fairground at the end of Lake Street at night. Find their flag before they find yours.',
+    summary: 'A Warden tradition: two teams, paint markers, the old fairground at the end of Lake Street at night. Find their flag before they find yours.',
     startText: 'Mark Rivera: "Training Passage, nine o\'clock. Wear black."',
     objectives: [
       { id: 'meet', text: 'Be by the Training Passage at nine for the train (Day 3)', target: { x: 24.5, z: -12.5 } },
@@ -790,7 +790,7 @@
   document.head.appendChild(css);
 
   CTF.SPOTS = SPOTS; CTF.nodes = nodes; CTF.route = route;
-  // the league's board in the Pit: a name on a list, and a train to catch
+  // the league's board in the Hollow: a name on a list, and a train to catch
   DV.DialogueDB.add('ctf_league', {
     nodes: {
       start: {

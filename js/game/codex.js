@@ -1,6 +1,6 @@
 /* ==========================================================================
-   DIVERGENT — the Codex: lore entries opened by play
-   Watches what you do (flags, quests, places, reading, the Choosing) and
+   OATHBOUND — the Codex: lore entries opened by play
+   Watches what you do (flags, quests, places, reading, Oathday) and
    opens entries from js/data/codex.js as their conditions come true. What's
    open, and what you've read, lives in DV.State.data.codex.
    The very first check on a new or loaded game is silent, so a save doesn't

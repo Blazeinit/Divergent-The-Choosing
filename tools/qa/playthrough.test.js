@@ -4,9 +4,9 @@
 // suite that catches what fast-forwarded tests can't:
 //   - Claire's results talk read slowly: the completion banner must wait for the talk to end, and
 //     the camera must come back afterwards (it used to stay stuck in the conversation framing);
-//   - out of the Testing Center on foot, through the front gate, to the bus;
-//   - the Choosing Ceremony for each of the five factions: hurry the names, walk to the knife,
-//     walk to a bowl, choose, walk over to your new faction (through the crowd of initiates, who
+//   - out of the Lantern House on foot, through the front gate, to the bus;
+//   - Oathday for each of the five Houses: hurry the names, walk to the knife,
+//     walk to a bowl, choose, walk over to your new House (through the crowd of novices, who
 //     used to block you short of your place so the ceremony waited forever), and leave with them.
 const L = require('./lib.js');
 L.run('playthrough: walked and read like a player', async (p, T, errs) => {
@@ -71,7 +71,7 @@ L.run('playthrough: walked and read like a player', async (p, T, errs) => {
   T.eq(await ev(() => pressE()), 'bus_home', 'the bus: "Ride home"');
   await ev(() => QA.end());
 
-  /* ---------- the Choosing Ceremony, five times ---------- */
+  /* ---------- Oathday, five times ---------- */
   for (const f of ['dauntless', 'abnegation', 'amity', 'candor', 'erudite']) {
     await ev(() => {
       DV.State.setFlag('results_discussed');
@@ -87,11 +87,11 @@ L.run('playthrough: walked and read like a player', async (p, T, errs) => {
     const bowl = await ev((f) => { walkTo(DV.Hub.BOWLS[f], 13.35); return pressE(); }, f);
     T.ok(knife === 'cer_knife' && bowl === 'cer_bowl_' + f, f + ': walk to the knife, then to the bowl', [knife, bowl]);
     await ev(() => { QA.pick('let your blood'); QA.step(0.3); let n = 0; while (DV.Game.state !== 'playing' && n++ < 1000) QA.step(0.05); });
-    // walk over to your faction; the crowd stops you short, and that has to be enough
+    // walk over to your House; the crowd stops you short, and that has to be enough
     const join = await ev(() => { const s = DV.Chapter.mySpot; const r = walkTo(s.x, s.z); let n = 0; while (!DV.Chapter.flag('placed') && n++ < 400) QA.step(0.05); return { walk: r, placed: DV.Chapter.flag('placed'), faction: DV.State.data.player.faction }; });
-    T.ok(join.placed && join.faction === f, f + ': walk over to your new faction and you take your place among them (got to ' + join.walk.d + ' m)', join);
+    T.ok(join.placed && join.faction === f, f + ': walk over to your new House and you take your place among them (got to ' + join.walk.d + ' m)', join);
     const fin = await ev(() => { let n = 0; while (!DV.Chapter.flag('finale') && n++ < 20000) { DV.Input.keys.Space = true; QA.step(0.05); } DV.Input.keys.Space = false; QA.step(7); return DV.Chapter.flag('finale') && !DV.Player.pinned && DV.Game.state === 'playing'; });
-    T.ok(fin, f + ': the last names, the finale, and the factions file out');
+    T.ok(fin, f + ': the last names, the finale, and the Houses file out');
     const out = await ev(() => { walkTo(23, 34.0); return pressE(); });
     T.eq(out, 'cer_leave', f + ': out through the doors with them');
     T.ok(await L.until(p, () => DV.Chapter.id !== 'ceremony' && DV.Game.state === 'playing', 30000), f + ': …into ' + (f === 'dauntless' ? 'the run for the train' : 'the arrival'));

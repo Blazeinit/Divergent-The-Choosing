@@ -1,6 +1,6 @@
 // The city going about its day (js/game/citylife.js): scenes on the pavement near you, by sector and
 // hour; nobody standing in a wall, a road or street furniture; a stallholder hands you something; by
-// night only the Dauntless crews and the factionless fires; nothing of it drawn from inside.
+// night only the Warden crews and the unsworn fires; nothing of it drawn from inside.
 const L = require('./lib.js');
 L.run('city life: scenes on the pavements', async (p, T, errs) => {
   const ev = (fn, a) => p.evaluate(fn, a);
@@ -51,10 +51,10 @@ L.run('city life: scenes on the pavements', async (p, T, errs) => {
   await go(-300, 352, 23);
   await p.waitForTimeout(400);
   const night = await ev(() => { const cl = DV.CityLife.active(); for (const s of cl.scenes) cl.release(s); cl.scenes = []; cl.first = true; return 1; }).then(() => p.waitForTimeout(1500)).then(() => check());
-  T.ok(night.scenes.every((k) => k === 'crew' || k === 'fire') && night.scenes.length <= 1, 'after ten at night, only the fires (and the Dauntless): ' + night.scenes.join(', '), night);
-  // nothing of it from inside the Testing Center
+  T.ok(night.scenes.every((k) => k === 'crew' || k === 'fire') && night.scenes.length <= 1, 'after ten at night, only the fires (and the Wardens): ' + night.scenes.join(', '), night);
+  // nothing of it from inside the Lantern House
   await ev(() => { DV.Player.place(40, 57, Math.PI); });
   await p.waitForTimeout(800);
-  T.ok(await ev(() => { const cl = DV.CityLife.active(); return !cl.shown && cl.scenes.every((s) => s.people.every((q) => !q.model.root.visible)); }), 'none of it drawn from inside the Testing Center');
+  T.ok(await ev(() => { const cl = DV.CityLife.active(); return !cl.shown && cl.scenes.every((s) => s.people.every((q) => !q.model.root.visible)); }), 'none of it drawn from inside the Lantern House');
   T.noErrors(errs);
 });

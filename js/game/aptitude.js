@@ -1,9 +1,9 @@
 /* ==========================================================================
-   DIVERGENT — hidden aptitude system
+   OATHBOUND — hidden Reading system
    Simulation scripts and dialogue choices call record({...weights}, label).
-   Weights may target factions directly (abnegation, dauntless, erudite,
-   candor, amity), behavioural traits (mapped onto factions at scoring
-   time) or `div` (simulation awareness → divergence).
+   Weights may target Houses directly (abnegation, dauntless, erudite,
+   candor, amity), behavioural traits (mapped onto Houses at scoring
+   time) or `div` (simulation awareness → blankness).
    The player never sees raw values (debug mode excepted).
    ========================================================================== */
 (function () {
@@ -11,7 +11,7 @@
   const DV = window.DV;
 
   const FACTIONS = ['abnegation', 'dauntless', 'erudite', 'candor', 'amity'];
-  // trait → faction contribution
+  // trait → House contribution
   const TRAIT_MAP = {
     selflessness: { abnegation: 1.0 },
     bravery: { dauntless: 1.0 },
@@ -46,7 +46,7 @@
         else if (a.traits[k] !== undefined) a.traits[k] += v;
       }
       a.choices.push({ sim: this.sims[this.simIndex] || '?', label: label || '', w });
-      if (DV.Config.DEBUG) console.log('[Aptitude]', label, JSON.stringify(w), JSON.stringify(this.totals()));
+      if (DV.Config.DEBUG) console.log('[Reading]', label, JSON.stringify(w), JSON.stringify(this.totals()));
     },
     start() {
       const a = this.data();
@@ -77,7 +77,7 @@
       const t = this.totals();
       const sorted = FACTIONS.slice().sort((x, y) => t[y] - t[x]);
       const s0 = t[sorted[0]], s1 = t[sorted[1]], s2 = t[sorted[2]];
-      // spread-based divergence: several factions nearly tied at a meaningful level
+      // spread-based blankness: several Houses nearly tied at a meaningful level
       let div = a.divergence;
       const close2 = s0 > 1 && s1 >= s0 * 0.86;
       const close3 = s0 > 1 && s2 >= s0 * 0.75;
@@ -99,7 +99,7 @@
       a.recordedAs = inconclusive ? results[0] : result;
       a.divergenceScore = Math.round(div * 10) / 10;
       a.status = 'complete';
-      if (DV.Config.DEBUG) console.log('[Aptitude] RESULT', result, results, t, 'div', div);
+      if (DV.Config.DEBUG) console.log('[Reading] RESULT', result, results, t, 'div', div);
       return a;
     },
     finalizeRecord() {

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   DIVERGENT — the farms, and the ground between the city and them
-   Amity's farmland is worked land: the crops standing in their rows (wheat,
+   OATHBOUND — the farms, and the ground between the city and them
+   the Tillers' farmland is worked land: the crops standing in their rows (wheat,
    corn, cabbages, beans up their poles), orchards in lines, hedgerows and
    fences with gates in them, ditches along the roads, hay out on the stubble,
    scarecrows, and the farms themselves: the house with its porch, the barn,
@@ -8,7 +8,7 @@
    windpump over its trough, the coop, a pond, the hives, a greenhouse or a
    row of polytunnels. Between the last streets and the farms is the city's
    ragged edge: depots and warehouses, a rail yard, gas stations, allotments,
-   factionless camps round their fire barrels, overgrown lots, billboards, the
+   unsworn camps round their fire barrels, overgrown lots, billboards, the
    poles and their wires. In the city, its empty lots: a garden, a market, the
    wrecks. Along the shore, the reeds and the old jetties.
 
@@ -186,7 +186,7 @@
     };
     ad('ad0', '#d8b44a', '#8a2a1c', 'AMITY · PEACE & PLENTY', 'FRESH FROM THE FARMS · EVERY DAY AT THE MARKET');
     ad('ad1', '#2c4c78', '#e8ecf0', 'KNOWLEDGE IS PROGRESS', 'ERUDITE · THE LIBRARY IS OPEN TO ALL');
-    ad('ad2', '#2a2a2a', '#e0d4b4', 'FACTION BEFORE BLOOD', 'THE CHOOSING · SECTOR HALLS · ALL ARE WELCOME');
+    ad('ad2', '#2a2a2a', '#e0d4b4', 'Oath over kin', 'THE CHOOSING · SECTOR HALLS · ALL ARE WELCOME');
     ad('ad3', '#e0e0d8', '#1a1a1a', 'THE TRUTH IS PLAIN', 'CANDOR · MERCILESS MART · STATE & WASHINGTON');
     void h;
   }
@@ -1033,7 +1033,7 @@
       }
       return out;
     }
-    // put a piece down if it fits (nothing under it, no road, inside the Fence and off the marsh):
+    // put a piece down if it fits (nothing under it, no road, inside the Wall and off the marsh):
     // it.force skips the check (things that belong together: a farm's own buildings, laid out)
     put(it, opts) {
       opts = opts || {};
@@ -1050,7 +1050,7 @@
       return true;
     }
     // somewhere nothing may stand: a road (the city's, the roads out, the farm roads), a pavement, a
-    // block, the Testing Center, a landmark's ground, the Fence's cordon, the marsh
+    // block, the Lantern House, a landmark's ground, the Wall's cordon, the marsh
     off(q, opts) {
       const c = this.c0, cx = (q[0] + q[2]) / 2, cz = (q[1] + q[3]) / 2;
       if (q[2] > this.shore - 0.5 && !(opts && opts.marsh)) return true;
@@ -1169,7 +1169,7 @@
         void trees;
       }
       for (const st of F.steads) this.stead(st);
-      // Amity's own: polytunnels and greenhouses out round the headquarters, the drive in
+      // The Tillers' own: polytunnels and greenhouses out round the headquarters, the drive in
       const am = DV.CityMap.landmark('amity');
       for (let k = 0; k < 5; k++) this.put({ k: 'tunnel', x: am.x - 30 + k * 7, z: am.z + am.d / 2 + 24, rot: 0, d: 16 });
       for (let k = 0; k < 2; k++) this.put({ k: 'greenhouse', x: am.x + 22 + k * 9, z: am.z + am.d / 2 + 22, rot: 0, d: 14 });

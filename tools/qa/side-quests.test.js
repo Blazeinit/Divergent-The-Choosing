@@ -40,7 +40,7 @@ L.run('side quests, menus, save/load', async (p, T, errs) => {
   const coffee = await ev(() => { QA.tp(69, 23.0); return [QA.act('coffee', 'coffee:brk_coffee'), DV.State.flag('coffee_stolen')]; });
   T.ok(coffee[1], 'coffee stolen unseen', coffee[0]);
   await ev(() => { QA.talk('nate_russo'); QA.pick('swiped'); QA.end(); });
-  T.eq(await ev(() => QA.q('initiation')), 'complete', 'Initiation Starts Early complete');
+  T.eq(await ev(() => QA.q('initiation')), 'complete', 'Novitiate Starts Early complete');
   // caught version: Frank turned toward you
   const caught = await ev(() => {
     DV.Inventory.remove('coffee');

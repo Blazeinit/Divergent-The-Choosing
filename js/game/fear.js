@@ -1,11 +1,11 @@
 /* ==========================================================================
-   DIVERGENT — Stage Two: the fear engine
-   Every fear simulation runs on the same heart. The serum finds the fear;
+   OATHBOUND — Stage Two: the fear engine
+   Every night trial runs on the same heart. The draught finds the fear;
    the technician watches one number: your pulse. It climbs with whatever
    the simulation does to you and comes down when you slow your breathing
    (hold Space, standing still), and Composure and Resolve help. Calm under
    the threat is one way out. Doing the thing the fear says you can't is
-   another. A Divergent mind (or a very stubborn one) may notice that none
+   another. a Blank mind (or a very stubborn one) may notice that none
    of it is real, and bend it, and that is what the leaders watch for.
 
      DV.Fear.define(id, mod)    a fear: { title, zone, intro, start(Ch, zone), update(Ch, dt) → fear 0..2.4,
@@ -16,7 +16,7 @@
      DV.Fear.heart(Ch, dt, f, o) the pulse this frame → null | 'calm' | 'aware' | 'blackout'
      DV.Fear.stop(Ch)           the monitor away, the picture back to normal
      DV.Fear.points(r)          what a fear is worth on the board: time, and how you got out
-     DV.Fear.own()              the fear that's yours, read off your aptitude test
+     DV.Fear.own()              the fear that's yours, read off your Reading
 
    Saved in DV.State.data.story.stage2 (made on first use, so older saves load as they were).
    ========================================================================== */
@@ -36,7 +36,7 @@
     shot: { label: 'Did as you were told', k: 0.55 },
     blackout: { label: 'Blacked out', k: 0.3 },
   };
-  // the fears a Dauntless class meets, and what the board calls them
+  // the fears a Warden class meets, and what the board calls them
   const NAMES = {
     tank: 'Drowning', beam: 'Falling', crows: 'The crows', box: 'The box', fire: 'Fire', family: 'Your family', own: 'Your own fear',
   };
@@ -145,7 +145,7 @@
       Ch.t += dt;
       const breathing = o.breath !== false && input.down('Space') && P.speed < 0.3;
       Ch.breathing = breathing;
-      // Slow Time (a Divergent perk): breathe steadily while it's bad and the world slows round you
+      // Slow Time (a Blank perk): breathe steadily while it's bad and the world slows round you
       // (the fear's own update runs at Ch.slow next frame; your heart doesn't)
       const slowing = !!(DV.Perks && DV.Perks.on('sim.slow')) && breathing && Ch.hr > 96;
       if (slowing !== !!Ch.slowing) { Ch.slowing = slowing; Ch.mon.el.classList.toggle('slowtime', slowing); if (slowing) DV.Audio.play('glitch', { volume: 0.4 }); }
@@ -169,7 +169,7 @@
       if (o.calm !== false && o.threatened && Ch.hr < 88 && Ch.t > (o.minCalm || 12)) { Ch.calmT += dt; if (Ch.calmT > 3) return 'calm'; } else Ch.calmT = 0;
       // pinned at the top for too long: the simulation lets you go, and the board knows it
       if (Ch.hr >= 184) { Ch.overT += dt; if (Ch.overT > (o.blackoutAfter || 10)) return 'blackout'; } else Ch.overT = Math.max(0, Ch.overT - dt * 0.5);
-      // the thing a Divergent mind notices
+      // the thing a Blank mind notices
       if (Ch.canAware && !Ch.awareOffered && Ch.t > (o.awareAfter || 9) && Ch.hr > 110) {
         Ch.awareOffered = true;
         Ch.mon.aware(true, '[AWARE]  This isn\'t real.  — press R');
@@ -219,7 +219,7 @@
     },
 
     /* ------------------------------ your own fear ------------------------------ */
-    // read off what you did in your aptitude test: { id, line } (id: child | dog | tribunal | needle)
+    // read off what you did in your Reading: { id, line } (id: child | dog | tribunal | needle)
     own() {
       const a = DV.State.data.aptitude, t = a.traits || {};
       const said = (re) => (a.choices || []).some((c) => re.test(c.label || ''));

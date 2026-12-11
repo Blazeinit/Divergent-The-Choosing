@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — quest definitions (Builds 1 & 2)
+   OATHBOUND — quest definitions (Builds 1 & 2)
    Objectives are revealed in order unless `hidden` (revealed by scripts)
    or `parallel` (active immediately). `target` drives the compass marker:
    { npc: id } | { spot: id } | { room: id } | { door: id } | { x, z }
@@ -10,25 +10,25 @@
   const Q = (d) => DV.QuestDB.add(d);
 
   Q({
-    id: 'aptitude_day', title: 'Aptitude Day', type: 'main', giver: null,
-    summary: 'Today you take the aptitude test. Tomorrow, at the Choosing Ceremony, you choose the faction you will belong to for the rest of your life.',
-    startText: 'You arrived at the Sector 4 Aptitude Testing Center just before eight. Candidates check in at reception, show their name badge at security, and wait to be called.',
+    id: 'aptitude_day', title: 'Reading Day', type: 'main', giver: null,
+    summary: 'Today you take the Reading. Tomorrow, at Oathday, you choose the House you will belong to for the rest of your life.',
+    startText: 'You arrived at the Sector 4 Reading Lantern House just before eight. Candidates check in at reception, show their name badge at security, and wait to be called.',
     objectives: [
       { id: 'checkin', text: 'Check in at Reception (lobby, east desk)', target: { npc: 'martha_bell' } },
       { id: 'security', text: 'Show your name badge at the security checkpoint', target: { npc: 'dean_walsh' } },
       { id: 'wait', text: 'Wait to be called (explore, talk, or rest on a bench)', target: { room: 'hall' } },
       { id: 'report', text: 'Report to Testing Room 4', target: { door: 'tr4_door' } },
       { id: 'technician', text: 'Speak with your technician, Claire Dawson', target: { npc: 'claire_dawson' } },
-      { id: 'simulation', text: 'Complete the aptitude simulation', target: { x: 48.5, z: 11.6 } },
+      { id: 'simulation', text: 'Complete the Reading simulation', target: { x: 48.5, z: 11.6 } },
       { id: 'results', text: 'Discuss your results with Claire', target: { npc: 'claire_dawson' } },
     ],
     rewards: { xp: 150 },
-    completeText: 'The aptitude test is over. Whatever the result, the choice is still yours. Tomorrow, at the Choosing Ceremony.',
+    completeText: 'the Reading is over. Whatever the result, the choice is still yours. Tomorrow, at Oathday.',
   });
 
   Q({
     id: 'lost_bird', title: 'The Wooden Bird', type: 'side', giver: 'lucy_barnes',
-    summary: 'Lucy Barnes, an Amity candidate, lost a small carved bird her grandmother made. She is too embarrassed to ask the staff for help.',
+    summary: 'Lucy Barnes, a Tiller candidate, lost a small carved bird her grandmother made. She is too embarrassed to ask the staff for help.',
     objectives: [
       { id: 'find', text: 'Find Lucy\'s carved wooden bird', target: { room: 'hall' } },
       { id: 'storage', text: 'Search the Lost & Found bin in the Storage Room', hidden: true, target: { x: 59.4, z: 35.1 } },
@@ -40,7 +40,7 @@
 
   Q({
     id: 'cold_feet', title: 'Cold Feet', type: 'side', giver: 'daniel_webb',
-    summary: 'An Abnegation candidate, Daniel Webb, has been hiding in the washroom instead of waiting to be called. His test is scheduled for 11:30 in Room 4. If he is not ready by noon, he will be marked absent.',
+    summary: 'A Hearth candidate, Daniel Webb, has been hiding in the washroom instead of waiting to be called. His test is scheduled for 11:30 in Room 4. If he is not ready by noon, he will be marked absent.',
     objectives: [
       { id: 'find', text: 'Find out why Daniel Webb is hiding', target: { npc: 'daniel_webb' } },
       { id: 'learn', text: 'Learn what Daniel is really afraid of', hidden: true, target: { npc: 'daniel_webb' } },
@@ -63,8 +63,8 @@
   });
 
   Q({
-    id: 'initiation', title: 'Initiation Starts Early', type: 'side', giver: 'nate_russo',
-    summary: 'Nate Russo, a Dauntless candidate, dared you to steal a cup of staff coffee from the Staff Break Room without getting caught.',
+    id: 'initiation', title: 'Novitiate Starts Early', type: 'side', giver: 'nate_russo',
+    summary: 'Nate Russo, a Warden candidate, dared you to steal a cup of staff coffee from the Staff Break Room without getting caught.',
     objectives: [
       { id: 'coffee', text: 'Take a cup of staff coffee from the Break Room — unseen', target: { x: 69, z: 23 } },
       { id: 'return', text: 'Bring the coffee to Nate', hidden: true, target: { npc: 'nate_russo' } },
@@ -97,22 +97,22 @@
   });
   /* ------------------------------ Build 2 ------------------------------ */
   Q({
-    id: 'the_choosing', title: 'The Choosing', type: 'main', giver: null,
-    summary: 'The test is over. Tonight you go home to your family. Tomorrow, at the Choosing Ceremony in the Hub, you cut your palm and let your blood fall into one of five bowls — and that faction is yours for the rest of your life.',
+    id: 'the_choosing', title: 'Oathday', type: 'main', giver: null,
+    summary: 'The test is over. Tonight you go home to your family. Tomorrow, at Oathday in the Hub, you cut your palm and let your blood fall into one of five bowls — and that House is yours for the rest of your life.',
     startText: 'Candidates who have finished testing may go home. Buses leave from the street outside the front gate.',
     objectives: [
       // (the marker leads to the bus, unless you've set off on foot and your own door is nearer)
       { id: 'leave', text: 'Go home — the bus waits outside the front gate (or walk: it\'s a long way)', target: () => DV.Build2.homeTarget() },
       { id: 'dinner', text: 'Have dinner with your family', hidden: true, target: { x: 3.4, z: 3.6 } },
       { id: 'sleep', text: 'Get some sleep — your room is at the back', hidden: true, target: { x: 15.4, z: 8.9 } },
-      { id: 'ceremony', text: 'The Choosing Ceremony: wait for your name', hidden: true, target: { x: 22, z: 14 } },
-      { id: 'choose', text: 'Cut your palm and choose a faction', hidden: true, target: { x: 22, z: 14 } },
-      { id: 'follow', text: 'Follow your new faction', hidden: true },
+      { id: 'ceremony', text: 'Oathday: wait for your name', hidden: true, target: { x: 22, z: 14 } },
+      { id: 'choose', text: 'Cut your palm and choose a House', hidden: true, target: { x: 22, z: 14 } },
+      { id: 'follow', text: 'Follow your new House', hidden: true },
     ],
     rewards: { xp: 200 },
-    completeText: 'You chose. Faction before blood.',
+    completeText: 'You chose. Oath over kin.',
   });
-  /* ------------------------------ Build 3: Dauntless ------------------------------ */
+  /* ------------------------------ Build 3: the Wardens ------------------------------ */
   const Ini = () => DV.Initiation;
   const trainText = () => {
     const I = Ini();
@@ -137,13 +137,13 @@
   };
   Q({
     id: 'stage_one', title: 'Stage One', type: 'main', giver: null,
-    summary: 'Dauntless initiation, stage one: the body. Three days of guns, knives and fists, and a ranking at the end of it. The bottom of the board doesn\'t become Dauntless. It doesn\'t become anything.',
-    startText: 'Mark Rivera: "Initiation starts at dawn. Eat. Find a bunk. Sleep if you can."',
+    summary: 'Warden novitiate, stage one: the body. Three days of guns, knives and fists, and a ranking at the end of it. The bottom of the board doesn\'t become a Warden. It doesn\'t become anything.',
+    startText: 'Mark Rivera: "Novitiate starts at dawn. Eat. Find a bunk. Sleep if you can."',
     objectives: [
-      { id: 'bunk', text: 'Find your bunk in the dormitory (west of the Pit) and get some sleep', target: { x: 1.75, z: -2.3 } },
+      { id: 'bunk', text: 'Find your bunk in the dormitory (west of the Hollow) and get some sleep', target: { x: 1.75, z: -2.3 } },
       { id: 'train', text: trainText, target: trainTarget, hidden: true },
       { id: 'final', text: 'Final rankings — Training Room, Day 6, 08:00', hidden: true, target: { room: 'training' } },
-      { id: 'stage2', text: 'Stage Two: report to the Simulation Room (north side of the Pit)', hidden: true, target: { x: 30.5, z: -15 } },
+      { id: 'stage2', text: 'Stage Two: report to the Simulation Room (north side of the Hollow)', hidden: true, target: { x: 30.5, z: -15 } },
     ],
     rewards: { xp: 250, rep: { dauntless: 10 } },
     completeText: 'You made it through Stage One. Stage Two is in your head.',
@@ -161,9 +161,9 @@
   });
   Q({
     id: 'ink', title: 'Ink', type: 'side', giver: 'd_nina',
-    summary: 'Nina Kaur runs the tattoo parlour on the east side of the Pit. Everyone gets one eventually. Joey Brennan has been working up to his for three years.',
+    summary: 'Nina Kaur runs the tattoo parlour on the east side of the Hollow. Everyone gets one eventually. Joey Brennan has been working up to his for three years.',
     objectives: [
-      { id: 'visit', text: 'Visit Nina\'s tattoo parlour (east side of the Pit)', target: { x: 63, z: -6 } },
+      { id: 'visit', text: 'Visit Nina\'s tattoo parlour (east side of the Hollow)', target: { x: 63, z: -6 } },
       { id: 'design', text: 'Choose your first tattoo', hidden: true, target: { npc: 'd_nina' } },
     ],
     rewards: { xp: 60, rep: { dauntless: 5 } },
@@ -171,7 +171,7 @@
   });
   Q({
     id: 'zip_line', title: 'The Zip Line', type: 'side', giver: 'd_bo',
-    summary: 'Bo Kaminski runs the zip line off the top of the Hancock building, after dark, for members — and for initiates he likes the look of.',
+    summary: 'Bo Kaminski runs the zip line off the top of the Needle building, after dark, for members — and for novices he likes the look of.',
     objectives: [
       { id: 'meet', text: 'Meet Bo by the Training Passage at 21:30', target: { x: 24, z: -12.5 } },
       { id: 'ride', text: 'Ride the zip line', hidden: true },
@@ -181,7 +181,7 @@
   });
   Q({
     id: 'bad_blood', title: 'Bad Blood', type: 'side', giver: null,
-    summary: 'Josh Miller has decided initiation is a contest of who can make someone else fall. He\'s chosen who. Then he started watching you.',
+    summary: 'Josh Miller has decided novitiate is a contest of who can make someone else fall. He\'s chosen who. Then he started watching you.',
     objectives: [
       { id: 'notice', text: () => 'Josh is going after ' + (Ini() ? Ini().first(Ini().underdog()) : 'someone') + '. Do something about it — or don\'t', target: { npc: 'd_josh' } },
       { id: 'chasm', text: 'Survive the night', hidden: true },
@@ -192,10 +192,10 @@
   });
 
   Q({
-    id: 'new_faction', title: 'Initiate', type: 'main', giver: null,
-    summary: 'Your first day in your new faction.',
+    id: 'new_faction', title: 'Novice', type: 'main', giver: null,
+    summary: 'Your first day in your new House.',
     objectives: [
-      { id: 'arrive', text: 'Arrive with your new faction', target: null },
+      { id: 'arrive', text: 'Arrive with your new House', target: null },
     ],
     rewards: { xp: 100 },
     completeText: 'You made it in. What happens next is up to you.',

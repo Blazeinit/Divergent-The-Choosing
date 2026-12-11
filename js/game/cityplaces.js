@@ -1,7 +1,7 @@
 /* ==========================================================================
-   DIVERGENT — the city's places that keep their own hours
+   OATHBOUND — the city's places that keep their own hours
    The lights ordinance: at midnight every window in the city goes dark
-   (js/engine/world.js dims them) — every one but the Erudite Directorate's.
+   (js/engine/world.js dims them) — every one but the Lumen Directorate's.
    Its tower burns till dawn, the only lit thing on the skyline, and nobody
    who asks is told why (the papers argue about it: js/data/news.js).
 

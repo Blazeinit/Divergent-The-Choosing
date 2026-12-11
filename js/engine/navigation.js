@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — grid navigation
+   OATHBOUND — grid navigation
    The zone builder rasterizes rooms into a 0.5m grid. Walls live on cell
    edges (bitmask), doors carry lock ids. A* with octile heuristic, then a
    string-pulling pass so NPCs walk in natural straight lines.

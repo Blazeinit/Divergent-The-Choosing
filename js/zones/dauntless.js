@@ -1,9 +1,9 @@
 /* ==========================================================================
-   DIVERGENT — Build 2, chapter 3 (Dauntless): getting in
-   The Dauntless don't walk to their compound. You run for a moving train
+   OATHBOUND — Build 2, chapter 3 (Warden): getting in
+   The Wardens don't walk to their compound. You run for a moving train
    and jump into an open door; ride it across the city; jump from the train
    onto a roof (too early or too late and you fall, or ride on to nowhere);
-   then step off a ledge into the dark — into the net — and the Pit.
+   then step off a ledge into the dark — into the net — and the Hollow.
    ========================================================================== */
 (function () {
   'use strict';
@@ -12,8 +12,8 @@
 
   const PL = () => DV.State.data.player;
   const isTransfer = () => PL().upbringing !== 'dauntless';
-  // who's with you: the Dauntless initiates from the ceremony
-  // the initiates who chose Dauntless with you, in black now
+  // who's with you: the Warden novices from the ceremony
+  // the novices who chose the Wardens with you, in black now
   const initiates = () => (DV.Hub ? DV.Hub.initiatesOf('dauntless') : []);
   const adult = (app, h) => { app.height = (app.height || 1) * (h || 1.05); return app; };
   const member = (i, sex) => adult(DV.Character.fromFaction('dauntless', sex || (i % 2 ? 'f' : 'm'), 'member:' + i, { age: 20 + ((i * 7) % 20) }));
@@ -95,7 +95,7 @@
       const people = initiates().slice(0, 5);
       Ch.runners = [];
       people.forEach((p, i) => Ch.runners.push(Ch.actor({ id: p.id, name: p.name, app: p.app, x: 24 + i * 3.2, z: 0.7 + (i % 2) * 0.9, rot: -Math.PI / 2, action: 'idle' })));
-      for (let i = 0; i < 4; i++) Ch.runners.push(Ch.actor({ id: 'm' + i, name: 'Dauntless', app: member(i), x: 40 + i * 4, z: 1.2 + (i % 2) * 0.6, rot: -Math.PI / 2, action: 'idle' }));
+      for (let i = 0; i < 4; i++) Ch.runners.push(Ch.actor({ id: 'm' + i, name: 'Wardens', app: member(i), x: 40 + i * 4, z: 1.2 + (i % 2) * 0.6, rot: -Math.PI / 2, action: 'idle' }));
       Ch.after(1.0, () => { DV.Audio.play('horn', { volume: 1 }); Ch.say(Ch.runners[0], 'Here it comes! Don\'t think — RUN!', 3); });
       Ch.after(2.5, () => DV.UI.notify('Run alongside the train (hold Shift) and jump (Space) into an open door.', 'info'));
     },
@@ -153,7 +153,7 @@
     nodes: {
       start: {
         speaker: '',
-        text: '[The last car clatters past and away down the line. Somewhere ahead, a cheer goes up from the open doors. You are standing on the tracks alone.]\n\nThe Dauntless don\'t wait for anyone. Miss the train, and you are factionless.',
+        text: '[The last car clatters past and away down the line. Somewhere ahead, a cheer goes up from the open doors. You are standing on the tracks alone.]\n\nThe Warden don\'t wait for anyone. Miss the train, and you are unsworn.',
         choices: [
           { text: 'Run for the next one. (Try again)', end: true, effect: () => { DV.Chapter.retry = true; } },
         ],
@@ -248,10 +248,10 @@
         () => 1.2,
         say(byId('nate_russo'), 'WOOOO! We made it!'),
         say(byId('kat_malone'), 'You made it. Barely. I watched.'),
-        say(byId('joey_brennan'), transfer ? 'A transfer, on the first try? Huh. Didn\'t have you down for that.' : 'Dauntless-born. Bet you\'ve done this a hundred times.'),
-        say(byId('josh_miller'), 'For the record — I\'m terrified. Candor. We say it out loud.', 3.4),
-        say(Ch.member, 'Listen up! This train doesn\'t stop for initiates. We get off on the roof up ahead.', 3.6),
-        say(Ch.member, 'You jump when I say jump. Stay on, and you ride it to the end of the line — factionless.', 3.8),
+        say(byId('joey_brennan'), transfer ? 'A transfer, on the first try? Huh. Didn\'t have you down for that.' : 'Warden-born. Bet you\'ve done this a hundred times.'),
+        say(byId('josh_miller'), 'For the record — I\'m terrified. The Tellers. We say it out loud.', 3.4),
+        say(Ch.member, 'Listen up! This train doesn\'t stop for novices. We get off on the roof up ahead.', 3.6),
+        say(Ch.member, 'You jump when I say jump. Stay on, and you ride it to the end of the line — unsworn.', 3.8),
       ], 'banter');
       DV.UI.notify('Stand in the open door. When the roof comes alongside — jump (Space or E).', 'info');
       Ch.interact({
@@ -329,8 +329,8 @@
       start: {
         speaker: '',
         text: () => (DV.Chapter.failWhy === 'early'
-          ? '[You jump too soon. There is no roof under you yet — only the gap between buildings, and the street, a very long way down.]\n\nThat\'s how initiates die on the first day. It happens every year.'
-          : '[The roof slides past. By the time you move, it\'s gone, and the train is carrying you away from the others, toward the end of the line.]\n\nThe Dauntless won\'t come back for you.'),
+          ? '[You jump too soon. There is no roof under you yet — only the gap between buildings, and the street, a very long way down.]\n\nThat\'s how novices die on the first day. It happens every year.'
+          : '[The roof slides past. By the time you move, it\'s gone, and the train is carrying you away from the others, toward the end of the line.]\n\nThe Warden won\'t come back for you.'),
         choices: [{ text: 'Try again.', end: true }],
       },
     },
@@ -346,7 +346,7 @@
     ];
     DV.Zones.define('d_roof', {
       name: 'Rooftop',
-      region: 'Above the Dauntless compound',
+      region: 'Above the Warden compound',
       chapter: true,
       noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 28, z1: 42 },
@@ -404,7 +404,7 @@
       Ch.jumpedFirst = false;
       const ppl = initiates();
       Ch.inits = ppl.slice(0, 7).map((p, i) => Ch.actor({ id: p.id, name: p.name, app: p.app, x: 9 + (i % 4) * 2.2, z: 6 + Math.floor(i / 4) * 2.4, rot: 0, action: i === 2 ? 'crouch' : 'idle' }));
-      Ch.members = [0, 1, 2].map((i) => Ch.actor({ id: 'rm' + i, name: 'Dauntless', app: member(i + 20), x: 3 + i * 1.5, z: 9 + i, rot: 0.6, action: 'arms_crossed' }));
+      Ch.members = [0, 1, 2].map((i) => Ch.actor({ id: 'rm' + i, name: 'Wardens', app: member(i + 20), x: 3 + i * 1.5, z: 9 + i, rot: 0.6, action: 'arms_crossed' }));
       Ch.leader = Ch.actor({ id: 'dana', name: 'Dana Cole', app: LEADER(), x: 13, z: 17.55, y: 0.9, rot: Math.PI, action: 'idle' });
       // the landing
       DV.Player.place(6.5, 3.6, 0.4);
@@ -418,10 +418,10 @@
         () => 1.2,
         () => { DV.Player.cineAction = null; Ch.say(Ch.inits[2] || Ch.inits[0], 'Ow. Ow. I\'m fine. Ow.', 2.2); return 1.4; },
         () => { Ch.shot([13, 2.4, 9], [13, 2.0, 17.6]); return 1.0; },
-        say(Ch.leader, 'Listen up! I\'m Dana Cole. I\'m one of the leaders of your new faction.'),
+        say(Ch.leader, 'Listen up! I\'m Dana Cole. I\'m one of the leaders of your new House.'),
         say(Ch.leader, 'Seven floors below this ledge is the members\' entrance to our compound.'),
         say(Ch.leader, 'If you can\'t make yourself jump off it, you don\'t belong with us.'),
-        say(Ch.leader, 'Initiates have the honour of going first. So.', 2.8),
+        say(Ch.leader, 'Novices have the honour of going first. So.', 2.8),
         () => { Ch.cut(false); Ch.say(Ch.leader, 'Who\'s first?', 3); Ch.setFlag('open'); Ch.openT = 0; },
       ], 'roof');
       Ch.interact({
@@ -471,9 +471,9 @@
     },
   });
 
-  /* ============================== 4. the net, and the Pit ============================== */
+  /* ============================== 4. the net, and the Hollow ============================== */
   // soft-edged gradients for the light shafts and the pools of daylight they make
-  // (shared and kept: built once, reused each time the Pit is built)
+  // (shared and kept: built once, reused each time the Hollow is built)
   const glowTex = {};
   const gradTex = (kind) => {
     if (glowTex[kind]) return glowTex[kind];
@@ -504,7 +504,7 @@
     const SHELVES = [[4.5, -13.2, 18, 13.6], [9, -13.2, 18, 13.6], [4.5, -13.2, 18, 60.4], [9, -13.2, 18, 60.4], [13.5, -13.2, 10, 60.4]];
     const LANTERNS = [];
     for (const [y, z0, z1, x] of SHELVES) for (let z = z0 + 3; z < z1 - 2; z += 6.5) LANTERNS.push({ x, y, z, warm: (z * 7) % 3 >= 1.5 });
-    // the Pit, as parts: the Build 2 arrival uses them as they are, and the Build 3 compound builds around them
+    // the Hollow, as parts: the Build 2 arrival uses them as they are, and the Build 3 compound builds around them
     function pitProps() {
       const props = [];
       const add = (type, x, z, o) => props.push(Object.assign({ type, x, z }, o || {}));
@@ -522,7 +522,7 @@
         { id: 'pit_tunnel', name: 'Tunnel', x0: 10, z0: 3.5, x1: 13, z1: 6.5, h: 3, floor: 'concrete_dark', wall: 'rock', ceiling: 'rock', light: { ambient: [0.12, 0.13, 0.17], color: [0.55, 0.7, 1], intensity: 0.8, spacing: 3, range: 4, fixture: 'bulb' } },
         {
           // the glass roof is built in build(): daylight from above, lamps along the paths
-          id: 'the_pit', name: 'The Pit', x0: 13, z0: -14, x1: 61, z1: 20, h: 18, floor: 'rock', wall: 'rock', noCeiling: true,
+          id: 'the_pit', name: 'The Hollow', x0: 13, z0: -14, x1: 61, z1: 20, h: 18, floor: 'rock', wall: 'rock', noCeiling: true,
           light: { ambient: [0.42, 0.45, 0.52], color: [1, 0.8, 0.55], intensity: 0.95, spacing: 0, range: 11, fixture: 'none', extra: [
             ...LANTERNS.map((l) => ({ x: l.x + (l.x < 30 ? 0.7 : -0.7), y: l.y + 2.4, z: l.z + 1.2, intensity: 0.75, range: 6.5, color: l.warm ? [1, 0.75, 0.45] : [0.55, 0.7, 1] })),
             { x: 37, z: 19, y: 2, intensity: 0.9, range: 12, color: [0.45, 0.65, 1] },
@@ -558,7 +558,7 @@
       const beam = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 2.6, 6, 10, 1, true), new THREE.MeshBasicMaterial({ color: 0xbfd0ff, transparent: true, opacity: 0.08, depthWrite: false, side: THREE.DoubleSide }));
       beam.position.set(5, 4, 5.5);
       ctx.add(beam);
-      // the chasm: a long drop beyond the railing, the river roaring at the bottom
+      // the rift: a long drop beyond the railing, the river roaring at the bottom
       const far = new THREE.Mesh(new THREE.PlaneGeometry(48, 36.4), rockMat(12, 9, 0x6a6e78));
       far.position.set(37, 0.2, 27.5); far.rotation.y = Math.PI;
       ctx.add(far);
@@ -606,7 +606,7 @@
         const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.18, 0.18), glow);
         lamp.position.set(x, 1.25, 19.85); ctx.add(lamp);
       }
-      // the glass roof, out over the chasm too: pale daylight through grimy panes on an iron frame
+      // the glass roof, out over the rift too: pale daylight through grimy panes on an iron frame
       const RX0 = 13, RX1 = 61, RZ0 = -14, RZ1 = 27.5, RY = 18;
       const sky = new THREE.Mesh(new THREE.PlaneGeometry(RX1 - RX0, RZ1 - RZ0), new THREE.MeshBasicMaterial({ color: 0xa9bccb, fog: false }));
       sky.rotation.x = Math.PI / 2;
@@ -671,8 +671,8 @@
     }
     DV.DauntlessPit = { SHELVES, LANTERNS, rooms: pitRooms, doors: pitDoors, props: pitProps, build: buildPit };
     DV.Zones.define('d_pit', {
-      name: 'The Pit',
-      region: 'Dauntless compound',
+      name: 'The Hollow',
+      region: 'Warden compound',
       chapter: true,
       underground: true,
       relaxed: true,
@@ -680,7 +680,7 @@
       noDiscover: true,
       bounds: { x0: -2, z0: -16, x1: 64, z1: 30 },
       buildingHeight: 18,
-      roof: { deck: 'rock', parapet: 0, kit: false }, // (underground: the rock over the rooms, round the Pit's glass roof)
+      roof: { deck: 'rock', parapet: 0, kit: false }, // (underground: the rock over the rooms, round the Hollow's glass roof)
       facade: 'rock',
       fog: { color: 0x1a212c, near: 45, far: 170 },
       sky: { visible: false, skyline: false, top: 0x000000, horizon: 0x000000, ground: 0x000000 },
@@ -708,7 +708,7 @@
         { x: 18, z: -6, rot: 1.2 }, { x: 22, z: -9, rot: 0.6 }, { x: 52, z: -8, rot: -0.7 }, { x: 56, z: -2, rot: -1.4 },
         { x: 30, z: 4, rot: 0 }, { x: 33, z: 3, rot: 0.3 }, { x: 46, z: 6, rot: -0.4 },
       ], { faction: 'dauntless', prefix: 'pit_', seed: 'pit', adults: true });
-      Ch.crowdM.forEach((a) => { a.name = 'Dauntless'; a.lookAt([15, 5]); });
+      Ch.crowdM.forEach((a) => { a.name = 'Wardens'; a.lookAt([15, 5]); });
       // the others who jumped before you
       const ppl = initiates();
       Ch.inits = ppl.slice(0, 6).map((p, i) => Ch.actor({ id: p.id, name: p.name, app: p.app, x: 2 + (i % 3) * 1.3, z: 8 + Math.floor(i / 3) * 1.0, rot: Math.PI, action: 'idle' }));
@@ -750,7 +750,7 @@
       Ch.say(Ch.mark, first ? 'First jumper — ' + nm + '!' : 'Next one down: ' + nm + '!', 3);
       DV.Audio.play('roar', { secs: 2.2, volume: 0.9 });
       for (const a of Ch.crowdM) { a.action = 'cheer'; Ch.after(2.5, () => { a.action = 'idle'; }); }
-      DV.Quests.activate('new_faction', 'arrive', 'Follow Mark into the Pit.');
+      DV.Quests.activate('new_faction', 'arrive', 'Follow Mark into the Hollow.');
       Ch.mark.walk([[11.5, 5], [16, 5], [33, 12], [37, 17.2]], 1.5, (a) => { a.face(37, 5); a.action = 'arms_crossed'; });
       Ch.inits.forEach((a, i) => { if (!a.ghost) a.walk([[11.5, 5], [16, 5], [31 + (i % 3) * 2.2, 12.5 + Math.floor(i / 3) * 1.4]], 1.4, (b) => b.face(37, 17)); });
       Ch.checkpoint('pit_walk');
@@ -769,18 +769,18 @@
       const say = (line, t) => () => { Ch.say(Ch.mark, DV.Dialogue.fill(line, {}), t || 3.6); return (t || 3.6) + 0.4; };
       Ch.seq([
         () => 1.2,
-        say('This is the Pit. It\'s loud, it\'s cold, and as of today it\'s home — for the ones who make it.'),
-        say('Behind me is the chasm. The river down there has been cutting through rock for a thousand years. It doesn\'t care about you.'),
+        say('This is the Hollow. It\'s loud, it\'s cold, and as of today it\'s home — for the ones who make it.'),
+        say('Behind me is the rift. The river down there has been cutting through rock for a thousand years. It doesn\'t care about you.'),
         say('Every year somebody tries to prove something on that railing. Don\'t be somebody.'),
-        say('Initiation starts at dawn. Eat. Find a bunk. Sleep if you can.', 3.2),
+        say('Novitiate starts at dawn. Eat. Find a bunk. Sleep if you can.', 3.2),
         () => { DV.Audio.setMusic('dauntless'); },
         () => {
           DV.Build2.dressFor('dauntless', 'Mark tosses you a bundle of black: a jacket, boots, a shirt that has clearly been somebody else\'s first.');
-          DV.Quests.setObj('new_faction', 'arrive', 'done', 'You made it into the Dauntless compound.');
+          DV.Quests.setObj('new_faction', 'arrive', 'done', 'You made it into the Warden compound.');
           DV.Quests.complete('new_faction', 'dauntless');
           Ch.checkpoint('done');
           Ch.banner('WELCOME TO DAUNTLESS', 'INITIATION BEGINS AT DAWN.', 'Click or press any key to continue · Build 3: Stage One', () => {
-            // the Pit becomes the whole compound, with everyone in it (Build 3)
+            // the Hollow becomes the whole compound, with everyone in it (Build 3)
             const P = DV.Player;
             DV.District.enter('dauntless', { spawn: [P.x, P.z, P.rot], fadeOut: 700, fadeIn: 1000 });
           });

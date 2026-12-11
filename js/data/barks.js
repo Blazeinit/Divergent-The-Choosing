@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — ambient barks, NPC↔NPC conversations, PA announcements
+   OATHBOUND — ambient barks, NPC↔NPC conversations, PA announcements
    ========================================================================== */
 (function () {
   'use strict';
@@ -27,15 +27,15 @@
     staff: ['Go easy on yourself today.', 'Results are a guide, not a sentence.', 'Drink some water. Simulations dehydrate you.'],
   };
 
-  // Conversations: arrays of [speakerIndex, line]. Keyed loosely by faction pair.
+  // Conversations: arrays of [speakerIndex, line]. Keyed loosely by House pair.
   const convos = {
     'dauntless|dauntless': [
       [[0, 'Bet you I\'m out of there in ten minutes.'], [1, 'Bet you puke on the technician.'], [0, 'At least I\'d do it bravely.']],
       [[0, 'You hear the trains this morning?'], [1, 'Jumped one on the way here. Obviously.'], [0, 'Liar.'], [1, 'Prove it.']],
-      [[0, 'What if it says Erudite?'], [1, 'Then the test is broken.'], [0, 'Yeah. Yeah, obviously.']],
+      [[0, 'What if it says Lumen?'], [1, 'Then the test is broken.'], [0, 'Yeah. Yeah, obviously.']],
     ],
     'erudite|erudite': [
-      [[0, 'The serum acts on the hippocampus. I read the abstract.'], [1, 'The public abstract is edited.'], [0, 'Edited by whom?'], [1, 'By people smarter than the public.']],
+      [[0, 'The draught acts on the hippocampus. I read the abstract.'], [1, 'The public abstract is edited.'], [0, 'Edited by whom?'], [1, 'By people smarter than the public.']],
       [[0, 'Three scenarios. Maybe four.'], [1, 'Sample size of rumors is too small to say.'], [0, 'Fair.']],
     ],
     'candor|candor': [
@@ -51,14 +51,14 @@
       [[0, 'Whatever the result, we serve.'], [1, 'Whatever the result.'], [0, '...Are you nervous?'], [1, 'Yes.']],
     ],
     staff: [
-      [[0, 'Room three is still offline.'], [1, 'Calibration again?'], [0, 'Something in the serum lot. Don\'t ask me.']],
+      [[0, 'Room three is still offline.'], [1, 'Calibration again?'], [0, 'Something in the draught lot. Don\'t ask me.']],
       [[0, 'How many today?'], [1, 'Forty-one in our sector. Seven left.'], [0, 'Coffee first.']],
       [[0, 'Pierce wants every inconclusive flagged in person.'], [1, 'There won\'t be any.'], [0, 'There never are. Officially.']],
-      [[0, 'Did you see the Amity kid crying?'], [1, 'They all cry. The Dauntless ones just hide it worse.']],
+      [[0, 'Did you see the Tiller kid crying?'], [1, 'They all cry. The Warden ones just hide it worse.']],
     ],
     mixed: [
-      [[0, 'What faction are you from?'], [1, 'Can\'t you tell?'], [0, 'I can. I was being polite.']],
-      [[0, 'Are you staying, after? In your faction?'], [1, 'We\'re not supposed to talk about it.'], [0, 'That\'s not an answer.'], [1, 'No. It isn\'t.']],
+      [[0, 'What House are you from?'], [1, 'Can\'t you tell?'], [0, 'I can. I was being polite.']],
+      [[0, 'Are you staying, after? In your House?'], [1, 'We\'re not supposed to talk about it.'], [0, 'That\'s not an answer.'], [1, 'No. It isn\'t.']],
       [[0, 'Do you think they watch us? During it?'], [1, 'The mirrors aren\'t just mirrors.'], [0, 'That\'s a rumor.'], [1, 'Is it?']],
       [[0, 'I heard someone left the city once.'], [1, 'Nobody leaves the city.'], [0, 'That\'s what I said.']],
       [[0, 'My sister says the test lies.'], [1, 'Tests can\'t lie.'], [0, 'People can.']],
@@ -67,13 +67,13 @@
 
   // PA announcements (random rotation). Scheduled main-quest ones are in the game logic.
   const pa = [
-    'Candidates are reminded that discussion of aptitude results is strictly prohibited.',
+    'Candidates are reminded that discussion of Reading results is strictly prohibited.',
     'The courtyard is open to candidates who have completed testing.',
     'Testing Room Three remains out of service. Group schedules have been adjusted.',
     'Please keep the central aisle of the waiting hall clear.',
     'Staff member Gus Novak, please report to the east corridor.',
     'Water is available at the stations in the waiting hall. Please hydrate before testing.',
-    'A reminder: the Choosing Ceremony will take place tomorrow at the Hub. Faction before blood.',
+    'A reminder: Oathday will take place tomorrow at the Hub. Oath over kin.',
     'Will the owner of a blue lanyard left at reception please collect it.',
     'Candidates experiencing distress after testing may visit the infirmary in the east wing.',
     'The simulation cannot harm you. Please follow your technician\'s instructions.',

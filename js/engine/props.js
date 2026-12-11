@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — prop library
+   OATHBOUND — prop library
    Each prop is a builder function (ctx, p, B). The batch transform is
    already set to the prop's position/rotation; build in local space where
    +Z is the prop's "front". Props may add colliders, spots (NPC/seat
@@ -561,7 +561,7 @@
     for (const x of [-0.72, 0.72]) B.box(md, x, 0, 0, 0.07, 1.95, 0.07);
     B.box(ctx.M('wood'), 0, 0.98, 0, 1.62, 0.98, 0.06);
     B.panel(cork, 0, 1.47, 0.031, 1.52, 0.9);
-    // two papers, each with its masthead: Erudite blue, Candor black
+    // two papers, each with its masthead: Lumen blue, Teller black
     [[-0.38, [0.45, 0.62, 1.25]], [0.38, [0.2, 0.2, 0.22]]].forEach(([x, tint]) => {
       B.panel(paper, x, 1.44, 0.034, 0.64, 0.78, PT);
       B.box(md, x, 1.74, 0.036, 0.6, 0.1, 0.01, { tint });
@@ -572,7 +572,7 @@
     ctx.interact({ id: 'news_kiosk:' + (p.id || p.x + ',' + p.z), kind: 'action', x, y: 1.4, z, radius: 1.6, label: 'Read', name: 'Today\'s papers', onUse: () => DV.News.open() });
     if (ctx.collide) ctx.collide(-0.85, -0.12, 0.85, 0.12);
   });
-  // Millennium's bean: a great polished steel bean on the plaza, an arch underneath you can walk
+  // Jubilee's bean: a great polished steel bean on the plaza, an arch underneath you can walk
   // through (and see yourself in the hollow of it, warped). One mesh; the polish is a shader that
   // reflects the sky the dome is showing just now (and the skyline round it, and the haze).
   let chromeMat = null;

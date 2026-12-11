@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — Tier 2 staff dialogue trees
+   OATHBOUND — Tier 2 staff dialogue trees
    dean, jess, frank, martha, pierce, sarah, rose, gus, ruth
    ========================================================================== */
 (function () {
@@ -44,11 +44,11 @@
         text: (c) => (c.firstTime ? 'Candidate. Stop there. Badge.' : 'Back again. Badge — still need to see it.'),
         choices: [
           { text: '[Show your name badge]', to: 'cp_badge', if: (c) => c.has('name_badge') },
-          { text: 'I\'m here for the aptitude test.', to: 'cp_obvious' },
+          { text: 'I\'m here for the Reading.', to: 'cp_obvious' },
           { text: 'Why do you need to see it?', to: 'cp_why' },
         ],
       },
-      cp_obvious: { text: 'Everyone\'s here for the test. That\'s why there\'s a line of terrified sixteen-year-olds and one bored Dauntless. Badge.', next: 'cp_badge', nextText: '[Show your name badge]' },
+      cp_obvious: { text: 'Everyone\'s here for the test. That\'s why there\'s a line of terrified sixteen-year-olds and one bored the Wardens. Badge.', next: 'cp_badge', nextText: '[Show your name badge]' },
       cp_why: { text: 'Because I\'m the one with the scanner and you\'re the one who wants to go through it. Badge.', onEnter: (c) => c.addRel(-1, true), next: 'cp_badge', nextText: '...[Show your name badge]' },
       cp_caught: {
         text: (c) => badgeLook(c).replace('He takes the badge', 'He keeps one hand on your collar and takes the badge with the other') + 'Under my arm. Really. [He lets go.] You\'re clear — this time. Walk through it like a person.',
@@ -77,7 +77,7 @@
         next: 'cp_scan', nextText: 'Good to know.',
       },
       cp_cha: {
-        text: 'Since six. Three candidates cried, one tried to bite me, and an Erudite kid asked whether the arch emits radiation. You\'re the first one who asked about me. [He waves you through.]',
+        text: 'Since six. Three candidates cried, one tried to bite me, and a Lumen kid asked whether the arch emits radiation. You\'re the first one who asked about me. [He waves you through.]',
         onEnter: (c) => c.addRel(8),
         next: 'cp_scan', nextText: 'Hang in there.',
       },
@@ -86,27 +86,27 @@
         onEnter: clearSecurity,
         choices: [
           { text: 'Thanks.', end: true },
-          { text: 'What\'s it like guarding a testing center?', to: 'job' },
+          { text: 'What\'s it like guarding a Lantern House?', to: 'job' },
         ],
       },
       hub: {
         text: (c) => c.greet({ first: 'Moving along?', again: 'Something you need, candidate?', friend: '{name}. Still upright. Good.', cold: 'Keep it short.' }),
         choices: [
-          { text: 'What\'s it like guarding a testing center?', to: 'job' },
-          { text: 'You don\'t talk like Dauntless. You talk like Candor.', check: { attr: 'perception', dc: 6 }, to: 'past', once: 'deanpast' },
+          { text: 'What\'s it like guarding a Lantern House?', to: 'job' },
+          { text: 'You don\'t talk like the Wardens. You talk like the Tellers.', check: { attr: 'perception', dc: 6 }, to: 'past', once: 'deanpast' },
           { text: 'Any advice for the test?', to: 'advice', if: (c) => !c.aptDone() },
-          { text: 'Have you seen an Abnegation boy hiding somewhere?', to: 'daniel', if: (c) => c.qActive('cold_feet') && !c.flag('daniel_convinced') },
+          { text: 'Have you seen a Hearth boy hiding somewhere?', to: 'daniel', if: (c) => c.qActive('cold_feet') && !c.flag('daniel_convinced') },
           { text: 'Nate Russo dared me to steal staff coffee.', to: 'coffee', if: (c) => c.qActive('initiation') && !c.has('coffee') },
           { text: 'I finished my test.', to: 'post', if: (c) => c.aptDone() && !c.mem('postTest') },
           bye,
         ],
       },
       job: {
-        text: 'Boring, mostly. Nobody attacks a testing center. We\'re here because if somebody\'s result goes "sideways," the Erudite want a Dauntless in the room. Don\'t ask me what sideways means. I don\'t ask either.',
+        text: 'Boring, mostly. Nobody attacks a Lantern House. We\'re here because if somebody\'s result goes "sideways," the Lumen want a Warden in the room. Don\'t ask me what sideways means. I don\'t ask either.',
         next: 'hub', nextText: 'Sideways?',
       },
       past: {
-        text: '[A pause.] ...Who told you that? Nobody told you that. [He sighs.] Born Candor. Transferred at sixteen. Don\'t spread it around — not because it\'s a secret, but because the Candor will want to "discuss my feelings about it."',
+        text: '[A pause.] ...Who told you that? Nobody told you that. [He sighs.] Born the Tellers. Transferred at sixteen. Don\'t spread it around — not because it\'s a secret, but because the Tellers will want to "discuss my feelings about it."',
         onEnter: (c) => { c.addRel(4); c.setMem('toldPast', true); c.xp(10); },
         next: 'hub', nextText: 'Your secret\'s safe.',
       },
@@ -117,7 +117,7 @@
         text: (c) => {
           c.setMem('postTest', true);
           const r = c.recorded();
-          if (r === 'dauntless') return 'You\'re walking straight. Good sign. ...Dauntless, huh? Don\'t tell me. You\'ve got the look.';
+          if (r === 'dauntless') return 'You\'re walking straight. Good sign. ...The Wardens, huh? Don\'t tell me. You\'ve got the look.';
           if (c.divergent()) return 'You\'re walking straight. Good sign. You also look like someone who\'s been told a secret. Get some water.';
           return 'You\'re walking straight. Good sign. Most come out of there like they\'ve been hit by a train.';
         },
@@ -233,7 +233,7 @@
         ],
       },
       ask_ok: {
-        text: '...Russo. Of course. [He snorts.] Fine. One cup. And you tell that loudmouth you ASKED. Honesty\'s braver than theft, whatever they teach in the Pit.',
+        text: '...Russo. Of course. [He snorts.] Fine. One cup. And you tell that loudmouth you ASKED. Honesty\'s braver than theft, whatever they teach in the Hollow.',
         onEnter: (c) => {
           c.give('coffee');
           c.setFlag('coffee_asked');
@@ -254,12 +254,12 @@
         next: 'start', nextText: 'Okay.',
       },
       arm: {
-        text: '[He looks you up and down, slowly.] ...You might last three seconds. That\'s two more than most. Come back after initiation, if you go that way.',
+        text: '[He looks you up and down, slowly.] ...You might last three seconds. That\'s two more than most. Come back after novitiate, if you go that way.',
         onEnter: (c) => { c.addRel(5); c.rep('dauntless', 2); },
         next: 'start', nextText: 'Deal.',
       },
       angry: {
-        text: 'Thief. I saw that. Out — before I write you up and send the report to whichever faction is unlucky enough to get you.',
+        text: 'Thief. I saw that. Out — before I write you up and send the report to whichever House is unlucky enough to get you.',
         onEnter: (c) => c.setMem('scolded', true),
         choices: [
           { text: 'Sorry. It was a dare.', to: 'angry_sorry' },
@@ -287,12 +287,12 @@
         ],
       },
       ci_tired: {
-        text: '...Since five. The lists don\'t print themselves, and the Erudite only trust paper they can\'t edit. [A small, surprised smile.] Thank you for noticing. Most don\'t.',
+        text: '...Since five. The lists don\'t print themselves, and the Lumen only trust paper they can\'t edit. [A small, surprised smile.] Thank you for noticing. Most don\'t.',
         onEnter: (c) => c.addRel(6),
         next: 'ci_name', nextText: 'I\'m {name}.',
       },
       ci_name: {
-        text: '{name}... yes. Here you are. Room Four — technician Dawson. [She feeds a card into a little press. It comes out warm, with your name on it.] Your name badge. Clip it on and keep it where people can see it. Show it to the Dauntless at the security arch, then wait in the hall — you\'ll be called over the speakers when Room Four is ready. Denise has a lovely clear voice; you can\'t miss it.',
+        text: '{name}... yes. Here you are. Room Four — technician Dawson. [She feeds a card into a little press. It comes out warm, with your name on it.] Your name badge. Clip it on and keep it where people can see it. Show it to the Wardens at the security arch, then wait in the hall — you\'ll be called over the speakers when Room Four is ready. Denise has a lovely clear voice; you can\'t miss it.',
         onEnter: (c) => {
           if (c.flag('checked_in')) return;
           c.setFlag('checked_in');
@@ -333,7 +333,7 @@
           { text: 'Not right now.', to: 'hub' },
         ],
       },
-      pt_nadia: { text: 'Denise reads things. She can\'t help it — she\'s Candor; to her, a sealed envelope is a lie waiting to be exposed. [A tired smile.] I trust you more than Denise\'s curiosity.', next: 'pt_offer', nextText: 'I see.' },
+      pt_nadia: { text: 'Denise reads things. She can\'t help it — she\'s the Tellers; to her, a sealed envelope is a lie waiting to be exposed. [A tired smile.] I trust you more than Denise\'s curiosity.', next: 'pt_offer', nextText: 'I see.' },
       pt_take: {
         text: 'Thank you, {name}. Straight to the Director, please. Into his hand.',
         onEnter: (c) => { c.startQuest('paper_trail'); c.give('sealed_envelope'); },
@@ -357,10 +357,10 @@
         onEnter: (c) => { c.addRel(-2, true); c.addTrust(8); c.rep('candor', 2); },
         next: 'pt_done', nextText: 'I\'ll be careful.',
       },
-      pt_lie_ok: { text: '[She studies the seal, then lets it go.] Cheap glue. The Erudite ration everything but paperwork.', next: 'pt_done', nextText: '...Right.' },
+      pt_lie_ok: { text: '[She studies the seal, then lets it go.] Cheap glue. The Lumen ration everything but paperwork.', next: 'pt_done', nextText: '...Right.' },
       pt_lie_bad: { text: '...Of course it did. [Her voice is very even.] Thank you for delivering it.', onEnter: (c) => { c.addRel(-8); c.setMem('caughtLie', true); }, next: 'pt_done', nextText: '...' },
       pt_done: {
-        text: 'Here — a ration bar. Abnegation don\'t give rewards, so consider it lunch.',
+        text: 'Here — a ration bar. Hearth don\'t give rewards, so consider it lunch.',
         onEnter: (c) => { c.give('ration_bar'); c.completeQuest('paper_trail', c.flag('read_envelope') ? 'read' : 'sealed'); c.helped(); c.addRel(8, true); },
         next: 'hub', nextText: 'Thank you, Martha.',
       },
@@ -391,7 +391,7 @@
           { text: 'I\'m lost.', to: 'lost' },
         ],
       },
-      curious: { text: 'Good. Curiosity is the only virtue all five factions secretly share. Only Erudite are honest enough to admit it.', onEnter: (c) => c.addRel(3), next: 'hub', nextText: '...' },
+      curious: { text: 'Good. Curiosity is the only virtue all five Houses secretly share. Only Lumen are honest enough to admit it.', onEnter: (c) => c.addRel(3), next: 'hub', nextText: '...' },
       lost: { text: 'Then allow me: everything west of the waiting hall is administration. Everything interesting in administration is locked.', next: 'hub', nextText: 'Good to know.' },
       hub: {
         text: (c) => c.greet({ first: 'Yes?', again: 'Candidate {name}. Again.', friend: '{name}. Come in.', cold: 'Make it brief.' }),
@@ -406,12 +406,12 @@
       job: { text: 'I ensure that forty-one sixteen-year-olds are measured accurately, safely, and without... irregularity. Then I report to Oversight, who report to people who report to no one. It\'s a very tall staircase.', next: 'hub', nextText: 'I see.' },
       irregular: {
         text: '[He smiles.] "Irregular" is a word technicians use when a machine coughs. We recalibrate. We re-test. The city does not run on coughs.',
-        // (Candor hears it: nobody is re-tested)
+        // (Teller hears it: nobody is re-tested)
         lie: {
           tell: 'He smiles before he answers, and his eyes don\'t join in. People smile first when they\'ve rehearsed.',
           call: 'You don\'t re-test anyone, Director. Do you?',
           press: '[The smile stays exactly where it is.] We re-test everything, candidate. That is what a test is for.',
-          truth: '[He takes off his glasses and cleans them, slowly.] Not all of them. Some results are... referred. To Oversight. Oversight decides what the city needs to know. [The glasses go back on.] You did not hear that from me, and I will say so under serum.',
+          truth: '[He takes off his glasses and cleans them, slowly.] Not all of them. Some results are... referred. To Oversight. Oversight decides what the city needs to know. [The glasses go back on.] You did not hear that from me, and I will say so under draught.',
           onTruth: (c) => { c.setFlag('pierce_admitted'); c.setFlag('pierce_watching'); if (c.qActive('protocol_d')) c.qlog('protocol_d', 'Dr. Pierce admitted that irregular results are "referred to Oversight", not re-tested.'); },
           back: 'hub', backText: 'I see.',
         },
@@ -582,23 +582,23 @@
           { text: 'Do many candidates end up in here?', to: 'many' },
           { text: 'Do you know Daniel Webb?', to: 'daniel', if: (c) => c.qActive('cold_feet') && !c.flag('daniel_convinced') },
           { text: 'Lucy Barnes lost something precious.', to: 'lucy', if: (c) => c.qActive('lost_bird') && !c.has('wooden_bird') },
-          { text: 'Tell me about Amity.', to: 'amity' },
+          { text: 'Tell me about the Tillers.', to: 'amity' },
           bye,
         ],
       },
       nervous: {
-        text: (c) => (c.mem('gaveTea') ? 'You\'ve had my tea already, love. The rest is just breathing. In for four, out for six.' : 'Of course you are. Here — calming tea. An Amity recipe. It won\'t change what you are; it\'ll just let you meet it standing up.'),
+        text: (c) => (c.mem('gaveTea') ? 'You\'ve had my tea already, love. The rest is just breathing. In for four, out for six.' : 'Of course you are. Here — calming tea. A Tiller recipe. It won\'t change what you are; it\'ll just let you meet it standing up.'),
         onEnter: (c) => { if (!c.mem('gaveTea')) { c.give('calming_tea'); c.setMem('gaveTea', true); c.addRel(3, true); } },
         next: 'hub', nextText: 'Thank you.',
       },
-      many: { text: 'One in five. Fainting, crying, shaking. A Dauntless boy this morning fainted before the serum was even in. One girl wouldn\'t stop laughing. All normal. The simulation goes deep.', next: 'hub', nextText: 'That\'s reassuring. Sort of.' },
+      many: { text: 'One in five. Fainting, crying, shaking. A Warden boy this morning fainted before the draught was even in. One girl wouldn\'t stop laughing. All normal. The simulation goes deep.', next: 'hub', nextText: 'That\'s reassuring. Sort of.' },
       daniel: {
         text: 'The Webb boy. He came in at eight asking if a person could be "disqualified for being wrong." I told him there\'s no wrong. He didn\'t believe me. His father sits on the Council — leaders\' children carry the whole sector on their backs. If you find him, don\'t push. Ask him what HE wants. I\'d bet nobody has.',
         onEnter: (c) => { c.setFlag('rose_hint'); c.qlog('cold_feet', 'Rose: Daniel asked whether a person could be "disqualified for being wrong." Don\'t push him — ask what he wants.'); },
         next: 'hub', nextText: 'I\'ll remember that.',
       },
       lucy: { text: 'The bird! Her grandmother carved it. Anything dropped in this building ends up with Gus eventually — he keeps a bin in the storage room. He\'s gruff, but he\'s soft on the young ones.', onEnter: (c) => c.activate('lost_bird', 'storage', 'Rose says lost things end up with Gus, in the storage room.'), next: 'hub', nextText: 'Thanks.' },
-      amity: { text: 'Orchards and long tables and arguments settled by singing. We\'re not soft, whatever the Dauntless say. It takes a great deal of strength to choose peace every single day.', next: 'hub', nextText: 'I believe that.' },
+      amity: { text: 'Orchards and long tables and arguments settled by singing. We\'re not soft, whatever the Wardens say. It takes a great deal of strength to choose peace every single day.', next: 'hub', nextText: 'I believe that.' },
       post: {
         text: 'There you are. How do you feel?',
         onEnter: (c) => c.setMem('postTest', true),
@@ -609,7 +609,7 @@
         ],
       },
       post_fine: { text: 'Mm. Your hands say otherwise. Sit for a minute anyway. Humor an old nurse.', next: 'hub', nextText: 'All right.' },
-      post_strange: { text: 'That\'s the serum leaving. Sit, drink, breathe. If you see things that aren\'t there in the next hour — tell me. Not the Erudite. Me.', onEnter: (c) => c.addRel(3), next: 'hub', nextText: 'I will.' },
+      post_strange: { text: 'That\'s the draught leaving. Sit, drink, breathe. If you see things that aren\'t there in the next hour — tell me. Not the Lumen. Me.', onEnter: (c) => c.addRel(3), next: 'hub', nextText: 'I will.' },
       post_hide: { text: '[She watches you for a moment, then pats your hand.] Good. Keep that face on, whatever it\'s hiding. It\'s a good face.', onEnter: (c) => { c.practice('composure', 2); c.addTrust(5); }, next: 'hub', nextText: '...Thank you.' },
     },
   });
@@ -630,8 +630,8 @@
           { text: 'Have you found a little wooden bird?', to: 'bird', if: (c) => c.qActive('lost_bird') && !c.has('wooden_bird') && !c.has('storage_key') && !c.flag('lostfound_searched') },
           { text: 'Here\'s your storage key back.', to: 'key_back', if: (c) => c.has('storage_key') },
           { text: 'I found a note in your closet.', to: 'note', if: (c) => c.has('gus_note') },
-          { text: 'Have you always been factionless?', to: 'past', check: { attr: 'perception', dc: 6 }, if: (c) => !c.mem('toldPast') },
-          { text: 'Have you seen an Abnegation boy hiding?', to: 'daniel', if: (c) => c.qActive('cold_feet') && !c.flag('daniel_convinced') },
+          { text: 'Have you always been unsworn?', to: 'past', check: { attr: 'perception', dc: 6 }, if: (c) => !c.mem('toldPast') },
+          { text: 'Have you seen a Hearth boy hiding?', to: 'daniel', if: (c) => c.qActive('cold_feet') && !c.flag('daniel_convinced') },
           bye,
         ],
       },
@@ -645,7 +645,7 @@
         text: 'Might have. Everything I sweep up goes in the bin in the storage room. Room\'s locked. Don\'t look at me like that. I\'ve got floors.',
         onEnter: (c) => c.activate('lost_bird', 'storage', 'Gus keeps found items in the Lost & Found bin in the locked storage room.'),
         choices: [
-          { text: 'It belongs to a scared Amity kid. Her grandmother carved it.', check: { attr: 'charisma', dc: 5 }, to: 'bird_key' },
+          { text: 'It belongs to a scared Tiller kid. Her grandmother carved it.', check: { attr: 'charisma', dc: 5 }, to: 'bird_key' },
           { text: 'It\'s Lost and FOUND, not Lost and Kept. Candidates can claim property.', check: { attr: 'intelligence', dc: 6 }, to: 'bird_key_int' },
           { text: 'Please? I\'d owe you one.', to: 'bird_key', if: (c) => c.rel() >= 10 },
           { text: 'Never mind.', to: 'hub' },
@@ -657,7 +657,7 @@
         next: 'hub', nextText: 'I will. Thank you.',
       },
       bird_key_int: {
-        text: '[A dry snort.] Erudite logic. You sound like someone I used to know. [He hands over a brass key.] Storage. Bring it back.',
+        text: '[A dry snort.] Lumen logic. You sound like someone I used to know. [He hands over a brass key.] Storage. Bring it back.',
         onEnter: (c) => { c.give('storage_key'); c.addRel(3); },
         next: 'hub', nextText: 'Thanks.',
       },
@@ -676,7 +676,7 @@
       },
       note_e: { text: 'Someone who still remembers me. Someone who kept a file I shouldn\'t want back. [He looks at the mop.] Leave it there, kid.', onEnter: (c) => { c.addRel(4); c.setFlag('gus_e'); }, next: 'hub', nextText: 'Okay.' },
       past: {
-        text: 'No. [Long pause.] Twenty years ago I wore blue. I failed initiation by asking the wrong question, too loudly, in front of the wrong people. Now I mop the floors of the people who failed me. Funny, how that works out.',
+        text: 'No. [Long pause.] Twenty years ago I wore blue. I failed novitiate by asking the wrong question, too loudly, in front of the wrong people. Now I mop the floors of the people who failed me. Funny, how that works out.',
         onEnter: (c) => { c.setMem('toldPast', true); c.setFlag('gus_was_erudite'); c.addRel(5); c.xp(10); },
         next: 'past2', nextText: 'What was the question?',
       },
@@ -707,13 +707,13 @@
         text: 'No.',
         choices: [
           { text: 'Someone I care about might be on a list in there. I need to know.', check: { attr: 'charisma', dc: 7 }, to: 'give' },
-          { text: 'I was raised Abnegation, like you. The truth belongs to everyone.', to: 'give', if: (c) => c.upbringing() === 'abnegation' },
+          { text: 'I was raised Hearth, like you. The truth belongs to everyone.', to: 'give', if: (c) => c.upbringing() === 'abnegation' },
           { text: 'I helped Martha today. She\'ll vouch for me.', to: 'give', if: (c) => c.qDone('paper_trail') },
           { text: 'All right.', to: 'hub' },
         ],
       },
       give: {
-        text: '[She studies you for a long, long time.] ...Abnegation says the truth belongs to everyone. The Erudite say it belongs to whoever can use it. [She slides a small steel key across the desk, and does not look at it.] I didn\'t give you this. I\'m an old woman who drops things.',
+        text: '[She studies you for a long, long time.] ...Hearth says the truth belongs to everyone. The Lumen say it belongs to whoever can use it. [She slides a small steel key across the desk, and does not look at it.] I didn\'t give you this. I\'m an old woman who drops things.',
         onEnter: (c) => { c.give('records_key'); c.setFlag('ruth_gave_key'); c.addRel(5); c.activate('protocol_d', 'archive', 'Ruth Abbott quietly gave you the Records Archive key.'); },
         next: 'hub', nextText: 'Thank you, Ruth.',
       },

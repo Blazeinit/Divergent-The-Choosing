@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — character creation
+   OATHBOUND — character creation
    Step 1: identity & appearance (live 3D model, rotatable)
    Step 2: attribute allocation (pool, descriptions)
    Step 3: confirm
@@ -149,7 +149,7 @@
       el('div', 'sep', null, body);
       el('div', 'faint', 'All candidates may test in neutral garments. Your family\'s clothes will be in your bag.', body).style.fontSize = '12px';
       // upbringing
-      el('div', 'desc', 'Every candidate was born into a faction. Your upbringing colors how some people see you — it does not decide who you are, and it does not touch your attributes.', rbody);
+      el('div', 'desc', 'Every candidate was born into a House. Your upbringing colors how some people see you — it does not decide who you are, and it does not touch your attributes.', rbody);
       el('div', 'sep', null, rbody);
       for (const u of DV.RPG.upbringings) {
         const it = el('div', 'list-item' + (d.upbringing === u.id ? ' on' : ''), null, rbody);
@@ -222,7 +222,7 @@
         rows.push([row, at]);
       }
       el('div', 'sep', null, body);
-      el('div', 'faint', 'Every attribute starts at ' + DV.RPG.ATTR_BASE + '. Spend ' + DV.RPG.ATTR_POOL + ' points (max ' + DV.RPG.ATTR_MAX_CREATE + ' at creation). You may lower an attribute to 2 to gain a point. Faction and attributes are separate: a strong Candor, a clever Dauntless — all valid.', body).style.fontSize = '12px';
+      el('div', 'faint', 'Every attribute starts at ' + DV.RPG.ATTR_BASE + '. Spend ' + DV.RPG.ATTR_POOL + ' points (max ' + DV.RPG.ATTR_MAX_CREATE + ' at creation). You may lower an attribute to 2 to gain a point. House and attributes are separate: a strong the Tellers, a clever the Wardens — all valid.', body).style.fontSize = '12px';
       const presets = el('div', null, null, body);
       presets.style.marginTop = '8px';
       for (const [name, a] of [['Balanced', [5, 5, 5, 5, 5, 5]], ['Bruiser', [8, 6, 3, 4, 4, 5]], ['Thinker', [3, 4, 8, 7, 4, 4]], ['Talker', [3, 4, 5, 6, 8, 4]], ['Steady', [5, 4, 4, 5, 4, 8]]]) {
@@ -244,7 +244,7 @@
       kv(body, 'HAIR', U.capitalize(d.hair));
       el('div', 'sep', null, body);
       for (const at of DV.RPG.attributes) kv(body, at.name.toUpperCase(), d.attrs[at.id]);
-      el('div', 'desc', 'Today is your aptitude test. Tomorrow, at the Choosing Ceremony, you will choose the faction you belong to for the rest of your life.<br><br>The test will tell you what you are.<br><br><span class="accent">It does not decide what you become.</span>', rbody);
+      el('div', 'desc', 'Today is your Reading. Tomorrow, at Oathday, you will choose the House you belong to for the rest of your life.<br><br>The test will tell you what you are.<br><br><span class="accent">It does not decide what you become.</span>', rbody);
     },
   };
   DV.Creator = Creator;

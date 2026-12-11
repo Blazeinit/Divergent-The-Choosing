@@ -1,12 +1,12 @@
 /* ==========================================================================
-   DIVERGENT — things to do in the city (Morrowind's odd jobs, a sandbox's side
+   OATHBOUND — things to do in the city (Morrowind's odd jobs, a sandbox's side
    activities), and what the story lets you do when (js/data/activities.js):
    - Street runs: chalk arrows on four lamp posts. Start one and run its line of
      ribboned checkpoints against the clock; bronze, silver, gold, your best kept.
-   - Relics of the old city: twenty things from before the Fence, glinting on the
+   - Relics of the old city: twenty things from before the Wall, glinting on the
      pavements. Each goes in the Codex; Ned Calder by Gaines' Repairs buys them.
    - The snatch: by day, now and then, someone near you has their bag taken by a
-     hungry factionless boy who runs. Catch him (get to him), then take the bag
+     hungry unsworn boy who runs. Catch him (get to him), then take the bag
      back or let him keep it; take it back to its owner, or keep it yourself.
    - The night work, from Act III (once the Order starts sweeping the grey street):
      Hester Quaile's three doors after nine, under the drones; and the Office's
@@ -108,7 +108,7 @@
               return out;
             },
           },
-          what: { text: 'Things from before. A coin with a face on it. A ticket. A toy. They turn up where the ground\'s been dug or a wall\'s come down, and they catch the light. Keep your eyes on the pavement. Twenty, I reckon, worth having, this side of the Fence.', choices: [{ text: 'I\'ll look.', to: 'start' }] },
+          what: { text: 'Things from before. A coin with a face on it. A ticket. A toy. They turn up where the ground\'s been dug or a wall\'s come down, and they catch the light. Keep your eyes on the pavement. Twenty, I reckon, worth having, this side of the Wall.', choices: [{ text: 'I\'ll look.', to: 'start' }] },
           lore: { text: N.lore, choices: [{ text: '...', to: 'start' }] },
           sell: {
             text: () => { const r = me.sell(); return r.all ? N.done : r.n ? 'Ah. ' + r.names + '. ' + (r.n > 1 ? 'Those are' : 'That\'s') + ' worth ' + r.pay + ' scrip to me, and you\'ll take it, because nobody else will give you one.' : 'Nothing I haven\'t got.'; },

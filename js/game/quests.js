@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — quest engine
+   OATHBOUND — quest engine
    Quest definitions live in js/data/quests.js. Runtime state is stored in
    DV.State.data.quests[id] = { state, objectives:{id:state}, log:[], unread, outcome }
    States: NOT_STARTED, ACTIVE, UPDATED (active + unread changes), COMPLETE, FAILED

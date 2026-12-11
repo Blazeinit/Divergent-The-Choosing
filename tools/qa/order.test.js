@@ -1,5 +1,5 @@
-// Erudite's police (js/game/order.js): the Order Station on Armitage with its guards and vans, patrols
-// on the pavements, drones over the streets; a word with an officer, a stop (name and faction), a
+// Lumen's police (js/game/order.js): the Order Station on Armitage with its guards and vans, patrols
+// on the pavements, drones over the streets; a word with an officer, a stop (name and House), a
 // drone's scan, and what happens when the Office has noticed you too much (two hours at the station).
 const L = require('./lib.js');
 L.run('public order: the station, patrols, drones, stops', async (p, T, errs) => {
@@ -15,9 +15,9 @@ L.run('public order: the station, patrols, drones, stops', async (p, T, errs) =>
   const talk = await ev(() => { const o = DV.Order.active(); const m = o.squads[0].members[0]; o.talkTo(m); return { on: DV.Dialogue.isActive(), tree: DV.Dialogue.active && DV.Dialogue.active.tree.id, state: DV.Game.state }; });
   T.ok(talk.on && talk.tree === 'order_officer' && talk.state === 'dialogue', 'E on an officer: a word with them', talk);
   const said = await ev(() => [QA.pick('Who gives you'), QA.pick('Right')]);
-  T.ok(said.every((x) => /^ok/.test(x)), 'who gives the orders (Erudite runs it; Dauntless walks it)', said);
+  T.ok(said.every((x) => /^ok/.test(x)), 'who gives the orders (Lumen runs it; Warden walks it)', said);
   await ev(() => QA.end());
-  // a stop: name and faction
+  // a stop: name and House
   const stop = await ev(() => {
     const o = DV.Order.active(), sq = o.squads[0];
     sq.mode = 'walk'; sq.lead.x = DV.Player.x + 3; sq.lead.z = DV.Player.z;
@@ -27,7 +27,7 @@ L.run('public order: the station, patrols, drones, stops', async (p, T, errs) =>
   T.ok(stop === 'approach', 'a patrol calls you over');
   await p.waitForFunction(() => DV.Dialogue.isActive() && DV.Dialogue.active.tree.id === 'order_stop', null, { timeout: 20000 }).catch(() => {});
   const s1 = await ev(() => ({ on: DV.Dialogue.isActive() && DV.Dialogue.active.tree.id, stops: DV.Order.active().info().stops }));
-  T.ok(s1.on === 'order_stop' && s1.stops === 1, 'they walk up and ask: name and faction', s1);
+  T.ok(s1.on === 'order_stop' && s1.stops === 1, 'they walk up and ask: name and House', s1);
   await ev(() => { DV.State.data.world.order.notice = 30; });
   const ans = await ev(() => QA.pick('[Tell him]'));
   const s2 = await ev(() => ({ notice: DV.Order.notice(), cleared: DV.State.data.world.order.cleared }));

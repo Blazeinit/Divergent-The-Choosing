@@ -1,9 +1,9 @@
-// Build 3, Dauntless, days 5–6: the story end of Stage One. The knife lesson at the board
-// (and the scar), the second ranked fight against Josh, the ambush at the chasm that night
+// Build 3, the Wardens, days 5–6: the story end of Stage One. The knife lesson at the board
+// (and the scar), the second ranked fight against Josh, the ambush at the rift that night
 // (the struggle, the fight, Nate, the infirmary, Mark), Day 6's cut, and the first fear
 // simulation — ending on STAGE ONE COMPLETE.
 const L = require('./lib.js');
-L.run('Build 3: Dauntless, days 5–6 (Stage One)', async (p, T, errs) => {
+L.run('Build 3: the Wardens, days 5–6 (Stage One)', async (p, T, errs) => {
   await L.quickStart(p);
   await L.b3(p);
   const ev = (fn, a) => p.evaluate(fn, a);
@@ -33,7 +33,7 @@ L.run('Build 3: Dauntless, days 5–6 (Stage One)', async (p, T, errs) => {
   await L.until(p, () => DV.Game.state === 'playing' && !DV.Activity.active(), 8000);
   // the ambush
   await ev(() => { DV.State.setFlag('ally_nate'); B.at('22:20'); DV.Player.place(30, 6, 0); QA.step(1); });
-  T.ok(await L.until(p, () => DV.Activity.current && DV.Activity.current.id === 'struggle', 30000, 1), '22:20, by the chasm: hands on you in the dark');
+  T.ok(await L.until(p, () => DV.Activity.current && DV.Activity.current.id === 'struggle', 30000, 1), '22:20, by the rift: hands on you in the dark');
   await ev(() => { const A = DV.Activity.current; let n = 0, k = 0; while (DV.Activity.current === A && n++ < 400) { DV.Input.pressed[k++ % 2 ? 'KeyA' : 'KeyD'] = true; QA.step(0.05); } });
   T.ok(await L.until(p, () => DV.Activity.current && DV.Activity.current.id === 'fight', 30000), 'you break free — and it\'s Josh');
   await ev(() => B.finishActivity());
@@ -48,7 +48,7 @@ L.run('Build 3: Dauntless, days 5–6 (Stage One)', async (p, T, errs) => {
   T.ok(await L.until(p, () => DV.Game.state === 'playing' && !DV.StageOne.seqs.length && DV.Initiation.st().cut, 120000, 1), '08:00: the final rankings, and the cut');
   const cut = await ev(() => ({ cut: DV.Initiation.st().cut, me: !!DV.Initiation.st().playerCut, stage2: DV.Quests.obj('stage_one', 'stage2') }));
   T.ok(cut.cut && cut.cut.length >= 1 && !cut.me && cut.stage2 === 'active', 'below the line: ' + (cut.cut || []).join(', ') + ' — not you', cut);
-  // the fear simulation
+  // the night trial
   await ev(() => { B.at('10:01'); B.use('fear_chair_use'); });
   T.ok(await L.until(p, () => DV.Chapter.id === 'fear_sim' && DV.Game.state === 'playing', 40000), '10:00: the chair, the needle, the simulation');
   const fear = await ev(() => {

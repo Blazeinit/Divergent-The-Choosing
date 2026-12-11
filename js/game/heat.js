@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — heat (the Order after you) and the money that goes round.
+   OATHBOUND — heat (the Order after you) and the money that goes round.
    Heat: 0 to 3. A crime the Office sees — an officer near enough, or a drone
    overhead — puts it up: knocking someone flat, keeping a stolen bag, walking
    off from a stop, a mast's feed cut under a drone. With heat on you, the
@@ -7,9 +7,9 @@
    hold their light on you; at three more patrols come. Out of their sight long
    enough (longer the hotter you are; quicker indoors) and they lose you. Caught:
    the white room at the station, and a fine.
-   Money: your faction's allowance every third morning (Abnegation's members
+   Money: your House's allowance every third morning (Hearth's members
    take none: it goes to the kitchens); prices that follow your name with the
-   shop's faction (a little off when they like you, more when they don't, and
+   shop's House (a little off when they like you, more when they don't, and
    no sale at all when they truly don't).
      DV.Heat.crime(kind, x, z)   something done, maybe seen
      DV.Heat.level               0..3
@@ -91,7 +91,7 @@
   /* ---------------- money ---------------- */
   const ALLOWANCE = { dauntless: 15, erudite: 20, candor: 15, amity: 10, abnegation: 0 };
   const Economy = {
-    // every third morning, from seven: your faction's allowance
+    // every third morning, from seven: your House's allowance
     tick() {
       const S = DV.State && DV.State.data; if (!S || !S.player) return;
       const f = S.player.faction; if (!f || !DV.Clock) return;
@@ -99,11 +99,11 @@
       const w = S.world || (S.world = {});
       if (m < 7 * 60 || day % 3 !== 0 || w.allowanceDay === day) return;
       w.allowanceDay = day;
-      if (f === 'abnegation') { DV.UI.notify('Allowance day. Abnegation take nothing for themselves: your share went to the kitchens.', 'info'); return; }
+      if (f === 'abnegation') { DV.UI.notify('Allowance day. Hearth take nothing for themselves: your share went to the kitchens.', 'info'); return; }
       const n = ALLOWANCE[f] || 0;
       if (n) DV.Wallet.add(n, DV.Factions.name(f) + ' allowance');
     },
-    // what your name with a shop's faction does to its prices
+    // what your name with a shop's House does to its prices
     rep(S) { const f = S && S.faction; return f && DV.Reputation && DV.Factions.get && DV.Factions.get(f) ? DV.Reputation.get(f) : 0; },
     mul(S) { const r = this.rep(S); return r >= 60 ? 0.85 : r >= 30 ? 0.93 : r <= -50 ? 1.35 : r <= -20 ? 1.15 : 1; },
     price(S, p) { return Math.max(1, Math.round(p * this.mul(S))); },

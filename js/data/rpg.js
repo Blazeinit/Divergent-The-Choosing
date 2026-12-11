@@ -1,7 +1,7 @@
 /* ==========================================================================
-   DIVERGENT — attribute, skill and progression data
-   Faction and attributes are deliberately separate: any build can join any
-   faction. Attributes gate dialogue checks; skills grow through use.
+   OATHBOUND — attribute, skill and progression data
+   House and attributes are deliberately separate: any build can join any
+   House. Attributes gate dialogue checks; skills grow through use.
    ========================================================================== */
 (function () {
   'use strict';
@@ -23,7 +23,7 @@
       },
       {
         id: 'intelligence', name: 'Intelligence', abbr: 'INT',
-        desc: 'Reasoning and technical knowledge. Influences puzzles, Erudite interactions and understanding the nature of a simulation.',
+        desc: 'Reasoning and technical knowledge. Influences puzzles, Lumen interactions and understanding the nature of a simulation.',
       },
       {
         id: 'perception', name: 'Perception', abbr: 'PER',
@@ -73,21 +73,21 @@
       discovery: { xp: 10, once: true, label: 'Discovery', note: 'A named room, office or hall the first time you walk into it.' },
       sector: { xp: 25, once: true, label: 'Discovery', note: 'A sector of the city, the farmland or the Marsh, the first time you set foot in it.' },
       check: { xp: 10, label: 'Check passed', note: 'Any attribute check you pass in conversation (harder ones pay more).' },
-      lie: { xp: 15, once: true, label: 'Lie seen through', note: 'Calling out a lie with Candor\'s Cross-Examine.' },
+      lie: { xp: 15, once: true, label: 'Lie seen through', note: 'Calling out a lie with the Tellers\' Cross-Examine.' },
       read: { xp: 5, once: true, label: 'Reading', note: 'A letter, a notice or a book, the first time you read it.' },
       codex: { xp: 2, once: true, label: 'Lore', note: 'A new Codex entry.' },
       fight_win: { xp: 30, label: 'Fight won', note: 'Winning a fight in the ring or out of it.' },
       fight_loss: { xp: 10, label: 'Fight lost', note: 'Losing one. You still learn something on the mat.' },
-      trial: { xp: 25, label: 'Trial', note: 'A training drill or a faction trial: the range, the knives, the bags, the benches, the culvert, the interview, the serum, the zip line.' },
+      trial: { xp: 25, label: 'Trial', note: 'A training drill or a House trial: the range, the knives, the bags, the benches, the culvert, the interview, the draught, the zip line.' },
       activity: { xp: 15, once: true, label: 'Side activity', note: 'Something off the path: a ride on the Circle Line, a stallholder\'s gift, a lock picked, a craft made.' },
       perk: { label: 'Perk', note: 'Perks never cost experience, only perk points.' },
     },
     upbringings: [
-      { id: 'abnegation', name: 'Abnegation', desc: 'You grew up in grey, in a house without mirrors, taught to put others first.', item: 'grey_handkerchief' },
-      { id: 'dauntless', name: 'Dauntless', desc: 'You grew up loud, above the Pit, where fear was something to laugh at.', item: 'leather_band' },
-      { id: 'erudite', name: 'Erudite', desc: 'You grew up among libraries and laboratories, expected to know things.', item: 'pocket_notebook' },
-      { id: 'candor', name: 'Candor', desc: 'You grew up in the Merciless Mart, where every lie was named out loud.', item: 'tie_pin' },
-      { id: 'amity', name: 'Amity', desc: 'You grew up in the orchards beyond the city, where conflict was a thing to be soothed.', item: 'dried_flower' },
+      { id: 'abnegation', name: 'Hearth', desc: 'You grew up in grey, in a house without mirrors, taught to put others first.', item: 'grey_handkerchief' },
+      { id: 'dauntless', name: 'Wardens', desc: 'You grew up loud, above the Hollow, where fear was something to laugh at.', item: 'leather_band' },
+      { id: 'erudite', name: 'Lumen', desc: 'You grew up among libraries and laboratories, expected to know things.', item: 'pocket_notebook' },
+      { id: 'candor', name: 'Tellers', desc: 'You grew up in the Register Hall, where every lie was named out loud.', item: 'tie_pin' },
+      { id: 'amity', name: 'Tillers', desc: 'You grew up in the orchards beyond the city, where conflict was a thing to be soothed.', item: 'dried_flower' },
     ],
   };
 })();

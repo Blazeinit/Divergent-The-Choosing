@@ -22,7 +22,7 @@ L.run('the city\'s buildings: a name and a purpose each', async (p, T, errs) => 
     return { n: work.length, named, distinct, again, eru: eru && DV.Purposes.of(eru).name, ruin: ruin && DV.Purposes.of(ruin).name, here, f: names[0], place: worker && worker.job.place.name };
   });
   T.ok(r.named === r.n && r.n > 100 && r.distinct >= 20 && r.again, 'every one of the city\'s ' + r.n + ' office fronts has a name and a use (' + r.distinct + ' different), the same every time');
-  T.ok(!!r.eru && !!r.ruin && /^the old /.test(r.ruin), 'by sector: ' + r.eru + ' in the Erudite sector; ' + r.ruin + ' out in the wards');
+  T.ok(!!r.eru && !!r.ruin && /^the old /.test(r.ruin), 'by sector: ' + r.eru + ' in the Lumen sector; ' + r.ruin + ' out in the wards');
   T.ok(r.here.name === r.f.name && r.here.sub.indexOf(r.f.use) >= 0, 'at its door the place line names it: ' + r.here.name + ' — ' + r.here.sub);
   T.ok(r.place && / on /.test(r.place) && !/^an office/.test(r.place), 'the people who work there have it as their place (' + r.place + ')');
   T.noErrors(errs);

@@ -1,8 +1,8 @@
 /* ==========================================================================
-   DIVERGENT — the papers, in the street
+   OATHBOUND — the papers, in the street
    The newspaper boxes on the city's pavements (the street kit's loose 'news'
-   bodies) hold today's two papers: walk up to one and read the Erudite Report
-   or the Candor Daily (js/data/news.js). So do the noticeboards that say so
+   bodies) hold today's two papers: walk up to one and read the Lumen Report
+   or the Daily Tell (js/data/news.js). So do the noticeboards that say so
    (props.js 'noticeboard' with news: true). Every issue you read goes into the
    Codex, under Documents, and the city's people talk about today's (topics).
 
@@ -56,8 +56,8 @@
                 return '[Two stacks of today\'s papers behind the scratched window, the ink still smelling.]\n\nTHE ERUDITE REPORT: ' + r.headline + '\nTHE CANDOR DAILY: ' + d.headline;
               },
               choices: () => [
-                { text: 'Read the Erudite Report.', end: true, after: 'report' },
-                { text: 'Read the Candor Daily.', end: true, after: 'daily' },
+                { text: 'Read the Lumen Report.', end: true, after: 'report' },
+                { text: 'Read the Daily Tell.', end: true, after: 'daily' },
                 { text: 'Leave them.', end: true },
               ],
             },

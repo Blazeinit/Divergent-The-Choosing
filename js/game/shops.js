@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — Build 7: the shops
+   OATHBOUND — Build 7: the shops
    Eight shops in the city you can walk into (the list, their keepers and
    their goods: js/data/shops.js; their insides: js/zones/shops.js).
 
@@ -49,7 +49,7 @@
     closeAt(S) { return T(get(S || this.here).hours[1]); },
 
     /* ---------------- the money ---------------- */
-    // (and your name with the shop's faction: js/game/heat.js)
+    // (and your name with the shop's House: js/game/heat.js)
     price(S, id) { const d = DV.Items.get(id); if (!d) return 0; const p = Math.max(1, Math.round((d.value || 1) * (get(S).mark || 1))); return DV.Economy ? DV.Economy.price(get(S), p) : p; },
     buysItem(S, id) {
       S = get(S);
@@ -153,7 +153,7 @@
       if (S.faction && S.faction !== 'factionless') DV.Reputation.add(S.faction, 1);
       return true;
     },
-    // Abnegation feed whoever comes to the door: short of scrip, a ration bar, once a day
+    // Hearth feed whoever comes to the door: short of scrip, a ration bar, once a day
     charityOK(S) { S = get(S); return !!S.charity && this.inShop() && this.here.id === S.id && DV.Wallet.get() < 3 && this.state(S).charity !== DV.Clock.day(); },
     giveCharity(S) { S = get(S); if (!this.charityOK(S)) return; this.state(S).charity = DV.Clock.day(); DV.Inventory.add(S.charity.item, 1); },
 

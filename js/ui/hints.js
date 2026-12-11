@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — hints: the first time something comes up, a line on how it works.
+   OATHBOUND — hints: the first time something comes up, a line on how it works.
    Each once per game (kept with the save), one at a time, never in a
    conversation or a scene; off in Settings (Hints). And the tips the loading
    screen shows.
@@ -31,7 +31,7 @@
     'Tip: Sit on a bench and press T to wait for time to pass.',
     'Tip: Attribute checks appear in dialogue like [PERCEPTION 6].',
     'Tip: People keep their own days. If someone is missing, check the clock.',
-    'Tip: Tab opens your character, inventory, journal, factions, codex, map and records.',
+    'Tip: Tab opens your character, inventory, journal, Houses, codex, map and records.',
     'Tip: Click the city map to set a waypoint; a route along the streets shows the way.',
     'Tip: The dark parts of the map are streets you haven\'t walked yet.',
     'Tip: A crime the Order sees makes you wanted. Out of sight long enough, and they lose you.',
@@ -39,7 +39,7 @@
     'Tip: Ned Calder, by Gaines\' Repairs in the ruins, buys relics of the old city.',
     'Tip: The Ring in the ruins fights in the evenings. Your stake buys the lot\'s bread.',
     'Tip: Settings → Graphics quality picks how much the picture does. Auto finds a level for your machine.',
-    'Tip: Your name with a faction changes its shop prices — and whether they\'ll serve you at all.',
+    'Tip: Your name with a House changes its shop prices — and whether they\'ll serve you at all.',
     'Tip: Iris Achterberg on the Mart\'s steps has a tribunal file a day for anyone who can read.',
   ];
 

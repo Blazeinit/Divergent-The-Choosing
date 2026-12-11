@@ -22,7 +22,7 @@ L.run('after the vote: the city afterwards', async (p, T, errs) => {
     st.ending = 'open_air';
     return out;
   });
-  T.ok(r.open_air && r.the_quiet && r.under_the_tracks && !r.beyond_the_fence && !r.the_quiet_passes, 'Open Air, The Quiet and Under the Tracks leave the city yours to walk; Beyond the Fence and The Quiet Passes end where they end');
+  T.ok(r.open_air && r.the_quiet && r.under_the_tracks && !r.beyond_the_fence && !r.the_quiet_passes, 'Open Air, The Quiet and Under the Tracks leave the city yours to walk; Beyond the Wall and The Quiet Passes end where they end');
   T.ok(r.openNotice < 50 && r.quietNotice === 0 && r.tracksNotice >= 45, 'the Office afterwards: forgets you fast (Open Air), never notices you (The Quiet), always has an eye on you (Under the Tracks)');
   // a person in the street, asked about it
   const talk = await ev(() => {

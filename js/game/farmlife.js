@@ -1,13 +1,13 @@
 /* ==========================================================================
-   DIVERGENT — life on the farms
+   OATHBOUND — life on the farms
    The farms (js/engine/farms.js) lay out where the beasts and the people at
    work go; this brings them to life near you:
 
      cows, goats and sheep grazing their pastures, hens round the coops: one
      instanced mesh a kind, each beast wandering about in its field, head down
      to eat now and then, lifting it to look at you when you come near
-     Amity in the fields by day (hoeing, picking, carrying a basket), grey
-     Abnegation in the allotments, a word for you when you talk to them (E)
+     the Tillers in the fields by day (hoeing, picking, carrying a basket), grey
+     Hearth in the allotments, a word for you when you talk to them (E)
 
    Everything is made when you come within reach of it and let go after, so a
    farmland's worth of beasts and people costs a few dozen of each at a time.
@@ -67,7 +67,7 @@
 
   const LINES = {
     amity: ['Mind the rows, would you?', 'Lovely day for it.', 'We\'ll have this in before the weather turns.', 'Take an apple from the basket. Go on.', 'The city eats what we grow. They never ask how.', 'Peace be with you.'],
-    abnegation: ['These go to the kitchen on Fulton Street.', 'There\'s always more weeding.', 'Is there something you need?', 'Whatever\'s left over goes to the factionless. We take only what we need.'],
+    abnegation: ['These go to the kitchen on Fulton Street.', 'There\'s always more weeding.', 'Is there something you need?', 'Whatever\'s left over goes to the unsworn. We take only what we need.'],
     factionless: ['Don\'t tell anyone I\'m picking here.', 'There\'s plenty. They won\'t miss it.', '...'],
   };
 

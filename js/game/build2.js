@@ -1,9 +1,9 @@
 /* ==========================================================================
-   DIVERGENT — Build 2 glue
-   The bridge from Aptitude Day into the Choosing: the gate opens after your
-   results, the bus home, your faction once you've chosen it, and who the
+   OATHBOUND — Build 2 glue
+   The bridge from Reading Day into Oathday: the gate opens after your
+   results, the bus home, your House once you've chosen it, and who the
    other candidates choose (which depends on what happened between you on
-   Aptitude Day).
+   Reading Day).
    ========================================================================== */
 (function () {
   'use strict';
@@ -23,7 +23,7 @@
     FACTIONS,
     BOWL,
 
-    /* ---------------- leaving the Testing Center ---------------- */
+    /* ---------------- leaving the Lantern House ---------------- */
     beginGoingHome() {
       if (!DV.State.flag('results_discussed') || DV.Quests.started('the_choosing')) return;
       DV.Quests.start('the_choosing');
@@ -35,7 +35,7 @@
     rideHome() {
       DV.Dialogue.startScene('ride_home');
     },
-    // walked all the way to your own front door (or, from Amity, to the truck where the city ends and the farms begin)
+    // walked all the way to your own front door (or, from the Tillers, to the truck where the city ends and the farms begin)
     walkHome() {
       DV.Dialogue.startScene(DV.State.data.player.upbringing === 'amity' ? 'truck_home' : 'walk_home');
     },
@@ -60,13 +60,13 @@
       if (transfer) DV.State.setFlag('transferred');
       DV.Reputation.add(f, transfer ? 12 : 15);
       if (transfer) DV.Reputation.add(st.player.upbringing, -6);
-      DV.State.note('The Choosing: you chose ' + DV.Factions.name(f) + (transfer ? ', leaving ' + DV.Factions.name(st.player.upbringing) + ' behind.' : ', the faction you were raised in.'));
+      DV.State.note('Oathday: you chose ' + DV.Factions.name(f) + (transfer ? ', leaving ' + DV.Factions.name(st.player.upbringing) + ' behind.' : ', the House you were raised in.'));
       DV.Events.emit('faction:chosen', { faction: f, transfer });
     },
     chosen() {
       return DV.State.data.story && DV.State.data.story.chosen;
     },
-    // your new faction hands you its clothes, and you put them on
+    // your new House hands you its clothes, and you put them on
     dressFor(f, how) {
       const id = 'clothes_' + f;
       if (!DV.Items.get(id)) return;
@@ -89,7 +89,7 @@
     nodes: {
       start: {
         speaker: 'Bus Driver', faction: 'abnegation',
-        text: '[The northbound bus idles at the curb, half empty. The driver, in Abnegation grey, nods you aboard.]\n\nLast run before curfew. Going home?',
+        text: '[The northbound bus idles at the curb, half empty. The driver, in Hearth grey, nods you aboard.]\n\nLast run before curfew. Going home?',
         choices: [
           { text: 'Yes. Take me home.', end: true, effect: () => { DV.Chapter.start('home'); } },
           { text: 'Not yet.', end: true },
@@ -122,8 +122,8 @@
     entry: 'start',
     nodes: {
       start: {
-        speaker: 'Amity Driver', faction: 'amity',
-        text: '[An Amity truck idles where Madison Street gives out into the fields, its bed half full of empty apple crates. The driver waves you over with a smile.]\n\nHeading back to the farms? Climb up — there\'s room on the crates.',
+        speaker: 'Tiller Driver', faction: 'amity',
+        text: '[A Tiller truck idles where Madison Street gives out into the fields, its bed half full of empty apple crates. The driver waves you over with a smile.]\n\nHeading back to the farms? Climb up — there\'s room on the crates.',
         choices: [
           { text: 'Climb up. Take me home.', end: true, effect: () => { DV.Chapter.start('home', { walked: true }); } },
           { text: 'Not yet.', end: true },

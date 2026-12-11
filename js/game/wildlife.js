@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — wildlife & small motion
+   OATHBOUND — wildlife & small motion
    Things that make the outside feel alive:
    - pigeons on the plaza: they peck and hop about in little flocks, scatter
      with a clatter of wings when you run at them (or walk right through),
@@ -130,7 +130,7 @@
     return t;
   }
 
-  // one instance per zone (the menu rooftop and the Testing Center each have their own)
+  // one instance per zone (the menu rooftop and the Lantern House each have their own)
   const proto = {
     // o = { flocks:[{x0,z0,x1,z1,n}], perches:[[x,y,z]], circlers:{n, centre, r, y}, litter:{rect, n} }
     init(zone, o) {

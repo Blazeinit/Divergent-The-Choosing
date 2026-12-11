@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — Build 3: Erudite, the first week ("Method")
+   OATHBOUND — Build 3: Lumen, the first week ("Method")
    Day 3   Two benches in Dr. Park's lab. Bench one: three flasks and no
            measuring marks — get exactly four litres of reagent, then five,
            in as few pours as you can. Bench two: a relay board where every
@@ -48,7 +48,7 @@
     for (const [x, z] of [[19, 19.5], [27, 19.5]]) add('table', x, z, { w: 3, d: 1.2, chairs: 4, top: 'wood', id: 'lib_' + x });
     add('rug', 23, 20, { w: 14, d: 6, mat: 'carpet_blue' });
     DV.Zones.define('eru_lab', {
-      name: 'Erudite Headquarters',
+      name: 'Lumen Headquarters',
       region: 'The laboratories, fourth floor',
       chapter: true, noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 36, z1: 28 },
@@ -60,7 +60,7 @@
         { id: 'el_lab', name: 'Laboratory 4C', x0: 0, z0: 0, x1: 22, z1: 12, h: 3.6, floor: 'tile_white', wall: 'paint_blue', ceiling: 'ceiling_tile', light: { ambient: [0.4, 0.42, 0.46], color: [0.9, 0.95, 1], intensity: 0.95, spacing: 4, range: 7, fixture: 'tube' } },
         { id: 'el_office', name: 'Dr. Park\'s Office', x0: 22, z0: 0, x1: 32, z1: 12, h: 3.6, floor: 'wood', wall: 'paint_blue', ceiling: 'ceiling_tile', light: { ambient: [0.3, 0.32, 0.36], color: [1, 0.92, 0.8], intensity: 0.7, spacing: 5, range: 6 } },
         { id: 'el_corr', name: 'Corridor', x0: 0, z0: 12, x1: 34, z1: 15, h: 3.2, floor: 'marble_check', wall: 'paint_blue', ceiling: 'ceiling_tile', light: { ambient: [0.36, 0.38, 0.42], color: [0.9, 0.95, 1], intensity: 0.75, spacing: 5, range: 6 } },
-        { id: 'el_dorm', name: 'Initiates\' Dormitory', x0: 0, z0: 15, x1: 14, z1: 26, h: 3.2, floor: 'carpet_blue', wall: 'paint_white', ceiling: 'ceiling_tile', light: { ambient: [0.34, 0.35, 0.38], color: [1, 0.95, 0.88], intensity: 0.75, spacing: 4, range: 6 } },
+        { id: 'el_dorm', name: 'Novices\' Dormitory', x0: 0, z0: 15, x1: 14, z1: 26, h: 3.2, floor: 'carpet_blue', wall: 'paint_white', ceiling: 'ceiling_tile', light: { ambient: [0.34, 0.35, 0.38], color: [1, 0.95, 0.88], intensity: 0.75, spacing: 4, range: 6 } },
         { id: 'el_library', name: 'Library', x0: 14, z0: 15, x1: 34, z1: 26, h: 4.5, floor: 'wood', wall: 'paint_blue', ceiling: 'ceiling_tile', light: { ambient: [0.36, 0.36, 0.4], color: [1, 0.92, 0.8], intensity: 0.85, spacing: 4, range: 7 } },
       ],
       doors: [
@@ -76,8 +76,8 @@
         const city = DV.City.build({ seed: 502, campus: [-20, -20, 54, 46], gridX: [-470, -394, -318, -242, -166, -90, -26, 62, 138, 214, 290, 366, 442], gridZ: [-460, -396, -332, -268, -204, -140, -76, -26, 52, 116, 180, 244, 308, 372], radius: 520, hub: [180, -240], haze: 0x9aa0a6 });
         ctx.add(city.group); ctx.zone.city = city;
         ctx.update((dt) => city.update(dt, DV.Game && DV.Game.camera));
-        ctx.interact({ id: 'el_board', kind: 'examine', x: 11, y: 1.5, z: 0.7, radius: 1.6, label: 'Read', name: 'Whiteboard', title: 'Whiteboard', text: 'Somebody\'s working, half rubbed out:\n\n  dose / mass → onset 40–90 s\n  "suggestibility" ≠ compliance (!!)\n  — subjects w/ anomalous aptitude results: response FLAT?\n  — N too small. MORE DATA.\n\nUnderneath, in a different hand: "Whoever keeps writing MORE DATA: we know."' });
-        ctx.interact({ id: 'el_books', kind: 'examine', x: 20, y: 1.5, z: 24.8, radius: 1.6, label: 'Read', name: 'Library Shelf', title: 'The Library', text: 'ON THE MEASUREMENT OF MINDS — a survey of the aptitude test, its design, its error rates.\n\nError rate: "negligible (< 0.1%)". In the margin, in pencil: "Negligible to whom?"\n\nA library card in the back. The last name on it is Dr. Park\'s, eleven years ago. The one before that has been cut out with a razor.' });
+        ctx.interact({ id: 'el_board', kind: 'examine', x: 11, y: 1.5, z: 0.7, radius: 1.6, label: 'Read', name: 'Whiteboard', title: 'Whiteboard', text: 'Somebody\'s working, half rubbed out:\n\n  dose / mass → onset 40–90 s\n  "suggestibility" ≠ compliance (!!)\n  — subjects w/ anomalous Reading results: response FLAT?\n  — N too small. MORE DATA.\n\nUnderneath, in a different hand: "Whoever keeps writing MORE DATA: we know."' });
+        ctx.interact({ id: 'el_books', kind: 'examine', x: 20, y: 1.5, z: 24.8, radius: 1.6, label: 'Read', name: 'Library Shelf', title: 'The Library', text: 'ON THE MEASUREMENT OF MINDS — a survey of the Reading, its design, its error rates.\n\nError rate: "negligible (< 0.1%)". In the margin, in pencil: "Negligible to whom?"\n\nA library card in the back. The last name on it is Dr. Park\'s, eleven years ago. The one before that has been cut out with a razor.' });
       },
     });
   })();
@@ -324,7 +324,7 @@
   const step = (o) => STEPS[(o && o.step) || 'lab'] || STEPS.lab;
   const THEO = { id: 'theo_lang', name: 'Theo Lang', app: adult('erudite', 'm', 'theo-lang', 16, 1.0), bias: 80 };
   const peers = () => FW().classOf('erudite', [THEO]).map((p) => Object.assign({ bias: { ortiz_maria: 72, ben_fischer: 68, hannah_lewis: 57, jenna_morales: 76 }[p.id] || 64 }, p));
-  // who else is in the red folder (from your Aptitude Day)
+  // who else is in the red folder (from your Reading Day)
   const others = () => {
     const names = [];
     if (DV.State.flag('daniel_tested')) names.push('Daniel Webb');
@@ -448,9 +448,9 @@
       const tech = 'C. Dawson';
       const text = 'ANOMALOUS APTITUDE RESULTS — SECTOR 4 TESTING CENTER\nFOR THE DIRECTOR. NOT FOR CIRCULATION.\n\n' +
         'Results recorded manually, or overridden, by testing staff. Each to be followed up.\n\n' +
-        (div ? '  ' + PL().name.toUpperCase() + ' — recorded: ' + DV.Factions.name(APT().recordedAs || APT().result || 'erudite') + '. Technician: ' + tech + '.\n      Simulation log incomplete. Follow-up: RECOMMENDED.\n      Current faction: ERUDITE (initiate). Access: EASY.\n' : '') +
+        (div ? '  ' + PL().name.toUpperCase() + ' — recorded: ' + DV.Factions.name(APT().recordedAs || APT().result || 'erudite') + '. Technician: ' + tech + '.\n      Simulation log incomplete. Follow-up: RECOMMENDED.\n      Current House: ERUDITE (novice). Access: EASY.\n' : '') +
         others().map((n) => '  ' + n.toUpperCase() + ' — recorded: manual. Follow-up: pending.').join('\n') +
-        '\n\nThe last page is a list of dates, a column of initials, and the words "serum response: FLAT" underlined twice.';
+        '\n\nThe last page is a list of dates, a column of initials, and the words "draught response: FLAT" underlined twice.';
       DV.UI.showReading('A Red Folder', text, () => { if (first) Ch.scene('eru_red'); });
       this.footsteps(Ch);
     },
@@ -473,7 +473,7 @@
         FW().note('caught');
         Ch.voss.walk([[27, 11.2]], 1.0, (a) => { a.face(P.x, P.z); Ch.scene('eru_caught'); });
       } else {
-        Ch.say(Ch.voss, 'Evening. Late for an initiate.', 2.8);
+        Ch.say(Ch.voss, 'Evening. Late for an novice.', 2.8);
         Ch.voss.walk([[12, 13.5], [0.6, 13.5]], 0.9, (a) => { a.place(-40, -40); });
       }
     },
@@ -550,7 +550,7 @@
           { text: 'Nothing.', end: true },
         ],
       }),
-      moves: p({ text: 'Because anybody can be fast. Speed is a talent. Economy is a discipline — it means you understood the problem before you touched it. Erudite can teach discipline.', next: 'start', nextText: 'I see.' }),
+      moves: p({ text: 'Because anybody can be fast. Speed is a talent. Economy is a discipline — it means you understood the problem before you touched it. Lumen can teach discipline.', next: 'start', nextText: 'I see.' }),
       really: p({ text: '[She almost smiles.] Good. Everything here is for something else. The benches measure how you search for an answer: methodically, or by flailing. Some minds do neither. They simply... see it. We are very interested in those minds.', next: 'start', nextText: '...', onEnter: () => FW().note('park_interested') }),
     },
   });
@@ -559,7 +559,7 @@
     nodes: {
       start: {
         speaker: '', faction: 'erudite',
-        text: () => (APT().divergent ? '[Your own name, typed, between two people you saw at the Testing Center. "Access: EASY." Your hands are cold.]' : '[Names you know from Aptitude Day. "Follow-up." Whatever that means, it doesn\'t sound like a welcome.]') + '\n\nThe footsteps in the corridor are getting closer.',
+        text: () => (APT().divergent ? '[Your own name, typed, between two people you saw at the Lantern House. "Access: EASY." Your hands are cold.]' : '[Names you know from Reading Day. "Follow-up." Whatever that means, it doesn\'t sound like a welcome.]') + '\n\nThe footsteps in the corridor are getting closer.',
         choices: [
           { text: 'Tear out your page and take it.', if: () => !!APT().divergent, to: 'took', effect: () => { FW().note('red_taken'); DV.State.setFlag('took_red_page'); } },
           { text: '[INTELLIGENCE 7] Memorise every name and date, and put it back exactly as it was.', check: { attr: 'intelligence', dc: 7 }, to: 'memorised', effect: () => { FW().note('red_memorised'); DV.State.setFlag('memorised_red_folder'); } },
@@ -577,7 +577,7 @@
     nodes: {
       start: {
         speaker: 'Mr. Voss', faction: 'erudite',
-        text: () => 'Well. An initiate in Dr. Park\'s office at this hour. ' + (FW().was('red_read') && !FW().was('grey') ? '[His eyes go to the desk — to the red folder, which isn\'t quite where it was.]' : FW().was('red_read') ? '[His eyes go to the red folder on the desk, then back to you.]' : '') + ' Explain.',
+        text: () => 'Well. An novice in Dr. Park\'s office at this hour. ' + (FW().was('red_read') && !FW().was('grey') ? '[His eyes go to the desk — to the red folder, which isn\'t quite where it was.]' : FW().was('red_read') ? '[His eyes go to the red folder on the desk, then back to you.]' : '') + ' Explain.',
         choices: [
           { text: 'Dr. Park sent me for the calibration notes. Here — the grey folder. She gave me her key.', to: 'true', if: () => !!FW().was('grey') },
           { text: 'Dr. Park sent me. I was looking for the calibration notes.', to: 'true2', if: () => !FW().was('grey') },
@@ -586,7 +586,7 @@
       },
       true: { speaker: 'Mr. Voss', faction: 'erudite', text: () => (FW().was('red_read') ? 'The grey folder. Yes. And the red one — you\'ll have touched that by accident, I\'m sure. [He doesn\'t sound sure.] I\'ll mention it to her. Go on.' : 'Then you have what you came for. Go on, then.'), endText: 'Good night.', onEnter: () => { if (FW().was('red_read')) FW().note('voss_reports'); } },
       true2: { speaker: 'Mr. Voss', faction: 'erudite', text: 'Grey. On the desk. [He points at it without taking his eyes off you.] Take it and go.', endText: 'Thank you.' },
-      smooth: { speaker: 'Mr. Voss', faction: 'erudite', text: '[He relaxes a little.] Grey, initiate. The grey one. Honestly, they get younger every year. Go on.', endText: 'Thank you.', onEnter: () => DV.Stats.addXP(15, 'Quick thinking') },
+      smooth: { speaker: 'Mr. Voss', faction: 'erudite', text: '[He relaxes a little.] Grey, novice. The grey one. Honestly, they get younger every year. Go on.', endText: 'Thank you.', onEnter: () => DV.Stats.addXP(15, 'Quick thinking') },
     },
   });
   DV.DialogueDB.add('eru_park_night', {
@@ -600,8 +600,8 @@
           { text: '[INTELLIGENCE 8] "Why do anomalies in a test with a negligible error rate need a folder for the Director?"', check: { attr: 'intelligence', dc: 8 }, to: 'question', if: () => !!FW().was('red_read') },
         ],
       }),
-      confess: p({ text: '[A long pause.] Curiosity is the faction\'s whole reason for existing. I can hardly punish you for it. [She closes the grey folder.] But there are people in this building who would. Forget what you read. That is not a request.', endText: 'Yes, Dr. Park.', onEnter: () => { FW().note('told_park'); FW().mark('honesty', 10, 10); DV.Reputation.add('erudite', 2); } }),
-      none: p({ text: () => (FW().was('voss_reports') ? '[She looks at you over her glasses for a long time.] Good. Then there\'s nothing to talk about. Good night, initiate.' : 'Good. Good night, initiate.'), endText: 'Good night.', onEnter: () => FW().mark('honesty', FW().was('voss_reports') ? 2 : 8, 10) }),
+      confess: p({ text: '[A long pause.] Curiosity is the House\'s whole reason for existing. I can hardly punish you for it. [She closes the grey folder.] But there are people in this building who would. Forget what you read. That is not a request.', endText: 'Yes, Dr. Park.', onEnter: () => { FW().note('told_park'); FW().mark('honesty', 10, 10); DV.Reputation.add('erudite', 2); } }),
+      none: p({ text: () => (FW().was('voss_reports') ? '[She looks at you over her glasses for a long time.] Good. Then there\'s nothing to talk about. Good night, novice.' : 'Good. Good night, novice.'), endText: 'Good night.', onEnter: () => FW().mark('honesty', FW().was('voss_reports') ? 2 : 8, 10) }),
       question: p({ text: '[She puts her pen down.] Because the error rate is a lie we tell the council, and the anomalies are not errors. [Quietly.] You did not hear that from me, and I did not hear the question. Good night.', endText: 'Good night.', onEnter: () => { FW().note('park_ally'); DV.State.setFlag('park_ally'); FW().mark('honesty', 9, 10); } }),
     },
     onEnd: () => DV.Quests.setObj('week_erudite', 'errand', 'done', 'You brought Dr. Park the calibration notes.'),
@@ -646,7 +646,7 @@
       q3_a: p({ text: 'Perhaps. That\'s what the council would like to hear.', next: 'end', nextText: '...' }),
       q3_b: p({ text: '[Her pen stops for half a second.] Perhaps. That\'s what the Director would like to hear.', next: 'end', nextText: '...' }),
       q3_c: p({ text: 'Yes. That is the only honest answer, and it is the one nobody ever gives. [She writes for a long time.]', next: 'end', nextText: '...', onEnter: () => FW().note('park_interested') }),
-      q3_d: p({ text: '[The room goes very still. The other initiates look at you, then at her.] ...I\'ll pretend that was a hypothetical. [Quietly, so only you hear:] Never in front of witnesses.', next: 'end', nextText: '...' }),
+      q3_d: p({ text: '[The room goes very still. The other novices look at you, then at her.] ...I\'ll pretend that was a hypothetical. [Quietly, so only you hear:] Never in front of witnesses.', next: 'end', nextText: '...' }),
       end: p({ text: 'That\'s all. Results on the door at eleven.', endText: 'Thank you.', onEnter: () => FW().note('exam_done') }),
     },
   });
@@ -687,13 +687,13 @@
     nodes: {
       start: {
         speaker: 'Theo Lang', faction: 'erudite',
-        text: 'Erudite-born. Fourth generation. Before you ask: yes, it\'s exactly as much pressure as it sounds. [He doesn\'t look up from his notes.]',
+        text: 'Lumen-born. Fourth generation. Before you ask: yes, it\'s exactly as much pressure as it sounds. [He doesn\'t look up from his notes.]',
         choices: [
           { text: 'What do you know about Dr. Park?', to: 'park' },
           { text: 'See you later, Theo.', end: true },
         ],
       },
-      park: { speaker: 'Theo Lang', faction: 'erudite', text: 'She used to work for the Director. Upstairs. Then she asked for a lab with initiates in it, which nobody ever asks for. My mother says she "lost her nerve". My mother says that about a lot of people.', endText: '...' },
+      park: { speaker: 'Theo Lang', faction: 'erudite', text: 'She used to work for the Director. Upstairs. Then she asked for a lab with novices in it, which nobody ever asks for. My mother says she "lost her nerve". My mother says that about a lot of people.', endText: '...' },
     },
   });
 })();

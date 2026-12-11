@@ -1,8 +1,8 @@
 /* ==========================================================================
-   DIVERGENT — story chapters (Build 2)
+   OATHBOUND — story chapters (Build 2)
    A chapter is a scripted stretch of the story in its own zone: the night at
-   home, the Choosing Ceremony, the Dauntless run for the train, each
-   faction's arrival. Like the simulations (DV.Sim) it owns the zone while it
+   home, Oathday, the Wardens run for the train, each
+   House's arrival. Like the simulations (DV.Sim) it owns the zone while it
    runs; unlike them it can play cutscenes (letterboxed, camera shots, the
    player moved by the script), stage crowds of extras, and it checkpoints so
    saving and loading drop you back at the start of the current beat.
@@ -160,7 +160,7 @@
       if (prev && prev !== zoneId && DV.World.current.def.chapter) DV.World.dispose(prev);
       DV.World.dispose(zoneId);
       const zone = DV.World.activate(zoneId);
-      DV.NPCs.attach(zoneId); // hides the Testing Center's people
+      DV.NPCs.attach(zoneId); // hides the Lantern House's people
       if (!DV.Player.model.root.parent) G.scene.add(DV.Player.model.root);
       const p = DV.Player;
       if (p.seat) { p.seat.occupant = null; p.seat = null; }
@@ -280,7 +280,7 @@
       if (i >= 0) this.actors.splice(i, 1);
       a.dispose();
     },
-    // seat or stand a crowd of extras: spots [{x,z,rot,action,faction}]
+    // seat or stand a crowd of extras: spots [{x,z,rot,action,House}]
     crowd(spots, opts) {
       opts = opts || {};
       const out = [];

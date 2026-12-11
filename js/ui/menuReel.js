@@ -1,10 +1,10 @@
 /* ==========================================================================
-   DIVERGENT — the main menu's highlights reel
-   Behind the menu the city goes about its day, one faction at a time, the
-   way an old attract mode showed a game off: the Dauntless free-running
-   the rooftops at dusk, Abnegation handing bread to the factionless,
-   Erudite at the reading hall's long tables, Candor arguing it out in the
-   circle, Amity's harvest and the song round the fire. Each is a real place
+   OATHBOUND — the main menu's highlights reel
+   Behind the menu the city goes about its day, one House at a time, the
+   way an old attract mode showed a game off: the Warden free-running
+   the rooftops at dusk, Hearth handing bread to the unsworn,
+   Lumen at the reading hall's long tables, Teller arguing it out in the
+   circle, the Tillers' harvest and the song round the fire. Each is a real place
    in the game with its own people doing their day, shot with a few camera
    moves and cut together through a dip to black. A place is built the first
    time the reel reaches it, behind the wipe (so the hitch is never seen);
@@ -13,8 +13,8 @@
      DV.Reel.start()       the main menu opens (game.js)
      DV.Reel.update(dt)    every frame on the main menu
      DV.Reel.stop(home)    the menu closes; home: back on the rooftop (the creator needs it)
-     DV.Reel.jump(id)      straight to a faction's highlight (the menu's bowls)
-     DV.Reel.SEGMENTS      [{ id, faction, zone, dur, name, virtue, line, time }]
+     DV.Reel.jump(id)      straight to a House's highlight (the menu's bowls)
+     DV.Reel.SEGMENTS      [{ id, House, zone, dur, name, virtue, line, time }]
      DV.Reel.info()        { id, t, shot, wiping, actors } (QA)
    ========================================================================== */
 (function () {
@@ -102,7 +102,7 @@
       // the creator stands you on the rooftop
       if (home && DV.World.current && DV.World.current.id !== 'menu_bg') DV.World.activate('menu_bg');
     },
-    // straight to a faction's highlight (or the city)
+    // straight to a House's highlight (or the city)
     jump(id) {
       const ix = SEGS.findIndex((s) => s.id === id || s.faction === id);
       if (!this.running || ix < 0 || this.trans) return false;
@@ -241,7 +241,7 @@
     },
 
     /* ---------------- the menu's side of it ---------------- */
-    // k 0 → 1: down to black (the next faction's mark coming up out of it); 1 → 2: up again; -1: gone
+    // k 0 → 1: down to black (the next House's mark coming up out of it); 1 → 2: up again; -1: gone
     wipe(k, loading) {
       const w = document.querySelector('#mainmenu .reel-wipe');
       if (!w) return;
@@ -261,7 +261,7 @@
       c.querySelector('.cn').textContent = S.faction ? DV.Factions.name(S.faction) : S.name;
       c.querySelector('.cv').textContent = S.faction ? DV.Factions.get(S.faction).virtue : S.virtue;
     },
-    // a faction's emblem in its colour, or the city's skyline
+    // a House's emblem in its colour, or the city's skyline
     mark(g, S, n) {
       g.clearRect(0, 0, n, n);
       if (S.faction) DV.Tex.drawEmblem(g, S.faction, n, DV.Menus.FC[S.faction]);
@@ -292,7 +292,7 @@
     },
   };
 
-  /* ------------------------------ the Dauntless on the roofs ------------------------------ */
+  /* ------------------------------ the Wardens on the roofs ------------------------------ */
   function runners(Rl, delay0) {
     const C = DV.MenuCourse;
     return [0, 1, 2].map((i) => {
@@ -305,14 +305,14 @@
   const SEGS = [
     {
       id: 'city', faction: null, zone: 'menu_bg', dur: 13, time: '18:40', place: 'Above the Testing District',
-      name: 'The City', virtue: 'Five factions, one city',
-      line: 'Dusk over what\'s left of Chicago. Behind the Fence, five factions keep the peace.',
+      name: 'The City', virtue: 'Five Houses, one city',
+      line: 'Dusk over what\'s left of Halcyon. Behind the Wall, five Houses keep the peace.',
       setup(Rl) {
         const run = runners(Rl, 2.2);
         return {
           update(t, dt) { for (const r of run) r.update(t, dt); },
           // past the flags and across the roof to its corner, and round onto the roofs across the
-          // street as the Dauntless come out onto them, closing in on a long lens
+          // street as the Wardens come out onto them, closing in on a long lens
           shots: [{ at: 0, fn: move([-1.6, 3.0, 6.6], [7.0, 2.7, -4.5], [14, -0.4, -40], [60, -1.6, -37], FOV(), 30) }],
         };
       },
@@ -344,7 +344,7 @@
     },
     {
       id: 'abnegation', faction: 'abnegation', zone: 'abn_street', dur: 11.5, time: '11:30', place: 'The grey streets',
-      line: 'Bread for the factionless at the corner. Again tomorrow, and the day after.',
+      line: 'Bread for the unsworn at the corner. Again tomorrow, and the day after.',
       setup(Rl) {
         const A = 'abnegation';
         // the trestle table, the crates, the loaves
@@ -380,7 +380,7 @@
       },
     },
     {
-      id: 'erudite', faction: 'erudite', zone: 'eru_hall', dur: 11.5, time: '14:10', place: 'Erudite HQ \u00b7 the reading hall',
+      id: 'erudite', faction: 'erudite', zone: 'eru_hall', dur: 11.5, time: '14:10', place: 'Lumen HQ \u00b7 the reading hall',
       line: 'The reading hall never closes. Some of them never leave it.',
       setup(Rl) {
         const E = 'erudite', BOOKS = [0x2c4a7a, 0x7a2c2c, 0x3a5a3a, 0x8a7a50, 0x1e2e4e];
@@ -415,7 +415,7 @@
       },
     },
     {
-      id: 'candor', faction: 'candor', zone: 'cand_lobby', dur: 11.5, time: '16:05', place: 'The Merciless Mart',
+      id: 'candor', faction: 'candor', zone: 'cand_lobby', dur: 11.5, time: '16:05', place: 'The Register Hall',
       line: 'Two sides of a question, in the circle, in front of everyone. Nobody leaves until it\'s the truth.',
       setup(Rl) {
         const C = 'candor';
@@ -437,7 +437,7 @@
       },
     },
     {
-      id: 'amity', faction: 'amity', zone: 'amity_farm', dur: 12.5, time: '19:30', place: 'The orchards, inside the Fence',
+      id: 'amity', faction: 'amity', zone: 'amity_farm', dur: 12.5, time: '19:30', place: 'The orchards, inside the Wall',
       line: 'The harvest in before dark, and a song round the fire after.',
       setup(Rl) {
         const M = 'amity', F = [23, 17];

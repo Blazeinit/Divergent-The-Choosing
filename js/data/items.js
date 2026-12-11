@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — item definitions
+   OATHBOUND — item definitions
    category: clothing | consumable | quest | misc
    use: { type: 'equip'|'stamina'|'buff'|'read', ... }
    ========================================================================== */
@@ -11,31 +11,31 @@
     /* ---------------- clothing ---------------- */
     neutral_garments: {
       name: 'Neutral Testing Garments', cat: 'clothing', usable: true,
-      desc: 'Plain undyed shirt and trousers issued to candidates who choose to test without their faction colors. Few do.',
+      desc: 'Plain undyed shirt and trousers issued to candidates who choose to test without their House colors. Few do.',
       use: { type: 'equip', outfit: 'neutral' }, icon: { shape: 'shirt', color: '#cfc9bb' },
     },
     clothes_abnegation: {
-      name: 'Abnegation Greys', cat: 'clothing', usable: true,
+      name: 'Hearth Greys', cat: 'clothing', usable: true,
       desc: 'Your family\'s clothes. Loose grey fabric, no ornament, carefully mended at the cuffs.',
       use: { type: 'equip', outfit: 'abnegation' }, icon: { shape: 'shirt', color: '#7d7d78' },
     },
     clothes_dauntless: {
-      name: 'Dauntless Blacks', cat: 'clothing', usable: true,
+      name: 'Warden Blacks', cat: 'clothing', usable: true,
       desc: 'A black jacket that smells faintly of smoke and train oil. Heavy boots.',
       use: { type: 'equip', outfit: 'dauntless' }, icon: { shape: 'shirt', color: '#1d1d1f' },
     },
     clothes_erudite: {
-      name: 'Erudite Blues', cat: 'clothing', usable: true,
+      name: 'Lumen Blues', cat: 'clothing', usable: true,
       desc: 'A pressed blue blazer. Blue calms the mind, your parents said. It has never calmed yours.',
       use: { type: 'equip', outfit: 'erudite' }, icon: { shape: 'shirt', color: '#2f5f9e' },
     },
     clothes_candor: {
-      name: 'Candor Black & White', cat: 'clothing', usable: true,
+      name: 'Teller Black & White', cat: 'clothing', usable: true,
       desc: 'Black jacket, white shirt, black tie. Clean lines. Nothing to hide.',
       use: { type: 'equip', outfit: 'candor' }, icon: { shape: 'shirt', color: '#1b1b1b', color2: '#f0efe9' },
     },
     clothes_amity: {
-      name: 'Amity Harvest Clothes', cat: 'clothing', usable: true,
+      name: 'Tiller Harvest Clothes', cat: 'clothing', usable: true,
       desc: 'A red tunic and brown trousers, soft from a hundred washes in orchard water.',
       use: { type: 'equip', outfit: 'amity' }, icon: { shape: 'shirt', color: '#c0392b' },
     },
@@ -48,7 +48,7 @@
     },
     ration_bar: {
       name: 'Ration Bar', cat: 'consumable', stack: true, usable: true,
-      desc: 'Pressed grain and dried fruit from Amity orchards, wrapped in grey paper. Restores a lot of stamina.',
+      desc: 'Pressed grain and dried fruit from Tiller orchards, wrapped in grey paper. Restores a lot of stamina.',
       use: { type: 'stamina', amount: 70 }, icon: { shape: 'bar', color: '#b8955a' },
     },
     coffee: {
@@ -57,11 +57,11 @@
       use: { type: 'buff', attr: 'perception', amount: 1, minutes: 60, label: 'Caffeinated', sound: 'drink' }, icon: { shape: 'cup', color: '#5a3a22' },
     },
     calming_tea: {
-      name: 'Amity Calming Tea', cat: 'consumable', stack: true, usable: true,
+      name: 'Tiller Calming Tea', cat: 'consumable', stack: true, usable: true,
       desc: 'A paper sachet of something floral steeped in hot water. Steadies the nerves. (+1 Resolve, 2 hours)',
       use: { type: 'buff', attr: 'resolve', amount: 1, minutes: 120, label: 'Calm', sound: 'drink' }, icon: { shape: 'cup', color: '#e0a526' },
     },
-    // Amity's Herb Lore and Erudite's workbench (js/data/perks.js)
+    // The Tillers' Herb Lore and Lumen's workbench (js/data/perks.js)
     healing_herbs: {
       name: 'Healing Herbs', cat: 'consumable', stack: true, usable: true,
       desc: 'Yarrow, feverfew and something minty, bundled with orchard twine. Chewed raw it restores stamina and settles the nerves. (+30 stamina, +1 Resolve, 1 hour)',
@@ -69,7 +69,7 @@
     },
     herbal_tonic: {
       name: 'Herbal Tonic', cat: 'consumable', stack: true, usable: true,
-      desc: 'Herbs steeped in water and strained twice: the Amity remedy, made with Erudite patience. (Full stamina, +1 Resolve, 3 hours)',
+      desc: 'Herbs steeped in water and strained twice: the Tiller remedy, made with Lumen patience. (Full stamina, +1 Resolve, 3 hours)',
       use: { type: 'buff', attr: 'resolve', amount: 1, minutes: 180, label: 'Tonic', stamina: 100, sound: 'drink' }, icon: { shape: 'cup', color: '#7fae58' },
     },
     erudite_stim: {
@@ -84,19 +84,19 @@
     },
     // what the city's stalls and volunteers hand out (js/game/citylife.js)
     apple: {
-      name: 'Amity Apple', cat: 'consumable', stack: true, usable: true,
-      desc: 'Red, a little bruised, picked this morning in the orchards inside the Fence. Restores some stamina.',
+      name: 'Tiller Apple', cat: 'consumable', stack: true, usable: true,
+      desc: 'Red, a little bruised, picked this morning in the orchards inside the Wall. Restores some stamina.',
       use: { type: 'stamina', amount: 25 }, icon: { shape: 'token', color: '#b8281c' },
     },
     bread_roll: {
-      name: 'Abnegation Bread', cat: 'consumable', stack: true, usable: true,
+      name: 'Hearth Bread', cat: 'consumable', stack: true, usable: true,
       desc: 'A plain brown roll, still warm, handed out on the pavement by a volunteer in grey. Restores stamina.',
       use: { type: 'stamina', amount: 35 }, icon: { shape: 'bar', color: '#c58d4c' },
     },
     candor_paper: {
-      name: 'The Candor Daily', cat: 'misc', stack: true, usable: true,
+      name: 'The Daily Tell', cat: 'misc', stack: true, usable: true,
       desc: 'Today\'s paper. Every word of it, they swear, true.',
-      use: { type: 'read', title: 'The Candor Daily', text: 'COUNCIL MEETS ON CHOOSING DAY ARRANGEMENTS\n\nThe Abnegation-led council confirmed today that the Choosing Ceremony will be held at the Hub as in every year. Erudite representatives asked, again, that the ceremony be "reviewed for efficiency". The request was noted.\n\nORDER OFFICE EXTENDS NIGHT PATROLS\n\nThe Office of Public Order will keep drones over the streets after nine each night "until further notice". Asked why, a spokesman said only that citizens should stay indoors after dark and report anything unusual. Asked whether this had anything to do with the body found by the river last week, he said he would not comment on rumours.\n\nLETTERS: "My neighbour waters his plants at four in the morning. I have told him to his face. He says I am too honest. There is no such thing." \u2014 R., Sector 2' },
+      use: { type: 'read', title: 'The Daily Tell', text: 'COUNCIL MEETS ON CHOOSING DAY ARRANGEMENTS\n\nThe Hearth-led council confirmed today that Oathday will be held at the Hub as in every year. Lumen representatives asked, again, that the ceremony be "reviewed for efficiency". The request was noted.\n\nORDER OFFICE EXTENDS NIGHT PATROLS\n\nThe Office of Public Order will keep drones over the streets after nine each night "until further notice". Asked why, a spokesman said only that citizens should stay indoors after dark and report anything unusual. Asked whether this had anything to do with the body found by the river last week, he said he would not comment on rumours.\n\nLETTERS: "My neighbour waters his plants at four in the morning. I have told him to his face. He says I am too honest. There is no such thing." \u2014 R., Sector 2' },
       icon: { shape: 'paper', color: '#e8e6de' },
     },
     peppermint: {
@@ -140,18 +140,18 @@
     },
     records_key: {
       name: 'Records Archive Key', cat: 'quest', quest: true,
-      desc: 'A small steel key labeled RECORDS in neat Abnegation handwriting.',
+      desc: 'A small steel key labeled RECORDS in neat Hearth handwriting.',
       icon: { shape: 'key', color: '#a8a8a8' },
     },
     protocol_file: {
       name: 'File: PROTOCOL D', cat: 'quest', quest: true, usable: true,
       desc: 'A thin grey folder stamped RESTRICTED — ERUDITE OVERSIGHT.',
-      use: { type: 'read', title: 'PROTOCOL D (excerpt)', text: 'PROTOCOL D — HANDLING OF IRREGULAR APTITUDE RESULTS\n\n1. Any result showing equal aptitude for more than one faction is to be reported to Erudite Oversight within one hour.\n2. The administering technician must NOT inform the candidate of the irregularity.\n3. Candidates flagged under Protocol D will be "monitored through initiation" by the receiving faction\'s liaison.\n4. Technicians who fail to report are subject to review.\n\nAuthorized: J. M. — Erudite Oversight\n\n(Someone has underlined "monitored" twice in pencil.)' },
+      use: { type: 'read', title: 'PROTOCOL D (excerpt)', text: 'PROTOCOL D — HANDLING OF IRREGULAR APTITUDE RESULTS\n\n1. Any result showing equal Reading for more than one House is to be reported to Lumen Oversight within one hour.\n2. The administering technician must NOT inform the candidate of the irregularity.\n3. Candidates flagged under Protocol D will be "monitored through novitiate" by the receiving House\'s liaison.\n4. Technicians who fail to report are subject to review.\n\nAuthorized: J. M. — Lumen Oversight\n\n(Someone has underlined "monitored" twice in pencil.)' },
       icon: { shape: 'paper', color: '#8d8d86' },
     },
     result_slip: {
-      name: 'Aptitude Result Slip', cat: 'quest', quest: true, usable: true,
-      desc: 'Your official aptitude result, stamped by your technician.',
+      name: 'Reading Result Slip', cat: 'quest', quest: true, usable: true,
+      desc: 'Your official Reading result, stamped by your technician.',
       use: { type: 'action', action: 'readResultSlip' }, icon: { shape: 'paper', color: '#f0e8d0' },
     },
 
@@ -164,14 +164,14 @@
     },
     leather_band: {
       name: 'Leather Wrist Band', cat: 'misc', usable: true,
-      desc: 'A scuffed black band your older cousin wore through initiation. He said it was lucky. He also said a lot of things.',
+      desc: 'A scuffed black band your older cousin wore through novitiate. He said it was lucky. He also said a lot of things.',
       use: { type: 'read', title: 'Leather Wrist Band', text: 'Scratched into the inside with a knife point:\n\n"JUMP FIRST. THINK LATER."' },
       icon: { shape: 'token', color: '#2a2018' },
     },
     pocket_notebook: {
       name: 'Pocket Notebook', cat: 'misc', usable: true,
-      desc: 'Your study notes on the aptitude test, mostly rumors written as if they were facts.',
-      use: { type: 'read', title: 'Pocket Notebook', text: '- The test uses a serum. It doesn\'t hurt (allegedly).\n- Three scenarios? Some say two. Some say five.\n- "The sim reads WHAT you do, not what you think."\n- Rumor: some results come back "inconclusive." Nobody will say what happens then.\n- Technicians are volunteers from OTHER factions. Don\'t try to charm them.' },
+      desc: 'Your study notes on the Reading, mostly rumors written as if they were facts.',
+      use: { type: 'read', title: 'Pocket Notebook', text: '- The test uses a draught. It doesn\'t hurt (allegedly).\n- Three scenarios? Some say two. Some say five.\n- "The sim reads WHAT you do, not what you think."\n- Rumor: some results come back "inconclusive." Nobody will say what happens then.\n- Technicians are volunteers from OTHER Houses. Don\'t try to charm them.' },
       icon: { shape: 'book', color: '#3b72b6' },
     },
     tie_pin: {
@@ -187,9 +187,9 @@
       icon: { shape: 'token', color: '#e08a1e' },
     },
     testing_pamphlet: {
-      name: 'Aptitude Testing Pamphlet', cat: 'misc', usable: true,
+      name: 'Reading Testing Pamphlet', cat: 'misc', usable: true,
       desc: 'A folded grey pamphlet from the lobby kiosk.',
-      use: { type: 'read', title: 'Your Aptitude Test — A Guide for Candidates', text: 'WHAT IS THE APTITUDE TEST?\nA simulation administered by a trained technician. It measures your tendencies — not your worth.\n\nWHAT HAPPENS AFTERWARD?\nYou will be told your result. You are NOT bound by it. Tomorrow, at the Choosing Ceremony, you alone decide your faction.\n\nIMPORTANT\n• Do not discuss results with other candidates.\n• Follow all staff instructions.\n• The simulation cannot harm you.\n\nFACTION BEFORE BLOOD.' },
+      use: { type: 'read', title: 'Your Reading — A Guide for Candidates', text: 'WHAT IS THE APTITUDE TEST?\nA simulation administered by a trained technician. It measures your tendencies — not your worth.\n\nWHAT HAPPENS AFTERWARD?\nYou will be told your result. You are NOT bound by it. Tomorrow, at Oathday, you alone decide your House.\n\nIMPORTANT\n• Do not discuss results with other candidates.\n• Follow all staff instructions.\n• The simulation cannot harm you.\n\nOath over kin.' },
       icon: { shape: 'paper', color: '#a8a79f' },
     },
     gus_note: {
@@ -199,15 +199,15 @@
       icon: { shape: 'paper', color: '#c8b88a' },
     },
     simulation_vial: {
-      name: 'Empty Serum Vial', cat: 'misc', usable: false,
+      name: 'Empty Draught Vial', cat: 'misc', usable: false,
       desc: 'A tiny glass vial with a blue residue. The label reads SIM-A / LOT 33. You should probably not have this.',
       icon: { shape: 'bottle', color: '#3b72b6' },
     },
     /* ---------------- Build 7: what the city's shops sell (js/data/shops.js) ---------------- */
-    // the ration depot (Abnegation)
+    // the ration depot (Hearth)
     ration_tin: {
       name: 'Tin of Beans', cat: 'consumable', stack: true, usable: true,
-      desc: 'Haricot beans in water, from the Amity canning shed. The label is a stamp: a sheaf of wheat and a date. Restores stamina.',
+      desc: 'Haricot beans in water, from the Tiller canning shed. The label is a stamp: a sheaf of wheat and a date. Restores stamina.',
       use: { type: 'stamina', amount: 45 }, icon: { shape: 'tin', color: '#9a968c' },
     },
     grey_soap: {
@@ -217,7 +217,7 @@
     },
     mending_kit: {
       name: 'Mending Kit', cat: 'misc', stack: true,
-      desc: 'A tin with needles, grey thread on a card, two spare buttons and a thimble. Nothing in Abnegation is thrown away while it can still be sewn.',
+      desc: 'A tin with needles, grey thread on a card, two spare buttons and a thimble. Nothing in Hearth is thrown away while it can still be sewn.',
       icon: { shape: 'tin', color: '#6f6c64' },
     },
     tallow_candle: {
@@ -225,16 +225,16 @@
       desc: 'For when the power is rationed. It burns for about four hours and smokes the whole time.',
       icon: { shape: 'bottle', color: '#e8e0c4' },
     },
-    // the print shop (Candor)
+    // the print shop (Teller)
     evening_standard: {
       name: 'The Evening Standard', cat: 'misc', stack: true, usable: true,
-      desc: 'The late edition, still smelling of ink. Candor print the corrections on the front page.',
-      use: { type: 'read', title: 'The Evening Standard', text: 'CORRECTION\n\nYesterday this paper reported that the Erudite water report was "late". It was not late. It was eleven days late. We regret the error.\n\nBREAD QUEUES LONGER IN SECTOR 9\n\nThe Abnegation depot on Grand Avenue served four hundred and twelve people on Tuesday, a clerk told this paper, "and turned nobody away, though we were down to the heels of the loaves by four". Asked where the shortfall comes from, he said: "Ask the people who count the lorries."\n\nTHE DAUNTLESS ARE LOUD, SAY NEIGHBOURS\n\nResidents near State Street complain of shouting, running on rooftops and a train horn sounded "for no reason at all" at two in the morning. A Dauntless spokesman said the reason was that it was funny.' },
+      desc: 'The late edition, still smelling of ink. Teller print the corrections on the front page.',
+      use: { type: 'read', title: 'The Evening Standard', text: 'CORRECTION\n\nYesterday this paper reported that the Lumen water report was "late". It was not late. It was eleven days late. We regret the error.\n\nBREAD QUEUES LONGER IN SECTOR 9\n\nThe Hearth depot on Grand Avenue served four hundred and twelve people on Tuesday, a clerk told this paper, "and turned nobody away, though we were down to the heels of the loaves by four". Asked where the shortfall comes from, he said: "Ask the people who count the lorries."\n\nTHE DAUNTLESS ARE LOUD, SAY NEIGHBOURS\n\nResidents near State Street complain of shouting, running on rooftops and a train horn sounded "for no reason at all" at two in the morning. A Warden spokesman said the reason was that it was funny.' },
       icon: { shape: 'paper', color: '#dcd8cc' },
     },
     ruled_notebook: {
       name: 'Ruled Notebook', cat: 'misc', stack: true,
-      desc: 'Forty pages, ruled feint, stitched not glued. Candor sell them by the hundred: everyone there writes down what was said.',
+      desc: 'Forty pages, ruled feint, stitched not glued. Teller sell them by the hundred: everyone there writes down what was said.',
       icon: { shape: 'book', color: '#2a2a2a' },
     },
     pencil: {
@@ -244,42 +244,42 @@
     },
     crossword_book: {
       name: 'Book of Crosswords', cat: 'misc', usable: true,
-      desc: 'Sixty puzzles from the Candor Daily, bound with a staple. A few are already filled in, in pen, wrongly.',
-      use: { type: 'read', title: 'Book of Crosswords', text: 'PUZZLE 14\n\n1 across. Faction that cannot tell a lie, or will not (6)\n4 across. What the Dauntless call a fall from a train (2 words, 1 and 5)\n7 down. Erudite colour (4)\n9 down. What the factionless are, the council says, "for now" (8)\n\nIn the margin, in pen: "CANDOR. A SHORT. BLUE. FORGOTTEN." The last one has been crossed out and written again, harder.' },
+      desc: 'Sixty puzzles from the Daily Tell, bound with a staple. A few are already filled in, in pen, wrongly.',
+      use: { type: 'read', title: 'Book of Crosswords', text: 'PUZZLE 14\n\n1 across. House that cannot tell a lie, or will not (6)\n4 across. What the Wardens call a fall from a train (2 words, 1 and 5)\n7 down. Lumen colour (4)\n9 down. What the unsworn are, the council says, "for now" (8)\n\nIn the margin, in pen: "CANDOR. A SHORT. BLUE. FORGOTTEN." The last one has been crossed out and written again, harder.' },
       icon: { shape: 'book', color: '#d8d4c8' },
     },
-    // the bookshop and lab supply (Erudite)
+    // the bookshop and lab supply (Lumen)
     marsh_guide: {
       name: 'A Field Guide to the Marsh', cat: 'misc', usable: true,
-      desc: 'Erudite\'s survey of the dried lake bed: the reeds, the birds, the rusted boats, and which of the mud will hold your weight.',
-      use: { type: 'read', title: 'A Field Guide to the Marsh', text: 'INTRODUCTION\n\nThe body of water that once lay east of the city receded within living memory of the first Erudite surveyors. What remains is a marsh of some forty square kilometres: reed beds, standing pools, and the hulls of vessels whose names can still be read.\n\nThe visitor is advised:\n• The ground east of the old pier will not bear a person after rain.\n• The gulls are not afraid of you.\n• The Fence is further than it looks.\n\nPLATE 7: A heron, standing in a pool. Somebody has drawn a Dauntless tattoo on its leg in biro.' },
+      desc: 'Lumen\'s survey of the dried lake bed: the reeds, the birds, the rusted boats, and which of the mud will hold your weight.',
+      use: { type: 'read', title: 'A Field Guide to the Marsh', text: 'INTRODUCTION\n\nThe body of water that once lay east of the city receded within living memory of the first Lumen surveyors. What remains is a marsh of some forty square kilometres: reed beds, standing pools, and the hulls of vessels whose names can still be read.\n\nThe visitor is advised:\n• The ground east of the old pier will not bear a person after rain.\n• The gulls are not afraid of you.\n• The Wall is further than it looks.\n\nPLATE 7: A heron, standing in a pool. Somebody has drawn a Warden tattoo on its leg in biro.' },
       icon: { shape: 'book', color: '#4a6a5a' },
     },
     logic_primer: {
       name: 'Logic: A Primer', cat: 'misc', usable: true,
-      desc: 'The book every Erudite child reads at eight and pretends at twelve not to have needed.',
-      use: { type: 'read', title: 'Logic: A Primer', text: 'CHAPTER ONE: WHAT FOLLOWS\n\nIf every Candor tells the truth, and Rosa is Candor, then Rosa tells the truth.\n\nThis is valid. It may not be true. The difference between the two is the subject of this book, and of most arguments you will ever have.\n\nEXERCISE: "All the factionless are idle. Lou mends radios all day. Therefore Lou is not factionless." Which premise is false? (Answer overleaf.)\n\nOverleaf, in a child\'s hand: "THE FIRST ONE."' },
+      desc: 'The book every Lumen child reads at eight and pretends at twelve not to have needed.',
+      use: { type: 'read', title: 'Logic: A Primer', text: 'CHAPTER ONE: WHAT FOLLOWS\n\nIf every the Tellers tell the truth, and Rosa is a Teller, then Rosa tells the truth.\n\nThis is valid. It may not be true. The difference between the two is the subject of this book, and of most arguments you will ever have.\n\nEXERCISE: "All the unsworn are idle. Lou mends radios all day. Therefore Lou is not unsworn." Which premise is false? (Answer overleaf.)\n\nOverleaf, in a child\'s hand: "THE FIRST ONE."' },
       icon: { shape: 'book', color: '#2f5f9e' },
     },
     focus_tablets: {
       name: 'Focus Tablets', cat: 'consumable', stack: true, usable: true,
-      desc: 'Erudite dispensary, white tin, twelve tablets. "For sustained concentration." They taste of chalk. (+1 Intelligence, 90 minutes)',
+      desc: 'Lumen dispensary, white tin, twelve tablets. "For sustained concentration." They taste of chalk. (+1 Intelligence, 90 minutes)',
       use: { type: 'buff', attr: 'intelligence', amount: 1, minutes: 90, label: 'Focused' }, icon: { shape: 'tin', color: '#e8eef4' },
     },
     chalk_box: {
       name: 'Box of Chalk', cat: 'misc', stack: true,
-      desc: 'Twelve white sticks in a card box. Every Erudite lecture theatre goes through a box a day.',
+      desc: 'Twelve white sticks in a card box. Every Lumen lecture theatre goes through a box a day.',
       icon: { shape: 'card', color: '#f0f0ea', color2: '#2f5f9e' },
     },
     ink_bottle: {
       name: 'Bottle of Ink', cat: 'misc', stack: true,
-      desc: 'Blue-black, Erudite standard. The cap is stiff and the bottle always leaks a little.',
+      desc: 'Blue-black, Lumen standard. The cap is stiff and the bottle always leaks a little.',
       icon: { shape: 'bottle', color: '#1c2a4a' },
     },
-    // the tattoo parlour and gear (Dauntless)
+    // the tattoo parlour and gear (Warden)
     energy_bar: {
-      name: 'Dauntless Energy Bar', cat: 'consumable', stack: true, usable: true,
-      desc: 'Oats, syrup and too much salt, pressed into a black wrapper. Initiates eat four a day. Restores a lot of stamina.',
+      name: 'Warden Energy Bar', cat: 'consumable', stack: true, usable: true,
+      desc: 'Oats, syrup and too much salt, pressed into a black wrapper. Novices eat four a day. Restores a lot of stamina.',
       use: { type: 'stamina', amount: 60 }, icon: { shape: 'bar', color: '#2a2a2c' },
     },
     hand_wraps: {
@@ -292,9 +292,9 @@
       desc: 'Black leather, the knuckles reinforced. For gripping the rungs on the side of a moving train.',
       icon: { shape: 'shirt', color: '#262422' },
     },
-    // the produce market (Amity)
+    // the produce market (Tiller)
     amity_peach: {
-      name: 'Amity Peach', cat: 'consumable', stack: true, usable: true,
+      name: 'Tiller Peach', cat: 'consumable', stack: true, usable: true,
       desc: 'Soft and warm from the truck. You will get juice on your sleeve. Restores some stamina.',
       use: { type: 'stamina', amount: 25 }, icon: { shape: 'token', color: '#e8904a' },
     },
@@ -304,11 +304,11 @@
       use: { type: 'buff', attr: 'resolve', amount: 1, minutes: 60, label: 'Sweetened' }, icon: { shape: 'jar', color: '#d8a030' },
     },
     amity_loaf: {
-      name: 'Amity Loaf', cat: 'consumable', stack: true, usable: true,
-      desc: 'A round brown loaf with a cross cut in the top. Some say Amity bake something into it that makes you agreeable. Restores a lot of stamina.',
+      name: 'Tiller Loaf', cat: 'consumable', stack: true, usable: true,
+      desc: 'A round brown loaf with a cross cut in the top. Some say Tiller bake something into it that makes you agreeable. Restores a lot of stamina.',
       use: { type: 'stamina', amount: 60 }, icon: { shape: 'bar', color: '#a8743c' },
     },
-    // the pawn and repair shop (the factionless)
+    // the pawn and repair shop (the unsworn)
     wind_torch: {
       name: 'Wind-up Torch', cat: 'misc',
       desc: 'Crank it for a minute, get five minutes of yellow light. The handle squeaks. Mended twice, by the look of the solder.',
@@ -343,7 +343,7 @@
     },
     chocolate_cake: {
       name: 'Slice of Chocolate Cake', cat: 'consumable', stack: true, usable: true,
-      desc: 'Black, dense and absurd. The Dauntless come across town for it and won\'t say so. (+1 Resolve, 2 hours)',
+      desc: 'Black, dense and absurd. The Wardens come across town for it and won\'t say so. (+1 Resolve, 2 hours)',
       use: { type: 'buff', attr: 'resolve', amount: 1, minutes: 120, label: 'Cake' }, icon: { shape: 'bar', color: '#3a2216' },
     },
     // the clinic and pharmacy

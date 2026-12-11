@@ -1,13 +1,13 @@
 /* =============================================================================
-   The city's machinery: Erudite's eyes and voice, and the power to run them.
+   The city's machinery: Lumen's eyes and voice, and the power to run them.
 
-   The city in the films is old brick and new steel. The steel is Erudite's:
+   The city in the films is old brick and new steel. The steel is Lumen's:
    - surveillance pylons on the corners: a slim mast, a camera head, a red lamp
      that blinks in time all over the city, and cables slung pole to pole;
    - the screens: great panels on the building fronts over the main streets,
-     cycling the city's notices (the factions, the curfew, the census, the
-     Choosing) in Erudite blue, brighter after dark;
-   - the turbines along the top of the Fence, turning in the wind off the
+     cycling the city's notices (the Houses, the curfew, the census, the
+     Oathday) in Lumen blue, brighter after dark;
+   - the turbines along the top of the Wall, turning in the wind off the
      plain, and the masts between them.
    All of it built once into a few meshes: a handful of draw calls.
 
@@ -20,7 +20,7 @@
 
   // the notices: one row of the screens' atlas each
   const SLIDES = [
-    ['FACTION BEFORE BLOOD', 'FIVE FACTIONS · ONE CITY'],
+    ['Oath over kin', 'FIVE FACTIONS · ONE CITY'],
     ['CURFEW 21:00', 'THE STREETS CLOSE AT NINE · CARRY YOUR CARD'],
     ['THE CENSUS CONTINUES', 'REPORT WHAT DOES NOT FIT'],
     ['THE CHOOSING', 'YOUR FUTURE IS BEFORE YOU · CHOOSE WISELY'],
@@ -37,7 +37,7 @@
       c.fillStyle = g; c.fillRect(0, y, W, 64);
       c.fillStyle = 'rgba(80,160,220,0.18)'; for (let s = y; s < y + 64; s += 3) c.fillRect(0, s, W, 1); // (the scan lines)
       c.strokeStyle = '#3d8fd0'; c.lineWidth = 2; c.strokeRect(4, y + 4, W - 8, 56);
-      // the Erudite eye
+      // the Lumen eye
       c.strokeStyle = '#8fd0ff'; c.lineWidth = 3; c.beginPath(); c.ellipse(36, y + 32, 20, 12, 0, 0, Math.PI * 2); c.stroke();
       c.fillStyle = '#8fd0ff'; c.beginPath(); c.arc(36, y + 32, 6, 0, Math.PI * 2); c.fill();
       c.fillStyle = '#e8f4ff'; c.font = 'bold 26px "Arial Narrow", Arial, sans-serif'; c.textBaseline = 'middle';
@@ -156,7 +156,7 @@
         out.screenMat = sm;
       }
       const pm = new THREE.Mesh(M.geometry(), mat); pm.name = 'pylons'; group.add(pm); // (the pylons and the screens' frames)
-      // the turbines on the Fence: masts on the walkway, three blades each, turning (one instanced mesh)
+      // the turbines on the Wall: masts on the walkway, three blades each, turning (one instanced mesh)
       const c = CM.centre, WR = CM.wall.inner + 2, top = CM.wall.top || 34.5, n = 64;
       const TM = new DV.Vehicles.MB();
       const rotorGeo = (() => { const R2 = new DV.Vehicles.MB(); for (let b = 0; b < 3; b++) { const g = new THREE.BoxGeometry(0.5, 7.5, 0.12); g.translate(0, 3.9, 0); g.rotateZ((b / 3) * Math.PI * 2); R2.add(g, [0.78, 0.78, 0.76]); } const g = new THREE.CylinderGeometry(0.45, 0.45, 0.7, 8); g.rotateX(Math.PI / 2); R2.add(g, [0.5, 0.5, 0.5]); return R2.geometry(); })();
@@ -178,7 +178,7 @@
       out.dummy = new THREE.Object3D();
       out.update = (dt) => {
         out.t += dt;
-        // (indoors, none of it: the Testing Center's lobby is the busiest view in the game)
+        // (indoors, none of it: the Lantern House's lobby is the busiest view in the game)
         const cam = DV.Game && DV.Game.camera, room = cam && zone.roomAt(cam.position.x, cam.position.z);
         group.visible = !(room && !room.exterior);
         if (!group.visible) return;

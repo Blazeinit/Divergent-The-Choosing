@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — player controller
+   OATHBOUND — player controller
    Camera-relative WASD movement, running with stamina, crouching (C) and
    jumping (Space, costs stamina), collision against the zone and NPC
    bodies, procedural animation, footsteps, sitting.
@@ -426,7 +426,7 @@
       this.model.animate(dt, { speed: 0, action: 'idle', pk });
       this.regen(dt * 0.5);
     },
-    // falling hurts: the wind goes out of you and your legs won't run for a second. The Dauntless
+    // falling hurts: the wind goes out of you and your legs won't run for a second. The Wardens
     // learn to roll (Train-Hopper), and keep going
     hardLanding(ctx) {
       if (DV.Perks && DV.Perks.on('fall.immune')) { DV.Audio.play('hop'); this.lastLanding = 'roll'; return; }

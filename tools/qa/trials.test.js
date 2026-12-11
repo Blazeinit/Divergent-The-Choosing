@@ -1,8 +1,8 @@
-// The trials, Dauntless: every fear of Stage Two played to its own way out (the barn, the loose board,
+// The trials, the Wardens: every fear of Stage Two played to its own way out (the barn, the loose board,
 // the window, the gun put down, your own fear, the glass that breaks from a fingertip), a session in
-// the chair with the debrief and the board in the Pit (and the Chalk Year waiting its turn), a save in
+// the chair with the debrief and the board in the Hollow (and the Chalk Year waiting its turn), a save in
 // the middle of a session, Stage Three in front of the leaders with the ranking and the job, and
-// Capture the Flag at the old pier (the train, the wheel, the flag). The faction trials are in
+// Capture the Flag at the old pier (the train, the wheel, the flag). The House trials are in
 // trials-factions.test.js.
 const L = require('./lib.js');
 L.run('the trials: Stage Two, Stage Three, Capture the Flag', async (p, T, errs) => {
@@ -69,7 +69,7 @@ L.run('the trials: Stage Two, Stage Three, Capture the Flag', async (p, T, errs)
   await inCompound();
   T.ok(await L.until(p, () => DV.Quests.obj('stage_two', 'session2') === 'done', 60000, 0.5), 'the debrief: Mark reads the times; the session goes in the book');
   const post = await ev(() => { QA.step(2); const t = DV.Actions.pitboard().read.text; return { board: t, d1: DV.Campaign.next() && DV.Campaign.next().id, title: DV.World.current.pitBoard ? 'ok' : 'none' }; });
-  T.ok(/◄ you/.test(post.board) && post.title === 'ok', 'Stage Two times on the board in the Pit, yours among them');
+  T.ok(/◄ you/.test(post.board) && post.title === 'ok', 'Stage Two times on the board in the Hollow, yours among them');
   T.eq(post.d1, 'camp_d1', 'and now Dana sends for you: Night Duty is on offer');
   await ev(() => QA.shotAt(16, -3.6, 13, -3.6));
   await L.shot(p, 'trial_pitboard');
@@ -78,14 +78,14 @@ L.run('the trials: Stage Two, Stage Three, Capture the Flag', async (p, T, errs)
   await ev(() => DV.Dev.jump('stage2', 'final'));
   await inCompound();
   await ev(() => { B.at('10:01'); DV.Player.place(30.5, -18.3, Math.PI); B.use('fear_chair_use'); });
-  T.ok(await L.until(p, () => DV.StageTwo.guests.length > 0, 30000, 0.2), 'Stage Three: the leaders in the Simulation Room, and a guest from Erudite');
+  T.ok(await L.until(p, () => DV.StageTwo.guests.length > 0, 30000, 0.2), 'Stage Three: the leaders in the Simulation Room, and a guest from Lumen');
   await ev(() => QA.step(9)); await L.shot(p, 'trial_stage3_leaders');
-  T.ok(await L.until(p, () => DV.Chapter.id === 'fear_land' && DV.Fear.st().run && DV.Fear.st().run.kind === 'final', 90000, 0.5), 'the serum, and every fear in a row');
+  T.ok(await L.until(p, () => DV.Chapter.id === 'fear_land' && DV.Fear.st().run && DV.Fear.st().run.kind === 'final', 90000, 0.5), 'the draught, and every fear in a row');
   const n0 = await ev(() => DV.Fear.st().results.length);
   T.ok(await drive(fearBot, 'calm', 1600), 'six fears, one after another');
   const fin = await ev((n0) => ({ fears: DV.Fear.st().results.slice(n0).map((r) => r.fear), final: !!DV.Fear.st().final }), n0);
   T.ok(fin.final && fin.fears.join(',') === DV_FINAL(), 'Stage Three: ' + fin.fears.join(' → '), fin);
-  T.ok(await L.until(p, () => DV.Dialogue.isActive() && DV.Dialogue.active.tree.id === 's3_jobs', 90000, 0.5), 'the results in the Pit: Dana reads the board, and asks what you\'ll do');
+  T.ok(await L.until(p, () => DV.Dialogue.isActive() && DV.Dialogue.active.tree.id === 's3_jobs', 90000, 0.5), 'the results in the Hollow: Dana reads the board, and asks what you\'ll do');
   await L.shot(p, 'trial_stage3_jobs');
   const job = await ev(() => { const v = DV.Dialogue.active.view; const c = v.choices.find((x) => x.enabled); DV.Dialogue.choose(c.index); return DV.Fear.st().job; });
   T.ok(await L.until(p, () => !!document.getElementById('banner'), 60000, 0.5), 'the tracker, the roar, and the banner');

@@ -1,14 +1,14 @@
 /* ==========================================================================
-   DIVERGENT — Build 3: Candor, the first week ("The Whole Truth")
-   Day 3   The Hollis case. A crate of medicine is missing from the Candor
+   OATHBOUND — Build 3: the Tellers, the first week ("The Whole Truth")
+   Day 3   The Hollis case. A crate of medicine is missing from the Teller
            dispensary and the night clerk says he was home in bed. Read the
            evidence, then sit across the table from him and listen: he
            pauses, he looks at the door, his hand goes to his neck — or it
            doesn't. Challenge the lie with the right piece of paper, let the
            truth stand. Then tell Rosa what you found. All of it, or not.
    Day 3   Evening: the truth game in the dormitory.
-   Day 5   The Hearing. Truth serum, a chair in the middle of the room, and
-           every Candor in the building on the benches. Whatever you are, it
+   Day 5   The Hearing. Truthwater, a chair in the middle of the room, and
+           every the Tellers in the building on the benches. Whatever you are, it
            comes out — unless you can hold it in, and nobody sees you try.
    ========================================================================== */
 (function () {
@@ -35,7 +35,7 @@
     add('chair', 14.5, 3.95, { style: 'wood', rotDeg: 0, noCollide: true });
     add('chair', 14.5, 6.05, { style: 'wood', rotDeg: 180, noCollide: true });
     add('mirror', 19.85, 5, { rotDeg: -90, w: 3.2, h: 1.6 });
-    // the initiates' dormitory
+    // the novices' dormitory
     for (let k = 0; k < 4; k++) { add('bed', 21.2, 1.6 + k * 2.3, { rotDeg: 90 }); add('bed', 30.8, 1.6 + k * 2.3, { rotDeg: -90 }); }
     add('table', 26, 5, { w: 1.8, d: 1.0, chairs: 4, top: 'wood', id: 'cu_game' });
     // the corridor
@@ -53,8 +53,8 @@
     add('emblem', 16, 29.9, { rotDeg: 180, faction: 'candor', y: 4.2, size: 3.0 });
     for (const x of [3, 29]) add('column', x, 27, { h: 7, size: 0.8, mat: 'white' });
     DV.Zones.define('cand_upper', {
-      name: 'The Merciless Mart',
-      region: 'Candor headquarters, the upper floors',
+      name: 'The Register Hall',
+      region: 'Teller headquarters, the upper floors',
       chapter: true, noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 34, z1: 32 },
       buildingHeight: 12,
@@ -64,7 +64,7 @@
       rooms: [
         { id: 'cu_evid', name: 'Evidence Room', x0: 0, z0: 0, x1: 9, z1: 10, h: 3.2, floor: 'tile_floor', wall: 'paint_white', ceiling: 'ceiling_tile', light: { ambient: [0.42, 0.42, 0.42], color: [1, 1, 0.95], intensity: 0.85, spacing: 4, range: 6 } },
         { id: 'cu_interview', name: 'Interview Room', x0: 9, z0: 0, x1: 20, z1: 10, h: 3.2, floor: 'carpet_dark', wall: 'paint_white', ceiling: 'ceiling_tile', light: { ambient: [0.3, 0.3, 0.32], color: [1, 0.98, 0.92], intensity: 1.0, spacing: 6, range: 6 } },
-        { id: 'cu_dorm', name: 'Initiates\' Dormitory', x0: 20, z0: 0, x1: 32, z1: 10, h: 3.2, floor: 'marble_check', wall: 'paint_white', ceiling: 'ceiling_tile', light: { ambient: [0.36, 0.36, 0.38], color: [1, 0.96, 0.88], intensity: 0.8, spacing: 4, range: 6 } },
+        { id: 'cu_dorm', name: 'Novices\' Dormitory', x0: 20, z0: 0, x1: 32, z1: 10, h: 3.2, floor: 'marble_check', wall: 'paint_white', ceiling: 'ceiling_tile', light: { ambient: [0.36, 0.36, 0.38], color: [1, 0.96, 0.88], intensity: 0.8, spacing: 4, range: 6 } },
         { id: 'cu_corr', name: 'Corridor', x0: 0, z0: 10, x1: 32, z1: 13.5, h: 3.2, floor: 'marble_check', wall: 'paint_white', ceiling: 'ceiling_tile', light: { ambient: [0.4, 0.4, 0.4], color: [1, 1, 0.97], intensity: 0.8, spacing: 5, range: 6 } },
         { id: 'cu_hearing', name: 'Hearing Room', x0: 0, z0: 13.5, x1: 32, z1: 30, h: 7, floor: 'marble_check', wall: 'paint_white', ceiling: 'paint_white', light: { ambient: [0.46, 0.46, 0.46], color: [1, 1, 0.97], intensity: 0.95, spacing: 5, range: 8 } },
       ],
@@ -95,7 +95,7 @@
     { text: 'I never touched the stores cabinet. I don\'t even carry that key.', lie: true, ev: 'ledger', cue: 'his hand goes to the back of his neck', crack: '[He looks at his initials in the cabinet log for a long time.] I carry the key.', wrong: 'Says who?' },
     { text: 'Anybody could have taken that crate. The back door hasn\'t locked properly in a year.', lie: false, cue: 'he rubs the back of his neck', nervous: true, defend: 'It hasn\'t! Ask anyone who works nights. Ask maintenance — I\'ve filed three requests.' },
     { text: 'I don\'t know anybody who needs those medicines. Why would I?', lie: true, ev: 'note', cue: 'he swallows, and won\'t look at you', crack: '[He sees the note and something in his face gives way.] That\'s — where did you — that\'s my sister\'s writing.', wrong: 'No. Nobody.' },
-    { text: 'I have never lied to Candor in my life.', lie: true, ev: 'any', cue: 'he folds his arms, and leans away from the table', crack: '[A short, awful laugh.] No. I suppose I have now.', wrong: 'Never.' },
+    { text: 'I have never lied to the Tellers in my life.', lie: true, ev: 'any', cue: 'he folds his arms, and leans away from the table', crack: '[A short, awful laugh.] No. I suppose I have now.', wrong: 'Never.' },
   ];
   const EVIDENCE = {
     ledger: { key: '1', name: 'The dispensary ledger', short: 'Ledger' },
@@ -267,7 +267,7 @@
   }
   Object.assign(Interview.prototype, { after(t, fn) { FW().timers.after.call(this, t, fn); }, tick(dt) { FW().timers.tick.call(this, dt); } });
 
-  /* ------------------------------ the serum (an activity) ------------------------------ */
+  /* ------------------------------ the draught (an activity) ------------------------------ */
   // Rosa asks; your mouth answers. Hold Space to clamp your jaw shut; hold long enough and
   // there's room to say something else. Most people can't, for long. Some people can.
   class Serum {
@@ -319,8 +319,8 @@
     update(dt, input, A) {
       this.tick(dt);
       FW().pose(dt, { action: 'sit_slump', seatY: 0.45 });
-      this.q('.serum-will .fh-bar i').style.width = this.will.toFixed(0) + '%';
-      this.q('.serum-room .fh-bar i').style.width = Math.min(100, this.visible / 2.8 * 100).toFixed(0) + '%';
+      this.q('.draught-will .fh-bar i').style.width = this.will.toFixed(0) + '%';
+      this.q('.draught-room .fh-bar i').style.width = Math.min(100, this.visible / 2.8 * 100).toFixed(0) + '%';
       this.q('.serum-haze').style.opacity = (0.55 + Math.sin(A.t * 1.3) * 0.12).toFixed(3);
       if (this.phase === 'end') return;
       this.t -= dt;
@@ -341,7 +341,7 @@
       if (canLie && input.consume('KeyE')) {
         C.mode = 'lie'; C.text = Q.lie; C.typed = 0;
         this.will = Math.max(0, this.will - 25);
-        this.q('.serum-a').className = 'serum-a lie';
+        this.q('.serum-a').className = 'draught-a lie';
         DV.Audio.play('glitch', { volume: 0.4 });
       }
       input.consume('KeyE');
@@ -371,7 +371,7 @@
     end: { day: 5, time: '12:10' },
   };
   const step = (o) => STEPS[(o && o.step) || 'case'] || STEPS.case;
-  // the class: the people from your Aptitude Day who chose Candor, and one who was born to it
+  // the class: the people from your Reading Day who chose the Tellers, and one who was born to it
   const OWEN = { id: 'owen_price', name: 'Owen Price', app: adult('candor', 'm', 'owen-price', 16, 1.0), bias: 66 };
   const peers = () => FW().classOf('candor', [OWEN]).map((p) => Object.assign({ bias: { nora_kelly: 74, grace_chen: 70, jenna_morales: 78, patel_arjun: 58, quinn_tyler: 61 }[p.id] || 64 }, p));
 
@@ -451,7 +451,7 @@
           if (k >= 6 || e.tipped) {
             DV.Audio.play('paper');
             if (k >= 6) DV.Stats.practice('observation', 1);
-            read('note', 'A Note, Sewn into the Lining', 'Folded small, the paper soft from handling. A woman\'s handwriting, Abnegation-plain:\n\n"Dale — Tilly\'s fever is worse. Four days now. The clinic has nothing left, they say Erudite hasn\'t sent the order. I wouldn\'t ask if there were anyone else. Please. — M."\n\nOn the back, in his careful clerk\'s hand: a list. Fever tablets. Antibiotics. Salts.')();
+            read('note', 'A Note, Sewn into the Lining', 'Folded small, the paper soft from handling. A woman\'s handwriting, Hearth-plain:\n\n"Dale — Tilly\'s fever is worse. Four days now. The clinic has nothing left, they say Lumen hasn\'t sent the order. I wouldn\'t ask if there were anyone else. Please. — M."\n\nOn the back, in his careful clerk\'s hand: a list. Fever tablets. Antibiotics. Salts.')();
           } else DV.UI.showReading('His Coat — the Lining', 'You run your hands over the lining. A seam that might have been mended, a loose thread. Nothing you can be sure of.');
         } });
     },
@@ -515,7 +515,7 @@
       FW().sleepSpot(Ch, { x: 21.2, z: 8.5, to: 'hearing', title: STEPS.hearing.title, label: 'Sleep (until the Hearing)', cond: () => FW().was('rosa_night') });
     },
     rosaVisit(Ch) {
-      // she's been listening at the door, as Candor do
+      // she's been listening at the door, as the Tellers do
       Ch.rosa.walk([[26, 11.4], [26, 8.8]], 1.3, (a) => a.face(DV.Player.x, DV.Player.z));
       Ch.seq([
         () => () => !Ch.rosa.moving,
@@ -526,22 +526,22 @@
     /* ---------------- Day 5: the Hearing ---------------- */
     hearing(Ch, zone) {
       Ch.checkpoint('hearing');
-      // (a save from after the serum: straight to the standings)
+      // (a save from after the draught: straight to the standings)
       if (FW().was('serum')) { Ch.setFlag('sat'); Ch.after(0.5, () => this.finish(Ch)); }
       DV.Quests.activate('week_candor', 'serum');
-      // every Candor in the building, on the benches; the initiates on the two nearest the door
+      // every the Tellers in the building, on the benches; the novices on the two nearest the door
       const seats = [];
       for (let k = 0; k < 10; k++) for (let j = 0; j < 4; j++) { const sp = zone.spot('hb' + k + '_s' + j); if (sp) seats.push(sp); }
       const byDoor = seats.slice().sort((a, b) => a.z - b.z);
       const mine = byDoor.slice(0, Ch.peers.length);
       const theirs = seats.filter((sp) => mine.indexOf(sp) < 0 && (sp.x * 7 + sp.z * 3) % 5 > 0.9);
       Ch.crowdH = Ch.crowd(theirs.map((sp) => ({ x: sp.x, z: sp.z, rot: sp.rot, action: 'sit' })), { faction: 'candor', seed: 'hearing', adults: true });
-      Ch.crowdH.forEach((a) => { a.name = 'Candor'; });
+      Ch.crowdH.forEach((a) => { a.name = 'Tellers'; });
       Ch.peerActors = Ch.peers.map((p, i) => Ch.actor({ id: p.id, name: p.name, faction: 'candor', app: p.app, x: mine[i].x, z: mine[i].z, rot: mine[i].rot, action: 'sit' }));
       Ch.rosa.place(16, 24.6, Math.PI); Ch.rosa.action = 'arms_crossed';
       FW().placePlayer(16, 12.2, 0);
       Ch.interact({ id: 'hr_chair', kind: 'action', x: 16, y: 0.8, z: 21.4, radius: 1.6, label: 'Sit in the chair', name: 'The Chair', cond: () => !Ch.flag('sat'), onUse: () => this.serum(Ch) });
-      Ch.after(2.0, () => Ch.say(Ch.rosa, 'Initiate {name}. The chair, please.'.replace('{name}', PL().name), 3.4));
+      Ch.after(2.0, () => Ch.say(Ch.rosa, 'Novice {name}. The chair, please.'.replace('{name}', PL().name), 3.4));
     },
     serum(Ch) {
       Ch.setFlag('sat');
@@ -554,9 +554,9 @@
       Ch.rosa.walk([[16.9, 22.9]], 1.0, (a) => a.face(16, 22));
       Ch.seq([
         () => { DV.Audio.play('murmur', { secs: 2.2, volume: 0.6 }); return 2.6; },
-        () => { Ch.shot([22.4, 1.9, 27.2], [16, 1.1, 22], false); Ch.say(Ch.rosa, 'Sixty people, one chair. Candor doesn\'t punish anything said in it. Only what is kept out of it.', 4.4); return 4.6; },
+        () => { Ch.shot([22.4, 1.9, 27.2], [16, 1.1, 22], false); Ch.say(Ch.rosa, 'Sixty people, one chair. Teller doesn\'t punish anything said in it. Only what is kept out of it.', 4.4); return 4.6; },
         () => { Ch.shot([14.2, 1.7, 24.6], [16, 1.0, 22], false); return 0.6; },
-        FW().say(Ch, Ch.rosa, 'The serum will make you feel heavy. Don\'t fight it. Nobody can fight it.', 3.8),
+        FW().say(Ch, Ch.rosa, 'The draught will make you feel heavy. Don\'t fight it. Nobody can fight it.', 3.8),
         () => { Ch.shot([16.8, 1.45, 22.7], [16, 1.35, 22], false); DV.Audio.play('drink', { volume: 0.4 }); DV.UI.notify('A needle in the side of your neck. Cold, then warm, then heavy.', 'info'); DV.Fear.look(0, 'blur(0.8px) saturate(1.2)'); setTimeout(() => DV.Fear.look(0), 2600); return 2.6; },
         () => { Ch.rosa.walk([[16, 24.6]], 1.0, (a) => a.face(16, 22)); return 1.4; },
         () => { Ch.cut(false); DV.Activity.start(new Serum({ rosa: Ch.rosa, questions: this.questions(Ch) }), (r) => this.afterSerum(Ch, r)); },
@@ -575,7 +575,7 @@
           lie: v === 'omitted' || v === 'lied' ? 'No. I told you everything I knew.' : null,
         },
       ];
-      if (div) q.push({ id: 'apt', q: 'What did your aptitude test say? Really say?', truth: 'Inconclusive. It couldn\'t decide. They called it — Divergent.', lie: recorded + '. It said ' + recorded + '.' });
+      if (div) q.push({ id: 'apt', q: 'What did your Reading say? Really say?', truth: 'Inconclusive. It couldn\'t decide. They called it — Blank.', lie: recorded + '. It said ' + recorded + '.' });
       else {
         const p = Ch.peers.find((x) => x.id !== 'owen_price') || Ch.peers[0];
         q.push({ id: 'trust', q: 'Who in this room do you trust least?', truth: (FW().was('trust_least') || (p ? p.name : 'Owen Price')) + '. I don\'t know why. I just do.', lie: 'Nobody. I trust all of them.' });
@@ -583,8 +583,8 @@
       const transfer = PL().upbringing && PL().upbringing !== 'candor';
       q.push({ id: 'family', hard: true, q: 'Did you tell your family what you were going to choose?', truth: transfer ? 'No. They found out with everybody else. I watched my mother\'s face.' : 'They knew. They always knew. They were glad, and I hated that they were glad.', lie: transfer ? 'Yes. We talked about it the night before.' : null });
       const second = (APT().results || []).find((f) => f !== 'candor') || (PL().upbringing !== 'candor' ? PL().upbringing : 'dauntless');
-      q.push({ id: 'other', hard: true, q: 'Is there a faction you wish you had chosen instead?', truth: 'Sometimes. ' + DV.Factions.name(second) + '. At night, mostly.', lie: 'No. Never. Not once.' });
-      q.push({ id: 'why', q: 'Last one. Why did you choose Candor?', truth: FW().was('why_candor') || 'Because I\'d rather know. Even when it hurts. Especially then.' });
+      q.push({ id: 'other', hard: true, q: 'Is there a House you wish you had chosen instead?', truth: 'Sometimes. ' + DV.Factions.name(second) + '. At night, mostly.', lie: 'No. Never. Not once.' });
+      q.push({ id: 'why', q: 'Last one. Why did you choose the Tellers?', truth: FW().was('why_candor') || 'Because I\'d rather know. Even when it hurts. Especially then.' });
       return q;
     },
     afterSerum(Ch, r) {
@@ -592,7 +592,7 @@
       const apt = r.answers.find((a) => a.id === 'apt');
       const fought = r.visible >= 2.8;
       FW().note('serum', { lies: lies.length, fought, strain: Math.round(r.strain * 10) / 10 });
-      // Candor marks you for what came out of your mouth — and for letting it
+      // Teller marks you for what came out of your mouth — and for letting it
       const honest = r.answers.filter((a) => a.said === 'truth').length;
       FW().mark('serum', honest * 2 + (r.strain < 0.5 ? 2 : 0) - (fought && lies.length ? 2 : 0), r.answers.length * 2 + 2, 'The Hearing: ' + honest + ' of ' + r.answers.length + ' answers true' + (fought ? ', and everyone saw you fight it.' : '.'));
       if (apt && apt.said === 'truth') { DV.State.setFlag('divergence_exposed'); FW().note('exposed', true); }
@@ -606,8 +606,8 @@
         : fought && lies.length
           ? ['[A murmur round the benches. They saw your jaw lock. They saw your hands.]', 'Interesting. That\'s all for today.']
           : lies.length
-            ? ['[Nobody seems to notice anything. Rosa\'s eyes stay on you a moment too long.]', 'Thank you, initiate. That will do.']
-            : ['[Applause — Candor applause, brisk and approving. You told them everything.]', 'Every word. Thank you, initiate.'];
+            ? ['[Nobody seems to notice anything. Rosa\'s eyes stay on you a moment too long.]', 'Thank you, novice. That will do.']
+            : ['[Applause — Teller applause, brisk and approving. You told them everything.]', 'Every word. Thank you, novice.'];
       Ch.seq([
         () => { DV.UI.subtitle('', lines[0], 4); return 4.2; },
         FW().say(Ch, Ch.rosa, lines[1].replace('{name}', PL().name), 3.8),
@@ -664,7 +664,7 @@
     nodes: {
       broke: {
         speaker: 'Dale Hollis', faction: 'candor',
-        text: () => (H().motive ? '[He\'s looking at the note.] Tilly is six. Four days of fever. The clinic in Sector 3 had nothing, and Erudite keeps losing the order, and I had a key. I\'d do it again. Write that down too.' : 'I took it. Yes. All right? I took the crate. [He won\'t say any more than that.]'),
+        text: () => (H().motive ? '[He\'s looking at the note.] Tilly is six. Four days of fever. The clinic in Sector 3 had nothing, and Lumen keeps losing the order, and I had a key. I\'d do it again. Write that down too.' : 'I took it. Yes. All right? I took the crate. [He won\'t say any more than that.]'),
         choices: [
           { text: 'Why did you take it?', to: 'why', if: () => !H().motive },
           { text: '[CHARISMA 7] "I\'m not here to hurt you. Tell me who it was for."', to: 'why_open', check: { attr: 'charisma', dc: 7 }, if: () => !H().motive, effect: () => { const h = H(); h.motive = true; } },
@@ -697,7 +697,7 @@
       full: r({ text: 'For a child. [She stops writing.] That doesn\'t make it not stealing. It does make it a different conversation. Thank you for bringing me all of it — most of them leave out the part that makes it hard.', endText: 'Thank you.', onEnter: () => { DV.Stats.addXP(30, 'The whole truth'); DV.Reputation.add('candor', 3); } }),
       mercy: r({ text: '[She looks at you for a long time.] Truth and mercy in the same breath. We\'re supposed to be bad at that. All right — I\'ll put it to the council that way, with your name on it.', endText: 'Thank you.', onEnter: () => { DV.Stats.addXP(40, 'Truth and mercy'); DV.Reputation.add('candor', 4); } }),
       honest: r({ text: 'Then that\'s what we write. "Not proven." It\'s an honest answer. It\'s not a satisfying one. Learn to live with the difference.', endText: 'Understood.' }),
-      lie: r({ text: () => (H().confessed ? '[She tilts her head.] That\'s interesting, because I was in the corner of the room when he confessed. [A pause.] I\'m going to write down what you said, initiate. Exactly what you said.' : '[She tilts her head, and writes something down.] We\'ll see.'), endText: '...', onEnter: () => DV.Reputation.add('candor', H().confessed ? -8 : -3) }),
+      lie: r({ text: () => (H().confessed ? '[She tilts her head.] That\'s interesting, because I was in the corner of the room when he confessed. [A pause.] I\'m going to write down what you said, novice. Exactly what you said.' : '[She tilts her head, and writes something down.] We\'ll see.'), endText: '...', onEnter: () => DV.Reputation.add('candor', H().confessed ? -8 : -3) }),
     },
     onEnd: () => { if (FW().was('verdict')) DV.Quests.setObj('week_candor', 'verdict', 'done', 'You reported the Hollis case to Rosa.'); },
   });
@@ -706,17 +706,17 @@
     nodes: {
       start: {
         speaker: 'Nora Kelly', faction: 'candor',
-        text: () => (ev().ticket && !ev().note ? 'You found the ticket. Did you check the lining? Candor clerks sew things in. Old habit — the pockets get searched, the lining doesn\'t.' : 'Ask me something. I like questions. I like them better when they\'re hard.'),
+        text: () => (ev().ticket && !ev().note ? 'You found the ticket. Did you check the lining? Teller clerks sew things in. Old habit — the pockets get searched, the lining doesn\'t.' : 'Ask me something. I like questions. I like them better when they\'re hard.'),
         choices: [
           { text: 'Thanks. I\'ll look.', end: true, if: () => ev().ticket && !ev().note, effect: () => { ev().tipped = true; ev().liningTried = false; } },
           { text: 'What do you make of Hollis?', to: 'hollis', if: () => !FW().was('hollis') },
-          { text: 'How do you like Candor, now you\'re in it?', to: 'like' },
+          { text: 'How do you like the Tellers, now you\'re in it?', to: 'like' },
           { text: 'Later.', end: true },
         ],
       },
       hollis: { speaker: 'Nora Kelly', faction: 'candor', text: 'I think he\'s a decent man who did a stupid thing for a good reason, and I think that\'s the hardest kind to interview. Decent men are terrible liars. You\'ll feel sorry for him. Don\'t let it make you sloppy.', next: 'start', nextText: '...' },
       like: { speaker: 'Nora Kelly', faction: 'candor', text: 'I\'ve been interrogating people at the dinner table since I could talk. Now I get marks for it. [Deadpan.] It\'s like being told your worst habit is a vocation.', next: 'start', nextText: 'Ha.' },
-      night: { speaker: 'Nora Kelly', faction: 'candor', text: 'Friday, the serum. My mother says it feels like being very drunk and very honest at the same time. She says it with a face I don\'t like.', endText: '...' },
+      night: { speaker: 'Nora Kelly', faction: 'candor', text: 'Friday, the draught. My mother says it feels like being very drunk and very honest at the same time. She says it with a face I don\'t like.', endText: '...' },
     },
   });
   DV.DialogueDB.add('cand_owen', {
@@ -740,7 +740,7 @@
     nodes: {
       start: {
         speaker: 'Owen Price', faction: 'candor',
-        text: 'Rules: you get asked, you answer. No "pass". Arjun went first and admitted he still sleeps with a sock his grandmother knitted, so the bar is low. {name}: why Candor? The real reason.',
+        text: 'Rules: you get asked, you answer. No "pass". Arjun went first and admitted he still sleeps with a sock his grandmother knitted, so the bar is low. {name}: why the Tellers? The real reason.',
         choices: [
           { text: 'Because I\'d rather know. Even when it hurts.', to: 'q2', effect: () => FW().note('why_candor', 'Because I\'d rather know. Even when it hurts. Especially then.') },
           { text: 'Because everyone I grew up with lied about small things, all the time, and I hated it.', to: 'q2', effect: () => FW().note('why_candor', 'Because everyone I grew up with lied about small things, and it made me feel like I was going mad.') },
@@ -763,7 +763,7 @@
         speaker: 'Owen Price', faction: 'candor',
         text: 'Last round. What\'s the one thing you\'re hoping nobody asks you on Friday?',
         choices: [
-          { text: 'Something about my aptitude test.', to: 'apt', if: () => !!APT().divergent, effect: () => FW().note('hinted_apt') },
+          { text: 'Something about my Reading.', to: 'apt', if: () => !!APT().divergent, effect: () => FW().note('hinted_apt') },
           { text: 'Something about my family.', to: 'fam' },
           { text: 'Nothing. I\'ve got nothing to hide.', to: 'nothing', effect: () => { if (APT().divergent || DV.State.flag('coffee_stolen') || DV.State.flag('read_envelope')) FW().note('game_lie'); } },
         ],
@@ -779,16 +779,16 @@
     onEnd: () => { FW().note('rosa_night'); DV.UI.notify('Sleep when you\'re ready — your bunk is in the corner.', 'info'); },
     entry: (c) => (DV.State.flag('told_candor_divergent') || FW().was('hinted_apt') ? 'warn' : 'plain'),
     nodes: {
-      plain: r({ text: () => 'I heard some of that. [She doesn\'t apologise for listening.] ' + (FW().was('game_lie') ? 'You said you had nothing to hide. I\'ve been doing this for twenty years: everybody has something. Friday, it comes out.' : 'Friday\'s the Hearing. Sleep. You\'ll want your head clear before we fill it with serum.'), endText: 'Good night.' }),
+      plain: r({ text: () => 'I heard some of that. [She doesn\'t apologise for listening.] ' + (FW().was('game_lie') ? 'You said you had nothing to hide. I\'ve been doing this for twenty years: everybody has something. Friday, it comes out.' : 'Friday\'s the Hearing. Sleep. You\'ll want your head clear before we fill it with draught.'), endText: 'Good night.' }),
       warn: r({
-        text: () => (DV.State.flag('told_candor_divergent') ? '[She keeps her voice low.] Your first day, in the circle, you said a word. I told you never to say it here again. Friday, you won\'t get a choice — the serum asks, and you answer.' : '[She keeps her voice low.] "Something about my aptitude test." I heard. Friday, the serum asks, and you answer.') + ' Some people can hold things in, under it. Very few. If you\'re one of them — don\'t let anyone see you trying.',
+        text: () => (DV.State.flag('told_candor_divergent') ? '[She keeps her voice low.] Your first day, in the circle, you said a word. I told you never to say it here again. Friday, you won\'t get a choice — the draught asks, and you answer.' : '[She keeps her voice low.] "Something about my Reading." I heard. Friday, the draught asks, and you answer.') + ' Some people can hold things in, under it. Very few. If you\'re one of them — don\'t let anyone see you trying.',
         choices: [
           { text: 'Why are you telling me this?', to: 'why' },
           { text: 'I don\'t know what you mean.', to: 'dont', effect: () => DV.Reputation.add('candor', -1) },
           { text: 'Thank you.', to: 'thanks' },
         ],
       }),
-      why: r({ text: 'Because I believe in the truth, and I\'ve seen what some people do with it. [She stands.] Good night, initiate.', end: true, endText: 'Good night.', onEnter: () => DV.State.setFlag('rosa_protects') }),
+      why: r({ text: 'Because I believe in the truth, and I\'ve seen what some people do with it. [She stands.] Good night, novice.', end: true, endText: 'Good night.', onEnter: () => DV.State.setFlag('rosa_protects') }),
       dont: r({ text: 'Of course you don\'t. Good night.', endText: 'Good night.' }),
       thanks: r({ text: 'Don\'t thank me. I haven\'t done anything. [She means: and I never said this.]', endText: 'Good night.', onEnter: () => DV.State.setFlag('rosa_protects') }),
     },
@@ -803,16 +803,16 @@
           { text: 'Can you help me?', to: 'help' },
         ],
       }),
-      what: r({ text: 'I don\'t know. That\'s the truth, and I hate it. Some people think your kind are a mistake in the tests. Some people think you\'re something worse. Erudite will want to know. Erudite always wants to know.', endText: '...', onEnter: () => DV.State.setFlag('rosa_protects') }),
+      what: r({ text: 'I don\'t know. That\'s the truth, and I hate it. Some people think your kind are a mistake in the tests. Some people think you\'re something worse. Lumen will want to know. Lumen always wants to know.', endText: '...', onEnter: () => DV.State.setFlag('rosa_protects') }),
       help: r({ text: 'I can make the minutes of today\'s Hearing very boring. [A thin smile.] It won\'t be enough. It\'s what I have.', endText: 'Thank you.', onEnter: () => DV.State.setFlag('rosa_protects') }),
       held: r({
-        text: '[After the others have gone, she sits on the bench next to you.] I\'ve put that needle in four hundred necks. I watch the hands, always. Yours didn\'t move. [Quietly.] Nobody holds against the serum. Nobody — except one kind of person.',
+        text: '[After the others have gone, she sits on the bench next to you.] I\'ve put that needle in four hundred necks. I watch the hands, always. Yours didn\'t move. [Quietly.] Nobody holds against the draught. Nobody — except one kind of person.',
         choices: [
           { text: 'I told the truth.', to: 'truth' },
           { text: 'Are you going to report it?', to: 'report' },
         ],
       }),
-      truth: r({ text: 'You\'re in Candor, initiate. Don\'t lie to me twice in one morning. [She gets up.] I won\'t say anything. Learn to make your hands move. People expect to see a struggle.', endText: '...', onEnter: () => DV.State.setFlag('rosa_knows') }),
+      truth: r({ text: 'You\'re in the Tellers, novice. Don\'t lie to me twice in one morning. [She gets up.] I won\'t say anything. Learn to make your hands move. People expect to see a struggle.', endText: '...', onEnter: () => DV.State.setFlag('rosa_knows') }),
       report: r({ text: 'To whom? [She means it as a real question.] No. But I\'m not the only person who watches hands. Learn to make yours move, next time. People expect to see a struggle.', endText: 'I will.', onEnter: () => DV.State.setFlag('rosa_knows') }),
     },
   });

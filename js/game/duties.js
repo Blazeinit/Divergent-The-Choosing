@@ -1,10 +1,10 @@
 /* ==========================================================================
-   DIVERGENT — faction duties
-   The work each faction hands out at its door (js/data/duties.js): ask its
+   OATHBOUND — House duties
+   The work each House hands out at its door (js/data/duties.js): ask its
    officer for work, do it out in the city, come back for your pay and your
-   standing. One duty at a time per faction, as a quest in the journal
-   ("Abnegation Duty", with the compass on it); the officer remembers how many
-   you've done and, every third, says something about what the faction is for.
+   standing. One duty at a time per House, as a quest in the journal
+   ("Hearth Duty", with the compass on it); the officer remembers how many
+   you've done and, every third, says something about what the House is for.
 
    What counts: people you ask by topic (js/game/topics.js 'topics:asked'),
    bread given and loads carried (js/game/lives.js 'lives:fed', 'lives:helped'),
@@ -78,9 +78,9 @@
       switch (t.type) {
         case 'deliver': return 'Take ' + t.what + ' to ' + this.place(t.to).name;
         case 'ask': return 'Ask people about ' + this.topicName(t.topic) + ' (' + c.prog + '/' + t.n + ')';
-        case 'feed': return 'Give bread to factionless people in the street (' + c.prog + '/' + t.n + ')';
+        case 'feed': return 'Give bread to unsworn people in the street (' + c.prog + '/' + t.n + ')';
         case 'carry': return 'Help people carry their loads (' + c.prog + '/' + t.n + ')';
-        case 'read': return 'Read ' + t.kinds.map((k) => (k === 'report' ? 'the Erudite Report' : 'the Candor Daily') + (c.read[k] ? ' ✓' : '')).join(' and ');
+        case 'read': return 'Read ' + t.kinds.map((k) => (k === 'report' ? 'the Lumen Report' : 'the Daily Tell') + (c.read[k] ? ' ✓' : '')).join(' and ');
         case 'visit': {
           const at = this.place(t.to[Math.min(c.step, t.to.length - 1)]);
           return (t.night && !NIGHT(DV.Clock.minutes()) ? 'After dark: ' : '') + 'Go to ' + at.name + (t.to.length > 1 ? ' (' + (c.step + 1) + '/' + t.to.length + ')' : '');
@@ -88,7 +88,7 @@
       }
       return '';
     },
-    topicName(t) { const T = DV.TopicData.T[t]; return t === 'news' ? 'the news' : t === 'faction' ? 'their faction' : T ? (typeof T.label === 'function' ? T.label('') : T.label).toLowerCase() : t; },
+    topicName(t) { const T = DV.TopicData.T[t]; return t === 'news' ? 'the news' : t === 'faction' ? 'their House' : T ? (typeof T.label === 'function' ? T.label('') : T.label).toLowerCase() : t; },
     target(f) {
       const s = this.st(f), t = this.tpl(f);
       if (!s.cur || !t || s.cur.done) return null;

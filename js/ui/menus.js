@@ -1,14 +1,14 @@
 /* ==========================================================================
-   DIVERGENT — menus: main menu, pause, settings, save/load, credits, wait
+   OATHBOUND — menus: main menu, pause, settings, save/load, credits, wait
    ========================================================================== */
 (function () {
   'use strict';
   const DV = window.DV;
   const U = DV.U;
   const el = U.el;
-  // the colour each faction reads in on the menu (Candor's black would vanish: its white instead)
+  // the colour each House reads in on the menu (the Tellers' black would vanish: its white instead)
   const FC = { abnegation: '#c9c7bb', dauntless: '#e0553a', erudite: '#8fb6e3', candor: '#ecebe4', amity: '#e8b84a' };
-  // what's in each bowl at the Choosing
+  // what's in each bowl at Oathday
   const BOWLS = { abnegation: 'grey stones', dauntless: 'burning coals', erudite: 'water', candor: 'glass', amity: 'earth' };
 
   const Menus = {
@@ -18,22 +18,22 @@
       const m = el('div', null, null, DV.UI.root);
       m.id = 'mainmenu';
       // (the highlights reel plays behind all of this: js/ui/menuReel.js; between highlights it dips
-      // to black under the menu, with the next faction's mark)
+      // to black under the menu, with the next House's mark)
       m.innerHTML =
         '<div class="reel-wipe"><div class="black"></div><div class="card"><canvas width="168" height="168"></canvas><div class="cn"></div><div class="cv"></div></div>' +
         '<div class="loading"><div class="lt">Loading</div><div class="lb"><i></i></div></div></div>' +
         '<div class="shade"></div>' +
-        '<div class="mm-left"><div class="logo"><div class="title">DIVERGENT</div>' +
+        '<div class="mm-left"><div class="logo"><div class="title">OATHBOUND</div>' +
         '<div class="rule"><i></i><canvas width="52" height="52"></canvas><i></i></div>' +
-        '<div class="subtitle">The City</div><div class="motto">Faction before blood</div></div><div class="items"></div></div>' +
+        '<div class="subtitle">The City</div><div class="motto">Oath over kin</div></div><div class="items"></div></div>' +
         '<div class="reel-cap"><div class="cap-head"><span class="cap-name"></span><span class="cap-virtue"></span></div>' +
         '<div class="cap-row"><div class="cap-em"><canvas width="92" height="92"></canvas></div><div class="cap-body"><div class="cap-line"></div>' +
         '<div class="cap-meta"><span class="cap-time"></span><span class="cap-place"></span><span class="cap-n"></span></div></div></div></div>' +
-        '<div class="mm-bottom"><div class="lbl"><i></i>The Choosing<i></i></div><div class="sigils"></div></div>' +
+        '<div class="mm-bottom"><div class="lbl"><i></i>Oathday<i></i></div><div class="sigils"></div></div>' +
         '<div class="mm-foot"><span class="foot"></span><span class="keys"></span></div>';
       DV.Tex.drawEmblem(m.querySelector('.rule canvas').getContext('2d'), 'seal', 52, '#b8873e');
       DV.UI.ornate(m.querySelector('.reel-cap'));
-      // the bowls of the Choosing, in the reel's order (and the city first); each cuts to its highlight
+      // the bowls of Oathday, in the reel's order (and the city first); each cuts to its highlight
       const sig = m.querySelector('.sigils');
       (DV.Reel ? DV.Reel.SEGMENTS : []).forEach((S) => {
         const f = S.faction || '';
@@ -46,7 +46,7 @@
         b.onmouseenter = () => DV.Audio.play('hover');
         b.onclick = () => { DV.Audio.init(); DV.Audio.play('click'); if (DV.Reel) DV.Reel.jump(S.id); };
       });
-      m.querySelector('.keys').innerHTML = '<span class="kc">↑↓</span>Choose<span class="kc">Enter</span>Confirm<span class="kc">←→</span>Factions';
+      m.querySelector('.keys').innerHTML = '<span class="kc">↑↓</span>Choose<span class="kc">Enter</span>Confirm<span class="kc">←→</span>Houses';
       const latest = DV.Save.latest();
       const items = [
         ['New Game', () => DV.Game.newGame()],
@@ -67,7 +67,7 @@
       this.mainButtons = buttons;
       this.mainFocus = -1;
       // the keyboard: up and down (or W and S) through the buttons, Enter to choose, left and right
-      // through the factions' highlights, Esc out of a panel
+      // through the Houses' highlights, Esc out of a panel
       this.mainKeys = (e) => {
         if (!this.main || DV.Game.state !== 'mainmenu') return;
         if (document.querySelector('.modal')) return; // (a question being asked: it has the keys)
@@ -84,7 +84,7 @@
         }
       };
       window.addEventListener('keydown', this.mainKeys);
-      m.querySelector('.foot').textContent = DV.Config.VERSION + '  \u00b7  A private, non-commercial fan prototype set in the Divergent universe' + (DV.Save.available() ? '' : '  \u00b7  WARNING: browser storage unavailable \u2014 saving disabled');
+      m.querySelector('.foot').textContent = DV.Config.VERSION + '  \u00b7  A private, non-commercial fan prototype set in the Blank universe' + (DV.Save.available() ? '' : '  \u00b7  WARNING: browser storage unavailable \u2014 saving disabled');
       this.main = m;
     },
     // the highlighted button (the mouse and the keyboard share it; disabled ones are skipped)
@@ -106,7 +106,7 @@
       if (this.main) { this.main.remove(); this.main = null; }
     },
 
-    // the bowls of the Choosing, seen a little from above (f: the faction, '' for the city's own mark)
+    // the bowls of Oathday, seen a little from above (f: the House, '' for the city's own mark)
     drawBowl(g, f, W, H) {
       g.clearRect(0, 0, W, H);
       if (!f) { this.drawCity(g, W, H); return; }
@@ -217,7 +217,7 @@
       g.beginPath(); g.ellipse(cx, ty, rx, ry, 0, 0, TAU); g.stroke();
       g.beginPath(); g.ellipse(cx, ty, ix, iy, 0, Math.PI, TAU); g.stroke();
     },
-    // the city's mark: the skyline with the Hub in the middle, the Fence along the bottom
+    // the city's mark: the skyline with the Hub in the middle, the Wall along the bottom
     drawCity(g, W, H, col) {
       g.clearRect(0, 0, W, H);
       col = col || '#d8a24a';
@@ -233,7 +233,7 @@
       // the Hub's two masts
       g.fillStyle = col;
       g.fillRect(46 * u, base - 64 * H / 100 - 12, 1.6 * u, 12); g.fillRect(52 * u, base - 64 * H / 100 - 9, 1.6 * u, 9);
-      // the Fence
+      // the Wall
       g.fillStyle = '#3a2a14'; g.fillRect(4 * u, base, 92 * u, 2);
       g.fillStyle = col;
       for (let x = 4; x <= 96; x += 6) g.fillRect(x * u, base - 3, 1, H * 0.12 + 3);
@@ -275,13 +275,13 @@
       const em = el('div', 'pz-em', '<canvas width="96" height="96"></canvas>', who);
       DV.Tex.drawEmblem(em.firstChild.getContext('2d'), pl.faction || 'seal', 96, pl.faction ? FC[pl.faction] || F.get(pl.faction).accent : '#b8873e');
       const nx = DV.Stats.xpForLevel(pl.level + 1), pct = Math.round(U.clamp(pl.xp / Math.max(1, nx), 0, 1) * 100);
-      el('div', 'pz-id', '<div class="nm">' + U.esc(pl.name || 'Initiate') + '</div><div class="sub">Level ' + pl.level + ' · ' +
+      el('div', 'pz-id', '<div class="nm">' + U.esc(pl.name || 'Novice') + '</div><div class="sub">Level ' + pl.level + ' · ' +
         (pl.faction ? F.name(pl.faction) : 'Undecided') + (pl.upbringing && pl.upbringing !== pl.faction ? ' · raised ' + F.name(pl.upbringing) : '') + '</div>' +
         '<div class="bar xp" title="Experience ' + pl.xp + ' / ' + nx + '"><i style="width:' + pct + '%"></i></div>', who);
       const kv = (k, v) => el('div', 'kv', '<span class="k">' + k + '</span><span class="v">' + v + '</span>', sh);
       if (sim) {
         el('div', 'h', 'The Simulation', sh);
-        el('div', 'desc', 'The serum is still in you. Nothing here is real, and nothing here can be saved until it ends.', sh);
+        el('div', 'desc', 'The draught is still in you. Nothing here is real, and nothing here can be saved until it ends.', sh);
         return;
       }
       el('div', 'h', 'Where', sh);
@@ -450,14 +450,14 @@
       this.closeSide();
       const p = this.side('Credits');
       p.querySelector('.body').innerHTML = '<div class="credits">' +
-        '<p><b class="accent">DIVERGENT — Build 4: The City</b></p>' +
-        '<p>A private, non-commercial fan-game prototype inspired by the <i>Divergent</i> series by Veronica Roth. Not affiliated with or endorsed by the author, publishers or film studios. All characters, locations and story in this prototype are original.</p>' +
+        '<p><b class="accent">OATHBOUND — Build 4: The City</b></p>' +
+        '<p>A private, non-commercial fan-game prototype inspired by the <i>Blank</i> series by Veronica Roth. Not affiliated with or endorsed by the author, publishers or film studios. All characters, locations and story in this prototype are original.</p>' +
         '<div class="sep"></div>' +
         '<p><span class="accent">Design, code, writing & procedural art</span><br>Built with HTML, CSS, JavaScript and Three.js (r149, MIT License).</p>' +
         '<p><span class="accent">Inspirations</span><br>The Elder Scrolls III: Morrowind · early MMORPG world design · Dreamcast & PS2-era environments · PS1 character art.</p>' +
         '<p><span class="accent">Technology notes</span><br>Every texture, character, sound and piece of music is generated procedurally at runtime — no external assets are required to play. The one exception is the main menu\'s theme song, which streams from SoundCloud (or YouTube) in the service\'s own player when you\'re online: it isn\'t part of the game, and with no connection the menu plays its own music.</p>' +
         '<p><span class="accent">Main menu theme</span><br>' + U.esc(DV.Config.MENU_THEME.title || '') + ', streamed from SoundCloud: all rights remain with its artists and uploader.</p>' +
-        '<div class="sep"></div><p class="dim">Faction before blood.</p></div>';
+        '<div class="sep"></div><p class="dim">Oath over kin.</p></div>';
     },
 
     /* ------------------------------ wait menu ------------------------------ */

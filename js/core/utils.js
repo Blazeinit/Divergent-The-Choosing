@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — core utilities
+   OATHBOUND — core utilities
    Global namespace, math helpers, seeded RNG, event bus, DOM helpers.
    Every other file attaches itself to window.DV.
    ========================================================================== */

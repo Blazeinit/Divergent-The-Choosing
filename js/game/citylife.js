@@ -1,18 +1,18 @@
 /* ==========================================================================
-   DIVERGENT — the city going about its day
+   OATHBOUND — the city going about its day
    The street life (js/game/streetlife.js) is people walking somewhere; this
    is people stopped somewhere, doing something: little scenes on the
    pavement near you, chosen by the sector you're in and the time of day.
 
-     a fruit stall (Amity), a newsstand (Candor), bread handed out to a
-     queue of factionless (Abnegation), a busker with a crowd, children
-     playing chase, a pavement being swept, Erudite reading as they wait,
-     Candor arguing on a corner, a Dauntless crew lounging, and after dark,
-     the factionless round a burning barrel
+     a fruit stall (Tiller), a newsstand (Teller), bread handed out to a
+     queue of unsworn (Hearth), a busker with a crowd, children
+     playing chase, a pavement being swept, Lumen reading as they wait,
+     Teller arguing on a corner, a Warden crew lounging, and after dark,
+     the unsworn round a burning barrel
 
    Each is built out of sight a little way off and let go once it's far
    behind you, so there are always a few going on wherever you walk. Talk to
-   anyone in one (E); the stallholders and the Abnegation volunteer will
+   anyone in one (E); the stallholders and the Hearth volunteer will
    hand you something.
 
      DV.CityLife.attach(zone, city, life)   the city (js/zones/testingCenter.js)
@@ -47,7 +47,7 @@
       if (o.goods === 'bread') for (let k = 0; k < 5; k++) M.box(-0.8 + k * 0.4, 1.02, (k % 2) * 0.12 - 0.06, 0.26, 0.11, 0.13, [0.77, 0.55, 0.3]);
       if (o.sign) M.box(0, 2.42, -0.68, 1.4, 0.3, 0.04, o.sign);
     },
-    // a crate of bread (the Abnegation volunteers carry them)
+    // a crate of bread (the Hearth volunteers carry them)
     crate(M) {
       M.box(0, 0.18, 0, 0.6, 0.36, 0.42, [0.48, 0.36, 0.22]);
       for (let k = 0; k < 3; k++) M.box(-0.17 + k * 0.17, 0.41, 0, 0.13, 0.11, 0.26, [0.77, 0.55, 0.3]);
@@ -99,15 +99,15 @@
     fire: { where: ['factionless'], hours: [17, 6], w: 2 },
   };
   const LINES = {
-    stall_fruit: { vendor: ['Apples, fresh from the orchards this morning!', 'Take one. Go on, they\'re free today.', 'Amity grows enough for everyone.'], other: ['These are good this year.', 'Two, please.', 'Mm.'] },
-    newsstand: { vendor: ['The Candor Daily! Every word of it true!', 'Read what they said in the council today, word for word.', 'Paper? It won\'t lie to you.'], other: ['They printed the whole thing again.', 'Honestly, I only read the letters.'] },
+    stall_fruit: { vendor: ['Apples, fresh from the orchards this morning!', 'Take one. Go on, they\'re free today.', 'Tiller grows enough for everyone.'], other: ['These are good this year.', 'Two, please.', 'Mm.'] },
+    newsstand: { vendor: ['The Daily Tell! Every word of it true!', 'Read what they said in the council today, word for word.', 'Paper? It won\'t lie to you.'], other: ['They printed the whole thing again.', 'Honestly, I only read the letters.'] },
     bread: { vendor: ['There\'s enough for everyone. Take what you need.', 'Here you are. No, no thanks needed.', 'Pass it down the line, would you?'], other: ['Thank you.', '...Thanks.', 'Same time next week?', 'Bless the grey ones.'] },
     busker: { vendor: ['♪ ...and the river ran all the way to the sea... ♪', '♪ Peace in the orchard, peace in the field... ♪', 'Requests? I know four songs.'], other: ['She\'s good.', 'Play the one about the river.', '...'] },
     kids: { vendor: ['You\'re it!', 'Can\'t catch me!', 'No fair!'], other: ['You\'re it!', 'Can\'t catch me!', 'Ha!'] },
     sweeper: { vendor: ['Mind the dust, sorry.', 'Someone has to.', 'Good afternoon.'], other: [] },
-    readers: { vendor: ['Fascinating. The figures were wrong by an order of magnitude.', 'Hm? Sorry. Chapter nine.', 'Do you mind? I\'m nearly finished.'], other: ['Have you read Matthews on the serum?', 'Shh.'] },
+    readers: { vendor: ['Fascinating. The figures were wrong by an order of magnitude.', 'Hm? Sorry. Chapter nine.', 'Do you mind? I\'m nearly finished.'], other: ['Have you read Matthews on the draught?', 'Shh.'] },
     argument: { vendor: ['That is NOT what you said yesterday.', 'Say it to my face, then!', 'I\'m being honest! That\'s the point!'], other: ['You\'re both wrong.', 'Here we go again.', 'Just admit it.'] },
-    chat: { vendor: ['...and then she said the test was nothing like they told us.', 'Did you hear about the drones at night?', 'Tomorrow\'s the Choosing. Can you believe it?'], other: ['No!', 'Really?', 'I heard something different.', 'Ha. Typical.'] },
+    chat: { vendor: ['...and then she said the test was nothing like they told us.', 'Did you hear about the drones at night?', 'Tomorrow\'s Oathday. Can you believe it?'], other: ['No!', 'Really?', 'I heard something different.', 'Ha. Typical.'] },
     crew: { vendor: ['Look who it is.', 'Train\'s late again.', 'You want something?'], other: ['Ha!', 'Shut up.', 'Race you to the tracks.'] },
     fire: { vendor: ['Get close. It\'s cold enough.', 'Don\'t go out past the tracks tonight. Not with what\'s out there.', 'Spare anything?'], other: ['...', 'They found another one, you know. By the river.', 'Keep your voice down.'] },
   };
@@ -276,7 +276,7 @@
         if (r) m.rotation.set(r[0], r[1], r[2]);
         model.attach(bone, m);
       }
-      const title = o.child ? '' : role === 'vendor' && sc.kind === 'stall_fruit' ? 'Fruit seller' : role === 'vendor' && sc.kind === 'newsstand' ? 'Newsseller' : role === 'vendor' && sc.kind === 'bread' ? 'Abnegation volunteer' : role === 'vendor' && sc.kind === 'busker' ? 'Busker' : '';
+      const title = o.child ? '' : role === 'vendor' && sc.kind === 'stall_fruit' ? 'Fruit seller' : role === 'vendor' && sc.kind === 'newsstand' ? 'Newsseller' : role === 'vendor' && sc.kind === 'bread' ? 'Hearth volunteer' : role === 'vendor' && sc.kind === 'busker' ? 'Busker' : '';
       const name = (o.child ? DV.Names.first(f, sex, sc.id + ':' + sc.people.length) : DV.Names.person(f, sex, sc.id + ':' + sc.people.length)) + (title ? ' \u00b7 ' + title : '');
       const p = { id: sc.id + ':' + sc.people.length, model, app, f, role, name, x, z, x0: x, z0: z, rot, rot0: rot, action, bark: null, lodT: 0, phase: o.phase || 0, child: !!o.child };
       p.headY = () => (o.child ? 1.0 : 1.62 * (app.height || 1));

@@ -1,7 +1,7 @@
-// The main quest end to end: reception → badge → security → PA call → Room 4 → serum →
+// The main quest end to end: reception → badge → security → PA call → Room 4 → draught →
 // three simulations (an ordinary run) → results → completion banner → save.
 const L = require('./lib.js');
-L.run('main quest: Aptitude Day', async (p, T, errs) => {
+L.run('main quest: Reading Day', async (p, T, errs) => {
   await L.quickStart(p, { strength: 5, agility: 5, intelligence: 7, perception: 7, charisma: 6, resolve: 6 });
   const ev = (fn, a) => p.evaluate(fn, a);
   T.eq(await ev(() => QA.talk('dean_walsh')), 'no_badge', 'security turns you away before check-in');
@@ -15,10 +15,10 @@ L.run('main quest: Aptitude Day', async (p, T, errs) => {
   T.ok(await ev(() => !!DV.State.flag('tr4_open')), 'the PA calls you to Room 4');
   await ev(() => QA.tp(48.5, 14.5));
   await p.waitForTimeout(500);
-  await ev(() => { QA.talk('claire_dawson'); for (let i = 0; i < 8 && DV.Dialogue.active; i++) { const v = DV.Dialogue.active.view; const en = v.choices.filter((c) => c.enabled); DV.Dialogue.choose((en.find((c) => /ready|right answer|nice to meet|in the serum/i.test(c.label)) || en[0]).index); } QA.end(); });
+  await ev(() => { QA.talk('claire_dawson'); for (let i = 0; i < 8 && DV.Dialogue.active; i++) { const v = DV.Dialogue.active.view; const en = v.choices.filter((c) => c.enabled); DV.Dialogue.choose((en.find((c) => /ready|right answer|nice to meet|in the draught/i.test(c.label)) || en[0]).index); } QA.end(); });
   await ev(() => { DV.Actions.testChair(DV.Game, {}); QA.pick('do it'); QA.pick('...'); });
   await p.waitForFunction(() => DV.World.current.id === 'sim_platform' && DV.Game.state === 'playing', null, { timeout: 20000 });
-  T.ok(true, 'the serum takes you into simulation I');
+  T.ok(true, 'the draught takes you into simulation I');
   // I — rod, child behind you, strike the dog
   await ev(() => { QA.tp(30, 4.4); DV.Sim.scene('sim1_table'); QA.pick('steel rod'); });
   await ev(() => QA.step(14));
@@ -49,7 +49,7 @@ L.run('main quest: Aptitude Day', async (p, T, errs) => {
   await ev(() => QA.step(4));
   await p.waitForFunction(() => DV.World.current.id === 'testing_center' && DV.Dialogue.active, null, { timeout: 30000 });
   const res = await ev(() => ({ r: DV.State.data.aptitude.result, node: QA.node() }));
-  T.ok(res.r && res.r !== 'inconclusive', 'a single-faction result (' + res.r + ')');
+  T.ok(res.r && res.r !== 'inconclusive', 'a single-House result (' + res.r + ')');
   T.eq(res.node, 'results', 'Claire opens with your results');
   // read Claire's results at a human pace (a second and more on each line), not all in one frame
   for (let k = 0; k < 8; k++) {
@@ -59,7 +59,7 @@ L.run('main quest: Aptitude Day', async (p, T, errs) => {
   }
   await p.waitForTimeout(1500);
   const fin = await ev(() => ({ q: QA.q('aptitude_day'), banner: !!document.getElementById('banner'), state: DV.Game.state, slip: DV.Inventory.has('result_slip') }));
-  T.eq(fin.q, 'complete', 'Aptitude Day complete');
+  T.eq(fin.q, 'complete', 'Reading Day complete');
   T.ok(fin.banner && fin.state === 'banner', '"APTITUDE TEST COMPLETE" banner shows');
   await L.shot(p, 'main_banner');
   await p.waitForTimeout(1800); // the banner ignores keys for its first 1.5s

@@ -1,9 +1,9 @@
-// Build 2, after the ceremony: the Dauntless way in (catch the moving train, jump to the roof,
-// step off the ledge into the net, the Pit) including the ways it goes wrong, and the arrival in
-// each of the other four factions — each ending on the Build 2 banner, and a save made after it
+// Build 2, after the ceremony: the Warden way in (catch the moving train, jump to the roof,
+// step off the ledge into the net, the Hollow) including the ways it goes wrong, and the arrival in
+// each of the other four Houses — each ending on the Build 2 banner, and a save made after it
 // loading back into free roam rather than replaying the scene.
 const L = require('./lib.js');
-L.run('Build 2: getting into your faction', async (p, T, errs) => {
+L.run('Build 2: getting into your House', async (p, T, errs) => {
   await L.quickStart(p);
   const ev = (fn, a) => p.evaluate(fn, a);
   const start = (id, f) => ev(([id, f]) => {
@@ -15,7 +15,7 @@ L.run('Build 2: getting into your faction', async (p, T, errs) => {
     DV.Chapter.start(id, { instant: true });
   }, [id, f]);
 
-  /* ---------- Dauntless: missing the train ---------- */
+  /* ---------- the Wardens: missing the train ---------- */
   await start('dauntless_run', 'dauntless');
   await L.until(p, () => DV.Chapter.id === 'dauntless_run' && DV.Game.state === 'playing');
   const miss = await ev(() => { let n = 0; while (!DV.Dialogue.isActive() && n++ < 2000) QA.step(0.05); return [DV.Chapter.flag('missed'), DV.Dialogue.active && DV.Dialogue.active.tree.id]; });
@@ -38,7 +38,7 @@ L.run('Build 2: getting into your faction', async (p, T, errs) => {
     return C.boarded;
   });
   T.ok(run, 'run alongside the train and jump in through an open door');
-  T.ok(await L.until(p, () => DV.Chapter.id === 'dauntless_train' && DV.Game.state === 'playing'), 'riding the train with the other initiates');
+  T.ok(await L.until(p, () => DV.Chapter.id === 'dauntless_train' && DV.Game.state === 'playing'), 'riding the train with the other novices');
   /* ---------- the roof: too early, then right ---------- */
   const early = await ev(() => { QA.step(2); const it = DV.Interaction.extra.find((i) => i.id === 'roof_jump'); it.onUse(DV.Game, it); return DV.Chapter.jumped; });
   T.ok(early, 'jumping before the roof arrives…');
@@ -60,9 +60,9 @@ L.run('Build 2: getting into your faction', async (p, T, errs) => {
   const name = await ev(() => { QA.pick('just'); QA.step(1); return [DV.State.data.story.dauntlessName, !!DV.State.flag('first_jumper')]; });
   T.ok(name[0] === 'T' && name[1], 'first jumper — and you go by "' + name[0] + '" now');
   await ev(() => { DV.Player.place(30, 9, 0.3); });
-  T.ok(await L.until(p, () => !!document.getElementById('banner'), 60000), 'the Pit, the chasm, Mark\'s welcome — WELCOME TO DAUNTLESS');
-  T.eq(await ev(() => DV.Quests.q('new_faction').state), 'complete', 'Build 2 complete (Dauntless)');
-  T.eq(await ev(() => DV.State.data.player.outfit), 'dauntless', 'and you\'re in Dauntless black');
+  T.ok(await L.until(p, () => !!document.getElementById('banner'), 60000), 'the Hollow, the rift, Mark\'s welcome — WELCOME TO DAUNTLESS');
+  T.eq(await ev(() => DV.Quests.q('new_faction').state), 'complete', 'Build 2 complete (Warden)');
+  T.eq(await ev(() => DV.State.data.player.outfit), 'dauntless', 'and you\'re in Warden black');
 
   /* ---------- the other four ---------- */
   const tasks = {

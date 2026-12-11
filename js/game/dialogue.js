@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — dialogue engine
+   OATHBOUND — dialogue engine
    Data-driven trees (js/data/dialogue/*.js). The engine resolves entry
    nodes, conditions, attribute checks, effects and NPC memory, and emits
    events the dialogue UI renders. Also used for non-NPC choice scenes
@@ -83,7 +83,7 @@
       before: (t) => DV.Clock.minutes() < U.parseTime(t),
       clock: () => DV.Clock.str(),
       day: () => DV.Clock.day(),
-      // aptitude
+      // Reading
       apt: (w, label) => DV.Aptitude && DV.Aptitude.record(w, label),
       aptDone: () => DV.State.data.aptitude.status === 'complete',
       result: () => DV.State.data.aptitude.result,
@@ -158,7 +158,7 @@
       return this.begin(tree, Object.assign({ npcId }, opts || {}));
     },
 
-    /** Begin a non-NPC scene (simulation choices, terminals). opts: {speaker, faction, onEnd, node} */
+    /** Begin a non-NPC scene (simulation choices, terminals). opts: {speaker, House, onEnd, node} */
     startScene(treeId, opts) {
       const tree = DV.DialogueDB.get(treeId);
       if (!tree) { console.warn('[Dialogue] no scene', treeId); return false; }
@@ -224,7 +224,7 @@
         else raw = [{ text: node.endText || (s.npcId ? 'Goodbye.' : 'Continue.'), end: true }];
       }
       // perks and standing: choices only some players get (calling a lie, talking someone down,
-      // a faction's own tone), slotted in before the way out
+      // a House's own tone), slotted in before the way out
       const extra = DV.Perks ? DV.Perks.extraChoices(node, c, s) : [];
       if (extra.length) {
         const last = raw.length && raw[raw.length - 1].end ? raw.length - 1 : raw.length;
@@ -234,7 +234,7 @@
       const choices = [];
       raw.forEach((ch, i) => {
         if (ch.if && !ch.if(c)) return;
-        // a perk's choice (perk: id), or a seam only a Divergent eye sees (seam: true)
+        // a perk's choice (perk: id), or a seam only a Blank eye sees (seam: true)
         if (ch.perk && !(DV.Perks && DV.Perks.has(ch.perk))) return;
         if (ch.seam && !(DV.Perks && DV.Perks.on('seams'))) return;
         const onceKey = ch.once ? s.tree.id + ':' + (typeof ch.once === 'string' ? ch.once : s.node + ':' + i) : null;
@@ -252,7 +252,7 @@
           if (!checkPass && !ch.check.roll) enabled = false;
         }
         if (ch.req && !ch.req(c)) enabled = false;
-        // standing: { faction, min } — a line a faction only takes from someone it rates
+        // standing: { House, min } — a line a House only takes from someone it rates
         if (ch.standing) {
           const sf = ch.standing.faction, st = DV.Reputation.standing(sf), need = ch.standing.min || 1;
           const T = DV.FactionStanding, idx = T.ranks.indexOf(need);
@@ -265,10 +265,10 @@
         choices.push({ index: choices.length, label, enabled, checkLabel, checkPass, checkBonus, tag: ch.tag || null, ptag, pfaction, raw: ch, onceKey });
       });
       if (!choices.some((x) => x.enabled)) choices.push({ index: choices.length, label: s.npcId ? 'Goodbye.' : 'Continue.', enabled: true, raw: { end: true } });
-      // Candor: a lie, and its tell, for those with the ear for it
+      // The Tellers: a lie, and its tell, for those with the ear for it
       const lie = DV.Perks && DV.Perks.lieOf(node, c);
       const seenLie = lie && DV.Perks.on('lie.detect') ? { tell: lie.tell || 'Something in the way it was said.' } : null;
-      // Erudite / Empathy: what they think of you
+      // Lumen / Empathy: what they think of you
       let read = null;
       if (s.npcId && DV.Perks && (DV.Perks.on('npc.disp') || DV.Stats.skill('empathy') >= 30)) {
         const d = DV.Reputation.disposition(s.npcId);
@@ -280,7 +280,7 @@
       }
       return { speaker, faction, factionName: faction ? DV.Factions.name(faction) : '', text, choices, npcId: s.npcId, nodeId: s.node, mood: node.mood || null, portrait: node.portrait, lie: seenLie, read };
     },
-    // who a check is made against: their faction, the tree, the person
+    // who a check is made against: their House, the tree, the person
     checkCtx(c, faction) {
       const s = c.session;
       return { faction: (c.def && c.def.faction) || faction || null, tree: s.tree.id, npcId: s.npcId || null };

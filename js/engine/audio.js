@@ -1,9 +1,9 @@
 /* ==========================================================================
-   DIVERGENT — procedural audio (WebAudio)
+   OATHBOUND — procedural audio (WebAudio)
    No audio files are required: footsteps, doors, chimes, PA tones, HVAC
    ambience, crowd murmur and music pads are synthesized at runtime.
    World sounds run through a per-room convolution reverb and can be placed
-   in space (distance, stereo pan, muffled through walls). The Testing Center
+   in space (distance, stereo pan, muffled through walls). The Lantern House
    soundscape is a set of persistent layers crossfaded by DV.Soundscape.
    Real assets can later be dropped into /assets/audio and routed here.
    ========================================================================== */
@@ -517,7 +517,7 @@
             for (let i = 0; i < n; i++) this.burst('bandpass', 1400 + Math.random() * 1800, 1.1, 0.025, (0.015 + Math.random() * 0.02) * v, Math.random() * (opts.secs || 2.4) * (0.4 + 0.6 * Math.random()));
             break;
           }
-          case 'roar': { // the Dauntless on their feet: a roar, stamping, whoops
+          case 'roar': { // the Wardens on their feet: a roar, stamping, whoops
             const c = this.ctx, t = c.currentTime, d = opts.secs || 3;
             const s = this.noiseSrc(this.pink || this.brown, true);
             const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 520; f.Q.value = 0.7;
@@ -710,7 +710,7 @@
       }
     },
 
-    /* ------------------- testing center soundscape beds ------------------- */
+    /* ------------------- Lantern House soundscape beds ------------------- */
     // Persistent layers (indoor room tone, outdoor air through a lowpass, room
     // accents) whose levels the Soundscape crossfades every few frames.
     buildBeds() {
@@ -947,7 +947,7 @@
         landscape: [[73.4, 77.8, 110, 155.6], [77.8, 82.4, 116.5, 164.8], [82.4, 87.3, 123.5, 174.6], [87.3, 92.5, 130.8, 185]],
         ctf: [[82.4, 123.5, 164.8, 196], [73.4, 110, 146.8, 174.6], [65.4, 98, 130.8, 164.8], [73.4, 110, 146.8, 185]],
         serum: [[110, 116.5, 164.8, 233.1], [103.8, 110, 155.6, 220]],
-        // the city, by sector (js/game/score.js): plain and open in the grey streets, bright among Erudite's
+        // the city, by sector (js/game/score.js): plain and open in the grey streets, bright among Lumen's
         // glass, wide and level by the Mart, low in the ruins and the wards; night slower; a storm lower;
         // a chase on the drums
         c_abnegation: [[130.8, 196, 261.6, 329.6], [116.5, 174.6, 233.1, 293.7], [130.8, 196, 261.6, 329.6], [98, 146.8, 196, 293.7]],
@@ -974,7 +974,7 @@
       apply();
       g.gain.setTargetAtTime(kind === 'home' || kind === 'ceremony' ? 0.7 : /^c_/.test(kind) && kind !== 'c_chase' ? 0.45 : 1, c.currentTime, kind === 'c_chase' ? 0.4 : 2);
       const timer = setInterval(apply, kind === 'c_chase' ? 2200 : kind === 'c_night' ? 11000 : dark ? (kind === 'landscape' ? 4500 : 6000) : kind === 'dauntless' || kind === 'ctf' ? 4000 : kind === 'ceremony' ? 10000 : 8000);
-      // the Dauntless get drums: kick on 1 and 3, a snare of noise on 2 and 4, ticks between
+      // the Wardens get drums: kick on 1 and 3, a snare of noise on 2 and 4, ticks between
       let drum = null;
       if (kind === 'dauntless' || kind === 'ctf' || kind === 'landscape' || kind === 'c_chase') {
         const beat = kind === 'ctf' ? 0.36 : kind === 'c_chase' ? 0.3 : kind === 'landscape' ? 0.9 : 0.46; // (the night game runs hot; the last test is a slow pulse)

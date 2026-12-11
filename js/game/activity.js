@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — activities (Build 3)
+   OATHBOUND — activities (Build 3)
    An activity is a stretch of hands-on play that takes over the controls,
    the camera and the HUD for a while and then hands back a result: a fight
    in the ring, the shooting range, throwing knives, the punching bags.

@@ -1,12 +1,12 @@
 /* ==========================================================================
-   DIVERGENT — Build 3: the Dauntless compound
-   The Pit from Build 2, and everything cut into the rock around it:
+   OATHBOUND — Build 3: the Warden compound
+   The Hollow from Build 2, and everything cut into the rock around it:
      west  — the tunnel from the net, the transfer dormitory and its washroom
      north — the Training Room (the range, the knife wall, the bags, the
              ring, the rankings board), the Simulation Room (locked until
              Stage Two), the members' quarters (members only), the Dining Hall
      east  — Nina's tattoo parlour and the infirmary
-     south — the railing, and the chasm
+     south — the railing, and the rift
    Everything a scheduled person needs is a named spot: bunks, benches,
    lanes, bags, ring-side, the railing.
    ========================================================================== */
@@ -133,7 +133,7 @@
     (zone.knifeBoards || (zone.knifeBoards = [])).push(board);
   });
 
-  // the ring: red mat, white edge line, Dauntless emblem in the middle, corner posts and chains
+  // the ring: red mat, white edge line, Warden emblem in the middle, corner posts and chains
   DV.Props.define('fight_ring', (ctx, p, B) => {
     const s = (p.size || 7) / 2;
     B.flat(ctx.M('mat_red'), -s, -s, s, s, 0.03);
@@ -190,10 +190,10 @@
       },
     };
     board.draw(p.pit ? 'STAGE TWO' : 'STAGE ONE', [], null);
-    // (a second board in the Pit, for Stage Two's times and the final rankings: js/game/stagetwo.js)
+    // (a second board in the Hollow, for Stage Two's times and the final rankings: js/game/stagetwo.js)
     ctx.zone[p.pit ? 'pitBoard' : 'rankBoard'] = board;
     const [ix, iz] = ctx.toWorld(0, 1.0);
-    ctx.interact({ id: p.pit ? 'pit_board' : 'rank_board', kind: 'action', action: p.pit ? 'pitboard' : 'rankings', x: ix, y: 1.8, z: iz, radius: 1.8, label: 'Read', name: p.pit ? 'The Board in the Pit' : 'Rankings Board' });
+    ctx.interact({ id: p.pit ? 'pit_board' : 'rank_board', kind: 'action', action: p.pit ? 'pitboard' : 'rankings', x: ix, y: 1.8, z: iz, radius: 1.8, label: 'Read', name: p.pit ? 'The Board in the Hollow' : 'Rankings Board' });
   });
 
   // the tattoo chair: a reclining chair, a stool, a lamp on an arm, the ink trolley
@@ -252,7 +252,7 @@
     if (p.id) ctx.spot(p.id, 0.0, 2.2, Math.PI, 'arms_crossed');
   });
 
-  // an oil drum with a fire in it: the Pit's evenings gather round these
+  // an oil drum with a fire in it: the Hollow's evenings gather round these
   DV.Props.define('fire_barrel', (ctx, p, B) => {
     B.cyl(ctx.M('rust'), 0, 0, 0, 0.3, 0.3, 0.9, 8);
     B.cyl(ctx.M('black'), 0, 0.88, 0, 0.27, 0.27, 0.02, 8);
@@ -361,7 +361,7 @@
     { id: 'pit_training', x: 24, z: -14, dir: 'x', w: 2.4, type: 'opening' },
     { id: 'training_door', x: 24, z: -22, dir: 'x', w: 2.2, type: 'double', label: 'Training Room' },
     { id: 'sim_door', x: 30.5, z: -14, dir: 'x', w: 1.4, type: 'single', lock: 'simroom', label: 'Simulation Room', lockMsg: 'Locked. "STAGE TWO" is stencilled on the door.' },
-    { id: 'quarters_door', x: 38, z: -14, dir: 'x', w: 1.4, type: 'single', lock: 'members', label: 'Members\' Quarters', lockMsg: 'Members only. Initiates who want to see the inside of it can earn it.' },
+    { id: 'quarters_door', x: 38, z: -14, dir: 'x', w: 1.4, type: 'single', lock: 'members', label: 'Members\' Quarters', lockMsg: 'Members only. Novices who want to see the inside of it can earn it.' },
     { id: 'dining_arch', x: 53, z: -14, dir: 'x', w: 3.2, type: 'opening' },
     { id: 'tattoo_door', x: 61, z: -6, dir: 'z', w: 1.5, type: 'glass', label: 'Tattoo Parlour' },
     { id: 'infirmary_door', x: 61, z: 6, dir: 'z', w: 1.5, type: 'single', label: 'Infirmary' },
@@ -369,11 +369,11 @@
 
   const props = PIT.props();
   const add = (type, x, z, o) => props.push(Object.assign({ type, x, z }, o || {}));
-  /* --- the Pit floor: somewhere to sit by the chasm, the noticeboard, stalls --- */
+  /* --- the Hollow floor: somewhere to sit by the rift, the noticeboard, stalls --- */
   add('bench', 24, 15.4, { id: 'pit_bench_w', len: 2.4, rotDeg: 0 });
   add('bench', 48, 15.4, { id: 'pit_bench_e', len: 2.4, rotDeg: 0 });
   add('sign', 13.05, -7.6, { rotDeg: 90, text: 'PAINT LEAGUE · TONIGHT · THE PIER', y: 2.1, w: 1.6, h: 0.3, bg: '#1d1d1d', color: '#e8902a' });
-  add('noticeboard', 13.05, -11, { rotDeg: 90, w: 1.4, h: 1.0, id: 'pit_notice', title: 'Initiates', text: 'TRANSFER INITIATES\n\nTraining Room, 0800 sharp. Every day until you are told otherwise.\nMeals: 0700 · 1230 · 1900, Dining Hall.\nLights out 2300.\n\nThe railing is not a seat.\nThe chasm is not a dare.\n\nStage One ends with a ranking. The ranking ends with a cut.\n— M.R.' });
+  add('noticeboard', 13.05, -11, { rotDeg: 90, w: 1.4, h: 1.0, id: 'pit_notice', title: 'Novices', text: 'TRANSFER INITIATES\n\nTraining Room, 0800 sharp. Every day until you are told otherwise.\nMeals: 0700 · 1230 · 1900, Dining Hall.\nLights out 2300.\n\nThe railing is not a seat.\nThe rift is not a dare.\n\nStage One ends with a ranking. The ranking ends with a cut.\n— M.R.' });
   add('crate', 58.5, 17, { size: 0.9, stack: true }); add('barrel', 57.2, 18.2, {});
   add('crate', 15.5, 17.5, { size: 0.9 });
   add('poster', 60.95, -12, { rotDeg: -90, kind: 'dauntless' });
@@ -458,7 +458,7 @@
   add('med_cabinet', 68.7, 4, { rotDeg: -90 });
   add('desk', 66, 3, { rotDeg: 0, id: 'inf_desk' });
 
-  /* ------------------------------ the Pit, dressed ------------------------------ */
+  /* ------------------------------ the Hollow, dressed ------------------------------ */
   // spray paint on rock: rough letters, overspray, a drip or two
   function sprayTex(key, text, color, w, h, size) {
     return DV.Tex.custom('spray|' + key, w, h, (c, W, H, r) => {
@@ -501,11 +501,11 @@
     decal(sprayTex('fear', 'FEAR IS A CHOICE', '#e8e2d6', 1024, 128), 60.97, 6.7, 3.5, -Math.PI / 2, 10, 1.25);
     decal(sprayTex('habit', 'BRAVERY IS A HABIT', '#e8902a', 1024, 128), 60.97, 11.3, -4, -Math.PI / 2, 10, 1.25);
     decal(sprayTex('back', 'DON\'T LOOK BACK', '#d8402a', 1024, 128), 13.03, 11.3, 9, Math.PI / 2, 9, 1.2);
-    // names and tallies down at eye level, where initiates sign the rock
+    // names and tallies down at eye level, where novices sign the rock
     decal(sprayTex('tags', 'TESS · ROD · J.B. · 4EVR · MAYA', '#c8c0b0', 1024, 96, 52), 19.5, 2.2, -13.96, 0, 5.2, 0.5);
     decal(sprayTex('tally', '|||| |||| |||| ||', '#e8502a', 512, 96, 60), 46.5, 2.0, -13.96, 0, 2.4, 0.45);
     decal(sprayTex('jumped', 'JUMPED FIRST', '#e8e2d6', 512, 96, 54), 13.03, 2.6, -4.6, Math.PI / 2, 2.6, 0.5);
-    // strings of bulbs from path to path across the Pit, sagging in the middle
+    // strings of bulbs from path to path across the Hollow, sagging in the middle
     const N = 34, pos = [], col = [], lp = [];
     const warm = [[1, 0.82, 0.5], [1, 0.62, 0.3], [0.95, 0.35, 0.22], [1, 0.9, 0.7]];
     for (const [z, y] of [[-9, 10.2], [-2, 9.8], [5, 10.4], [12, 9.9]]) {
@@ -547,9 +547,9 @@
       return out;
     };
     return {
-      faction: 'dauntless', title: 'Dauntless', seed: 31,
+      faction: 'dauntless', title: 'Wardens', seed: 31,
       lines: [
-        'Initiate. You\'re standing in my light.',
+        'Novice. You\'re standing in my light.',
         'First week? Don\'t eat the stew. Trust me.',
         'Jumped off the roof yourself, or did someone push?',
         'Nina\'s got an empty chair tonight, if you want ink.',
@@ -610,7 +610,7 @@
           ...seats(58.4, -16.5, 4.4, (k, sd) => (k + (sd > 0 ? 2 : 0)) % 4 !== 1),
           { x: 51.6, z: -29.4, rot: Math.PI, act: 'idle' }, { x: 52.6, z: -28.6, rot: Math.PI, act: 'arms_crossed' }, { x: 53.7, z: -29.0, rot: 2.9, act: 'talk' },
         ] },
-        // members watching the initiates train
+        // members watching the novices train
         { id: 'training', when: [['08:00', '17:00']], rooms: ['training', 'tr_corr'], people: [
           { x: 27.4, z: -32.2, face: [32.5, -28.4], act: 'arms_crossed' }, { x: 38.6, z: -32.6, face: [32.5, -28.4], act: 'cheer' },
           { x: 36.2, z: -23.3, face: [32.5, -28.4], act: 'arms_crossed' }, { x: 42.6, z: -27.6, face: [41.2, -31.2], act: 'talk' },
@@ -621,15 +621,15 @@
   }
 
   DV.Zones.define('d_compound', {
-    name: 'Dauntless Compound',
-    region: 'Dauntless compound',
+    name: 'Warden Compound',
+    region: 'Warden compound',
     noDiscover: false,
     relaxed: true, // nobody here tells you to walk
     underground: true,
     chasm: { z: 20 },
     bounds: { x0: -11, z0: -42, x1: 71, z1: 30 },
     buildingHeight: 18,
-    roof: { deck: 'rock', parapet: 0, kit: false }, // (underground: the rock over the rooms, round the Pit's glass roof)
+    roof: { deck: 'rock', parapet: 0, kit: false }, // (underground: the rock over the rooms, round the Hollow's glass roof)
     facade: 'rock',
     fog: { color: 0x1a212c, near: 45, far: 170 },
     sky: { visible: false, skyline: false, top: 0x000000, horizon: 0x000000, ground: 0x000000 },
@@ -651,7 +651,7 @@
       dana_watch: { x: 27.2, z: -23.4, rot: Math.PI, act: 'arms_crossed' },
       mark_rail: { x: 40, z: 18.9, rot: 0, act: 'lean' },
       mark_dining: { x: 60.5, z: -16, rot: -2.4, act: 'idle' },
-      // the lineup (where initiates wait for instructions)
+      // the lineup (where novices wait for instructions)
       line0: { x: 21, z: -26.2, rot: 0, act: 'idle' }, line1: { x: 22.2, z: -26.4, rot: 0, act: 'idle' }, line2: { x: 23.4, z: -26.2, rot: 0, act: 'idle' },
       line3: { x: 24.6, z: -26.4, rot: 0, act: 'idle' }, line4: { x: 25.8, z: -26.2, rot: 0, act: 'idle' }, line5: { x: 27, z: -26.4, rot: 0, act: 'idle' },
       line6: { x: 28.2, z: -26.2, rot: 0, act: 'idle' }, line7: { x: 29.4, z: -26.4, rot: 0, act: 'idle' },
@@ -665,7 +665,7 @@
       ringside6: { x: 28.2, z: -32.4, rot: 0.8, act: 'arms_crossed' }, ringside7: { x: 36.8, z: -32.4, rot: -0.8, act: 'arms_crossed' }, ringside8: { x: 38.1, z: -29, rot: -1.6, act: 'arms_crossed' }, ringside9: { x: 27.1, z: -27.6, rot: 1.6, act: 'arms_crossed' },
       ring_a: { x: 32.5, z: -26.4, rot: Math.PI, act: 'idle' }, ring_b: { x: 32.5, z: -30.4, rot: 0, act: 'idle' },
       knife0: { x: 37.9, z: -38.4, rot: Math.PI / 2, act: 'idle' }, knife1: { x: 37.9, z: -36.2, rot: Math.PI / 2, act: 'idle' },
-      // the Pit
+      // the Hollow
       rail0: { x: 19, z: 18.9, rot: 0, act: 'lean' }, rail1: { x: 27, z: 18.9, rot: 0, act: 'lean' }, rail2: { x: 33, z: 18.9, rot: 0, act: 'lean' },
       rail3: { x: 44, z: 18.9, rot: 0, act: 'lean' }, rail4: { x: 51, z: 18.9, rot: 0.2, act: 'lean' }, rail5: { x: 56, z: 18.9, rot: 0, act: 'lean' },
       pit_c0: { x: 30, z: 4, rot: 0.4, act: 'idle' }, pit_c1: { x: 31.2, z: 4.9, rot: -2.6, act: 'idle' },
@@ -734,7 +734,7 @@
       ctx.interact({ id: 'fear_chair_use', kind: 'action', action: 'fear_chair', x: 30.5, y: 1.0, z: -18.3, radius: 1.6, label: 'Sit in the chair', name: 'Simulation Chair', cond: () => DV.Quests.obj('stage_one', 'stage2') === 'active' || !!(DV.StageTwo && DV.StageTwo.chairReady()) });
       // between cases in the Chalk Year, the stairs up to the street and the rest of the city (js/game/cityquests.js)
       ctx.interact({ id: 'cq_stairs_up', kind: 'action', x: 10, y: 1.2, z: -8, radius: 1.6, label: 'Go up', name: 'Stairs to the Street', cond: () => !!(DV.CityQuests && DV.CityQuests.canGoOut()), onUse: () => DV.Dialogue.startScene('cq_go_out', { speaker: 'The Stairs', faction: 'dauntless' }) });
-      // the paint league's board: after initiation, a game on the pier most evenings (js/zones/ctf.js)
+      // the paint league's board: after novitiate, a game on the pier most evenings (js/zones/ctf.js)
       ctx.interact({ id: 'league_board', kind: 'action', x: 13.6, y: 1.6, z: -7.6, radius: 1.6, label: 'Sign up for tonight', name: 'The Paint League', cond: () => !!(DV.CTF && DV.CTF.canLeague()), onUse: () => DV.Dialogue.startScene('ctf_league', { speaker: 'The Paint League', faction: 'dauntless' }) });
       ctx.interact({ id: 'ring_step', kind: 'action', action: 'ring', x: 32.5, y: 1.0, z: -25.2, radius: 2.0, label: 'Step into the ring', name: 'The Ring', cond: () => !!(DV.Initiation && (DV.Initiation.canStart('spar') || DV.Initiation.canStart('fight'))) });
     },

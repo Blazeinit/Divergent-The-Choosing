@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — Build 3: the training room
+   OATHBOUND — Build 3: the training room
    Three activities (see activity.js) the instructor runs you through:
 
    THE RANGE   — a pistol, a paper silhouette thirteen metres away. Your

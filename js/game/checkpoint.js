@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — security checkpoint
+   OATHBOUND — security checkpoint
    The barrier arm in the scanner arch between the lobby and the waiting hall.
    - The player is blocked until they show their name badge (security_cleared).
    - NPCs heading in stop at the arm, show a badge (candidates) or tap a

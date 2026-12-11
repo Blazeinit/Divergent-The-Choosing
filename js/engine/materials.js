@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — shared material library
+   OATHBOUND — shared material library
    Static environment uses MeshBasicMaterial + baked vertex lighting.
    Dynamic objects and characters use Lambert with scene lights.
    ========================================================================== */

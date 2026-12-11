@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — dialogue window
+   OATHBOUND — dialogue window
    NAME / FACTION header, typewriter text, numbered responses, attribute
    check labels (greyed when unavailable), keyboard + mouse selection.
    The mouse stays captured while talking. With the in-game cursor you
@@ -39,7 +39,7 @@
         fe.style.color = v.faction === 'candor' ? '#111' : '#f4ecd8';
         fe.style.background = v.faction === 'candor' ? '#e8e6e0' : f.color;
       } else fe.style.display = 'none';
-      // disposition (Empathy 30, Read Faces, Read the Room); Erudite's Analyze shows the working
+      // disposition (Empathy 30, Read Faces, Read the Room); Lumen's Analyze shows the working
       const de = this.el.querySelector('.disp');
       de.innerHTML = '';
       de.className = 'disp';
@@ -48,7 +48,7 @@
         de.classList.add(r.disp >= 10 ? 'good' : r.disp <= -15 ? 'bad' : 'mid');
         de.innerHTML = 'Disposition: <b>' + U.esc(r.label) + '</b>' + (r.analyze ? ' <span class="an">(' + (r.disp > 0 ? '+' : '') + r.disp + ' \u00b7 personal ' + (r.analyze.rel > 0 ? '+' : '') + r.analyze.rel + (r.analyze.factionName ? ' \u00b7 ' + U.esc(r.analyze.factionName) + ' ' + (r.analyze.faction >= 0 ? '+' : '') + r.analyze.faction : '') + ' \u00b7 trust ' + r.analyze.trust + ')</span>' : '');
       }
-      // Candor's Ear for Lies: the line is marked, and the tell named
+      // The Tellers' Ear for Lies: the line is marked, and the tell named
       const lm = this.el.querySelector('.liemark');
       lm.classList.toggle('hidden', !v.lie);
       this.el.classList.toggle('lying', !!v.lie);

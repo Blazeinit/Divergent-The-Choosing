@@ -3,13 +3,13 @@
 
    East of the city the old lake has gone to marsh, but not all of it. Pools
    lie among the reeds near the shore, and further out there is open water, a
-   long channel the Fence's wall closes off. This module gives it life:
+   long channel the Wall's wall closes off. This module gives it life:
 
    - the water itself: one shader over the whole of it. Ripples that move with
      the wind, the sky in it (and the sun's glint when it's low), murk below,
      foam where it laps the reeds, and the wakes boats leave;
-   - boats: a Dauntless patrol launch on its rounds (its searchlight sweeping
-     after dark), an Amity supply barge, a factionless fishing skiff, a patched
+   - boats: a Warden patrol launch on its rounds (its searchlight sweeping
+     after dark), a Tiller supply barge, an unsworn fishing skiff, a patched
      sailboat, rowboats tied at the jetty, and a trawler half sunk in the mud;
    - the jetty: Lake Street runs out over the water on a boardwalk to the old
      Ferris wheel. Walt and Iris fish off the end of it, gulls wheel overhead;
@@ -33,10 +33,10 @@
   const onPier = (x, z, m) => { const dx = x - PIER.x, dz = z - PIER.z, lx = dx * pc - dz * ps, lz = dx * ps + dz * pc; return Math.abs(lx) < PIER.hl - (m || 0) && Math.abs(lz) < PIER.hw - (m || 0); };
   const pierXZ = (lx, lz) => [PIER.x + lx * pc + lz * ps, PIER.z - lx * ps + lz * pc]; // (lz -11: the side facing the open water)
   // the landing: a timber quay north of the jetty where the ferry ties up (LAND), its berth, its route
-  // out along the channel to the Water Gate in the Fence and back
+  // out along the channel to the Water Gate in the Wall and back
   const LAND = [416.2, 101.5, 438.2, 114.5], BERTH = [441.7, 108];
   const GATE_A = Math.atan2(84 - 35, 1166 - 40); // (the Water Gate's angle round the ring)
-  // (out along the channel to just short of the Water Gate, wherever the Fence stands)
+  // (out along the channel to just short of the Water Gate, wherever the Wall stands)
   const GX = DV.CityMap.centre[0] + Math.cos(GATE_A) * (DV.CityMap.wall.inner - 7);
   const ROUTE = [BERTH, [452, 109], [480, 112], [640, 118], [640 + (GX - 104 - 640) * 0.545, 98], [GX - 80, 88], [GX - 24, 84.5]];
   const stepY = (x) => U.clamp((x - STEPS[0]) / (STEPS[2] - 0.6 - STEPS[0]), 0, 1) * PIER.top;
@@ -194,7 +194,7 @@
       M.quad(a2, b2, c2, c2, [0.62, 0.5, 0.36]); // a patch
       return { L: 6.4, draft: 0.25 };
     },
-    // the Amity ferry: a beamy launch, a deckhouse with a band of windows, benches aft
+    // the Tiller ferry: a beamy launch, a deckhouse with a band of windows, benches aft
     ferry(M) {
       hull(M, 13, 4.2, 0.9, -0.6, [0.2, 0.32, 0.24], [0.3, 0.27, 0.22], { rail: [0.78, 0.74, 0.62], sheer: 0.18 });
       M.box(0, 0.62, 0, 3.7, 0.08, 11.6, [0.42, 0.36, 0.27]); // the deck
@@ -304,7 +304,7 @@
 
 
   /* ---------------- the wheel ---------------- */
-  // The Ferris wheel on the old pier, stopped since before the Fence: twin rims trussed together,
+  // The Ferris wheel on the old pier, stopped since before the Wall: twin rims trussed together,
   // spokes to a hub on two A-frames, the gondolas still hanging (most of them), paint gone to rust,
   // a maintenance ladder up one leg and along a spoke to the top (the climb: see Waterfront.climb).
   const WH = { R: 38, cy: 47.2, n: 48, gap: 1.6 };
@@ -420,9 +420,9 @@
     zone.colliders.add(428.3, 103, 432.4, 106.6, { y1: 1.6, camera: false, tag: 'jetty' });
     for (const [x, z] of [[419.5, 102.4], [419.5, 113.6], [437.4, 102.4]]) { M.box(x, DECK + 1.6, z, 0.12, 3.2, 0.12, [0.16, 0.16, 0.16]); M.box(x, DECK + 3.2, z, 0.34, 0.2, 0.34, [0.18, 0.18, 0.18]); M.box(x, DECK + 3.08, z, 0.26, 0.04, 0.26, [1, 0.88, 0.6], { emit: true }); }
   }
-  // the Water Gate: where the lake meets the Fence. Two towers in the water against the wall's inner
+  // the Water Gate: where the lake meets the Wall. Two towers in the water against the wall's inner
   // face, a bridge between them, the lock's steel doors (shut, unless the ferry's cargo is going
-  // through), floodlights, red lamps up the towers. Erudite's: the cameras on it never sleep
+  // through), floodlights, red lamps up the towers. Lumen's: the cameras on it never sleep
   function buildGate(M) {
     const R = DV.CityMap.wall.inner - 7, c = DV.CityMap.centre, ga = GATE_A;
     const at = (a, r) => [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r], tx = -Math.sin(ga), tz = Math.cos(ga);
@@ -547,7 +547,7 @@
       out.ferry = add('ferry', { route: ROUTE, phase: 'docked', t: 20, s: 0 });
       out.ferry.x = BERTH[0]; out.ferry.z = BERTH[1]; out.ferry.rot = 0;
       this.ferryFolk(zone, out, dyn);
-      zone.interactables.push({ id: 'wf:ferry', kind: 'action', x: LAND[2] - 0.6, y: 1.2, z: BERTH[1], radius: 2.4, name: 'The Amity ferry',
+      zone.interactables.push({ id: 'wf:ferry', kind: 'action', x: LAND[2] - 0.6, y: 1.2, z: BERTH[1], radius: 2.4, name: 'The Tiller ferry',
         get label() { const f = out.ferry; return out.ride ? 'Get off' : f.phase === 'docked' ? 'Board (to the Water Gate and back)' : 'The ferry is out (' + (f.phase === 'gate' ? 'at the Water Gate' : 'on the water') + ')'; },
         onUse: () => this.board(out) });
       // a figure in the skiff, and one at the barge's tiller
@@ -683,7 +683,7 @@
           DV.Audio.play('windgust', { volume: 0.8 });
           DV.UI.narrate('THE TOP OF THE WHEEL', 3);
           if (out.onTop) out.onTop(c); // (the night game wants to know: js/zones/ctf.js)
-          else setTimeout(() => DV.UI.subtitle('', 'The whole city, inside the Fence. The Hub\'s towers. The marsh, grey to the wall. And past the wall, nothing you were ever told about.', 7), 1800);
+          else setTimeout(() => DV.UI.subtitle('', 'The whole city, inside the Wall. The Hub\'s towers. The marsh, grey to the wall. And past the wall, nothing you were ever told about.', 7), 1800);
           const st = DV.State.data;
           if (!DV.State.flag('wheel_climbed')) { DV.State.setFlag('wheel_climbed'); if (DV.Stats) { DV.Stats.addXP(60, 'Climbed the Ferris wheel'); DV.Stats.practice('composure', 2); DV.Stats.practice('athletics', 2); } }
           void st;
@@ -738,14 +738,14 @@
           const give = DV.Inventory.has('carp') ? 'carp' : 'marsh_eel';
           DV.Inventory.remove(give, 1); wf.given++;
           DV.Reputation.add('amity', 1); DV.Audio.play('item');
-          const lines = ['That\'ll feed the Kessler table tonight. And the Hayes kids next door.', 'The factionless don\'t get a ration card. We get the lake. What\'s left of it.', 'Good fish. Watch for the patrol launch, though. They count what you take, some nights.', 'My father fished here when it was a lake. You could see the far shore. You can\'t now. They built the wall on it.'];
+          const lines = ['That\'ll feed the Kessler table tonight. And the Hayes kids next door.', 'The unsworn don\'t get a ration card. We get the lake. What\'s left of it.', 'Good fish. Watch for the patrol launch, though. They count what you take, some nights.', 'My father fished here when it was a lake. You could see the far shore. You can\'t now. They built the wall on it.'];
           say(lines[Math.min(wf.given - 1, lines.length - 1)]);
           if (wf.given === 3) { DV.Inventory.add('ration_bar', 2); DV.UI.notify('Walt gives you two ration bars from his coat. "Fair trade."', 'quest'); }
           return;
         }
-        say(U.pick(['Patience is the whole trick. That and a worm.', 'The launch goes round every few minutes. Dauntless. They wave, sometimes. Sometimes they don\'t.', 'That wreck out there was the Margaret K. Ran aground the winter they drained it. Nobody came for her.', 'Bring me what you catch, if you\'ve no use for it. There\'s families on Wacker eat on less.']));
+        say(U.pick(['Patience is the whole trick. That and a worm.', 'The launch goes round every few minutes. The Wardens. They wave, sometimes. Sometimes they don\'t.', 'That wreck out there was the Margaret K. Ran aground the winter they drained it. Nobody came for her.', 'Bring me what you catch, if you\'ve no use for it. There\'s families on Wacker eat on less.']));
       } else {
-        say(U.pick(['Amity sends the barge in twice a week. Produce in, nothing out. Funny sort of trade.', 'I come out here to be quiet. Don\'t take it personally.', 'There\'s eels under the jetty. Fat ones. Fish the shadow.', 'They say there\'s more water past the wall. I\'ve never been. Nobody has.']));
+        say(U.pick(['The Tillers send the barge in twice a week. Produce in, nothing out. Funny sort of trade.', 'I come out here to be quiet. Don\'t take it personally.', 'There\'s eels under the jetty. Fat ones. Fish the shadow.', 'They say there\'s more water past the wall. I\'ve never been. Nobody has.']));
       }
     },
 
@@ -893,7 +893,7 @@
     fishing_rod: { name: 'Fishing Rod', cat: 'misc', usable: false, desc: 'Walt Kessler\'s spare: a jointed cane rod, the reel taped where it cracked. Cast it off the end of the jetty.', icon: { shape: 'key', color: '#6b5134' } },
     carp: { name: 'Marsh Carp', cat: 'consumable', stack: true, usable: true, desc: 'A bronze carp out of the marsh. Edible, Walt swears. Eat it (restores some stamina), or give it to someone who needs it more.', use: { type: 'stamina', amount: 25 }, icon: { shape: 'bar', color: '#a0844a' } },
     marsh_eel: { name: 'Marsh Eel', cat: 'consumable', stack: true, usable: true, desc: 'Long, dark, still twisting. Iris says they grill well. (Restores stamina.)', use: { type: 'stamina', amount: 35 }, icon: { shape: 'bar', color: '#3e4a3a' } },
-    old_boot: { name: 'Old Boot', cat: 'misc', stack: true, usable: false, desc: 'A Dauntless boot, black, the sole half off. Somebody lost it, or lost the person in it.', icon: { shape: 'token', color: '#1d1d1f' } },
+    old_boot: { name: 'Old Boot', cat: 'misc', stack: true, usable: false, desc: 'A Warden boot, black, the sole half off. Somebody lost it, or lost the person in it.', icon: { shape: 'token', color: '#1d1d1f' } },
     message_bottle: { name: 'Sealed Bottle', cat: 'misc', usable: true, desc: 'Green glass, the cork waxed shut, a rolled paper inside. It has been in the water a long time.', use: { type: 'read', title: 'A NOTE IN A BOTTLE', text: 'If you are reading this, the water still reaches the city.\n\nWe went over the wall at the north tower in the ninth year. There is more lake past it than there ever was on this side. There are lights on the far shore at night. Not ours.\n\nThey will tell you there is nothing out here. They are lying, or they have never looked.\n\n- M.K.' }, icon: { shape: 'bottle', color: '#4f7a4a' } },
   });
   for (const id of ['fishing_rod', 'carp', 'marsh_eel', 'old_boot', 'message_bottle']) DV.Items.defs[id].id = id;

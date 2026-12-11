@@ -1,10 +1,10 @@
-// Build 3, Dauntless, days 2–4: the compound as a living district. Arriving on Day 2, the
-// class about the Pit, sleeping in your bunk; Day 3's blocks (the range, the bags, sparring
+// Build 3, the Wardens, days 2–4: the compound as a living district. Arriving on Day 2, the
+// class about the Hollow, sleeping in your bunk; Day 3's blocks (the range, the bags, sparring
 // Joey) scored and posted; the evening with Daniel at the bags; Day 4's knives, range and
-// ranked fight; the board at 17:00; the zip line off the Hancock building with Bo — and a
+// ranked fight; the board at 17:00; the zip line off the Needle building with Bo — and a
 // save made in the middle of a day loading back to the same place and time.
 const L = require('./lib.js');
-L.run('Build 3: Dauntless, days 2–4', async (p, T, errs) => {
+L.run('Build 3: the Wardens, days 2–4', async (p, T, errs) => {
   await L.quickStart(p);
   await L.b3(p);
   const ev = (fn, a) => p.evaluate(fn, a);
@@ -16,7 +16,7 @@ L.run('Build 3: Dauntless, days 2–4', async (p, T, errs) => {
     DV.State.data.world.day = 2; DV.State.data.world.time = DV.U.parseTime('11:20');
     DV.District.enter('dauntless', { spawn: [34, 9, 0.2], instant: true });
   });
-  T.ok(await L.until(p, () => DV.World.current && DV.World.current.id === 'd_compound' && DV.Game.state === 'playing', 30000), 'Day 2: into the compound after the Pit');
+  T.ok(await L.until(p, () => DV.World.current && DV.World.current.id === 'd_compound' && DV.Game.state === 'playing', 30000), 'Day 2: into the compound after the Hollow');
   const d2 = await ev(() => { QA.step(1); const here = DV.NPCs.all.filter((n) => n.def.zone === 'd_compound' && n.present); return { district: DV.District.currentId(), q: DV.Quests.isActive('stage_one'), n: here.length, mark: DV.NPCs.get('d_mark').present }; });
   T.ok(d2.district === 'dauntless' && d2.q && d2.n >= 10 && d2.mark, 'the district is alive: Stage One active, ' + d2.n + ' people about, Mark among them', d2);
   // Day 2 → sleep → Day 3
@@ -70,7 +70,7 @@ L.run('Build 3: Dauntless, days 2–4', async (p, T, errs) => {
   const bo = await ev(() => { B.at('19:30'); QA.talk('d_bo'); return [QA.pick('zip line'), QA.pick('absolutely')]; });
   T.ok(bo.every((x) => /^ok/.test(x)), 'Bo: "the zip line, tonight — you in?"', bo);
   await ev(() => { QA.end(); B.at('21:25'); DV.Player.place(24.5, -12.5, 0); QA.step(4); });
-  T.ok(await L.until(p, () => DV.Chapter.id === 'zip_line' && DV.Game.state === 'playing' && DV.Chapter.flag('ready'), 40000), 'up the Hancock building at night');
+  T.ok(await L.until(p, () => DV.Chapter.id === 'zip_line' && DV.Game.state === 'playing' && DV.Chapter.flag('ready'), 40000), 'up the Needle building at night');
   await ev(() => { B.use('harness'); QA.step(2); });
   T.ok(await L.until(p, () => DV.Activity.current && DV.Activity.current.id === 'zipride', 8000), 'into the harness, and off the edge');
   const ride = await ev(() => { const A = DV.Activity.current; let n = 0; while (DV.Activity.current === A && n++ < 2000) { DV.Input.keys.KeyS = A.c && (A.c.len - A.s) < 22; QA.step(0.05); } DV.Input.keys.KeyS = false; return DV.Quests.q('zip_line').state; });

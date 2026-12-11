@@ -1,9 +1,9 @@
 /* ==========================================================================
-   DIVERGENT — districts (Build 3)
+   OATHBOUND — districts (Build 3)
    A district is a place you live in rather than pass through: a persistent
    zone with its own clock-driven people (NPC schedules), its own rules
-   (doors, triggers, events) and a bed to sleep in. The Testing Center was
-   the first one; your faction's compound is the next.
+   (doors, triggers, events) and a bed to sleep in. The Lantern House was
+   the first one; your House's compound is the next.
 
      DV.District.define(id, {
        zone: 'zone_id', name, spawn: { x, z, rot },
@@ -154,8 +154,8 @@
     },
   };
 
-  // the first district: the Testing Center (its rules live in story.js)
-  D.define('testing_center', { zone: 'testing_center', name: 'Testing Center', script: null });
+  // the first district: the Lantern House (its rules live in story.js)
+  D.define('testing_center', { zone: 'testing_center', name: 'Lantern House', script: null });
 
   DV.District = D;
 })();

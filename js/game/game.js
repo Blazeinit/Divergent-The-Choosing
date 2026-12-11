@@ -1,8 +1,8 @@
 /* ==========================================================================
-   DIVERGENT — game coordinator
+   OATHBOUND — game coordinator
    Owns the renderer, camera, main loop and the high-level state machine:
      mainmenu → creator → intro → playing ⇄ dialogue / menu / paused / reading
-   and the transitions into and out of the aptitude simulations.
+   and the transitions into and out of the Reading simulations.
    ========================================================================== */
 (function () {
   'use strict';
@@ -90,7 +90,7 @@
     zone() {
       return DV.World.current;
     },
-    // the zone you live in: the Testing Center in Build 1, your faction's compound later
+    // the zone you live in: the Lantern House in Build 1, your House's compound later
     homeZoneId() {
       return DV.District.zoneId();
     },
@@ -100,7 +100,7 @@
     inChapter() {
       return !!(DV.World.current && DV.World.current.def.chapter && DV.Chapter && DV.Chapter.active);
     },
-    // whoever is scripting the current zone: a simulation, a story chapter, or nobody (the Testing Center day)
+    // whoever is scripting the current zone: a simulation, a story chapter, or nobody (the Lantern House day)
     ctrl() {
       if (this.inSimulation()) return DV.Sim || null;
       if (this.inChapter()) return DV.Chapter;
@@ -142,7 +142,7 @@
         }
       }
       for (const m of this.menuFigures) this.scene.add(m.root);
-      // the factions' highlights play behind the menu, to its theme song
+      // the Houses' highlights play behind the menu, to its theme song
       DV.Reel.start();
       DV.MenuTheme.start();
     },
@@ -193,10 +193,10 @@
         'After the war, the founders built a fence around what was left of the city.',
         'They believed that the cause of the war was human nature itself —\nand that every person must cultivate the virtue that stood against it.',
         'ABNEGATION, the selfless.   DAUNTLESS, the brave.\nERUDITE, the intelligent.   CANDOR, the honest.   AMITY, the peaceful.',
-        'At sixteen, every citizen takes the aptitude test.\nThe next day, at the Choosing Ceremony, they choose — for life.',
-        'Faction before blood.',
+        'At sixteen, every citizen takes the Reading.\nThe next day, at Oathday, they choose — for life.',
+        'Oath over kin.',
         name + ', you were raised ' + DV.Factions.name(DV.State.data.player.upbringing) + '.\nYou have chosen to test in neutral clothes.',
-        'Today is your aptitude test.',
+        'Today is your Reading.',
       ];
       const box = U.el('div', null, '<div class="line"></div><div class="skip">Click / Space — next · Esc — skip</div>', DV.UI.root);
       box.id = 'intro';
@@ -281,7 +281,7 @@
           const district = DV.District.current();
           if (!fromLoad && HZ === HOME) {
             DV.Quests.start('aptitude_day');
-            DV.Story.pa('Welcome to the Sector 4 Aptitude Testing Center. Candidates, please check in at reception, then present your name badge at security.');
+            DV.Story.pa('Welcome to the Sector 4 Reading Lantern House. Candidates, please check in at reception, then present your name badge at security.');
           } else {
             DV.Quests.tracked = st.questsTracked || DV.Quests.firstActive();
             if (HZ === HOME) DV.Build2.beginGoingHome(); // a save made after the results (also from Build 1)
@@ -620,7 +620,7 @@
       this.rig.setDialogue(pp, np, npc.headY() - (npc.action === 'sit' || npc.action === 'work' ? 0.45 : 0), DV.Player.state === 'sitting');
       DV.Stats.practice('empathy', 0.2);
     },
-    // non-NPC choice scenes (serum, envelope, simulations)
+    // non-NPC choice scenes (draught, envelope, simulations)
     onSceneStart() {
       this.state = 'dialogue';
       DV.Input.clearMovement();
@@ -679,7 +679,7 @@
         return;
       }
       DV.Audio.play('locked');
-      // Erudite's Override: a keycard reader is only a circuit
+      // Lumen's Override: a keycard reader is only a circuit
       const hack = { proctor: 7, security: 8 }[door.lock];
       if (hack && DV.Perks.on('terminal') && !this.inChapter()) { this.overrideDoor(door, hack); return; }
       const pick = { storage: 6, records: 8 }[door.lock];
@@ -767,7 +767,7 @@
         else if (r.winner === 'opponent') DV.Stats.award('fight_loss', null, 'Fight lost');
         return;
       }
-      const T = { range: 'The range', knives: 'The knife wall', bags: 'The bags', dig: 'The culvert', vessels: 'The benches', relays: 'The relay board', interview: 'The interview', serum: 'The serum', zipride: 'The zip line' };
+      const T = { range: 'The range', knives: 'The knife wall', bags: 'The bags', dig: 'The culvert', vessels: 'The benches', relays: 'The relay board', interview: 'The interview', serum: 'The draught', zipride: 'The zip line' };
       if (!T[id]) return;
       const sc = typeof r.score === 'number' ? r.score : 60;
       const key = id + ':' + DV.State.data.world.day;
@@ -828,7 +828,7 @@
     waitMinutes(mins) { return DV.Wait.start(mins); },
     waitUntil(t) { return DV.Wait.start(0, { until: t }); },
 
-    /* ------------------------------ aptitude test hand-off ------------------------------ */
+    /* ------------------------------ Reading hand-off ------------------------------ */
     beginAptitudeTest() {
       this.state = 'transition';
       this.testStartTime = DV.Clock.minutes();
@@ -844,7 +844,7 @@
       DV.Aptitude.compute();
       DV.UI.fade(1, 1500, true).then(() => {
         DV.Sim.cleanup();
-        const zone = DV.World.activate(HOME); // (the aptitude test only happens at the Testing Center)
+        const zone = DV.World.activate(HOME); // (the Reading only happens at the Lantern House)
         DV.NPCs.attach(HOME);
         this.scene.add(DV.Player.model.root);
         DV.UI.simMode(false);

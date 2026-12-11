@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — Dauntless Stage Two and Stage Three
+   OATHBOUND — Warden Stage Two and Stage Three
    After the cut, the class goes into the chair every morning. Day 6 was
    the first fear (js/zones/fearsim.js). Day 7: the crows and the box.
    Day 8: fire, your family, and the fear that's only yours. Each session
@@ -7,16 +7,16 @@
    Pit for everyone to read. Mark reads your times before anyone else does;
    what he does with them depends on whether you listened to him.
    Day 9 is Stage Three: every fear, one after another, in front of the
-   leaders (Dana Cole, Hector Alvarez, and a guest from Erudite who watches
+   leaders (Dana Cole, Hector Alvarez, and a guest from Lumen who watches
    the heart monitor more than the screen). The final ranking decides who
    chooses a job first, and then the new members get their "tracker".
 
-     DV.StageTwo.applies()       a Dauntless initiate past the cut, with Stage Two still to come
+     DV.StageTwo.applies()       a Warden novice past the cut, with Stage Two still to come
      DV.StageTwo.next()          { n: 2 | 3 | 'final', day } (null when there's nothing left)
      DV.StageTwo.chairReady()    the chair will take you now
      DV.StageTwo.sit()           the needle, and the run of fears (DV.Fear.run)
      DV.StageTwo.afterRun(run)   back from the simulation: the debrief, the board
-     DV.StageTwo.devSetup(day)   (the dev menu and QA) a Dauntless game at the start of Stage Two
+     DV.StageTwo.devSetup(day)   (the dev menu and QA) a Warden game at the start of Stage Two
 
    Saved in DV.State.data.story.stage2 (DV.Fear.st()).
    ========================================================================== */
@@ -33,12 +33,12 @@
   const SESSIONS = { 2: ['crows', 'box'], 3: ['fire', 'family', 'own'] };
   const FINAL = ['crows', 'tank', 'box', 'fire', 'own', 'family'];
   const JOBS = [
-    { id: 'leader', name: 'Leadership training', who: 'In Dana Cole\'s office, learning to run the faction.', best: 1 },
-    { id: 'instructor', name: 'Instructor', who: 'Next year\'s initiates, with Mark Rivera.', best: 3 },
+    { id: 'leader', name: 'Leadership training', who: 'In Dana Cole\'s office, learning to run the House.', best: 1 },
+    { id: 'instructor', name: 'Instructor', who: 'Next year\'s novices, with Mark Rivera.', best: 3 },
     { id: 'control', name: 'The control room', who: 'The cameras, the gates, and the feeds from the drones.', best: 5 },
-    { id: 'order', name: 'The Order\'s night duty', who: 'Dana\'s patrols, in the city, after curfew. Erudite asked for us.', best: 99 },
-    { id: 'pit', name: 'The Pit', who: 'Nina\'s parlour and the stalls. The compound\'s own life.', best: 99 },
-    { id: 'fence', name: 'The Fence', who: 'Patrols on the wall, out past the farms, with Bo.', best: 99 },
+    { id: 'order', name: 'The Order\'s night duty', who: 'Dana\'s patrols, in the city, after curfew. Lumen asked for us.', best: 99 },
+    { id: 'pit', name: 'The Hollow', who: 'Nina\'s parlour and the stalls. The compound\'s own life.', best: 99 },
+    { id: 'fence', name: 'The Wall', who: 'Patrols on the wall, out past the farms, with Bo.', best: 99 },
   ];
 
   const S2 = {
@@ -81,7 +81,7 @@
       const s = st();
       if (!DV.Quests.started('stage_two')) return;
       const set = (o, done, why) => { if (done && DV.Quests.obj('stage_two', o) !== 'done') DV.Quests.setObj('stage_two', o, 'done', why); };
-      set('first', !!s.sessions[1], 'Your first fear simulation.');
+      set('first', !!s.sessions[1], 'Your first night trial.');
       set('session2', !!s.sessions[2], 'The crows, and the box.');
       set('session3', !!s.sessions[3], 'Fire, your family, and your own fear.');
       set('final', !!s.final, 'Stage Three, in front of the leaders.');
@@ -150,8 +150,8 @@
       if (tech === 'd_greg') SO.puppet('d_greg', 32.6, -19.0, -1.8, 'type');
       const first = nx.n === 2;
       SO.seq([
-        () => { SO.say(tech, first ? 'Same as last time, only more of it. Two today. They\'ll come one after another.' : 'Three today. The third one isn\'t ours. It\'s yours. The serum finds it on its own.', 4.4); return 4.6; },
-        () => { SO.say('d_mark', first ? 'Times go up on the board in the Pit by lunch. Everyone reads it.' : 'Whatever you see in there, remember who put you in the chair. Not who\'s in the room with you.', 4); SO.shot([30.9, 1.6, -17.9], [30.5, 1.2, -19.2], false); return 4.2; },
+        () => { SO.say(tech, first ? 'Same as last time, only more of it. Two today. They\'ll come one after another.' : 'Three today. The third one isn\'t ours. It\'s yours. The draught finds it on its own.', 4.4); return 4.6; },
+        () => { SO.say('d_mark', first ? 'Times go up on the board in the Hollow by lunch. Everyone reads it.' : 'Whatever you see in there, remember who put you in the chair. Not who\'s in the room with you.', 4); SO.shot([30.9, 1.6, -17.9], [30.5, 1.2, -19.2], false); return 4.2; },
         () => { DV.Audio.play('drink', { volume: 0.4 }); DV.UI.notify('The needle. Cold, then nothing.', 'info'); DV.Audio.setMusic('fear'); return 1.8; },
         () => { SO.cut(false); SO.releaseAll(); st().lastDay = DV.Clock.day(); DV.Fear.run({ kind: 'session', session: nx.n, queue: SESSIONS[nx.n] }); },
       ], 'chair2');
@@ -212,17 +212,17 @@
         SO.cut(false); SO.releaseAll();
         const rows = this.rows(), r = rows.findIndex((x) => x.you) + 1;
         DV.Audio.play('chime');
-        DV.UI.notify('Stage Two times are up on the board in the Pit. You\'re ' + I().ordinal(r) + ' of ' + rows.length + '.', 'info');
+        DV.UI.notify('Stage Two times are up on the board in the Hollow. You\'re ' + I().ordinal(r) + ' of ' + rows.length + '.', 'info');
         this.drawBoards();
         this.objectives();
-        DV.Stats.addXP(60, run.kind === 'single' ? 'A fear simulation' : 'Stage Two, session ' + run.session);
+        DV.Stats.addXP(60, run.kind === 'single' ? 'A night trial' : 'Stage Two, session ' + run.session);
         DV.Save.write('auto');
       });
       SO.seq(beats, 's2debrief');
     },
 
     /* ------------------------------ Stage Three ------------------------------ */
-    // the leaders: Dana and Hector from the leaders' wing, and a guest from Erudite
+    // the leaders: Dana and Hector from the leaders' wing, and a guest from Lumen
     guest(app, name, x, z, rot, action) {
       const m = DV.Character.create(app);
       DV.Game.scene.add(m.root);
@@ -256,14 +256,14 @@
       SO.seq([
         () => { DV.UI.narrate('STAGE THREE\nTHE FEAR LANDSCAPE', 3.6); return 3.0; },
         () => { SO.say('d_dana', 'Stage Three. Every fear you\'ve shown us, one after another, no breaks. We watch from here.', 4.4); return 4.6; },
-        () => { SO.shot([29.6, 1.75, -18.4], [27.8, 1.6, -16.4], false); say('Dr. Alan Pierce', '[An Erudite in a grey suit, a guest of the leaders, with a tablet he doesn\'t look at.] Don\'t mind me. I only watch the heart.', 4.4); return 4.6; },
+        () => { SO.shot([29.6, 1.75, -18.4], [27.8, 1.6, -16.4], false); say('Dr. Alan Pierce', '[A Lumen in a grey suit, a guest of the leaders, with a tablet he doesn\'t look at.] Don\'t mind me. I only watch the heart.', 4.4); return 4.6; },
         () => { SO.say('d_mark', '[As he fastens the strap, low:] Six of them. Be afraid in every one. Get out of every one. That\'s all.', 4.4); SO.shot([31.2, 1.55, -17.8], [30.5, 1.2, -19.2], false); return 4.6; },
         () => { DV.Audio.play('drink', { volume: 0.4 }); return 1.6; },
         () => { SO.cut(false); SO.releaseAll(); this.clearGuests(); st().lastDay = DV.Clock.day(); DV.Fear.run({ kind: 'final', queue: FINAL, fast: true }); },
       ], 'stage3');
       void g;
     },
-    // the results in the Pit, the jobs, the tracker
+    // the results in the Hollow, the jobs, the tracker
     ceremony(run) {
       const SO = S(), s = st();
       const R = I().rankings(), r = R.findIndex((x) => x.id === 'player') + 1, n = R.length;
@@ -292,7 +292,7 @@
         SO.say('d_mark', aware && !warned ? '[He finds you in the crowd, and doesn\'t smile.] Your times were the best anybody\'s seen. That\'s exactly the problem. Watch yourself.' : aware ? '[He finds you in the crowd.] A glitch on the monitor, twice. Funny. [He means: I covered for you.] Well done.' : r <= 3 ? '[He finds you in the crowd, and nods once. From Mark, that\'s a parade.]' : '[He finds you in the crowd.] Member. That\'s the only word that matters today.', 5.5);
         return 5.7;
       });
-      if (aware && !warned) beats.push(() => { DV.State.setFlag('stage3_seen'); if (DV.Campaign) DV.Campaign.clue('pierce_watched', 'Dr. Pierce came from Erudite to watch Stage Three, and took notes only on your heart.', {}); return 0; });
+      if (aware && !warned) beats.push(() => { DV.State.setFlag('stage3_seen'); if (DV.Campaign) DV.Campaign.clue('pierce_watched', 'Dr. Pierce came from Lumen to watch Stage Three, and took notes only on your heart.', {}); return 0; });
       beats.push(() => {
         SO.say('d_dana', 'Jobs, in the order of the board. ' + I().nameOf('player') + '?', 3);
         S().onDlg = (e) => { if (e.tree === 's3_jobs') this.afterJob(); };
@@ -305,14 +305,14 @@
       const s = st(), J = JOBS.find((j) => j.id === id);
       s.job = id;
       DV.State.setFlag('job_' + id);
-      DV.State.note('Initiation is over. My job: ' + J.name + '.');
+      DV.State.note('Novitiate is over. My job: ' + J.name + '.');
       const K = DV.Campaign;
-      if (id === 'leader') { DV.Reputation.addRel('d_dana', 6, true); if (K) K.clue('dana_line', 'Dana Cole\'s office has a telephone that only rings one place: the Erudite Directorate.', { suspect: 'dana' }); }
+      if (id === 'leader') { DV.Reputation.addRel('d_dana', 6, true); if (K) K.clue('dana_line', 'Dana Cole\'s office has a telephone that only rings one place: the Lumen Directorate.', { suspect: 'dana' }); }
       if (id === 'instructor' && K) K.trust('mark', 1, 'You chose to teach with him.');
-      if (id === 'control' && K) K.clue('control_feeds', 'In the control room, the drones\' feeds go to Erudite first and to Dauntless after.', {});
+      if (id === 'control' && K) K.clue('control_feeds', 'In the control room, the drones\' feeds go to Lumen first and to the Wardens after.', {});
       if (id === 'order') DV.Reputation.add('dauntless', 2);
-      if (id === 'pit' && K) K.trust('nina', 1, 'You chose the Pit, and her parlour.');
-      if (id === 'fence' && K) K.trust('bo', 1, 'You chose the Fence, with him.');
+      if (id === 'pit' && K) K.trust('nina', 1, 'You chose the Hollow, and her parlour.');
+      if (id === 'fence' && K) K.trust('bo', 1, 'You chose the Wall, with him.');
     },
     // the others take what's left, in order of the board
     jobsBoard() {
@@ -332,17 +332,17 @@
       const J = JOBS.find((j) => j.id === s.job) || JOBS[4];
       const div = !!DV.State.data.aptitude.divergent;
       SO.seq([
-        () => { SO.say('d_dana', 'Members get one more thing before the party. A tracker, left arm. In case one of you falls in the chasm and we need to find what\'s left.', 5); DV.Audio.play('murmur', { secs: 1.4 }); return 5.2; },
-        () => { if (npc('d_greg')) SO.puppet('d_greg', 36.4, 2.6, Math.PI * 0.8, 'idle'); DV.Audio.play('drink', { volume: 0.4 }); DV.UI.subtitle('', div ? '[A needle in your arm. The vial is Erudite blue. Something cold goes up your arm toward your heart — and stops, and fades, as if it couldn\'t find anywhere to hold on.]' : '[A needle in your arm. The vial is Erudite blue. Something cold goes up toward your shoulder, and then you can\'t feel it at all.]', 6); return 6.2; },
+        () => { SO.say('d_dana', 'Members get one more thing before the party. A tracker, left arm. In case one of you falls in the rift and we need to find what\'s left.', 5); DV.Audio.play('murmur', { secs: 1.4 }); return 5.2; },
+        () => { if (npc('d_greg')) SO.puppet('d_greg', 36.4, 2.6, Math.PI * 0.8, 'idle'); DV.Audio.play('drink', { volume: 0.4 }); DV.UI.subtitle('', div ? '[A needle in your arm. The vial is Lumen blue. Something cold goes up your arm toward your heart — and stops, and fades, as if it couldn\'t find anywhere to hold on.]' : '[A needle in your arm. The vial is Lumen blue. Something cold goes up toward your shoulder, and then you can\'t feel it at all.]', 6); return 6.2; },
         () => {
           DV.State.setFlag('stage3_tracker');
-          if (DV.Campaign) DV.Campaign.clue('tracker_serum', 'Every new member got a "tracker" after Stage Three, from vials marked in Erudite blue.' + (div ? ' On you it didn\'t seem to take.' : ''), {});
+          if (DV.Campaign) DV.Campaign.clue('tracker_serum', 'Every new member got a "tracker" after Stage Three, from vials marked in Lumen blue.' + (div ? ' On you it didn\'t seem to take.' : ''), {});
           SO.cut(false); SO.releaseAll();
           DV.Audio.play('roar', { secs: 2.4, volume: 0.8 });
           DV.Quests.setObj('stage_two', 'job', 'done', 'Your job: ' + J.name + '.');
           DV.Quests.complete('stage_two', s.job);
           DV.Reputation.add('dauntless', 8);
-          DV.Stats.addXP(150, 'Initiation complete');
+          DV.Stats.addXP(150, 'Novitiate complete');
           const G = DV.Game;
           G.state = 'banner';
           if (!DV.Cursor.enabled()) DV.Input.exitLock();
@@ -351,15 +351,15 @@
             G.state = 'playing';
             DV.Input.requestLock();
             DV.Save.write('auto');
-            DV.UI.showReading('Jobs, in the order of the board', this.jobsBoard().join('\n') + '\n\nThe party in the Pit goes on until the drums give out.');
-            DV.UI.notify(DV.Campaign && DV.Campaign.available() ? 'Dana Cole wants to see you about the circles.' : 'You are Dauntless. The compound is yours.', 'info');
+            DV.UI.showReading('Jobs, in the order of the board', this.jobsBoard().join('\n') + '\n\nThe party in the Hollow goes on until the drums give out.');
+            DV.UI.notify(DV.Campaign && DV.Campaign.available() ? 'Dana Cole wants to see you about the circles.' : 'You are a Warden. The compound is yours.', 'info');
           });
         },
       ], 's3jobs');
     },
 
     /* ------------------------------ the dev menu, and QA ------------------------------ */
-    // a Dauntless game at the start of Stage Two: Stage One played and passed, the first fear behind you
+    // a Warden game at the start of Stage Two: Stage One played and passed, the first fear behind you
     devSetup(day, o) {
       o = o || {};
       const st0 = DV.State.data;
@@ -405,31 +405,31 @@
 
   /* ------------------------------ the quest ------------------------------ */
   DV.QuestDB.add({
-    id: 'stage_two', title: 'The Fear Landscape', type: 'main', giver: 'd_mark',
-    summary: 'Stage Two: the serum, the chair, and your fears, one session a morning. Stage Three: all of them at once, in front of the leaders. The final ranking decides your job.',
-    startText: 'Mark Rivera: "Simulation Room, ten o\'clock, every morning until you\'re done. The board in the Pit will tell you how you\'re doing."',
+    id: 'stage_two', title: 'The Nightscape', type: 'main', giver: 'd_mark',
+    summary: 'Stage Two: the draught, the chair, and your fears, one session a morning. Stage Three: all of them at once, in front of the leaders. The final ranking decides your job.',
+    startText: 'Mark Rivera: "Simulation Room, ten o\'clock, every morning until you\'re done. The board in the Hollow will tell you how you\'re doing."',
     objectives: [
-      { id: 'first', text: 'Your first fear simulation' },
+      { id: 'first', text: 'Your first night trial' },
       { id: 'session2', text: 'Stage Two, the second session (Simulation Room, Day 7, 10:00)', target: { x: 30.5, z: -18 } },
       { id: 'session3', text: 'Stage Two, the third session (Simulation Room, Day 8, 10:00)', hidden: true, target: { x: 30.5, z: -18 } },
       { id: 'final', text: 'Stage Three, in front of the leaders (Simulation Room, Day 9, 10:00)', hidden: true, target: { x: 30.5, z: -18 } },
       { id: 'job', text: 'Choose your job', hidden: true },
     ],
     rewards: { xp: 300, rep: { dauntless: 10 } },
-    completeText: 'Initiation is over. You are Dauntless, and you have a job.',
+    completeText: 'Novitiate is over. You are a Warden, and you have a job.',
   });
 
-  /* ------------------------------ the board in the Pit ------------------------------ */
+  /* ------------------------------ the board in the Hollow ------------------------------ */
   DV.Actions.pitboard = () => {
     const s = st();
-    if (s.final) { const rows = I().rankings(); return { read: { title: 'Final Rankings', text: rows.map((r, i) => String(i + 1).padStart(2, ' ') + '.  ' + r.name + (r.id === 'player' ? '   ◄ you' : '') + '   ' + r.pts).join('\n') + '\n\nThe numbers that decided who does what for the rest of their lives, chalked up in the Pit.' } }; }
+    if (s.final) { const rows = I().rankings(); return { read: { title: 'Final Rankings', text: rows.map((r, i) => String(i + 1).padStart(2, ' ') + '.  ' + r.name + (r.id === 'player' ? '   ◄ you' : '') + '   ' + r.pts).join('\n') + '\n\nThe numbers that decided who does what for the rest of their lives, chalked up in the Hollow.' } }; }
     if (!s.pts2) return { read: { title: 'Stage Two', text: 'Blank, for now. The times go up after every session in the Simulation Room, for the whole Pit to read.' } };
     const rows = S2.rows(), secs = s.secs2 || {};
     return { read: { title: 'Stage Two · Fear', text: rows.map((r, i) => String(i + 1).padStart(2, ' ') + '.  ' + r.name + (r.you ? '   ◄ you' : '') + '   ' + r.pts + '   (' + Math.round((secs[r.id] || 0) / 60) + ' min in the chair)').join('\n') + '\n\nPoints for every fear: the faster you get out, the more. How you got out counts too.' } };
   };
 
   /* ------------------------------ the Chalk Year waits its turn ------------------------------ */
-  // a Dauntless initiate rides Night Duty after the second session, reads the Night Log after the
+  // a Warden novice rides Night Duty after the second session, reads the Night Log after the
   // third, and only meets the seventh circle as a member (older saves, and everyone else: no change)
   if (DV.Campaign) {
     const gate = (k) => () => !S2.applies() || (k === 'final' ? S2.finalDone() : S2.sessionsDone() >= k);

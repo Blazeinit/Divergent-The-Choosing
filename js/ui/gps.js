@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — the GPS route, and the map's fog.
+   OATHBOUND — the GPS route, and the map's fog.
    The route: from you to your waypoint (or, with none set, the objective),
    along the pavements and over the crossings — the city's walking network
    (js/game/streetlife.js), searched with A*. Drawn on the world map and the

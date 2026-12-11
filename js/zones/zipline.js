@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — Build 3: the zip line (an optional night out with Bo)
+   OATHBOUND — Build 3: the zip line (an optional night out with Bo)
    The train, a hundred floors in a service lift, a roof in the wind, and a
    steel cable that drops toward the lights of the city. You're strapped in
    face down. Spread your arms, look around — and brake when the end comes
@@ -21,7 +21,7 @@
       { type: 'barrel', x: 13, z: 9, mat: 'rust' },
     ];
     DV.Zones.define('hancock_roof', {
-      name: 'The Hancock Building',
+      name: 'The Needle Building',
       region: 'A hundred floors up',
       chapter: true,
       noDiscover: true,
@@ -176,7 +176,7 @@
         () => { Ch.voice('', '[A train, a hundred floors in a groaning service lift, and a roof in the wind. The city is a field of lights in every direction, all the way to the fence.]', 5); return 5.2; },
         () => { Ch.say(Ch.bo, 'Harness clips to the pulley, pulley rides the cable, cable goes down there. [He points at the dark.] You go face first. You scream if you want. Everybody screams.', 5); return 5.2; },
         () => { const n = Ch.crew.find((a) => a.id === 'd_nate'); if (n) Ch.say(n, 'I\'m not going to scream. I\'m going to SING.', 2.6); return 2.8; },
-        () => { Ch.say(Ch.bo, 'Initiate goes first. That\'s the rule. I just made it.', 3); return 3.1; },
+        () => { Ch.say(Ch.bo, 'Novice goes first. That\'s the rule. I just made it.', 3); return 3.1; },
         () => { Ch.cut(false); Ch.setFlag('ready'); Ch.hint = 'Walk to the harness by the cable and press E'; },
       ], 'roof');
     },
@@ -198,8 +198,8 @@
       Ch.cut(true);
       Ch.shot([P.x - 6, P.y + 2.5, P.z - 4], [P.x, P.y + 0.4, P.z], true);
       Ch.seq([
-        () => { Ch.voice('', res.how === 'slam' ? '[You hit the end stop like a sack of flour and hang there laughing, upside down, while somebody below you cheers.]' : '[For the length of the cable you are not an initiate, not a transfer, not a number on a board. You are just fast.]', 5); return 5.2; },
-        () => { Ch.voice('Bo Kaminski', 'Welcome to Dauntless. Properly, this time.', 3.5); return 3.6; },
+        () => { Ch.voice('', res.how === 'slam' ? '[You hit the end stop like a sack of flour and hang there laughing, upside down, while somebody below you cheers.]' : '[For the length of the cable you are not an novice, not a transfer, not a number on a board. You are just fast.]', 5); return 5.2; },
+        () => { Ch.voice('Bo Kaminski', 'Welcome to the Wardens. Properly, this time.', 3.5); return 3.6; },
         () => {
           // the train back, and bed
           const t = U.parseTime('23:50');

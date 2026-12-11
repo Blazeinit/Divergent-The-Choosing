@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — after the vote: the city, afterwards.
+   OATHBOUND — after the vote: the city, afterwards.
    When the Chalk Year ends with you still in the city — Open Air, The Quiet,
    Under the Tracks — the city is yours to walk again (a banner offers it
    after the credits), and it shows what happened:
@@ -9,7 +9,7 @@
        notice of you. The city is calm, and watched, and nobody says much.
      Under the Tracks: you went below with Ezra. You're a name on a list: the
        Office always has half an eye on you up here.
-   The other two end the story where they end: beyond the Fence, you've gone;
+   The other two end the story where they end: beyond the Wall, you've gone;
    when the Quiet passes, you were among those collected.
    Everyone in the street has a new topic: "The vote".
      DV.Epilogue.ending() / roams()   which ending, and whether you walk on
@@ -25,7 +25,7 @@
     the_quiet: 'The Act passed. You\'re protected now. The city is calm and well lit. Go and see what calm looks like.',
     under_the_tracks: 'You went below. Up here, your name is on a list. The city is still there, if you\'re careful.',
   };
-  // what people say about it: by ending, by faction
+  // what people say about it: by ending, by House
   const LINES = {
     open_air: {
       abnegation: ['The vote failed. [A careful breath.] We were told not to celebrate. Some of us are celebrating quietly.', 'They\'ll try again. They always try again. But not today, and today is something.'],

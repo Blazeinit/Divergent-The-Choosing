@@ -1,53 +1,53 @@
 /* ==========================================================================
-   DIVERGENT — Build 2, chapter 1: the night before
+   OATHBOUND — Build 2, chapter 1: the night before
    Home, after the test. The same small house in every sector, dressed the
-   way your family's faction lives: Abnegation's bare grey rooms and the
-   mirror behind a panel, Erudite's books on every surface, Candor's black
-   and white, Amity's warm wood and bread, a Dauntless flat in the compound.
+   way your family's House lives: Hearth's bare grey rooms and the
+   mirror behind a panel, Lumen's books on every surface, the Tellers' black
+   and white, the Tillers' warm wood and bread, a Warden flat in the compound.
    Dinner with your parents (what you tell them about the test matters),
-   then bed — and the night before the Choosing.
+   then bed — and the night before Oathday.
    ========================================================================== */
 (function () {
   'use strict';
   const DV = window.DV;
   const U = DV.U;
 
-  /* ------------------------------ how each faction lives ------------------------------ */
+  /* ------------------------------ how each House lives ------------------------------ */
   const STYLE = {
     abnegation: {
       wall: 'paint_wall', floor: 'wood', ceiling: 'paint_white', facade: 'concrete_panel',
       light: { ambient: [0.26, 0.25, 0.24], color: [1, 0.86, 0.66], intensity: 0.75, spacing: 4, range: 5.5, fixture: 'bulb' },
       roof: [0.9, 0.9, 0.88], // (the shingles' shade)
       sofa: 'fabric_grey', rug: 'carpet_grey', top: 'wood', banner: 'abnegation',
-      sector: 'Abnegation sector', street: 'Grey houses, all the same, all lights out by ten.',
+      sector: 'Hearth sector', street: 'Grey houses, all the same, all lights out by ten.',
     },
     erudite: {
       wall: 'paint_blue', floor: 'carpet_blue', ceiling: 'paint_white', facade: 'facade',
       light: { ambient: [0.3, 0.32, 0.36], color: [0.88, 0.94, 1], intensity: 0.9, spacing: 3.5, range: 5.5, fixture: 'tube' },
       roof: [0.8, 0.88, 1.05], // (the shingles' shade)
       sofa: 'fabric_blue', rug: 'carpet_blue', top: 'wood_light', banner: 'erudite',
-      sector: 'Erudite quarter', street: 'Every window on the street is lit. Nobody here sleeps before midnight.',
+      sector: 'Lumen quarter', street: 'Every window on the street is lit. Nobody here sleeps before midnight.',
     },
     candor: {
       wall: 'paint_white', floor: 'marble_check', ceiling: 'paint_white', facade: 'concrete',
       light: { ambient: [0.34, 0.34, 0.34], color: [1, 0.98, 0.94], intensity: 0.9, spacing: 3.5, range: 5.5 },
       roof: [0.6, 0.6, 0.62], // (the shingles' shade)
       sofa: 'black', rug: 'carpet_dark', top: 'white', banner: 'candor',
-      sector: 'Candor district', street: 'Somebody two doors down is arguing, cheerfully, at full volume.',
+      sector: 'Teller district', street: 'Somebody two doors down is arguing, cheerfully, at full volume.',
     },
     amity: {
       wall: 'wood_panel', floor: 'wood_light', ceiling: 'wood', facade: 'brick',
       light: { ambient: [0.32, 0.27, 0.2], color: [1, 0.82, 0.58], intensity: 0.85, spacing: 3.5, range: 6, fixture: 'bulb' },
       roof: [1.15, 0.8, 0.6], // (the shingles' shade)
       sofa: 'fabric_grey', rug: 'carpet_red', top: 'wood', banner: 'amity',
-      sector: 'the Amity guest house in town', street: 'The farm truck leaves at dawn. Someone is still singing in the yard.',
+      sector: 'the Tiller guest house in town', street: 'The farm truck leaves at dawn. Someone is still singing in the yard.',
     },
     dauntless: {
       wall: 'concrete_dark', floor: 'metal_plate', ceiling: 'ceiling_concrete', facade: 'concrete_dark',
       light: { ambient: [0.18, 0.2, 0.26], color: [0.7, 0.82, 1], intensity: 0.85, spacing: 4, range: 5.5, fixture: 'bulb' },
       roof: [0.55, 0.55, 0.58], // (the shingles' shade)
       sofa: 'black', rug: 'carpet_dark', top: 'metal_dark', banner: 'dauntless',
-      sector: 'the Dauntless compound', street: 'Through the wall: the river in the chasm, and somebody laughing much too loud.',
+      sector: 'the Warden compound', street: 'Through the wall: the river in the rift, and somebody laughing much too loud.',
     },
   };
   const ORDER = ['abnegation', 'erudite', 'candor', 'amity', 'dauntless'];
@@ -109,7 +109,7 @@
         { id: 'h_k_l', x: 4, z: 6, dir: 'x', w: 2.8, type: 'opening' },
         { id: 'h_bed_door', x: 11.5, z: 9, dir: 'z', w: 1.0 },
         { id: 'h_parents_door', x: 11.5, z: 3, dir: 'z', w: 1.0, type: 'sealed', label: '', lockMsg: 'Your parents\' room. You haven\'t gone in without knocking since you were six.' },
-        { id: 'h_front', x: 9.75, z: 0, dir: 'x', w: 1.1, type: 'sealed', label: '', lockMsg: 'It\'s late. Curfew is at ten, and the Choosing is in the morning.' },
+        { id: 'h_front', x: 9.75, z: 0, dir: 'x', w: 1.1, type: 'sealed', label: '', lockMsg: 'It\'s late. Curfew is at ten, and Oathday is in the morning.' },
       ],
       windows: [
         { id: 'h_win_k', x: 2.6, z: 0, dir: 'x', w: 1.8, sill: 1.05, top: 2.2 },
@@ -152,14 +152,14 @@
         if (f === 'erudite') look('h_books', 0.7, 10.8, 'Bookshelf', 'APPLIED LOGIC, VOL. III. A HISTORY OF THE FENCE. A field guide to bird calls, which nobody in your family has ever needed.\n\nYour father writes in the margins. One note, underlined twice: "Curiosity is not a flaw."');
         if (f === 'candor') look('h_sign', 4.6, 11.6, 'Framed Saying', 'Hand-lettered, in your grandmother\'s writing: "THE TRUTH IS WORTH THE TROUBLE."\n\nUnderneath, much smaller, in your father\'s: "Usually."');
         if (f === 'amity') look('h_guitar', 0.8, 10.2, 'Guitar', 'Your mother\'s old guitar, missing its high string since spring. Everyone keeps meaning to fix it. Nobody minds that nobody has.');
-        if (f === 'dauntless') look('h_flash', 7.6, 7.0, 'Tattoo Flash', 'Your father\'s sketches for the parlor, pinned to the wall: a flame, a hawk, a set of scales — "for the Candor transfers, they love that one" — and, in a corner, the five faction symbols together in a circle.\n\nHe told you never to get that one done.');
-        look('h_clock', 7.7, 3.5, 'Clock', 'Twenty to eight. Thirteen hours until the Choosing.');
+        if (f === 'dauntless') look('h_flash', 7.6, 7.0, 'Tattoo Flash', 'Your father\'s sketches for the parlor, pinned to the wall: a flame, a hawk, a set of scales — "for the Teller transfers, they love that one" — and, in a corner, the five House symbols together in a circle.\n\nHe told you never to get that one done.');
+        look('h_clock', 7.7, 3.5, 'Clock', 'Twenty to eight. Thirteen hours until Oathday.');
       },
     });
   }
   ORDER.forEach(defineHome);
 
-  // the meal on the table, faction-appropriate
+  // the meal on the table, House-appropriate
   DV.Props.define('dinner_set', (ctx, p, B) => {
     const plate = ctx.M('white'), dark = ctx.M('metal_dark');
     for (const [x, z] of [[-0.5, -0.25], [0.5, -0.25], [-0.5, 0.25], [0.5, 0.25]]) {
@@ -174,17 +174,17 @@
   });
 
   /* ------------------------------ the family ------------------------------ */
-  // one parent in every family was born somewhere else — they transferred at their own Choosing
+  // one parent in every family was born somewhere else — they transferred at their own Oathday
   const ORIGIN = {
-    abnegation: { who: 'Dad', from: 'erudite', story: 'I was born Erudite. I knew more facts than anyone in my year and I was miserable. Abnegation was the first place that ever asked me what I could do for somebody else.' },
-    erudite: { who: 'Mom', from: 'amity', story: 'I was born Amity. I left because I wanted to know why things were the way they were — not just how to feel about them. Your grandparents still send me jam. I still don\'t know what to say about that.' },
-    candor: { who: 'Dad', from: 'dauntless', story: 'I was born Dauntless. Turned out I was braver with words than with heights. Your grandfather didn\'t speak to me for a year. Then he did, and he never stopped.' },
-    amity: { who: 'Mom', from: 'candor', story: 'I was born Candor. I got tired of being right all the time, and I wanted to be kind for a while. I\'m still working on it.' },
-    dauntless: { who: 'Mom', from: 'abnegation', story: 'I was born Abnegation. Grey clothes, no mirrors. I jumped off a train the day after my Choosing and never once looked back.' },
+    abnegation: { who: 'Dad', from: 'erudite', story: 'I was born Lumen. I knew more facts than anyone in my year and I was miserable. Hearth was the first place that ever asked me what I could do for somebody else.' },
+    erudite: { who: 'Mom', from: 'amity', story: 'I was born the Tillers. I left because I wanted to know why things were the way they were — not just how to feel about them. Your grandparents still send me jam. I still don\'t know what to say about that.' },
+    candor: { who: 'Dad', from: 'dauntless', story: 'I was born the Wardens. Turned out I was braver with words than with heights. Your grandfather didn\'t speak to me for a year. Then he did, and he never stopped.' },
+    amity: { who: 'Mom', from: 'candor', story: 'I was born the Tellers. I got tired of being right all the time, and I wanted to be kind for a while. I\'m still working on it.' },
+    dauntless: { who: 'Mom', from: 'abnegation', story: 'I was born Hearth. Grey clothes, no mirrors. I jumped off a train the day after my Oathday and never once looked back.' },
   };
   const OPEN = {
     abnegation: [['Dad', 'Sit, sit. Your mother made the chicken last — she said you\'d need it more than we would.'], ['Mom', 'We won\'t ask you about the test. It isn\'t ours to know.']],
-    erudite: [['Dad', 'Well? Statistically, most candidates test into their home faction. Seventy-one percent last year.'], ['Mom', 'They\'re not permitted to discuss it, and you know that. Eat something.']],
+    erudite: [['Dad', 'Well? Statistically, most candidates test into their home House. Seventy-one percent last year.'], ['Mom', 'They\'re not permitted to discuss it, and you know that. Eat something.']],
     candor: [['Mom', 'Out with it. How did it go? And don\'t dress it up.'], ['Dad', 'Let them eat first. Then interrogate.']],
     amity: [['Mom', 'There you are! Sit, sit — the bread\'s still warm.'], ['Dad', 'Whatever happened today, you\'re home now. That\'s the part that matters.']],
     dauntless: [['Dad', 'Look who survived a whole day without punching anyone.'], ['Mom', 'Did you, though?']],
@@ -248,7 +248,7 @@
         onEnter: (c) => c.setFlag('home_parent_transfer'),
         next: 'origin2', nextText: 'You never told me that.',
       },
-      origin2: { speaker: () => (ORIGIN[F()].who === 'Mom' ? 'Dad' : 'Mom'), text: 'Faction before blood — it\'s what they say at the ceremony. They don\'t say the next part: we would still be your parents. Whatever you choose.', next: 'more', nextText: '...' },
+      origin2: { speaker: () => (ORIGIN[F()].who === 'Mom' ? 'Dad' : 'Mom'), text: 'Oath over kin — it\'s what they say at the ceremony. They don\'t say the next part: we would still be your parents. Whatever you choose.', next: 'more', nextText: '...' },
       leave: {
         speaker: () => LEAVE[F()][0][0], text: () => LEAVE[F()][0][1],
         onEnter: (c) => { c.setFlag('home_asked_leave'); DV.Stats.practice('empathy', 1); },
@@ -269,8 +269,8 @@
     const out = [];
     if (!fl('home_quiet') && !fl('home_told')) out.push({ text: 'It went fine. I\'m not supposed to talk about it.', to: 'quiet' });
     if (!fl('home_told') && !fl('home_quiet') && DV.State.data.aptitude.status === 'complete') out.push({ text: (c) => 'My result was ' + DV.Factions.name(DV.State.data.aptitude.recordedAs || DV.State.data.aptitude.result) + '.', to: 'told', tag: 'Honest' });
-    if (DV.State.data.aptitude.divergent && !fl('home_divergent_warned')) out.push({ text: 'It wasn\'t clear. The technician said I was —', to: 'divergent', tag: 'Divergent' });
-    if (!fl('home_parent_transfer')) out.push({ text: 'How did you choose? At your Choosing?', to: 'origin' });
+    if (DV.State.data.aptitude.divergent && !fl('home_divergent_warned')) out.push({ text: 'It wasn\'t clear. The technician said I was —', to: 'divergent', tag: 'Blank' });
+    if (!fl('home_parent_transfer')) out.push({ text: 'How did you choose? At your Oathday?', to: 'origin' });
     if (!fl('home_asked_leave')) out.push({ text: 'What if I don\'t stay?', to: 'leave' });
     out.push({ text: 'I\'m tired. I should get some sleep.', to: 'night' });
     return out;
@@ -309,7 +309,7 @@
     start(C, zone, opts) {
       const f = F();
       const pl = DV.State.data.player;
-      if (DV.Quests.obj('the_choosing', 'leave') !== 'done') DV.Quests.setObj('the_choosing', 'leave', 'done', opts && opts.walked ? (f === 'amity' ? 'You rode home on the back of an Amity truck, out past the last of the city to the farms.' : 'You walked home across the city.') : 'You rode the bus home through the dusk.');
+      if (DV.Quests.obj('the_choosing', 'leave') !== 'done') DV.Quests.setObj('the_choosing', 'leave', 'done', opts && opts.walked ? (f === 'amity' ? 'You rode home on the back of a Tiller truck, out past the last of the city to the farms.' : 'You walked home across the city.') : 'You rode the bus home through the dusk.');
       // the parents
       const mom = C.actor({ id: 'mom', name: 'Mom', app: DV.Build2.parentApp('mom'), x: 6.2, z: 1.05, rot: Math.PI, action: 'idle' });
       const dad = C.actor({ id: 'dad', name: 'Dad', app: DV.Build2.parentApp('dad'), x: 2.9, z: 2.85, rot: 0, action: 'sit' });
@@ -363,7 +363,7 @@
     toNight(C, zone, resumed) {
       const mom = C.mom, dad = C.dad;
       C.checkpoint('night');
-      DV.Quests.activate('the_choosing', 'sleep', 'Time for bed. The Choosing is in the morning.');
+      DV.Quests.activate('the_choosing', 'sleep', 'Time for bed. Oathday is in the morning.');
       if (resumed) { mom.place(6.2, 1.05, Math.PI); dad.place(2.6, 11.0, Math.PI); dad.action = 'sit'; }
       else {
         mom.action = 'idle';
@@ -391,7 +391,7 @@
     },
     sleep(C) {
       DV.Audio.setMusic('none');
-      DV.Quests.setObj('the_choosing', 'sleep', 'done', 'The night before the Choosing.');
+      DV.Quests.setObj('the_choosing', 'sleep', 'done', 'The night before Oathday.');
       C.cut(true);
       DV.UI.fade(1, 1800).then(() => {
         DV.UI.narrate('DAY 2\nTHE CHOOSING', 4);

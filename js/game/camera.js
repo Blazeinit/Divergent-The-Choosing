@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — third person camera rig
+   OATHBOUND — third person camera rig
    Smooth follow with mouse orbit, vertical limits, zoom, wall/ceiling
    collision, a dialogue framing mode and scripted cinematic shots.
    ========================================================================== */

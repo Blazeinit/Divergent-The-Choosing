@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DIVERGENT — the Circle Line: what a station and a train are made of
+   OATHBOUND — the Circle Line: what a station and a train are made of
    Geometry only (js/game/metro.js runs them). Both are built once, baked
    (vertex light from their own lamps, PS2 style) and merged a material at a
    time, and both MOVE: on the platform the trains run in and out past you;

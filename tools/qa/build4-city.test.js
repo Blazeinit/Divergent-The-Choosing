@@ -1,5 +1,5 @@
 // Build 4: the city outside the gate. Out through the gate on foot and along the streets; the
-// buildings, the Testing Center's walls, the marsh and the Fence keep you in; the HUD names the
+// buildings, the Lantern House's walls, the marsh and the Wall keep you in; the HUD names the
 // street and the sector; the street furniture is there and solid; people walk the pavements and
 // talk when spoken to; the traffic keeps to its lanes and stops (and honks) for you, and you
 // can't walk through a car; the walk home ends at your own door; the world map draws the city
@@ -37,7 +37,7 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
   await ev(() => { if (DV.World.current.cityLife) DV.World.current.cityLife.off = true; });
   // (along the wide pavement where the L's columns used to stand)
   const out = await ev(() => { QA.tp(40, 72, 0); const a = walkLine(40, 88.9, 20); const b = walkLine(118, 88.9, 40); return { a, b, place: DV.World.current.placeName(DV.Player.x, DV.Player.z), room: !!DV.World.current.roomAt(DV.Player.x, DV.Player.z) }; });
-  T.ok(out.a.d < 0.6 && out.b.d < 0.6 && !out.room, 'out through the gate, over the road and east along Lake Street, past the end of the Testing Center\'s own map', out);
+  T.ok(out.a.d < 0.6 && out.b.d < 0.6 && !out.room, 'out through the gate, over the road and east along Lake Street, past the end of the Lantern House\'s own map', out);
   T.ok(/Lake St/.test(out.place.name) && out.place.sub === 'Testing District', 'the HUD names the street and the sector (' + out.place.name + ' · ' + out.place.sub + ')');
   const south = await ev(() => { walkLine(101.6, 88.9, 10); return walkLine(101.6, 140, 30); });
   T.ok(south.d < 0.6, 'and south down Halsted Street, on the pavement', south);
@@ -45,13 +45,13 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
   /* ---------------- what keeps you in ---------------- */
   const walls = await ev(() => {
     const r = {};
-    // the Testing Center from outside: its wall on Fulton Street
+    // the Lantern House from outside: its wall on Fulton Street
     QA.tp(40, -4, 0); r.campus = walkLine(40, 8, 6);
-    // a house in the Abnegation sector: from the pavement into its front wall
+    // a house in the Hearth sector: from the pavement into its front wall
     const h = DV.CityMap.homes.abnegation;
     QA.tp(h.x, h.z, Math.PI / 2); r.house = walkLine(h.x + 6, h.z, 6);
     r.houseInside = inSolid(DV.Player.x, DV.Player.z, 0.05);
-    // the Fence, west of everything: you get as far as the cordon in front of it, never to the wall
+    // the Wall, west of everything: you get as far as the cordon in front of it, never to the wall
     const C = DV.CityMap.centre, F = DV.CityMap.fence, CR = DV.CityMap.wall.cordon;
     QA.tp(C[0] - CR + 8, C[1], -Math.PI / 2); r.fence = walkLine(C[0] - F - 20, C[1], 10);
     r.fenceDist = +Math.hypot(DV.Player.x - C[0], DV.Player.z - C[1]).toFixed(1);
@@ -64,12 +64,12 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     QA.tp(405, 82, Math.PI / 2); r.marsh = walkLine(440, 82, 10);
     return r;
   });
-  T.ok(walls.campus.at[1] < -0.2, 'the Testing Center\'s walls are solid from outside (stopped at z ' + walls.campus.at[1] + ')', walls.campus);
+  T.ok(walls.campus.at[1] < -0.2, 'the Lantern House\'s walls are solid from outside (stopped at z ' + walls.campus.at[1] + ')', walls.campus);
   T.ok(walls.house.at[0] < DV_HOUSE_FACE() && !walls.houseInside, 'houses are solid: you stop at the front wall', walls.house);
-  T.ok(walls.fenceDist < walls.cordon && walls.fenceDist > walls.cordon - 6, 'the Fence, out past the farms: you can walk up to its cordon, no further (' + walls.fenceDist + ' m out; the wall is at ' + DV_WALL() + ')', walls.fence);
+  T.ok(walls.fenceDist < walls.cordon && walls.fenceDist > walls.cordon - 6, 'the Wall, out past the farms: you can walk up to its cordon, no further (' + walls.fenceDist + ' m out; the wall is at ' + DV_WALL() + ')', walls.fence);
   T.ok(walls.gateDist < walls.cordon && walls.gateDist > walls.cordon - 6, 'not even at the gate: the checkpoint stops you (' + walls.gateDist + ' m out)', walls.gate);
   T.ok(walls.marsh.at[0] < 417, 'the shore wall keeps you off the marsh (x ' + walls.marsh.at[0] + ')', walls.marsh);
-  // the Fence: the wall, its towers, the gatehouse, the cordon, their lamps
+  // the Wall: the wall, its towers, the gatehouse, the cordon, their lamps
   const wall = await ev(() => {
     const zone = DV.World.current, CM = DV.CityMap, C = CM.centre, W = CM.wall;
     const ring = (r0, r1) => zone.city.walk.solids.filter((q) => { const d = Math.hypot((q[0] + q[2]) / 2 - C[0], (q[1] + q[3]) / 2 - C[1]); return d > r0 && d < r1; });
@@ -81,9 +81,9 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     const lamps = zone.lamps.filter((l) => Math.hypot(l[0] - C[0], l[2] - C[1]) > W.cordon - 5);
     return { pieces: wallBits.length, towers: tall.length, gapDeg: +(gap * 180 / Math.PI).toFixed(1), limit: +zone.city.walk.limit.toFixed(1), lamps: lamps.length, red: lamps.filter((l) => l[3] && l[3][1] < 0.3).length, truck: Math.hypot(CM.homes.amity.x - C[0], CM.homes.amity.z - C[1]) };
   });
-  T.ok(wall.pieces > 300 && wall.towers >= 14 && wall.gapDeg < 6, 'the Fence: a wall right round the city (' + wall.pieces + ' pieces, no gap wider than ' + wall.gapDeg + '°), ' + wall.towers + ' towers over it (the gate\'s two among them)', wall);
-  T.ok(wall.lamps > 50 && wall.red > 20 && wall.limit < walls.cordon && wall.truck < wall.limit, 'floodlights along the cordon and red lamps on the wall (' + wall.lamps + '); the Amity truck waits at the city\'s edge', wall);
-  // Amity's farmland, between the city and the Fence: you can walk out into it
+  T.ok(wall.pieces > 300 && wall.towers >= 14 && wall.gapDeg < 6, 'the Wall: a wall right round the city (' + wall.pieces + ' pieces, no gap wider than ' + wall.gapDeg + '°), ' + wall.towers + ' towers over it (the gate\'s two among them)', wall);
+  T.ok(wall.lamps > 50 && wall.red > 20 && wall.limit < walls.cordon && wall.truck < wall.limit, 'floodlights along the cordon and red lamps on the wall (' + wall.lamps + '); the Tiller truck waits at the city\'s edge', wall);
+  // The Tillers' farmland, between the city and the Wall: you can walk out into it
   const farm = await ev(() => {
     const zone = DV.World.current, CM = DV.CityMap, F = CM.farms(), C = CM.centre;
     const out = { roads: F.roads.length, fields: F.fields.length, orchards: F.orchards.length, steads: F.steads.length };
@@ -97,8 +97,8 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     out.amityInside = Math.hypot(out.amity.x - C[0], out.amity.z - C[1]) < CM.wall.cordon;
     return out;
   });
-  T.ok(farm.fields > 200 && farm.orchards > 10 && farm.steads > 10 && farm.badFields === 0, 'Amity\'s farmland inside the Fence: ' + farm.fields + ' fields, ' + farm.orchards + ' orchards, ' + farm.steads + ' farms, the section roads (' + farm.roads + ')', farm);
-  T.ok(farm.walked.d < 0.6 && /Amity Farmland/.test(farm.place.sub) && farm.amityInside, 'you can walk out of the city onto the farms (' + farm.place.name + ' · ' + farm.place.sub + '), and Amity\'s headquarters is inside the Fence', farm);
+  T.ok(farm.fields > 200 && farm.orchards > 10 && farm.steads > 10 && farm.badFields === 0, 'The Tillers\' farmland inside the Wall: ' + farm.fields + ' fields, ' + farm.orchards + ' orchards, ' + farm.steads + ' farms, the section roads (' + farm.roads + ')', farm);
+  T.ok(farm.walked.d < 0.6 && /Tiller Farmland/.test(farm.place.sub) && farm.amityInside, 'you can walk out of the city onto the farms (' + farm.place.name + ' · ' + farm.place.sub + '), and the Tillers\' headquarters is inside the Wall', farm);
 
   // nothing stands in a road: no column, post, pillar or street furniture inside any carriageway
   const inRoad = await ev(() => {
@@ -127,7 +127,7 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     void edge;
     for (const [x0, z0, x1, z1, y0, y1, part] of city.audit || []) {
       if (y0 > 2.4 || y1 < 0.12) continue; // (overhead, or paint)
-      if (x0 > cp[0] - 1 && x1 < cp[2] + 1 && z0 > cp[1] - 1 && z1 < cp[3] + 1) continue; // (the Testing Center's own grounds)
+      if (x0 > cp[0] - 1 && x1 < cp[2] + 1 && z0 > cp[1] - 1 && z1 < cp[3] + 1) continue; // (the Lantern House's own grounds)
       if (x0 > end) continue; // (out in the marsh)
       const q = on(x0, z0, x1, z1);
       if (q) hits.push([part, q[0], +((x0 + x1) / 2).toFixed(1), +((z0 + z1) / 2).toFixed(1), +(x1 - x0).toFixed(1), +(z1 - z0).toFixed(1)]);
@@ -138,7 +138,7 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     const hub = CM.landmark('hub'), comp = CM.landmark('dauntless_compound');
     return { boxes: (city.audit || []).length, hits, kitHits, hub: [hub.x, hub.z], comp: [comp.x, comp.w] };
   });
-  T.ok(road.boxes > 10000 && road.hits.length === 0, 'nothing the city puts up stands in a road or a farm road (' + road.boxes + ' pieces checked): not the Hub, not the Dauntless compound, not a hedge', road.hits.slice(0, 8));
+  T.ok(road.boxes > 10000 && road.hits.length === 0, 'nothing the city puts up stands in a road or a farm road (' + road.boxes + ' pieces checked): not the Hub, not the Warden compound, not a hedge', road.hits.slice(0, 8));
   T.ok(road.kitHits.length === 0, 'and none of the street furniture is off the pavement', road.kitHits.slice(0, 8));
 
   /* ---------------- the street furniture ---------------- */
@@ -185,14 +185,14 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     const walls = life.peds.filter((q) => inSolid(q.x, q.z, 0.15)).length;
     const facs = {};
     for (const q of life.peds) facs[q.f] = (facs[q.f] || 0) + 1;
-    // in the Abnegation sector, nearly everyone is in grey
+    // in the Hearth sector, nearly everyone is in grey
     QA.tp(-330, -12, 0); QA.step(6); QA.step(6);
     const abn = life.peds.filter((q) => Math.hypot(q.x + 330, q.z + 12) < 60);
     return { n: life.peds.length, off: off.slice(0, 5), walls, facs, abnN: abn.length, abnGrey: abn.filter((q) => q.f === 'abnegation').length, crossings: life.walk.edges.filter((e) => e.cross).length };
   });
   T.ok(ppl.n >= 12, 'downtown at noon: ' + ppl.n + ' people about, ' + JSON.stringify(ppl.facs));
   T.ok(ppl.off.length === 0 && ppl.walls === 0, 'they keep to the pavements (and the crossings), never in a wall', ppl);
-  T.ok(ppl.abnN >= 4 && ppl.abnGrey / ppl.abnN >= 0.6, 'in the Abnegation sector it\'s mostly grey (' + ppl.abnGrey + '/' + ppl.abnN + ')');
+  T.ok(ppl.abnN >= 4 && ppl.abnGrey / ppl.abnN >= 0.6, 'in the Hearth sector it\'s mostly grey (' + ppl.abnGrey + '/' + ppl.abnN + ')');
   T.ok(ppl.crossings > 100, 'the pavements join up across the streets (' + ppl.crossings + ' crossings)');
   const talk = await ev(() => {
     const life = DV.World.current.streetLife, P = DV.Player;
@@ -275,7 +275,7 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     QA.tp(40, 70, 0); QA.step(0.3);
     return { inHall, plaza: life.shown };
   });
-  T.ok(hidden.inHall.shown === false && hidden.inHall.kit === true && hidden.plaza === true, 'deep inside the Testing Center the streets aren\'t drawn; from the plaza they are', hidden);
+  T.ok(hidden.inHall.shown === false && hidden.inHall.kit === true && hidden.plaza === true, 'deep inside the Lantern House the streets aren\'t drawn; from the plaza they are', hidden);
 
   /* ---------------- junctions: markings, signals, the traffic and the people at them ---------------- */
   const junc = await ev(() => {
@@ -291,7 +291,7 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     for (const c of kit.chunks.values()) if (c.built && Math.hypot(c.cx - 102, c.cz - 168) < 150) { paint += c.paint.length; lamps += c.items.filter((it) => it.name === 'sig_pole').length; }
     return { j: R.junctions.length, sig: R.junctions.filter((j) => j.signal).length, dead: R.junctions.filter((j) => j.dead).length, both, seen: [...seen].sort(), paint, poles: lamps, sigLamps: kit.sig ? kit.sig.lamps.length : 0 };
   });
-  T.ok(junc.j > 150 && junc.sig > 120 && junc.dead > 0, junc.j + ' junctions: ' + junc.sig + ' with working signals, ' + junc.dead + ' dark (the ruins, some of the Dauntless sector)', junc);
+  T.ok(junc.j > 150 && junc.sig > 120 && junc.dead > 0, junc.j + ' junctions: ' + junc.sig + ' with working signals, ' + junc.dead + ' dark (the ruins, some of the Warden sector)', junc);
   T.ok(junc.both === 0 && junc.seen.join() === 'xa,xg,xr', 'a signal is never green (or amber) both ways, and walks only with its green', junc);
   T.ok(junc.paint > 200 && junc.poles > 8 && junc.sigLamps > 100, 'paint on the roads round you (' + junc.paint + ' marks: crossings, stop lines, the double yellow), signal poles (' + junc.poles + ') and their lamps', junc);
   // the traffic at the lights: stops at the line on red, goes on green; turns; never runs into another car
@@ -476,8 +476,8 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     return r;
   });
   T.ok(map.view === 'city' && map.you && map.you[0] === 150, 'out in the streets the map opens on the city, with you on it', map.you);
-  T.ok(['Aptitude Testing Center', 'The Hub', 'Merciless Mart', 'Erudite Headquarters', 'The Dauntless Compound', 'The Fence Gate'].every((n) => map.hits.indexOf(n) >= 0), 'the landmarks are marked', map.hits);
-  T.ok(/Hub/.test(map.tipHub) && /&|Ave|St|Rd/.test(map.tipStreet) && /Amity Farmland/.test(map.tipFarm) && /Fence/.test(map.tipOut), 'hovering names what\'s there: ' + [map.tipHub, map.tipStreet, map.tipFarm, map.tipOut].join(' | '));
+  T.ok(['Reading Lantern House', 'The Hub', 'Register Hall', 'Lumen Headquarters', 'The Warden Compound', 'The Wall Gate'].every((n) => map.hits.indexOf(n) >= 0), 'the landmarks are marked', map.hits);
+  T.ok(/Hub/.test(map.tipHub) && /&|Ave|St|Rd/.test(map.tipStreet) && /Tiller Farmland/.test(map.tipFarm) && /Wall/.test(map.tipOut), 'hovering names what\'s there: ' + [map.tipHub, map.tipStreet, map.tipFarm, map.tipOut].join(' | '));
   T.ok(map.zoomed && map.fit && map.local === 'local', 'zoom in, fit the city again, and switch back to the local map');
 
   /* ---------------- saved in the streets, loaded in the streets ---------------- */

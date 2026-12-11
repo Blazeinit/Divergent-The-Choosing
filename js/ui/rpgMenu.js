@@ -1,10 +1,10 @@
 /* ==========================================================================
-   DIVERGENT — RPG menu (TAB)
+   OATHBOUND — RPG menu (TAB)
    CHARACTER · SKILLS & PERKS · FACTIONS · JOURNAL · INVENTORY · CODEX · MAP
    (and the CASE, once The Chalk Year has begun)
    Character is a paper doll round the game's own render of you; Skills &
-   Perks draws every tree (js/data/perks.js) to learn from; Factions shows
-   standing, titles, the faction's tree and its manifesto; the Journal keeps
+   Perks draws every tree (js/data/perks.js) to learn from; Houses shows
+   standing, titles, the House's tree and its manifesto; the Journal keeps
    quests, notes and where experience comes from; the Codex the lore you've
    picked up. Q / E turn the pages, 1–8 jump to one, the arrows and Enter work
    inside a page, and every page answers the mouse (and the game's cursor).
@@ -18,7 +18,7 @@
   const TABS = [
     ['character', 'Character'],
     ['skills', 'Skills & Perks'],
-    ['factions', 'Factions'],
+    ['factions', 'Houses'],
     ['quests', 'Journal'],
     ['inventory', 'Inventory'],
     ['codex', 'Codex'],
@@ -28,7 +28,7 @@
   ];
   const ALIAS = { reputation: 'factions', journal: 'quests', perks: 'skills' };
   // the line at the foot of each page
-  const FOOT = { character: 'Faction before blood', skills: 'What you practise, you become', factions: 'Every faction keeps a ledger of you', quests: 'Write it down, or it didn\'t happen', inventory: 'Carry only what you need', codex: 'Knowledge is order', records: 'What you did, counted', map: 'The city, from above' };
+  const FOOT = { character: 'Oath over kin', skills: 'What you practise, you become', factions: 'Every House keeps a ledger of you', quests: 'Write it down, or it didn\'t happen', inventory: 'Carry only what you need', codex: 'Knowledge is order', records: 'What you did, counted', map: 'The city, from above' };
 
   function itemIcon(def, size) {
     size = size || 28;
@@ -248,7 +248,7 @@
       const p = DV.State.data.player, F = DV.Factions, h = this.el.querySelector('.rm-head');
       const cv = h.querySelector('.rm-em canvas'), key = (p.faction || 'seal');
       if (cv.dataset.k !== key) { cv.dataset.k = key; DV.Tex.drawEmblem(cv.getContext('2d'), key, 96, p.faction ? (DV.Menus.FC[p.faction] || F.get(p.faction).accent) : '#b8873e'); }
-      h.querySelector('.nm').textContent = p.name || 'Initiate';
+      h.querySelector('.nm').textContent = p.name || 'Novice';
       const title = p.faction && DV.FactionStanding.titles[p.faction] ? ' · ' + DV.Reputation.standing(p.faction).title : '';
       h.querySelector('.sub').textContent = 'Level ' + p.level + ' · ' + (p.faction ? F.name(p.faction) : 'Undecided') + title + (p.upbringing && p.upbringing !== p.faction ? ' · raised ' + F.name(p.upbringing) : '');
       const pts = h.querySelector('.rm-pts');
@@ -270,7 +270,7 @@
       const scroll = keep ? keep.scrollTop : 0;
       c.innerHTML = '';
       c.dataset.tab = this.tab;
-      this.el.querySelector('.ft').textContent = FOOT[this.tab] || 'Faction before blood';
+      this.el.querySelector('.ft').textContent = FOOT[this.tab] || 'Oath over kin';
       this['render_' + this.tab](c);
       const k2 = c.querySelector('.col.scrollkeep');
       if (k2 && this._lastTab === this.tab) k2.scrollTop = scroll;
@@ -336,7 +336,7 @@
       const cv = document.createElement('canvas'); cv.width = cv.height = 64; fm.appendChild(cv);
       const fk = p.faction || 'seal';
       DV.Tex.drawEmblem(cv.getContext('2d'), fk, 64, p.faction ? (DV.Menus.FC[p.faction] || DV.Factions.get(p.faction).accent) : '#8a6630');
-      el('span', 'sl', 'Faction', fm);
+      el('span', 'sl', 'House', fm);
       this.tipOn(fm, () => p.faction ? '<b>' + DV.Factions.name(p.faction) + '</b><div class="tk">' + U.esc(DV.Factions.get(p.faction).motto) + '</div><div>' + U.esc(DV.Reputation.standing(p.faction).title) + '</div>' : '<b>Undecided</b><div>You choose at the Ceremony.</div>');
       fm.onclick = () => { this.selFaction = p.faction || p.upbringing; this.show('factions'); };
 
@@ -379,7 +379,7 @@
       kv(b, 'IN A FIGHT', hp + ' health · ×' + dmg.toFixed(2) + ' damage');
       kv(b, 'RUNNING', Math.round(100 * (1 - U.clamp((S.skill('athletics') - 20) / 160, 0, 0.4)) * Math.max(0.2, 1 + DV.Perks.mod('sprint.drain'))) + '% stamina cost');
       kv(b, 'PERKS', Object.keys(p.perks || {}).length + ' learned' + (DV.Perks.dormant().length ? ' · <span class="bad">' + DV.Perks.dormant().length + ' dormant</span>' : ''));
-      el('div', 'faint', 'Attributes gate dialogue and world checks. Faction never limits them — any build can choose any faction. Hover for what each one governs; Enter or + spends a point.', b).style.fontSize = '12px';
+      el('div', 'faint', 'Attributes gate dialogue and world checks. House never limits them — any build can choose any House. Hover for what each one governs; Enter or + spends a point.', b).style.fontSize = '12px';
       describe(DV.RPG.attributes.find((x) => x.id === this.selAttr));
 
       el('div', 'h', 'Level ' + p.level, d);
@@ -410,7 +410,7 @@
     },
 
     /* ------------------------------ SKILLS & PERKS ------------------------------ */
-    // the trees you can see: every skill, the five factions, and Divergent if the test couldn't sort you
+    // the trees you can see: every skill, the five Houses, and Blank if the test couldn't sort you
     trees() { return DV.PerkData.trees.filter((t) => DV.Perks.treeVisible(t)); },
     render_skills(c) {
       const K = DV.Perks, D = DV.PerkData;
@@ -440,7 +440,7 @@
         }
       };
       group('Skills', trees.filter((t) => t.kind === 'skill'));
-      group('Factions', trees.filter((t) => t.kind !== 'skill'));
+      group('Houses', trees.filter((t) => t.kind !== 'skill'));
 
       // the tree: its name, what it is, three tiers of perks joined to the tier below
       const head = el('div', 'tv-head', null, b);
@@ -509,7 +509,7 @@
       const cols = el('div', 'cols', null, c);
       const a = el('div', 'col', null, cols);
       a.style.width = '31%';
-      el('div', 'h', 'Faction Standing', a);
+      el('div', 'h', 'House Standing', a);
       for (const id of list) {
         const s = DV.Reputation.standing(id);
         const row = el('div', 'list-item fac-row' + (id === f ? ' on' : ''), null, a);
@@ -523,7 +523,7 @@
         row.onclick = () => { this.selFaction = id; DV.Audio.play('click'); this.render(); };
       }
       el('div', 'sep', null, a);
-      el('div', 'faint', 'Standing shifts how a faction\'s people treat you, which of their perks you can learn, and how their checks push back. Members start two ranks ahead; those raised in a faction one, until they choose another.', a).style.fontSize = '11.5px';
+      el('div', 'faint', 'Standing shifts how a House\'s people treat you, which of their perks you can learn, and how their checks push back. Members start two ranks ahead; those raised in a House one, until they choose another.', a).style.fontSize = '11.5px';
 
       const b = el('div', 'col fac-page scrollkeep', null, cols);
       b.style.flex = '1';
@@ -741,7 +741,7 @@
       if (DV.Dialogue.isActive()) this.close();
       this.render();
     },
-    // Erudite's Applied Chemistry: what you can make from what you carry
+    // Lumen's Applied Chemistry: what you can make from what you carry
     render_bench(a, detail) {
       const K = DV.Perks;
       el('div', 'h', 'Workbench', a);
@@ -925,7 +925,7 @@
       for (const id of met) {
         const d = K.ALLIES[id], dead = K.isDead(id), v = K.trustOf(id);
         const row = el('div', 'kv', null, b);
-        row.innerHTML = '<span class="k">' + U.esc(d.name) + ' <span class="faint">\u00b7 ' + (d.faction === 'factionless' ? 'Factionless' : DV.Factions.name(d.faction)) + '</span></span><span class="v" style="letter-spacing:2px;color:' + (dead ? 'var(--danger)' : v >= 3 ? 'var(--good)' : 'var(--dim)') + '">' + (dead ? 'dead' : '\u25cf'.repeat(v) + '\u25cb'.repeat(5 - v)) + '</span>';
+        row.innerHTML = '<span class="k">' + U.esc(d.name) + ' <span class="faint">\u00b7 ' + (d.faction === 'factionless' ? 'Unsworn' : DV.Factions.name(d.faction)) + '</span></span><span class="v" style="letter-spacing:2px;color:' + (dead ? 'var(--danger)' : v >= 3 ? 'var(--good)' : 'var(--dim)') + '">' + (dead ? 'dead' : '\u25cf'.repeat(v) + '\u25cb'.repeat(5 - v)) + '</span>';
       }
       if (!met.length) el('div', 'faint', 'Nobody yet.', b);
       el('div', 'sep', null, b);
