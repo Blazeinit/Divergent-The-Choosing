@@ -139,6 +139,22 @@
         get label() { const s = spot(); return s ? s.label : ''; }, get name() { const s = spot(); return s ? s.name : ''; },
         cond: () => !!spot(), onUse: () => { const s = spot(); if (s) s.use(); },
       });
+      // a free chair, stool or bench: sit (T to wait, as anywhere)
+      const seat = () => me.seatHere();
+      zone.interactables.push({
+        id: 'interior_sit', kind: 'action', follows: true, y: 0.8, radius: 1.1,
+        get x() { const s = seat(); return s ? s.x : 1e9; }, get z() { const s = seat(); return s ? s.z : 1e9; },
+        label: 'Sit down', get name() { const it = me.current(); return it ? (it.kind === 'bar' ? 'A stool' : it.kind === 'lobby' ? 'A bench' : 'A chair') : ''; },
+        cond: () => !!seat(), onUse: () => { const s = seat(); if (s) DV.Game.sitOn(s); },
+      });
+      // whoever's in the room: a word with them
+      const who = () => me.personHere();
+      zone.interactables.push({
+        id: 'interior_talk', kind: 'action', follows: true, y: 1.5, radius: 1.8,
+        get x() { const a = who(); return a ? a.x : 1e9; }, get z() { const a = who(); return a ? a.z : 1e9; },
+        label: 'Talk to', get name() { const a = who(); return a ? me.callName(a) : ''; },
+        cond: () => !!who(), onUse: () => { const a = who(); if (a) me.talk(a); },
+      });
       // a locked door: what it says on it
       const shut = () => { const P = DV.Player; for (const it of me.built) if (it.closed && Math.hypot(P.x - it.door[0] - it.F[0] * 0.6, P.z - it.door[1] - it.F[1] * 0.6) < 1.4 && !(me.current() === it)) return it; return null; };
       zone.interactables.push({
@@ -530,7 +546,8 @@
       const fac = () => base && r() < 0.7 ? base : pick(r, ['abnegation', 'erudite', 'candor', 'amity', 'dauntless']);
       const mk = (id, a, o, opts) => {
         const [x, z] = it.at(a, o);
-        const act = new A(Object.assign({ id: 'int_' + it.id + id, app: DV.Character.fromFaction(fac(), r() < 0.5 ? 'f' : 'm', 'int:' + it.seed + id, { age: 18 + Math.floor(r() * 55) }), x, z, crowd: true }, opts || {}));
+        const f = fac(), act = new A(Object.assign({ id: 'int_' + it.id + id, app: DV.Character.fromFaction(f, r() < 0.5 ? 'f' : 'm', 'int:' + it.seed + id, { age: 18 + Math.floor(r() * 55) }), x, z, crowd: true }, opts || {}));
+        act.house = f; act.said = 0;
         it.people.push(act);
         if (it.shown === false) act.model.root.visible = false;
         return act;
@@ -538,7 +555,7 @@
       if (it.staff) { const s = mk('staff', it.staff[0], it.staff[1]); const [fx, fz] = it.at(it.staff[0], 0); s.face(fx, fz); s.action = 'idle'; s.staff = true; s.next = 3 + r() * 5; }
       const n = { library: 6, cafe: 4, bar: 4, office: 3, lobby: 2, flat: 1 + Math.floor(r() * 2) }[it.kind] || 0;
       const seats = it.seats.slice().sort(() => r() - 0.5).slice(0, n);
-      seats.forEach((st, k) => { const p = mk('p' + k, st.a, st.o, { seatY: st.y || 0.45 }); const [fx, fz] = it.at(st.face[0], st.face[1]); p.face(fx, fz); p.action = it.kind === 'library' || it.kind === 'office' ? 'sit_fold' : pick(r, ['sit', 'sit_touch', 'sit']); p.sitter = true; p.next = 4 + r() * 8; });
+      seats.forEach((st, k) => { st.taken = true; const p = mk('p' + k, st.a, st.o, { seatY: st.y || 0.45 }); const [fx, fz] = it.at(st.face[0], st.face[1]); p.face(fx, fz); p.action = it.kind === 'library' || it.kind === 'office' ? 'sit_fold' : pick(r, ['sit', 'sit_touch', 'sit']); p.sitter = true; p.next = 4 + r() * 8; });
       it.stand.forEach(([a, o], k) => { const p = mk('s' + k, a, o); const [fx, fz] = it.at(a + (r() - 0.5) * 2, o + 2); p.face(fx, fz); p.action = 'idle'; p.next = 5 + r() * 6; });
     },
     show(it, v) {
@@ -547,12 +564,12 @@
       for (const p of it.parts) p.visible = v;
       for (const a of it.people) a.model.root.visible = v;
     },
-    unpeople(it) { for (const a of it.people) a.dispose(); it.people = []; },
+    unpeople(it) { for (const a of it.people) a.dispose(); it.people = []; for (const st of it.seats || []) st.taken = false; },
     unbuild(it) {
       for (const p of it.parts || []) { if (p.parent) p.parent.remove(p); p.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
       this.unpeople(it);
       for (const b of it.cols || []) b.enabled = false;
-      it.parts = null; it.built = false; it.leaf = null; it.win = null; it.shown = undefined; it.closed = undefined; it.lock.enabled = false;
+      it.parts = null; it.built = false; it.leaf = null; it.win = null; it.shown = undefined; it.closed = undefined; it.lock.enabled = false; it.doorOpen = 0;
     },
 
     /* ---------------- the things you can do in them ---------------- */
@@ -566,6 +583,65 @@
       let best = null, bd = 1.7;
       for (const s of it.spots) { const [x, z] = it.at(s.a, s.o), d = Math.hypot(P.x - x, P.z - z); if (d < bd) { bd = d; best = { x, z, label: s.label, name: typeof s.name === 'function' ? s.name() : s.name, use: s.use }; } }
       return best;
+    },
+    // the nearest free seat in the room you're in (none while you're sitting)
+    seatHere() {
+      const P = DV.Player, it = this.current();
+      if (!it || !it.built || !it.seats || P.state === 'sitting') return null;
+      let best = null, bd = 1.0;
+      for (const st of it.seats) {
+        if (st.taken) continue;
+        const [x, z] = it.at(st.a, st.o), d = Math.hypot(P.x - x, P.z - z);
+        if (d < bd) { bd = d; best = st; }
+      }
+      if (!best) return null;
+      const [x, z] = it.at(best.a, best.o), [fx, fz] = it.at(best.face[0], best.face[1]);
+      // (you get up where you sat down from)
+      return { x, z, rot: U.yawTo(x, z, fx, fz), seatY: best.y || 0.45, act: 'sit', ax: P.x, az: P.z, st: best };
+    },
+    personHere() {
+      const P = DV.Player, it = this.current();
+      if (!it || !it.people.length) return null;
+      let best = null, bd = 1.9;
+      for (const a of it.people) { const d = Math.hypot(P.x - a.x, P.z - a.z); if (d < bd) { bd = d; best = a; } }
+      return best;
+    },
+    callName(a) {
+      const it = this.current(); if (!it) return '';
+      if (a.staff) return { cafe: 'The barista', bar: 'The bartender', store: 'The shopkeeper', lobby: 'The clerk', library: 'The librarian' }[it.kind] || 'Staff';
+      return { cafe: 'A customer', bar: 'A drinker', library: 'A reader', office: 'A clerk', lobby: 'Someone waiting', flat: 'The resident', hall: 'A neighbour', depot: 'A carter', store: 'A customer' }[it.kind] || 'Someone';
+    },
+    // what they say: their work, their House, the hour, and now and then what's in today's papers
+    talk(a) {
+      const it = this.current(); if (!it) return;
+      if (it.kind === 'library' && a.staff) { this.librarian(); return; }
+      if (it.kind === 'flat') { this.resident(it); return; }
+      const P = DV.Player, m = DV.Clock.minutes(), late = m >= 1260 || m < 300, early = m < 600 && m >= 300;
+      a.face(P.x, P.z); a.action = a.sitter ? a.action : 'talk'; a.next = 3;
+      const STAFF = {
+        cafe: ['What\'ll it be? It\'s chicory or it\'s tea. The tea\'s mostly chicory.', 'Mind the third table, the leg\'s been going since spring.', 'We had real coffee once. Somebody\'s uncle off a barge. Lasted a week.'],
+        bar: ['Cider, or the other cider. Pick.', 'No fighting. The Steadfast in the corner will tell you why.', 'Order closes us at two. Drink like you mean it.'],
+        store: ['Look all you like. Touching\'s extra.', 'Prices are on the board. The board doesn\'t haggle and neither do I.', 'Ration cards at the counter, scrip in the tin.'],
+        lobby: ['Sign in, sit down, wait. In that order.', 'Whoever you\'re here to see, they\'re in a meeting.'],
+        library: [],
+      };
+      const HOUSE = {
+        abnegation: ['Don\'t mind me. I only came in out of the cold.', 'There\'s always someone who needs the seat more. I\'ll move if you like.'],
+        erudite: ['If you\'d read the notice you\'d know the hours changed. Nobody reads the notices.', 'Ask me something. Go on. Anything.'],
+        candor: ['You look like you\'ve got something to say. Say it.', 'I don\'t like your coat. There. Now we\'re friends.'],
+        amity: ['Sit with us. There\'s room. There\'s always room.', 'Long day in the orchards. Good one, though.'],
+        dauntless: ['First Long Night I stood, I thought my hands would never be warm again.', 'Don\'t stare. Or do. Your choice, novice.'],
+      };
+      const HOUR = late ? ['Should be home. Can\'t sleep since the drones started.', 'After the ordinance the whole street goes black. Good for thinking.'] : early ? ['Too early for talking. Ask me after my cup.', 'Early shift. Everyone\'s early shift these days.'] : ['Busy today. Busier than it\'s been.', 'Afternoon\'s the worst. Everyone\'s tired and nobody\'s finished.'];
+      const r = Math.random();
+      let line;
+      if (a.staff && STAFF[it.kind] && STAFF[it.kind].length) line = U.pick(STAFF[it.kind]);
+      else if (r < 0.3 && DV.News && DV.News.headline) { const k = Math.random() < 0.5 ? 'daily' : 'report'; const hl = String(DV.News.headline(k)).toLowerCase().replace(/(^|[\s"(])([a-z])/g, (q, b, c) => b + c.toUpperCase()); line = 'Seen the ' + (k === 'daily' ? 'Daily Tell' : 'Acumen Report') + '? Front page: "' + hl + '". ' + U.pick(['Believe that and you\'ll believe anything.', 'Makes you think.', 'Somebody\'s lying, and it isn\'t me.', 'Same as yesterday, then.']); }
+      else if (r < 0.65 && HOUSE[a.house]) line = U.pick(HOUSE[a.house]);
+      else line = U.pick(HOUR);
+      a.said++;
+      DV.UI.subtitle(this.callName(a), line, 5);
+      if (a.said === 1 && DV.Stats) DV.Stats.practice('empathy', 0.5);
     },
     buy(it, price, line, item, stamina) {
       if (!DV.Wallet.spend(price, it.name)) { DV.UI.notify('You haven\'t got ' + price + ' scrip.', 'info'); return; }
@@ -612,6 +688,9 @@
       const id = U.pick(ids), d = DV.Items.defs[id];
       DV.UI.showReading(d.use.title, d.use.text);
       const w = DV.State.data.world; w.libraryReads = (w.libraryReads || 0) + 1;
+      // (the first time through each book: something learned)
+      const seen = w.libraryRead || (w.libraryRead = {});
+      if (!seen[id]) { seen[id] = true; if (DV.Stats) { DV.Stats.practice('logic', 2); DV.Stats.addXP(15, 'Read in the library: ' + d.use.title); } }
     },
     librarian() {
       DV.UI.subtitle('The librarian', U.pick(['Quietly, please. The Register has the loud books.', 'Odile Marsh started this library with forty books and a table. Most of the forty are still here.', 'Take anything down. Put it back where you found it. That\'s the whole of the rule.', 'We\'re open until the lights ordinance. After that you read by the streetlamps like everybody else.']), 5);

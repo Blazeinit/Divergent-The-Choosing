@@ -98,6 +98,41 @@ L.run('interiors: a way into every building', async (p, T, errs) => {
   T.ok(rest.libPeople >= 4 && rest.book === 'Take a book down' && rest.reads >= 1, 'the library: readers, the librarian, a book taken down off the shelves', rest);
   T.ok(rest.others === 0, 'from inside a room, the other rooms nearby are hidden', rest);
 
+  // ---- sitting down, a word with someone, a book read for the first time ----
+  const social = await ev(() => {
+    const I = DV.Interiors, z = DV.World.current, out = {};
+    const it = I.list.filter((x) => x.kind === 'cafe' && I.isOpen(x))[2];
+    const [ix, iz] = it.at(it.da, 2.0); DV.Player.place(ix, iz, 0); QA.step(0.6); QA.step(0.6);
+    const free = it.seats.find((s) => !s.taken), busy = it.seats.find((s) => s.taken);
+    out.hasFree = !!free; out.hasBusy = !!busy;
+    // next to a taken chair: no sitting there
+    if (busy) { const [bx, bz] = it.at(busy.a, busy.o); DV.Player.place(bx + 0.5, bz, 0); QA.step(0.1); const s = I.seatHere(); out.busyOffered = !!(s && s.st === busy); }
+    const [fx, fz] = it.at(free.a, free.o); DV.Player.place(fx + 0.6, fz + 0.2, 0); QA.step(0.1);
+    const ia = z.interactables.find((q) => q.id === 'interior_sit');
+    out.label = ia.cond() ? ia.label : ''; ia.onUse(); QA.step(0.2);
+    out.sitting = DV.Player.state === 'sitting'; out.at = Math.hypot(DV.Player.x - fx, DV.Player.z - fz);
+    DV.Player.standUp(); QA.step(0.2); out.stood = DV.Player.state === 'free';
+    // a customer, and what they say
+    const a = it.people.find((q) => !q.staff);
+    DV.Player.place(a.x + 0.9, a.z, 0); QA.step(0.1);
+    const t = z.interactables.find((q) => q.id === 'interior_talk');
+    out.talk = t.cond() ? t.label + ' ' + t.name : ''; t.onUse();
+    const sub = document.getElementById('hud-subtitle'); out.said = sub ? sub.textContent : '';
+    // the library: the first read of a book teaches something; the second doesn't again
+    const lib = I.list.find((x) => x.kind === 'library'), s0 = lib.spots[0];
+    const [lx, lz] = lib.at(s0.a, s0.o); DV.Player.place(lx, lz, 0); QA.step(0.6); QA.step(0.6);
+    const pick0 = DV.U.pick; DV.U.pick = (l) => l[0]; // (the same book twice)
+    const xp0 = DV.State.data.player.xp; I.readBook(); const xp1 = DV.State.data.player.xp; I.readBook(); const xp2 = DV.State.data.player.xp;
+    DV.U.pick = pick0;
+    if (DV.UI.closeReading) DV.UI.closeReading();
+    out.firstXP = xp1 - xp0; out.againXP = xp2 - xp1;
+    return out;
+  });
+  T.ok(social.hasFree && social.label === 'Sit down' && social.sitting && social.at < 0.05 && social.stood, 'sit down at a free chair in a café, and get up again', social);
+  T.ok(!social.busyOffered, 'not on a chair someone\'s already sitting in', social);
+  T.ok(/^Talk to/.test(social.talk) && social.said.length > 10, 'a word with a customer: ' + social.said, social);
+  T.ok(social.firstXP > 0 && social.againXP === 0, 'the first time through a library book: something learned (+' + social.firstXP + ' XP); not twice', social);
+
   // ---- someone from the street goes in through the door ----
   const goIn = await ev(() => {
     const I = DV.Interiors, z = DV.World.current, lv = z.lives;
