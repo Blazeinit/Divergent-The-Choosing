@@ -708,7 +708,26 @@
       c.turn = Object.assign({ u: 0, lane: c.plan.lane, j: nj.j, vmax: c.plan.turn === 'right' ? 4.5 : 6, side: c.plan.turn }, path);
       return true;
     }
+    indoors() { const P = DV.Player, rm = this.zone.roomAt(P.x, P.z); return !!(rm && !rm.exterior); }
+    // a driver at the wheel of a car near you (seen through the glass), let go when it's further off
+    driver(c, on, dt) {
+      if (on && !c.driver && c.v.seat && (this.nDrivers || 0) < 12) {
+        const f = (DV.CityMap.district(c.x, c.z).d || {}).faction || 'neutral', seed = 'drv:' + c.id;
+        const app = DV.Character.fromFaction(f === 'neutral' ? ['candor', 'erudite', 'abnegation', 'amity', 'dauntless'][c.id % 5] : f, c.id % 2 ? 'f' : 'm', seed, { age: 24 + (c.id * 7) % 40 });
+        const m = DV.Character.create(app);
+        m.root.position.set(c.v.seat[0], 0, c.v.seat[2]);
+        c.v.root.add(m.root);
+        c.driver = m; this.nDrivers = (this.nDrivers || 0) + 1;
+      } else if (!on && c.driver) this.dropDriver(c);
+      if (c.driver) c.driver.animate(dt, { action: 'sit', seatY: c.v.seat[1], speed: 0, lookYaw: c.turn ? (c.turn.side === 'left' ? 0.5 : -0.5) : 0 });
+    }
+    dropDriver(c) {
+      if (!c.driver) return;
+      if (c.driver.root.parent) c.driver.root.parent.remove(c.driver.root);
+      c.driver.dispose(); c.driver = null; this.nDrivers--;
+    }
     releaseCar(c) {
+      this.dropDriver(c);
       if (c.v.root.parent) c.v.root.parent.remove(c.v.root);
       c.v.mesh.material.dispose();
       if (c.sound) { c.sound.stop(); c.sound = null; }
@@ -719,6 +738,9 @@
         const c = this.cars[i], l = c.lane;
         const d = Math.hypot(c.x - px, c.z - pz);
         if (d > CAR_FAR || c.gone || (!c.turn && (l.dir > 0 ? c.s > l.s1 : c.s < l.s0))) { this.releaseCar(c); this.cars.splice(i, 1); continue; }
+        // (glass you can see into, and a driver, only up close and out in the street)
+        if (c.v.setNear) c.v.setNear(d < 45);
+        this.driver(c, d < 40 && this.shown !== false && !this.indoors(), dt);
         // what's ahead of it: you, someone crossing, the car in front (or one turning across)
         // (it looks far enough ahead to stop in, at a comfortable 5 m/s², with a beat to react)
         const hw = c.v.width / 2 + 0.55, look = c.v.length / 2 + 4 + c.speed * 0.6 + (c.speed * c.speed) / 10;

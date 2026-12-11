@@ -560,17 +560,19 @@
       if (r() < 0.6) put('hydrant', sd.a + 3.5 + r() * 2, 0.45, 0.22, 0.22);
       if (r() < dz.mail) put('mailbox', sd.b - 5.5 - r() * 3, 0.6, 0.3, 0.3);
       if (r() < dz.fire) put('firebox', sd.b - 9.5 - r() * 3, 0.4, 0.15, 0.15);
-      // benches, bins and newspaper boxes back by the building fronts (a bin with rubbish bags by it)
+      // benches, bins and newspaper boxes out in the strip by the kerb with the lamps and the trees, off the
+      // walking line (INS 1.6 in, js/game/streetlife.js) and their footprints short of it (the walkways cut a line
+      // that runs into one): the benches facing the shops (a bin with rubbish bags by it)
       for (let t = sd.a + 12; t < sd.b - 12; t += 14) {
         const q = r();
-        if (q < dz.bench) { if (put('bench', t, 2.55, 0.95, 0.3) && this.r2() < 0.08) this.add('ball', ...P(t + 1.4 + this.r2(), 2.1), 0, { force: true }); } // (somebody's left their ball by the bench)
+        if (q < dz.bench) { if (put('bench', t, 0.55, 0.95, 0.3, face + Math.PI, { r: 0.5 }) && this.r2() < 0.08) this.add('ball', ...P(t + 1.4 + this.r2(), 0.35), 0, { force: true }); } // (somebody's left their ball by the bench)
         else if (q < dz.bench + dz.bin) {
           if (put('bin', t, 0.5, 0.32, 0.32)) {
             if (r() < dz.bags) put('bag', t + 0.75, 0.55, 0.3, 0.3, r() * 6.28);
             if (this.r2() < 0.35) this.add('can', ...P(t - 0.55 - this.r2() * 0.3, 0.35 + this.r2() * 0.4), this.r2() * 6.28, { force: true }); // (one that missed)
           }
         }
-        else if (q < dz.bench + dz.bin + dz.news) put('news', t, 2.6, 0.58, 0.3);
+        else if (q < dz.bench + dz.bin + dz.news) put('news', t, 0.5, 0.58, 0.3, undefined, { r: 0.4 }); // (a footprint its own size: not reaching the walking line)
       }
       // half way between those: planters, a bike rack, a phone booth; bollards by a door
       for (let t = sd.a + 19; t < sd.b - 8; t += 14) {
@@ -829,6 +831,16 @@
     piece, LOOSE,
     // how far on the lamps are (0 by day … 1 at night)
     lampsLevel() { return glowMats ? glowMats.on : 0; },
+    lampMats() { return mats(); }, // (the halos' and pools' materials: js/engine/nightlights.js swells them in fog)
+    // the working lamps' heads in the chunks built near (cx, cz): [[x, y, z], …]
+    lampHeads(kit, cx, cz, r) {
+      const out = [];
+      for (const c of kit.chunks.values()) {
+        if (Math.abs(c.cx - cx) > r + 60 || Math.abs(c.cz - cz) > r + 60) continue;
+        for (const it of c.items) if (it.name === 'lamp') { const x = it.x + Math.sin(it.rot) * 1.5, z = it.z + Math.cos(it.rot) * 1.5; if (Math.hypot(x - cx, z - cz) < r) out.push([x, 5.91, z]); }
+      }
+      return out;
+    },
     // 0 (day) … 1 (night): every lamp in the zone, all at once
     lampsOn(k, zone) {
       const M = mats();

@@ -1666,8 +1666,17 @@
       const wet = DV.Weather ? DV.Weather.now() : 0;
       // (and a dust storm off the plains: the sun goes copper, the air thick, the distance gone)
       const dust = DV.Weather && DV.Weather.dustNow ? DV.Weather.dustNow() : 0;
-      if (this.tod && Math.abs(this.tod.m - m) < 0.5 && Math.abs(this.tod.wet - wet) < 0.01 && Math.abs(this.tod.dust - dust) < 0.01) return;
+      // (and the day's sky: cloud cover, and fog in the morning or after dark)
+      const fog = DV.Weather && DV.Weather.fogNow ? DV.Weather.fogNow() : 0, cloud = DV.Weather && DV.Weather.cloudNow ? DV.Weather.cloudNow() : 0;
+      if (this.tod && Math.abs(this.tod.m - m) < 0.5 && Math.abs(this.tod.wet - wet) < 0.01 && Math.abs(this.tod.dust - dust) < 0.01 && Math.abs(this.tod.fog - fog) < 0.01 && Math.abs(this.tod.cloud - cloud) < 0.01) return;
       const T = todAt(m), B = this.base, u = this.sky.userData.dome.material.uniforms;
+      // a grey day: the sun behind it, the light flatter, the windows on a little earlier
+      if (cloud > 0) {
+        T.sky *= 1 - 0.16 * cloud; T.glow *= 1 - 0.55 * cloud; T.lit += (1 - T.lit) * 0.12 * cloud;
+        const g0 = (T.tint[0] + T.tint[1] + T.tint[2]) / 3;
+        T.tint = T.tint.map((c) => c + (g0 - c) * 0.4 * cloud);
+      }
+      if (fog > 0) { T.glow *= 1 - 0.7 * fog; T.stars *= 1 - fog; }
       // overcast: the light goes flat and grey, the windows and the lamps come on early
       T.sky *= 1 - 0.32 * wet;
       T.glow *= 1 - 0.85 * wet;
@@ -1679,13 +1688,13 @@
         T.sky *= 1 - 0.38 * dust; T.glow *= 1 - 0.9 * dust;
         T.tint = T.tint.map((c, i) => c + (c * am[i] - c) * dust);
       }
-      this.tod = Object.assign({ m, wet, dust }, T);
+      this.tod = Object.assign({ m, wet, dust, fog, cloud }, T);
       const tint = (c, base, k) => c.copy(base).multiplyScalar(k).multiply(new THREE.Color(T.tint[0], T.tint[1], T.tint[2]));
       u.top.value.copy(B.top).multiplyScalar(T.sky * (T.sky < 1 ? 0.85 : 1));
       tint(u.horizon.value, B.horizon, 0.35 + 0.65 * T.sky);
       if (wet > 0) { const g = (u.top.value.r + u.top.value.g + u.top.value.b) / 3; u.top.value.lerp(new THREE.Color(g, g, g * 1.04), 0.6 * wet); }
       if (dust > 0) u.top.value.lerp(new THREE.Color(0.5, 0.36, 0.22).multiplyScalar(0.4 + 0.6 * T.sky), 0.7 * dust);
-      u.clouds.value = Math.min(1, B.clouds + 0.5 * wet + 0.4 * dust);
+      u.clouds.value = Math.min(1, B.clouds + 0.5 * wet + 0.4 * dust + 0.45 * cloud);
       u.ground.value.copy(B.ground).multiplyScalar(T.sky);
       u.glow.value = T.glow;
       u.stars.value = Math.max(B.stars, T.stars);
@@ -1697,12 +1706,25 @@
         // (the rain closes the distance in)
         if (fb.b.far0 === undefined) { fb.b.near0 = fb.b.near; fb.b.far0 = fb.b.far; }
         const thick = Math.max(wet, dust * 1.15);
-        fb.b.near = fb.b.near0 * (1 - 0.5 * thick); fb.b.far = fb.b.far0 * (1 - 0.42 * thick);
+        // fog: the distance goes in a few blocks, grey-white by day, by night the colour of the city's light in it
+        const fg = Math.max(fog, 0.25 * wet);
+        fb.b.near = fb.b.near0 * (1 - 0.5 * thick) * (1 - 0.92 * fg); fb.b.far = fb.b.far0 * (1 - 0.42 * thick) * (1 - 0.8 * fg);
+        if (fg > 0) {
+          const day = new THREE.Color(0.7, 0.72, 0.74), night = new THREE.Color(0.13, 0.115, 0.1);
+          fb.b.c.lerp(night.lerp(day, U.clamp(T.sky * 1.1, 0, 1)), 0.75 * fg);
+          u.horizon.value.lerp(fb.b.c, 0.85 * fg);
+          u.top.value.lerp(fb.b.c, 0.45 * fg);
+        }
       }
       const city = zone.city;
       if (city) {
         if (!city.baseHaze) city.baseHaze = city.shared.hazeColor.value.clone();
         tint(city.shared.hazeColor.value, city.baseHaze, 0.3 + 0.7 * T.sky);
+        // (fog: the buildings go into it a block or two off, the haze the fog's own colour)
+        if (city.baseHazeK === undefined) city.baseHazeK = city.shared.hazeK.value;
+        const fgc = Math.max(fog, 0.25 * wet);
+        city.shared.hazeK.value = city.baseHazeK * (1 + 9 * fgc * fgc + 1.5 * fgc);
+        if (fgc > 0 && fb) city.shared.hazeColor.value.lerp(fb.b.c, 0.85 * fgc);
         city.shared.ambient.value.setScalar(0.38 + 0.62 * T.sky);
         // the lights ordinance: at midnight the city's windows go dark (all but a few — and Erudite's, js/game/cityplaces.js)
         const ord = m >= 1430 ? 1 - 0.85 * (m - 1430) / 10 : m < 315 ? 0.15 : m < 330 ? 0.15 + 0.85 * (m - 315) / 15 : 1;

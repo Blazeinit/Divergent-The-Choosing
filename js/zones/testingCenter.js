@@ -829,6 +829,8 @@
       const waterfront = DV.Waterfront.attach(zone, city);
       // Erudite's machinery: pylons, cameras and cables, the screens, the turbines on the Fence (js/game/citytech.js)
       const tech = DV.CityTech.attach(zone, city);
+      // the light at night on the street: lamp beams, the windows' spill, headlights (js/engine/nightlights.js)
+      const nightLights = DV.NightLights.attach(zone, city);
       // and the people out there with a story: the city's side quests (js/game/cityquests.js)
       const acts = DV.Activities.attach(zone, city, life);
       const pastimes = DV.Pastimes.attach(zone, city);
@@ -865,6 +867,7 @@
         metro.update(dt);
         waterfront.update(dt);
         tech.update(dt);
+        nightLights.update(dt);
         stories.update(dt);
         shops.update(dt);
         lives.update(dt);

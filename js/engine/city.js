@@ -736,7 +736,7 @@
     const keep = o.keepClear || [];
     const walk = o.walk || null;
     const inRect = (x, z, q, pad) => x > q[0] - (pad || 0) && x < q[2] + (pad || 0) && z > q[1] - (pad || 0) && z < q[3] + (pad || 0);
-    if (walk) { B.solids = []; B.pads = []; B.avoid = []; B.signs = []; B.fence = []; B.yards = []; B.lots = []; }
+    if (walk) { B.solids = []; B.pads = []; B.avoid = []; B.signs = []; B.fence = []; B.yards = []; B.lots = []; B.shopRows = []; }
 
     // ground: asphalt, block pads, marsh beyond the city (a walkable city lays its own,
     // textured, ground in build(): see walkGround)
@@ -1021,6 +1021,7 @@
       if (home) shops = [];
     }
     B.box(x, z, bw, bd, 0, h, 0, style, tint, seed, { shops, blank });
+    if (B.shopRows && shops && shops.length) B.shopRows.push({ x, z, bw, bd, faces: shops, h: S.floor }); // (their windows' light on the pavement at night: js/engine/nightlights.js)
     const masonry = style === 'brick' || style === 'stone' || style === 'loft';
     let top = h, crest = h;
     B.part = 'cornices';
@@ -1877,7 +1878,7 @@
     const c = o.centre || [(o.campus[0] + o.campus[2]) / 2, (o.campus[1] + o.campus[3]) / 2];
     const campus = o.campus, R = (W.edge || W.fence) + 40, marshX = o.marshX || 1e9;
     const WL = W.wall || { cordon: W.fence, outer: W.fence };
-    const out = { open: [], pads: B.pads, solids: B.solids, campus, limit: WL.cordon - 1.4, edge: W.edge || WL.cordon, shore: marshX - 3.6, fence: W.fence, wall: WL, lamps: B.lamps || [], signs: [], mats: [], farm: [] };
+    const out = { open: [], pads: B.pads, solids: B.solids, campus, limit: WL.cordon - 1.4, edge: W.edge || WL.cordon, shore: marshX - 3.6, fence: W.fence, wall: WL, lamps: B.lamps || [], signs: [], mats: [], farm: [], shopRows: B.shopRows || [] };
     const mk = (g, key, opts) => {
       const base = DV.Mat.get(key);
       const m = new THREE.MeshBasicMaterial(Object.assign({ map: base.map, vertexColors: true, fog: true }, opts || {}));

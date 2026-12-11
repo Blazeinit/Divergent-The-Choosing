@@ -38,14 +38,16 @@
       g.computeVertexNormals();
       const p = g.attributes.position.array, n = g.attributes.normal.array;
       const emit = opts && opts.emit;
+      // (a window marked glass goes in its own arrays: drawn see-through when the car's its own mesh)
+      const P = opts && opts.glass ? (this.gpos = this.gpos || []) : this.pos, C = opts && opts.glass ? (this.gcol = this.gcol || []) : this.col;
       for (let i = 0; i < p.length; i += 3) {
-        this.pos.push(p[i], p[i + 1], p[i + 2]);
+        P.push(p[i], p[i + 1], p[i + 2]);
         const d = n[i] * SUN.x + n[i + 1] * SUN.y + n[i + 2] * SUN.z;
         // (the sun, the sky on the upward faces, and darker low down where the road shades it)
         const ao = U.clamp(0.62 + p[i + 1] * 0.75, 0.62, 1);
         const k = emit ? 1 : (0.5 + 0.36 * Math.max(0, d) + 0.16 * Math.max(0, n[i + 1])) * ao;
         const sky = emit ? 0 : Math.max(0, n[i + 1]) * 0.05;
-        this.col.push(c[0] * k + sky, c[1] * k + sky, c[2] * k + sky * 1.4);
+        C.push(c[0] * k + sky, c[1] * k + sky, c[2] * k + sky * 1.4);
       }
       geo.dispose();
       if (g !== geo) g.dispose();
@@ -150,10 +152,21 @@
       }
     }
     get count() { return this.pos.length / 3; }
-    geometry() {
+    // the body (and, with all, the glass in with it, opaque: for a car merged into a street's mesh)
+    geometry(all) {
       const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3));
-      g.setAttribute('color', new THREE.Float32BufferAttribute(this.col, 3));
+      const pos = all && this.gpos ? this.pos.concat(this.gpos) : this.pos, col = all && this.gcol ? this.col.concat(this.gcol) : this.col;
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      g.computeBoundingSphere();
+      return g;
+    }
+    // the glass alone (null if none was marked)
+    glassGeometry() {
+      if (!this.gpos || !this.gpos.length) return null;
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(this.gpos, 3));
+      g.setAttribute('color', new THREE.Float32BufferAttribute(this.gcol, 3));
       g.computeBoundingSphere();
       return g;
     }
@@ -250,21 +263,42 @@
   const poly = (pts) => { const sh = new THREE.Shape(); sh.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i++) sh.lineTo(pts[i][0], pts[i][1]); sh.closePath(); return sh; };
   const lerp = (a, b, k) => a + (b - a) * k;
   // glass on a raked face from p0 to p1 (side profile points), across half-width hw; both ways round
-  function screen(M, p0, p1, hw, col) {
+  function screen(M, p0, p1, hw, col, opts) {
     const du = p1[0] - p0[0], dv = p1[1] - p0[1], l = Math.hypot(du, dv) || 1;
     const sg = du < 0 ? 1 : -1; // (outward: forward-and-up on a windscreen, back-and-up on a rear window)
     const nu = (sg * dv) / l * 0.014, nv = (-sg * du) / l * 0.014;
     const A = [-hw, p0[1] + nv, p0[0] + nu], B = [hw, p0[1] + nv, p0[0] + nu], C = [hw, p1[1] + nv, p1[0] + nu], D = [-hw, p1[1] + nv, p1[0] + nu];
-    M.quad(A, B, C, D, col); M.quad(A, D, C, B, col);
+    M.quad(A, B, C, D, col, opts); M.quad(A, D, C, B, col, opts);
   }
   // the glasshouse: g = { a0, a1 (the windscreen's foot and head), c1, c0 (the rear window's head and foot),
   // W, b, bp (the B pillar's u, or null for two doors), cp (a third, quarter window's pillar) }
   function cabin(M, g, body, opts) {
     opts = opts || {};
-    M.side(poly([g.a0, g.a1, g.c1, g.c0]), g.W, body, g.b);
     const ins = 0.085, yb = g.a0[1] + 0.05, yt = Math.min(g.a1[1], g.c1[1]) - 0.08;
     const fr = (y) => lerp(g.a0[0], g.a1[0], (y - g.a0[1]) / (g.a1[1] - g.a0[1])) - ins;
     const rr = (y) => lerp(g.c0[0], g.c1[0], (y - g.c0[1]) / (g.c1[1] - g.c0[1])) + ins;
+    // a shell, not a block: the roof, the pillars and rails round the windows, a dark floor at the sill, the dash,
+    // the seats and the wheel (you see them, and whoever's driving, through the glass)
+    const fl = (y) => lerp(g.a0[0], g.a1[0], (y - g.a0[1]) / (g.a1[1] - g.a0[1])), rl = (y) => lerp(g.c0[0], g.c1[0], (y - g.c0[1]) / (g.c1[1] - g.c0[1]));
+    M.side(poly([[g.a1[0], g.a1[1] - 0.07], g.a1, g.c1, [g.c1[0], g.c1[1] - 0.07]]), g.W, body, Math.min(g.b, 0.03)); // the roof
+    const frame = [
+      [[fl(yb), yb], [fl(yt), yt], [fr(yt), yt], [fr(yb), yb]], // the A pillar
+      [[rr(yb), yb], [rr(yt), yt], [rl(yt), yt], [rl(yb), yb]], // the C pillar
+      [[fl(yt), yt], g.a1, g.c1, [rl(yt), yt]], // the rail over the windows
+      [g.a0, [fl(yb), yb], [rl(yb), yb], g.c0], // the sill under them
+    ];
+    for (const u of [g.bp, g.cp]) if (u !== null && u !== undefined) frame.push([[u - 0.05, yb], [u - 0.05, yt], [u + 0.05, yt], [u + 0.05, yb]]);
+    for (const pts of frame) for (const sd of [-1, 1]) M.slab(pts, sd * (g.W / 2), 0.05, body);
+    const IN = [0.11, 0.105, 0.1], SEAT = opts.seat || [0.22, 0.2, 0.19];
+    const fu = g.a0[0], ru = g.c0[0], sill = Math.min(g.a0[1], g.c0[1]);
+    M.box(0, sill + 0.005, (fu + ru) / 2, g.W - 0.08, 0.012, fu - ru, IN); // the floor you see (the car's solid below)
+    M.box(0, g.a0[1] + 0.04, fu - 0.2, g.W - 0.1, 0.14, 0.42, [0.07, 0.07, 0.075]); // the dash
+    const su = g.bp !== null && g.bp !== undefined ? g.bp + 0.12 : (fu + ru) / 2 - 0.1; // (the front seats, just ahead of the B pillar)
+    // (the seats sit down in the body: their backs and headrests show over the sill)
+    for (const sx of [-0.36, 0.36]) { M.push(sx, sill - 0.04, su - 0.2, 0, -0.18, 0); M.box(0, 0, 0, 0.46, 0.6, 0.1, SEAT); M.box(0, 0.38, 0, 0.26, 0.16, 0.08, SEAT); M.pop(); }
+    if (g.bp !== null && g.bp !== undefined && su - ru > 0.9) { const bu = ru + 0.42; M.push(0, sill - 0.06, bu - 0.12, 0, -0.16, 0); M.box(0, 0, 0, g.W - 0.22, 0.52, 0.1, SEAT); M.pop(); }
+    M.driverSeat = [0.36, sill - 0.5, su - 0.05]; // (x, the seat's height, along: for a driver, js/game/streetlife.js)
+    const wh = new THREE.TorusGeometry(0.17, 0.022, 6, 16); wh.rotateX(0.5); wh.translate(0.36, g.a0[1] + 0.16, fu - 0.46); M.add(wh, [0.05, 0.05, 0.05]); // the wheel (driving on the left)
     const cuts = [g.bp, g.cp].filter((u) => u !== null && u !== undefined).sort((p, q) => q - p);
     const wins = [];
     let front = (y) => fr(y);
@@ -273,10 +307,10 @@
     for (const [f, r] of wins) {
       const pts = [[r(yb), yb], [f(yb), yb], [f(yt), yt], [r(yt), yt]];
       if (pts[1][0] - pts[0][0] < 0.12) continue;
-      for (const sd of [-1, 1]) M.slab(pts, sd * (g.W / 2 + 0.006), 0.012, opts.tint || GLASS);
+      for (const sd of [-1, 1]) M.slab(pts, sd * (g.W / 2 + 0.006), 0.012, opts.tint || GLASS, { glass: true });
     }
-    screen(M, [g.a0[0] - 0.02, g.a0[1] + 0.03], [g.a1[0] + 0.03, g.a1[1] - 0.05], g.W / 2 - 0.09, GLASS_HI);
-    screen(M, [g.c0[0] + 0.02, g.c0[1] + 0.03], [g.c1[0] - 0.03, g.c1[1] - 0.05], g.W / 2 - 0.1, GLASS);
+    screen(M, [g.a0[0] - 0.02, g.a0[1] + 0.03], [g.a1[0] + 0.03, g.a1[1] - 0.05], g.W / 2 - 0.02, GLASS_HI, { glass: true });
+    screen(M, [g.c0[0] + 0.02, g.c0[1] + 0.03], [g.c1[0] - 0.03, g.c1[1] - 0.05], g.W / 2 - 0.02, GLASS, { glass: true });
     // wipers at the foot of the screen
     for (const sx of [-0.32, 0.22]) M.box(sx, g.a0[1] + 0.035, g.a0[0] - 0.08, 0.5, 0.014, 0.02, [0.06, 0.06, 0.06]);
   }
@@ -527,6 +561,8 @@
     if (!mats[k]) mats[k] = new THREE.MeshBasicMaterial({ vertexColors: true, fog: true });
     return mats[k];
   };
+  let glassMat = null;
+  const glassMaterial = () => glassMat || (glassMat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.38, depthWrite: false, fog: true, side: THREE.DoubleSide }));
   // shared geometry per (kind, colour, wreck): a street of parked cars builds each model once
   const geoCache = {};
 
@@ -542,13 +578,13 @@
       if (!entry) {
         const M = new MB();
         const info = KINDS[kind](M, opts);
-        const geo = M.geometry();
+        if (M.driverSeat) info.seat = M.driverSeat;
+        const geo = M.geometry(true), body = M.geometry(), glass = M.glassGeometry(); // (geo: all of it, glass opaque, to merge into a street)
         if (opts.wreck) {
           // rust and grime: darken and redden, and sit it down on its flat tyre
-          const c = geo.attributes.color.array;
-          for (let i = 0; i < c.length; i += 3) { const l = (c[i] + c[i + 1] + c[i + 2]) / 3; c[i] = l * 0.62 + 0.08; c[i + 1] = l * 0.5 + 0.04; c[i + 2] = l * 0.42 + 0.02; }
+          for (const gg of [geo, body]) { const c = gg.attributes.color.array; for (let i = 0; i < c.length; i += 3) { const l = (c[i] + c[i + 1] + c[i + 2]) / 3; c[i] = l * 0.62 + 0.08; c[i + 1] = l * 0.5 + 0.04; c[i + 2] = l * 0.42 + 0.02; } }
         }
-        entry = geoCache[key] = { geo, info };
+        entry = geoCache[key] = { geo, body, glass: opts.wreck ? null : glass, info };
       }
       return entry;
     },
@@ -556,11 +592,29 @@
       opts = Object.assign({ seed: 0 }, opts || {});
       const entry = this.model(kind, opts);
       const root = new THREE.Group();
-      const mesh = new THREE.Mesh(entry.geo, material(opts.wreck));
+      const mesh = new THREE.Mesh(entry.body, material(opts.wreck));
       mesh.frustumCulled = true;
       root.add(mesh);
+      // the windows: see-through (the seats, the wheel, whoever's driving)
+      if (entry.glass) {
+        const gm = new THREE.Mesh(entry.glass, glassMaterial());
+        gm.name = 'car_glass'; gm.renderOrder = 3;
+        root.add(gm);
+      }
       root.userData.vehicle = kind;
-      return { root, mesh, kind, length: entry.info.length, width: entry.info.width, height: entry.info.height, wheels: entry.info.wheels };
+      const out = { root, mesh, kind, length: entry.info.length, width: entry.info.width, height: entry.info.height, wheels: entry.info.wheels, seat: entry.glass ? entry.info.seat : null };
+      // up close, see-through glass (two draws); further off, the windows opaque in the one mesh
+      out.near = true;
+      out.setNear = (on) => {
+        if (!entry.glass || out.near === on) return;
+        out.near = on;
+        mesh.geometry = on ? entry.body : entry.geo;
+        const g = root.getObjectByName('car_glass'); if (g) g.visible = on;
+      };
+      // (a vehicle that stands where it's put keeps its windows opaque, one draw; traffic opens them up close,
+      // js/game/streetlife.js, or ask for it: opts.glass)
+      if (!opts.glass) out.setNear(false);
+      return out;
     },
     // a vehicle parked in a zone: added to the zone's scene group, solid, lit like everything else there
     park(zone, kind, x, z, rot, opts) {
