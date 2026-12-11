@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OATHBOUND — Build 3: Hearth, the first week ("Nothing for Yourself")
+   OATHBOUND — Build 3: Temperance, the first week ("Nothing for Yourself")
    Day 3   The supply run. A cart on the street with eight loaves, three
            blankets, two medicine kits — and seven people waiting, who all
            need more than that. Find out what each of them needs before you
@@ -8,7 +8,7 @@
    Day 3   Dinner at the Hayes house, where you may only speak to ask about
            somebody else.
    Day 4   After curfew, a sealed envelope from Joan for a man called Ezra
-           at the warehouse on the east end — past the Warden patrol.
+           at the warehouse on the east end — past the Steadfast patrol.
    Day 5   Joan doesn't rank anybody. She sits with you on the bench and
            tells you what she saw.
    ========================================================================== */
@@ -30,12 +30,12 @@
     props.push({ type: 'wall_block', x: 61, z: 8, w: 1.2, d: 10, h: 6, mat: 'brick' });
     props.push({ type: 'crate', x: 58.6, z: 4.2, size: 0.9 }, { type: 'crate', x: 58.9, z: 5.1, size: 0.7 }, { type: 'barrel', x: 58.4, z: 12.2 });
     DV.Zones.define('abn_night', Object.assign({}, base, {
-      name: 'Hearth Sector',
+      name: 'Temperance Sector',
       region: 'The grey streets, after curfew',
       fog: { color: 0x0c1018, near: 30, far: 220 },
       sky: { top: 0x04060c, horizon: 0x161c2a, ground: 0x05070a, skyline: false },
       exterior: { sunDir: [0.3, 0.8, 0.2], sunColor: [0.1, 0.11, 0.16], ambient: [0.12, 0.13, 0.18] },
-      rooms: [{ id: 'abn_street', name: 'Hearth Sector', x0: 0, z0: 0, x1: 60, z1: 16, exterior: true, floor: 'asphalt', edge: 'none', light: { ambient: [0.12, 0.13, 0.18], list: [[10.5, 1.9, 1.0], [37.5, 1.9, 1.0], [24, 14.1, 1.0], [51, 14.1, 1.0], [59.2, 8, 0.7, 3.2]], range: 9, color: [1, 0.84, 0.58] } }],
+      rooms: [{ id: 'abn_street', name: 'Temperance Sector', x0: 0, z0: 0, x1: 60, z1: 16, exterior: true, floor: 'asphalt', edge: 'none', light: { ambient: [0.12, 0.13, 0.18], list: [[10.5, 1.9, 1.0], [37.5, 1.9, 1.0], [24, 14.1, 1.0], [51, 14.1, 1.0], [59.2, 8, 0.7, 3.2]], range: 9, color: [1, 0.84, 0.58] } }],
       props,
       spawn: { x: 30, z: 13.2, rot: -Math.PI / 2 },
       build(ctx) {
@@ -54,7 +54,7 @@
     ];
     DV.Zones.define('abn_home', {
       name: 'The Hayes House',
-      region: 'Hearth Sector',
+      region: 'Temperance Sector',
       chapter: true, noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 10, z1: 9 },
       buildingHeight: 6,
@@ -79,7 +79,7 @@
     { id: 'tam', name: 'Old Tam', sex: 'm', age: 78, x: 41.0, z: 2.2, act: 'crouch', need: { blanket: 1, bread: 1 }, crit: 'blanket', line: 'Sleeps under the high line tracks. His coat is more hole than coat.' },
     { id: 'rena', name: 'Rena', sex: 'f', age: 26, x: 55.6, z: 11.6, act: 'idle', need: { bread: 2, blanket: 1 }, line: 'Pregnant, and trying not to look it.' },
     { id: 'ivo', name: 'Ivo Brandt', sex: 'm', age: 45, x: 49.0, z: 8.6, act: 'arms_crossed', need: { medicine: 1, bread: 1 }, crit: 'medicine', line: 'A rag wrapped round his right hand, dark at the knuckles.' },
-    { id: 'price', name: 'Mrs. Price', sex: 'f', age: 64, x: 33.6, z: 1.4, act: 'idle', faction: 'abnegation', need: { bread: 1 }, line: 'Hearth grey. A neighbour. She says she\'s only watching.' },
+    { id: 'price', name: 'Mrs. Price', sex: 'f', age: 64, x: 33.6, z: 1.4, act: 'idle', faction: 'abnegation', need: { bread: 1 }, line: 'Temperance grey. A neighbour. She says she\'s only watching.' },
   ];
   const STOCK0 = { bread: 8, blanket: 3, medicine: 2 };
   const ITEM = { bread: 'a loaf of bread', blanket: 'a blanket', medicine: 'a medicine kit', lunch: 'your own lunch' };
@@ -113,7 +113,7 @@
 
   /* ============================== the week ============================== */
   const STEPS = {
-    run: { day: 3, time: '09:00', title: 'HEARTH\nTHE FIRST WEEK · DAY 3' },
+    run: { day: 3, time: '09:00', title: 'TEMPERANCE\nTHE FIRST WEEK · DAY 3' },
     dinner: { day: 3, time: '18:30', title: 'DAY 3 · EVENING\nTHE HAYES HOUSE' },
     night: { day: 4, time: '22:40', title: 'DAY 4 · 22:40\nAFTER CURFEW' },
     reflect: { day: 5, time: '07:30', title: 'DAY 5' },
@@ -293,15 +293,15 @@
       Ch.ezra = Ch.actor({ id: 'ezra', name: 'Ezra', faction: 'factionless', app: adult('factionless', 'm', 'ezra-warehouse', 54, 1.04), x: 58.6, z: 8.8, rot: -Math.PI / 2, action: 'arms_crossed' });
       Ch.interact({ id: 'ezra_talk', kind: 'action', x: () => Ch.ezra.x, y: 1.4, z: () => Ch.ezra.z, radius: 1.9, label: 'Give him the envelope', name: 'Ezra', cond: () => !FW().was('delivered'), onUse: () => { Ch.ezra.face(DV.Player.x, DV.Player.z); Ch.scene('abn_ezra', { speaker: 'Ezra', faction: 'factionless' }); } });
       Ch.interact({ id: 'open_env', kind: 'action', x: () => DV.Player.x, y: 1.0, z: () => DV.Player.z, radius: 99, bias: 50, label: 'Open the envelope', name: 'Joan\'s Envelope', cond: () => !FW().was('opened') && !FW().was('delivered') && !Ch.flag('stopped'), onUse: () => this.openEnvelope(Ch) });
-      // the patrol: one the Wardens with a torch, up and down the middle of the street
-      Ch.guard = Ch.actor({ id: 'guard', name: 'Warden Patrol', faction: 'dauntless', app: adult('dauntless', 'm', 'abn-patrol', 28, 1.06), x: 44, z: 8, rot: -Math.PI / 2, action: 'idle' });
+      // the patrol: one the Steadfast with a torch, up and down the middle of the street
+      Ch.guard = Ch.actor({ id: 'guard', name: 'Steadfast Patrol', faction: 'dauntless', app: adult('dauntless', 'm', 'abn-patrol', 28, 1.06), x: 44, z: 8, rot: -Math.PI / 2, action: 'idle' });
       Ch.guard.spd = 1.1;
       Ch.patrolLeg = 0;
       const cone = new THREE.Mesh(new THREE.CircleGeometry(6.5, 18, -0.5, 1.0), new THREE.MeshBasicMaterial({ color: 0xfff0b0, transparent: true, opacity: 0.18, depthWrite: false }));
       cone.rotation.x = -Math.PI / 2;
       cone.position.y = 0.03;
       Ch.cone = Ch.addObject(cone);
-      Ch.after(1.2, () => DV.UI.notify('A Warden patrol walks the street after curfew. Keep to the doorways and stay low (C) — he only sees what his torch finds.', 'info'));
+      Ch.after(1.2, () => DV.UI.notify('A Steadfast patrol walks the street after curfew. Keep to the doorways and stay low (C) — he only sees what his torch finds.', 'info'));
       // (a save from after the delivery: home)
       if (FW().was('delivered')) Ch.after(1.0, () => FW().next(Ch, 'reflect', STEPS.reflect.title));
     },
@@ -339,7 +339,7 @@
       Ch.guard.face(DV.Player.x, DV.Player.z);
       DV.Audio.play('check_fail', { volume: 0.5 });
       Ch.say(Ch.guard, 'Hey! You. Stay where you are.', 2.4);
-      Ch.after(1.0, () => Ch.scene('abn_patrol', { speaker: 'Warden Patrol', faction: 'dauntless' }));
+      Ch.after(1.0, () => Ch.scene('abn_patrol', { speaker: 'Steadfast Patrol', faction: 'dauntless' }));
     },
     openEnvelope(Ch) {
       FW().note('opened');
@@ -347,9 +347,9 @@
       DV.Audio.play('paper');
       const div = !!APT().divergent;
       DV.UI.showReading('Joan\'s Envelope', 'Plain paper, Joan\'s small upright hand. No greeting.\n\n' +
-        '"E. — Four more. Lumen has started asking for files by name.\n\n' +
-        '  The Wren girl, Sector 2 — recorded the Tillers, manually. Moved.\n' +
-        '  T. Okafor — recorded the Tellers, manually. Will need papers.\n' +
+        '"E. — Four more. Acumen has started asking for files by name.\n\n' +
+        '  The Wren girl, Sector 2 — recorded Concord, manually. Moved.\n' +
+        '  T. Okafor — recorded Veracity, manually. Will need papers.\n' +
         (div ? '  ' + PL().name + ' — recorded ' + DV.Factions.name(APT().recordedAs || 'abnegation') + ', manually. One of ours now. Do NOT let them take this one.\n' : '  A boy in Sector 5 — I don\'t have his name yet. I will.\n') +
         '\nBurn this. — J."', () => { if (div) DV.UI.notify('Your name, in Joan\'s handwriting.', 'info'); });
     },
@@ -448,7 +448,7 @@
     how: { text: 'Four days. He stopped eating yesterday. [She doesn\'t cry. She looks like someone who has run out of crying.]', endText: 'I\'ll be back.' },
   });
   person('tam', {
-    start: { text: () => (gaveOf('tam').blanket ? 'Warm as a Warden! Ha. Thank you, friend.' : 'Evening, novice! Or morning. They run together, under the tracks. Is there a blanket in that cart? Mine walked off.'), choices: [
+    start: { text: () => (gaveOf('tam').blanket ? 'Warm as a Steadfast! Ha. Thank you, friend.' : 'Evening, novice! Or morning. They run together, under the tracks. Is there a blanket in that cart? Mine walked off.'), choices: [
       { text: 'Where do you sleep?', to: 'where', if: () => !gaveOf('tam').blanket },
       { text: 'I\'ll see.', end: true },
     ] },
@@ -543,7 +543,7 @@
           { text: '[Say nothing. Pass him the bread.]', to: 'q3', effect: () => FW().note('passed_bread') },
         ],
       },
-      sam: { speaker: 'Samuel Ward', faction: 'abnegation', text: () => (DV.State.flag('daniel_tested') ? '[A pause.] Daniel. He went the Wardens. I keep thinking: if I\'d been better at this, he\'d have stayed. That\'s stupid.' : '[A pause.] Daniel. He\'s working the north end and he won\'t look at me. I think he\'s ashamed of something. I don\'t know what.'), next: 'q3', nextText: 'It isn\'t stupid.', onEnter: () => FW().mark('dinner_sam', 2, 2) },
+      sam: { speaker: 'Samuel Ward', faction: 'abnegation', text: () => (DV.State.flag('daniel_tested') ? '[A pause.] Daniel. He went the Steadfast. I keep thinking: if I\'d been better at this, he\'d have stayed. That\'s stupid.' : '[A pause.] Daniel. He\'s working the north end and he won\'t look at me. I think he\'s ashamed of something. I don\'t know what.'), next: 'q3', nextText: 'It isn\'t stupid.', onEnter: () => FW().mark('dinner_sam', 2, 2) },
       q3: j({
         text: 'Is there anything you need, {name}? [She asks it plainly. It\'s the only question about yourself you\'ll be asked tonight.]',
         choices: [
@@ -569,7 +569,7 @@
     entry: 'start',
     nodes: {
       start: {
-        speaker: 'Warden Patrol', faction: 'dauntless',
+        speaker: 'Steadfast Patrol', faction: 'dauntless',
         text: 'Curfew was an hour ago, Stiff. [The torch finds your hands.] What\'s that? Envelope. Hand it over.',
         choices: [
           { text: 'Hand it over.', to: 'given' },
@@ -577,11 +577,11 @@
           { text: '[RESOLVE 7] "It isn\'t mine to show you."', check: { attr: 'resolve', dc: 7 }, to: 'refuse', fail: 'refuse_fail' },
         ],
       },
-      given: { speaker: 'Warden Patrol', faction: 'dauntless', text: '[He tears it open and reads it under the torch.] Names. Hearth and their charity lists. [He shoves it back at you.] Home. Now. Next time I write you up.', endText: '...', onEnter: () => { FW().note('seized'); DV.State.setFlag('patrol_read_list'); FW().mark('night', 0, 6); } },
-      lie: { speaker: 'Warden Patrol', faction: 'dauntless', text: '[He looks at you for a long moment, then snorts.] A Stiff lying for a neighbour. Go on. Ten minutes.', endText: 'Thank you.', onEnter: () => { FW().note('lied_patrol'); FW().mark('night', 4, 6); } },
-      lie_fail: { speaker: 'Warden Patrol', faction: 'dauntless', text: '"Can\'t read," he says. [He takes it and reads it.] Names. Huh. [He gives it back, and looks at you differently.] Go home.', endText: '...', onEnter: () => { FW().note('seized'); DV.State.setFlag('patrol_read_list'); FW().mark('night', 1, 6); } },
-      refuse: { speaker: 'Warden Patrol', faction: 'dauntless', text: '[He weighs it. A lot of paperwork, for a Stiff with an envelope.] ...Fine. Whatever it is, I didn\'t see it. Get off the street.', endText: 'Thank you.', onEnter: () => FW().mark('night', 6, 6) },
-      refuse_fail: { speaker: 'Warden Patrol', faction: 'dauntless', text: 'Not yours to show. Right. [He takes it anyway, reads it, gives it back.] Names. Go home, Stiff.', endText: '...', onEnter: () => { FW().note('seized'); DV.State.setFlag('patrol_read_list'); FW().mark('night', 2, 6); } },
+      given: { speaker: 'Steadfast Patrol', faction: 'dauntless', text: '[He tears it open and reads it under the torch.] Names. Temperance and their charity lists. [He shoves it back at you.] Home. Now. Next time I write you up.', endText: '...', onEnter: () => { FW().note('seized'); DV.State.setFlag('patrol_read_list'); FW().mark('night', 0, 6); } },
+      lie: { speaker: 'Steadfast Patrol', faction: 'dauntless', text: '[He looks at you for a long moment, then snorts.] A Stiff lying for a neighbour. Go on. Ten minutes.', endText: 'Thank you.', onEnter: () => { FW().note('lied_patrol'); FW().mark('night', 4, 6); } },
+      lie_fail: { speaker: 'Steadfast Patrol', faction: 'dauntless', text: '"Can\'t read," he says. [He takes it and reads it.] Names. Huh. [He gives it back, and looks at you differently.] Go home.', endText: '...', onEnter: () => { FW().note('seized'); DV.State.setFlag('patrol_read_list'); FW().mark('night', 1, 6); } },
+      refuse: { speaker: 'Steadfast Patrol', faction: 'dauntless', text: '[He weighs it. A lot of paperwork, for a Stiff with an envelope.] ...Fine. Whatever it is, I didn\'t see it. Get off the street.', endText: 'Thank you.', onEnter: () => FW().mark('night', 6, 6) },
+      refuse_fail: { speaker: 'Steadfast Patrol', faction: 'dauntless', text: 'Not yours to show. Right. [He takes it anyway, reads it, gives it back.] Names. Go home, Stiff.', endText: '...', onEnter: () => { FW().note('seized'); DV.State.setFlag('patrol_read_list'); FW().mark('night', 2, 6); } },
     },
   });
   DV.DialogueDB.add('abn_ezra', {
@@ -598,7 +598,7 @@
       },
       names: {
         speaker: 'Ezra', faction: 'factionless',
-        text: 'People who test strange. Lumen collects them — files, first; then, sometimes, people. Joan finds them first, when she can. We move them, when we have to. [He tucks the envelope away.] That\'s all you need to know, Stiff.',
+        text: 'People who test strange. Acumen collects them — files, first; then, sometimes, people. Joan finds them first, when she can. We move them, when we have to. [He tucks the envelope away.] That\'s all you need to know, Stiff.',
         choices: [
           { text: '[RESOLVE 6] "I tested strange too."', if: () => !!APT().divergent, check: { attr: 'resolve', dc: 6 }, to: 'mine' },
           { text: 'Thank you for telling me.', end: true, effect: () => FW().note('delivered') },
@@ -621,7 +621,7 @@
           const bits = [];
           bits.push(A.notes.length <= 1 ? 'On the street you asked before you gave. That\'s rarer than you\'d think.' : 'On the street you did what you could. Some people went without. You saw their faces; that\'s the lesson.');
           bits.push((s.selfish || 0) === 0 ? 'At my table you didn\'t say a word about yourself. Aaron noticed.' : 'At my table you talked about yourself a little. Everyone does, the first week.');
-          bits.push(FW().was('opened') ? 'And you opened my envelope. [No anger in it.] I\'d have opened it too, at your age.' : FW().was('seized') ? 'The patrol read my list. That isn\'t your fault — but it will cost someone something.' : 'And you kept my envelope sealed, past a Warden with a torch. Thank you.');
+          bits.push(FW().was('opened') ? 'And you opened my envelope. [No anger in it.] I\'d have opened it too, at your age.' : FW().was('seized') ? 'The patrol read my list. That isn\'t your fault — but it will cost someone something.' : 'And you kept my envelope sealed, past a Steadfast with a torch. Thank you.');
           return '[She doesn\'t look at you. She looks at the street.] ' + bits.join(' ');
         },
         choices: [

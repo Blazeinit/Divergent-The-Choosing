@@ -15,7 +15,7 @@
     { name: 'Skewers over Coals', dish: ['two skewers', 2, 40], line: 'Skewers, two for two, off the coals!' },
     { name: 'Dumplings, Steamed', dish: ['a paper of dumplings', 3, 50], line: 'Dumplings — six in a paper, still steaming.' },
     { name: 'Flatbread and Onions', dish: ['a flatbread', 2, 35], line: 'Flatbread, fresh off the plate!' },
-    { name: 'Tiller Apple Fritters', dish: ['an apple fritter', 2, 30], line: 'Apple fritters, from the farms this morning!' },
+    { name: 'Concord Apple Fritters', dish: ['an apple fritter', 2, 30], line: 'Apple fritters, from the farms this morning!' },
     { name: 'Roasted Corn', dish: ['an ear of corn', 1, 25], line: 'Corn! Roasted, salted, one scrip.' },
     { name: 'Sweet Tea Urn', dish: ['a cup of sweet tea', 1, 20], line: 'Sweet tea, hot and sweet and one scrip.' },
     { name: 'Bean Stew', dish: ['a cup of bean stew', 2, 45], line: 'Bean stew! The good kind, with the bread.' },
@@ -54,7 +54,7 @@
     { id: 'twilight', name: 'The Twilight Market', near: [220, 510], stalls: 16, trucks: [0, 1, 2], hours: [18 * 60, 21 * 60 + 45], legal: true, crowd: { erudite: 2, candor: 3, abnegation: 2, amity: 2, dauntless: 1, factionless: 1 },
       about: 'On the open ground a couple of blocks from the Hub, from six until a quarter to ten: everyone, every House, cooking and selling and arguing about prices before the curfew sends them home.' },
     { id: 'marts', name: 'The Hall Steps Market', near: [-150, 340], stalls: 12, trucks: [3, 2], hours: [18 * 60, 21 * 60 + 45], legal: true, crowd: { candor: 5, erudite: 1, abnegation: 1, amity: 1 },
-      about: 'Below the Register Hall: Teller traders, loud and honest about it.' },
+      about: 'Below the Register Hall: Veracity traders, loud and honest about it.' },
     { id: 'underlamp', name: 'The Under-Lamp Market', near: [-300, 410], stalls: 10, trucks: [4], hours: [21 * 60 + 30, 3 * 60], legal: false, crowd: { factionless: 7, dauntless: 1, candor: 1 },
       about: 'In the ruins after the curfew, under one lamp somebody wired off the old mains: the unsworn, trading what nobody asks about. The Office would like to know it\'s here.' },
   ];

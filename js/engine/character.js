@@ -113,16 +113,16 @@
     hair: reg(132, 18, 252, 62),
     // (each cloth a tall patch, so a texel is near square on the body: ~15 mm either way)
     twill: reg(130, 66, 190, 158), // shirts, suits, blazers: a close diagonal weave
-    wool: reg(194, 66, 254, 158), // Hearth's grey: coarse, flecked, a little felted
+    wool: reg(194, 66, 254, 158), // Temperance's grey: coarse, flecked, a little felted
     knit: reg(130, 162, 190, 254), // sweaters, tees, hoodies: ribs and rows of stitches
     denim: reg(194, 162, 254, 254), // work trousers: a strong twill, faded down the front
-    leather: reg(2, 130, 62, 254), // the Warden jackets (and the boots and belts): creased, scuffed
-    linen: reg(66, 130, 126, 254), // The Tillers: an open, slubbed weave
+    leather: reg(2, 130, 62, 254), // the Steadfast jackets (and the boots and belts): creased, scuffed
+    linen: reg(66, 130, 126, 254), // Concord: an open, slubbed weave
   };
   ATLAS.cloth = ATLAS.twill;
   // the long coats' cuts, by House (what a 'duster' top is like: see buildGeometry)
   const COATS = {
-    // (all leather, all cut like the Warden coat: a stand collar, lapels, a belt; each House's own
+    // (all leather, all cut like the Steadfast coat: a stand collar, lapels, a belt; each House's own
     // colours, lining, trim and length)
     dauntless: { hem: 0.3, flare: 0.29, gap: 0.75, vent: 4, collar: 'stand', belt: 'leather', lining: '#a3261a' },
     abnegation: { hem: 0.2, flare: 0.28, gap: 0.6, vent: 5, collar: 'stand', lapel: '#9a9993', belt: 'leather', beltColor: '#4a4945', buckle: '#8a8a84', buttons: 3, button: '#5a5a55', lining: '#6c6c66' },
@@ -1305,7 +1305,7 @@
           set('uArmL', -0.75, 0, 0.12 + k); set('uArmR', -0.75, 0, -0.12 - k);
           set('lArmL', -1.0, -0.5, 0); set('lArmR', -1.0, 0.5, 0);
         } else if (act === 'cheer') {
-          // fists up, pumping (Warden)
+          // fists up, pumping (Steadfast)
           const k = Math.max(0, Math.sin(it * 7 + this.seedPhase())) * 0.45;
           set('uArmL', -2.75 + k, 0, 0.35); set('uArmR', -2.75 + k, 0, -0.35);
           set('lArmL', -0.25, 0, 0); set('lArmR', -0.25, 0, 0);

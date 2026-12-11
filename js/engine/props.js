@@ -340,7 +340,7 @@
     ctx.add(scr);
     const cv = tex.userData.canvas, c2 = cv.getContext('2d');
     let t = 0, frame = 0;
-    const lines = ['HOUSE NEWS', 'OATHDAY', 'TOMORROW 09:00', 'THE HUB — FLOOR 20', 'TILLERS HARVEST', 'REPORT: WALL PATROL', 'WEATHER: OVERCAST'];
+    const lines = ['HOUSE NEWS', 'OATHDAY', 'TOMORROW 09:00', 'THE HUB — FLOOR 20', 'CONCORD HARVEST', 'REPORT: WALL PATROL', 'WEATHER: OVERCAST'];
     ctx.update((dt) => {
       t += dt;
       if (t < 0.12) return;
@@ -561,7 +561,7 @@
     for (const x of [-0.72, 0.72]) B.box(md, x, 0, 0, 0.07, 1.95, 0.07);
     B.box(ctx.M('wood'), 0, 0.98, 0, 1.62, 0.98, 0.06);
     B.panel(cork, 0, 1.47, 0.031, 1.52, 0.9);
-    // two papers, each with its masthead: Lumen blue, Teller black
+    // two papers, each with its masthead: Acumen blue, Veracity black
     [[-0.38, [0.45, 0.62, 1.25]], [0.38, [0.2, 0.2, 0.22]]].forEach(([x, tint]) => {
       B.panel(paper, x, 1.44, 0.034, 0.64, 0.78, PT);
       B.box(md, x, 1.74, 0.036, 0.6, 0.1, 0.01, { tint });

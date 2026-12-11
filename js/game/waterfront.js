@@ -8,8 +8,8 @@
    - the water itself: one shader over the whole of it. Ripples that move with
      the wind, the sky in it (and the sun's glint when it's low), murk below,
      foam where it laps the reeds, and the wakes boats leave;
-   - boats: a Warden patrol launch on its rounds (its searchlight sweeping
-     after dark), a Tiller supply barge, an unsworn fishing skiff, a patched
+   - boats: a Steadfast patrol launch on its rounds (its searchlight sweeping
+     after dark), a Concord supply barge, an unsworn fishing skiff, a patched
      sailboat, rowboats tied at the jetty, and a trawler half sunk in the mud;
    - the jetty: Shore Street runs out over the water on a boardwalk to the old
      lighthouse. Walt and Iris fish off the end of it, gulls wheel overhead;
@@ -194,7 +194,7 @@
       M.quad(a2, b2, c2, c2, [0.62, 0.5, 0.36]); // a patch
       return { L: 6.4, draft: 0.25 };
     },
-    // the Tiller ferry: a beamy launch, a deckhouse with a band of windows, benches aft
+    // the Concord ferry: a beamy launch, a deckhouse with a band of windows, benches aft
     ferry(M) {
       hull(M, 13, 4.2, 0.9, -0.6, [0.2, 0.32, 0.24], [0.3, 0.27, 0.22], { rail: [0.78, 0.74, 0.62], sheer: 0.18 });
       M.box(0, 0.62, 0, 3.7, 0.08, 11.6, [0.42, 0.36, 0.27]); // the deck
@@ -414,7 +414,7 @@
   }
   // the Water Gate: where the lake meets the Wall. Two towers in the water against the wall's inner
   // face, a bridge between them, the lock's steel doors (shut, unless the ferry's cargo is going
-  // through), floodlights, red lamps up the towers. Lumen's: the cameras on it never sleep
+  // through), floodlights, red lamps up the towers. Acumen's: the cameras on it never sleep
   function buildGate(M) {
     const R = DV.CityMap.wall.inner - 7, c = DV.CityMap.centre, ga = GATE_A;
     const at = (a, r) => [c[0] + Math.cos(a) * r, c[1] + Math.sin(a) * r], tx = -Math.sin(ga), tz = Math.cos(ga);
@@ -539,7 +539,7 @@
       out.ferry = add('ferry', { route: ROUTE, phase: 'docked', t: 20, s: 0 });
       out.ferry.x = BERTH[0]; out.ferry.z = BERTH[1]; out.ferry.rot = 0;
       this.ferryFolk(zone, out, dyn);
-      zone.interactables.push({ id: 'wf:ferry', kind: 'action', x: LAND[2] - 0.6, y: 1.2, z: BERTH[1], radius: 2.4, name: 'The Tiller ferry',
+      zone.interactables.push({ id: 'wf:ferry', kind: 'action', x: LAND[2] - 0.6, y: 1.2, z: BERTH[1], radius: 2.4, name: 'The Concord ferry',
         get label() { const f = out.ferry; return out.ride ? 'Get off' : f.phase === 'docked' ? 'Board (to the Water Gate and back)' : 'The ferry is out (' + (f.phase === 'gate' ? 'at the Water Gate' : 'on the water') + ')'; },
         onUse: () => this.board(out) });
       // a figure in the skiff, and one at the barge's tiller
@@ -735,9 +735,9 @@
           if (wf.given === 3) { DV.Inventory.add('ration_bar', 2); DV.UI.notify('Walt gives you two ration bars from his coat. "Fair trade."', 'quest'); }
           return;
         }
-        say(U.pick(['Patience is the whole trick. That and a worm.', 'The launch goes round every few minutes. The Wardens. They wave, sometimes. Sometimes they don\'t.', 'That wreck out there was the Margaret K. Ran aground the winter they drained it. Nobody came for her.', 'Bring me what you catch, if you\'ve no use for it. There\'s families on Tallow eat on less.']));
+        say(U.pick(['Patience is the whole trick. That and a worm.', 'The launch goes round every few minutes. The Steadfast. They wave, sometimes. Sometimes they don\'t.', 'That wreck out there was the Margaret K. Ran aground the winter they drained it. Nobody came for her.', 'Bring me what you catch, if you\'ve no use for it. There\'s families on Tallow eat on less.']));
       } else {
-        say(U.pick(['The Tillers send the barge in twice a week. Produce in, nothing out. Funny sort of trade.', 'I come out here to be quiet. Don\'t take it personally.', 'There\'s eels under the jetty. Fat ones. Fish the shadow.', 'They say there\'s more water past the wall. I\'ve never been. Nobody has.']));
+        say(U.pick(['Concord send the barge in twice a week. Produce in, nothing out. Funny sort of trade.', 'I come out here to be quiet. Don\'t take it personally.', 'There\'s eels under the jetty. Fat ones. Fish the shadow.', 'They say there\'s more water past the wall. I\'ve never been. Nobody has.']));
       }
     },
 
@@ -885,7 +885,7 @@
     fishing_rod: { name: 'Fishing Rod', cat: 'misc', usable: false, desc: 'Walt Kessler\'s spare: a jointed cane rod, the reel taped where it cracked. Cast it off the end of the jetty.', icon: { shape: 'key', color: '#6b5134' } },
     carp: { name: 'Marsh Carp', cat: 'consumable', stack: true, usable: true, desc: 'A bronze carp out of the marsh. Edible, Walt swears. Eat it (restores some stamina), or give it to someone who needs it more.', use: { type: 'stamina', amount: 25 }, icon: { shape: 'bar', color: '#a0844a' } },
     marsh_eel: { name: 'Marsh Eel', cat: 'consumable', stack: true, usable: true, desc: 'Long, dark, still twisting. Iris says they grill well. (Restores stamina.)', use: { type: 'stamina', amount: 35 }, icon: { shape: 'bar', color: '#3e4a3a' } },
-    old_boot: { name: 'Old Boot', cat: 'misc', stack: true, usable: false, desc: 'A Warden boot, black, the sole half off. Somebody lost it, or lost the person in it.', icon: { shape: 'token', color: '#1d1d1f' } },
+    old_boot: { name: 'Old Boot', cat: 'misc', stack: true, usable: false, desc: 'A Steadfast boot, black, the sole half off. Somebody lost it, or lost the person in it.', icon: { shape: 'token', color: '#1d1d1f' } },
     message_bottle: { name: 'Sealed Bottle', cat: 'misc', usable: true, desc: 'Green glass, the cork waxed shut, a rolled paper inside. It has been in the water a long time.', use: { type: 'read', title: 'A NOTE IN A BOTTLE', text: 'If you are reading this, the water still reaches the city.\n\nWe went over the wall at the north tower in the ninth year. There is more lake past it than there ever was on this side. There are lights on the far shore at night. Not ours.\n\nThey will tell you there is nothing out here. They are lying, or they have never looked.\n\n- M.K.' }, icon: { shape: 'bottle', color: '#4f7a4a' } },
   });
   for (const id of ['fishing_rod', 'carp', 'marsh_eel', 'old_boot', 'message_bottle']) DV.Items.defs[id].id = id;

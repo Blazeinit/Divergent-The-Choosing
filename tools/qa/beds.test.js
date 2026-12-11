@@ -1,4 +1,4 @@
-// Everyone sleeps the right way round: in the Warden dormitory at two in the morning every novice is
+// Everyone sleeps the right way round: in the Steadfast dormitory at two in the morning every novice is
 // lying along their bunk, head at the pillow end, and stays that way (talked to, or after a while).
 const L = require('./lib.js');
 L.run('beds: sleepers lie along the bed, head to the pillow', async (p, T, errs) => {

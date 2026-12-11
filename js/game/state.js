@@ -172,7 +172,7 @@
     },
     // NPC persistent state
     npc(id) {
-      // the same person in a later place (Nate at the Lantern House, Nate in the Hollow) shares one memory
+      // the same person in a later place (Nate at the Loomhouse, Nate in the Hollow) shares one memory
       const alias = DV.NPCData && DV.NPCData.get(id);
       if (alias && alias.memOf) id = alias.memOf;
       const n = this.data.npcs;

@@ -1,4 +1,4 @@
-// The trials, the Wardens: every fear of the Second Watch played to its own way out (the barn, the loose board,
+// The trials, the Steadfast: every fear of the Second Watch played to its own way out (the barn, the loose board,
 // the window, the gun put down, your own fear, the glass that breaks from a fingertip), a session in
 // the chair with the debrief and the board in the Hollow (and the Chalk Year waiting its turn), a save in
 // the middle of a session, the Third Watch in front of the leaders with the ranking and the job, and
@@ -78,7 +78,7 @@ L.run('the trials: The Second Watch, the Third Watch, Capture the Flag', async (
   await ev(() => DV.Dev.jump('stage2', 'final'));
   await inCompound();
   await ev(() => { B.at('10:01'); DV.Player.place(30.5, -18.3, Math.PI); B.use('fear_chair_use'); });
-  T.ok(await L.until(p, () => DV.StageTwo.guests.length > 0, 30000, 0.2), 'The Third Watch: the leaders in the Simulation Room, and a guest from Lumen');
+  T.ok(await L.until(p, () => DV.StageTwo.guests.length > 0, 30000, 0.2), 'The Third Watch: the leaders in the Simulation Room, and a guest from Acumen');
   await ev(() => QA.step(9)); await L.shot(p, 'trial_stage3_leaders');
   T.ok(await L.until(p, () => DV.Chapter.id === 'fear_land' && DV.Fear.st().run && DV.Fear.st().run.kind === 'final', 90000, 0.5), 'the draught, and every fear in a row');
   const n0 = await ev(() => DV.Fear.st().results.length);

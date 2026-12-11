@@ -1,11 +1,12 @@
 /* ==========================================================================
    OATHBOUND — Build 2, chapter 2: Oathday
    The hall high up in the Hub, the city spread out below the windows. On
-   the Oath Stair, five unlit lamps, one in each House's glass. The Houses
-   sit in five sections around them, the candidates in front. Names are
-   called in reverse alphabetical order; each candidate takes a lit taper
-   from the Council's flame, lights the lamp of the House they swear to,
-   and is written into the Register. The people you met on Reading Day
+   the Oath Stair, the inker's stone and five iron pots of ink, one in each
+   House's colour. The Houses sit in five sections around them, the
+   candidates in front. Names are called in reverse alphabetical order; each
+   candidate bares a wrist on the stone, takes the band of the House they
+   swear to, inked round the wrist for good, and signs the Register under it.
+   That is the Banding: it is why they call it being oathbound. The people you met on Reading Day
    swear too — and some of their choices depend on you. Then it's your turn.
    ========================================================================== */
 (function () {
@@ -84,7 +85,7 @@
   (function defineHall() {
     const props = [];
     const add = (type, x, z, o) => props.push(Object.assign({ type, x, z }, o || {}));
-    // benches for the Houses (Warden stand) and the candidates
+    // benches for the Houses (Steadfast stand) and the candidates
     for (const f of Object.keys(SECTIONS)) {
       if (f === 'dauntless') continue;
       ROWS.forEach((r) => {
@@ -164,58 +165,59 @@
         ctx.add(city.group);
         zone.city = city;
         ctx.update((dt) => city.update(dt, DV.Game && DV.Game.camera));
-        // the five lamps on the Oath Stair (zone.bowls: the scripts' name for them)
+        // the five inks on the Oath Stair (zone.bowls: the scripts' name for them)
         zone.bowls = {};
         for (const f of Object.keys(BOWLS)) zone.bowls[f] = makeLamp(ctx, f, BOWLS[f], TABLE_Z);
-        // the Council's flame, and the taper lit from it (zone.knife: the scripts' name for it)
-        const taper = new THREE.Group();
-        const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.01, 0.34, 6), new THREE.MeshBasicMaterial({ color: 0xe8dcc0, fog: true }));
-        wax.rotation.z = Math.PI / 2;
-        const tip = new THREE.Mesh(new THREE.SphereGeometry(0.018, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffc060, fog: true }));
-        tip.position.x = 0.18; taper.add(wax, tip);
-        taper.position.set(C.x - 0.05, 0.89, TABLE_Z + 0.32);
-        ctx.add(taper);
-        zone.knife = taper;
-        const flame = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.16, 8), new THREE.MeshBasicMaterial({ color: 0xffb050, fog: true }));
-        flame.position.set(C.x + 0.3, 1.02, TABLE_Z + 0.2);
-        const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.07, 0.06, 10), new THREE.MeshBasicMaterial({ color: 0x6a5a40, fog: true }));
-        dish.position.set(C.x + 0.3, 0.9, TABLE_Z + 0.2);
-        ctx.add(flame); ctx.add(dish);
-        let ft = 0;
-        ctx.update((dt) => { ft += dt; flame.scale.set(1, 0.85 + 0.2 * Math.sin(ft * 9) * Math.sin(ft * 5.3), 1); });
+        // the inker's stone in the middle, and the brush on it (zone.knife: the scripts' name for it)
+        const brush = new THREE.Group();
+        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.011, 0.3, 6), new THREE.MeshBasicMaterial({ color: 0x5a3f28, fog: true }));
+        shaft.rotation.z = Math.PI / 2;
+        const tip = new THREE.Mesh(new THREE.ConeGeometry(0.014, 0.06, 6), new THREE.MeshBasicMaterial({ color: 0x141414, fog: true }));
+        tip.rotation.z = -Math.PI / 2; tip.position.x = 0.18; brush.add(shaft, tip);
+        brush.position.set(C.x - 0.05, 0.9, TABLE_Z + 0.32);
+        ctx.add(brush);
+        zone.knife = brush;
+        const stone = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.08, 0.3), new THREE.MeshBasicMaterial({ color: 0x4a4744, fog: true }));
+        stone.position.set(C.x + 0.3, 0.9, TABLE_Z + 0.2);
+        ctx.add(stone);
+        const reg = new THREE.Group(); // (the Register, open, beside the stone)
+        for (const sx of [-1, 1]) { const pg = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.02, 0.28), new THREE.MeshBasicMaterial({ color: 0xe6dcc4, fog: true })); pg.position.set(sx * 0.105, 0, 0); pg.rotation.z = -sx * 0.06; reg.add(pg); }
+        const spine = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.015, 0.3), new THREE.MeshBasicMaterial({ color: 0x1c1c1e, fog: true })); spine.position.y = -0.015; reg.add(spine);
+        reg.position.set(C.x - 0.6, 0.885, TABLE_Z + 0.18);
+        ctx.add(reg);
       },
     });
   })();
 
-  // a House lamp on the Oath Stair: an iron foot, a stem, a cage round the House's glass, a wick. Unlit, the glass
-  // is dark; lit (light(true)), it glows and its flame moves
+  // a House's ink on the Oath Stair: a tall bottle of it on a slate, its sigil on the label and on the slate's face.
+  // Used (light(true)): the cork out and laid by it, a brush across the slate
   function makeLamp(ctx, f, x, z) {
     const g = new THREE.Group();
     g.position.set(x, 0.86, z);
-    const iron = new THREE.MeshBasicMaterial({ color: 0x3a3632, fog: true });
+    const iron = new THREE.MeshBasicMaterial({ color: 0x2c2926, fog: true });
     const col = new THREE.Color(DV.Build2.BOWL[f].color);
-    const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.05, 10), iron);
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.26, 6), iron); stem.position.y = 0.15;
-    const glassMat = new THREE.MeshBasicMaterial({ color: col.clone().multiplyScalar(0.28), transparent: true, opacity: 0.85, fog: true });
-    const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.13, 0.3, 10), glassMat); glass.position.y = 0.44;
-    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.1, 10), iron); cap.position.y = 0.64;
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.012, 4, 10), iron); ring.position.y = 0.72;
-    g.add(foot, stem, glass, cap, ring);
-    for (let k = 0; k < 4; k++) { const bar = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.32, 0.014), iron); const a = k * Math.PI / 2 + Math.PI / 4; bar.position.set(Math.cos(a) * 0.135, 0.44, Math.sin(a) * 0.135); g.add(bar); }
-    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.12, 8), new THREE.MeshBasicMaterial({ color: 0xffc070, fog: true }));
-    flame.position.y = 0.42; flame.visible = false;
-    g.add(flame);
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.05, 0.34), new THREE.MeshBasicMaterial({ color: 0x3e3b38, fog: true })); slab.position.y = 0.025;
+    // a tall bottle of the House's ink: dark glass, the ink showing through, a neck and a cork
+    const glassMat = new THREE.MeshBasicMaterial({ color: 0xa8b4b8, transparent: true, opacity: 0.35, fog: true, depthWrite: false });
+    const bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.085, 0.26, 12), glassMat); bottle.position.y = 0.18;
+    const shoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.075, 0.05, 12), glassMat); shoulder.position.y = 0.335;
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.06, 10), glassMat); neck.position.y = 0.385;
+    const inkMat = new THREE.MeshBasicMaterial({ color: col.clone().multiplyScalar(0.75), fog: true });
+    const ink = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.078, 0.2, 12), inkMat); ink.position.y = 0.155;
+    const cork = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.022, 0.05, 8), new THREE.MeshBasicMaterial({ color: 0x8a6a42, fog: true })); cork.position.y = 0.43;
+    const label = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 0.12), new THREE.MeshBasicMaterial({ map: DV.Tex.emblem(f, f === 'candor' ? '#1c1c1e' : '#' + col.getHexString(), '#e8dfc8', 128), fog: true })); label.position.set(0, 0.19, 0.0865);
+    const sig = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.16), new THREE.MeshBasicMaterial({ map: DV.Tex.emblem(f, '#e8dfc8', null, 128), transparent: true, fog: true })); sig.position.set(0, 0.026, 0.171);
+    g.add(slab, ink, bottle, shoulder, neck, cork, label, sig);
+    const brush = new THREE.Group();
+    const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.009, 0.3, 6), new THREE.MeshBasicMaterial({ color: 0x5a3f28, fog: true })); sh.rotation.z = Math.PI / 2 - 0.12;
+    const tp = new THREE.Mesh(new THREE.ConeGeometry(0.012, 0.05, 6), new THREE.MeshBasicMaterial({ color: col.clone().multiplyScalar(0.8), fog: true })); tp.rotation.z = -Math.PI / 2; tp.position.x = 0.17;
+    brush.add(sh, tp); brush.position.set(-0.05, 0.065, 0.1); brush.visible = false;
+    g.add(brush);
     ctx.add(g);
-    let t = Math.random() * 6, lit = false;
-    ctx.update((dt) => {
-      if (!lit) return;
-      t += dt;
-      const k = 0.85 + 0.15 * Math.sin(t * 7.1) * Math.sin(t * 3.3 + 1);
-      flame.scale.set(1, k, 1);
-      glassMat.color.copy(col).multiplyScalar(0.75 + 0.25 * k);
-    });
-    const out = { group: g, x, z, fill: flame, lit: () => lit };
-    out.light = (on) => { lit = on; flame.visible = on; if (!on) glassMat.color.copy(col).multiplyScalar(0.28); };
+    let used = false, t = 0;
+    ctx.update((dt) => { if (!used) return; t += dt; cork.rotation.z = 1.2; cork.position.set(0.1, 0.06, 0.08); });
+    const out = { group: g, x, z, fill: ink, lit: () => used };
+    out.light = (on) => { used = on; brush.visible = on; };
     return out;
   }
 
@@ -238,13 +240,13 @@
       id: 'daniel_webb', last: 'Webb', from: 'abnegation',
       to: (fl) => (fl.daniel_tested ? 'dauntless' : 'abnegation'),
       react: (fl, f) => (fl.daniel_tested
-        ? { line: 'He walks past the plain lamp without looking at it and holds his taper to the red glass. Somewhere in the Hearth section, a council member stands up — and sits back down.', nod: true, say: 'Thank you.' }
-        : { line: 'His taper shakes so badly it takes him three tries to find the wick of the plain lamp. He doesn\'t look up.', say: null }),
+        ? { line: 'He walks past the grey ink without looking at it and holds out his wrist for the red. Somewhere in the Temperance section, a council member stands up — and sits back down.', nod: true, say: 'Thank you.' }
+        : { line: 'His wrist shakes so badly on the stone that the inker has to hold it down for the grey band. He doesn\'t look up.', say: null }),
     },
     { id: 'samuel_ward', last: 'Ward', from: 'abnegation', to: 'abnegation' },
     {
       id: 'nate_russo', last: 'Russo', from: 'dauntless', to: 'dauntless',
-      react: (fl) => (fl.nate_heist ? { say: 'See you on the Wall, {name}!', nod: true } : fl.nate_asked ? { say: 'Still think you can hack it?' } : { say: 'WARDENS!' }),
+      react: (fl) => (fl.nate_heist ? { say: 'See you on the Wall, {name}!', nod: true } : fl.nate_asked ? { say: 'Still think you can hack it?' } : { say: 'STEADFAST!' }),
     },
     { id: 'quinn_tyler', name: 'Tyler Quinn', last: 'Quinn', from: 'candor', to: 'candor', sex: 'm' },
     { id: 'patel_arjun', name: 'Arjun Patel', last: 'Patel', from: 'amity', to: 'candor', sex: 'm' },
@@ -253,7 +255,7 @@
     {
       id: 'jenna_morales', last: 'Morales', from: 'candor',
       to: (fl) => (fl.pd_shared ? 'erudite' : 'candor'),
-      react: (fl) => (fl.pd_shared ? { line: 'A Teller girl lighting the blue lamp. The Teller section boos, cheerfully. Jenna finds you in the crowd and mouths two words: "Protocol D."', nod: true } : { say: 'Truth.' }),
+      react: (fl) => (fl.pd_shared ? { line: 'A Veracity girl holding out her wrist for the blue. The Veracity section boos, cheerfully. Jenna finds you in the crowd and mouths two words: "Protocol D."', nod: true } : { say: 'Truth.' }),
     },
     { id: 'josh_miller', last: 'Miller', from: 'candor', to: 'dauntless' },
     { id: 'kat_malone', last: 'Malone', from: 'dauntless', to: 'dauntless' },
@@ -265,7 +267,7 @@
     { id: 'joey_brennan', last: 'Brennan', from: 'dauntless', to: 'dauntless' },
     {
       id: 'lucy_barnes', last: 'Barnes', from: 'amity', to: 'amity',
-      react: (fl) => (fl.bird_returned ? { line: 'Lucy lights the green lamp — and then holds up a little carved bird, and finds you, and grins.', nod: true, say: 'Thank you!' } : { line: 'Lucy lights the green lamp. Her free hand keeps closing on nothing, as if she\'s holding something that isn\'t there.' }),
+      react: (fl) => (fl.bird_returned ? { line: 'Lucy takes the green band — and then holds up a little carved bird, and finds you, and grins.', nod: true, say: 'Thank you!' } : { line: 'Lucy takes the green band. Her free hand keeps closing on nothing, as if she\'s holding something that isn\'t there.' }),
     },
   ];
   // the rest of the hall's candidates: sixteen more people from the same Reading Day, swearing where their nerve takes them
@@ -307,12 +309,12 @@
     'Good morning, Halcyon. Welcome to Oathday.',
     'A hundred years ago the Quieting came, and the old city went dark — the power, the radios, the trains, the people who knew how anything worked.',
     'The ones who stayed made promises to each other in the dark. Those promises are the Houses.',
-    'Some promised that no one would go cold while they had a coal to share. They are Hearth.',
-    'Some promised to keep the lights on, and to learn why they had gone out. They are Lumen.',
-    'Some promised to write everything down, so no one could lie about what was done. They are the Tellers.',
-    'Some promised to make the dead fields grow. They are the Tillers.',
-    'And some climbed the Wall and promised to stand on it until morning. They are the Wardens.',
-    'Today you make a promise too. Light the lamp of the House you swear to. Your name goes in the Register, and the Register does not forget.',
+    'In the Tally Winter, the granary keepers took no more than the youngest child, and three of them starved holding the keys. Those who kept their count are Temperance.',
+    'The night the Wall closed, forty climbed it with torches and held it until dawn. Thirty-one came down. They are the Steadfast.',
+    'In the Turbine Year, a few hundred hands rebuilt the lake turbines from salvage and gave this city its light back. They are Acumen.',
+    'After the Pump Riot, a schoolteacher set a book on a table in the square and wrote down what was true. Those who signed it are Veracity.',
+    'And in the second spring, some walked out into the ash with seed in their pockets and brought the first harvest home. They are Concord.',
+    'Today you make a promise too. Bare your wrist. Take the band of the House you swear to. It does not wash off, and your name goes in the Register under it.',
     'Oath over kin.',
   ];
 
@@ -465,7 +467,7 @@
       return () => done;
     },
 
-    // the taper to the wick: the House's lamp catches (it stays lit: one more for every novice it takes)
+    // the brush to the wrist: the House's band, and the ink pot left with a brush across it
     drip(Ch, zone, f, bx, who) {
       void who;
       const L = zone.bowls && zone.bowls[f];
@@ -506,19 +508,19 @@
         DV.Player.pinned = false;
         DV.Player.standUp();
         DV.Quests.setObj('the_choosing', 'ceremony', 'done', 'They called your name.');
-        DV.Quests.activate('the_choosing', 'choose', 'Go up to the Oath Stair. Take the taper. Swear.');
+        DV.Quests.activate('the_choosing', 'choose', 'Go up to the Oath Stair. Bare your wrist on the stone. Swear.');
         // everyone watches you
         for (const x of Ch.actors) if (x !== sp) x.lookAt([C.x, STAND_Z]);
       });
       Ch.interact({
-        id: 'cer_knife', kind: 'action', x: C.x, y: 0.95, z: STAND_Z - 0.35, radius: 1.3, label: 'Take the taper', name: 'The Council\'s Flame',
+        id: 'cer_knife', kind: 'action', x: C.x, y: 0.95, z: STAND_Z - 0.35, radius: 1.3, label: 'Bare your wrist', name: 'The Inker\'s Stone',
         cond: () => Ch.myTurn && !Ch.flag('cut'),
         onUse: () => this.cutPalm(Ch, zone),
       });
       for (const f of Object.keys(BOWLS)) {
         Ch.interact({
           id: 'cer_bowl_' + f, kind: 'action', x: BOWLS[f], y: 1.0, z: STAND_Z - 0.3, radius: 0.75,
-          label: () => 'Light ' + DV.Build2.BOWL[f].what, name: DV.Factions.name(f),
+          label: () => 'Hold out your wrist for ' + DV.Build2.BOWL[f].what, name: DV.Factions.name(f),
           cond: () => Ch.myTurn && Ch.flag('cut') && !Ch.flag('chose'),
           onUse: () => { Ch.pendingBowl = f; DV.Player.rot = Math.PI; DV.Player.syncModel(); Ch.scene('ceremony_bowl'); },
         });
@@ -537,8 +539,8 @@
       DV.Audio.play('click');
       Ch.seq([
         () => 0.8,
-        () => { DV.UI.subtitle('', DV.State.data.aptitude.divergent ? '[The taper takes the Council\'s flame. Somewhere behind you, your parents are watching — and nobody in this hall knows the Reading came back empty.]' : '[You hold the taper to the Council\'s flame until it catches. It\'s warmer than you expected.]', 4); return 2.4; },
-        () => { DV.Player.cineAction = null; Ch.cut(false); DV.Player.pinned = false; DV.UI.notify('Stand at a House\'s lamp and light it.', 'info'); },
+        () => { DV.UI.subtitle('', DV.State.data.aptitude.divergent ? '[You push your sleeve up and lay your wrist on the stone. It is cold. Somewhere behind you, your parents are watching — and nobody in this hall knows the Loom came back empty.]' : '[You push your sleeve up and lay your wrist on the stone. The inker, an old Veracity woman with a black band gone soft with age, waits.]', 4); return 2.4; },
+        () => { DV.Player.cineAction = null; Ch.cut(false); DV.Player.pinned = false; DV.UI.notify('Stand at a House\'s ink and hold out your wrist.', 'info'); },
       ], 'cut');
     },
     choose(Ch, zone, f) {
@@ -557,7 +559,7 @@
         () => {
           DV.Build2.setFaction(f);
           this.react(Ch, from, f, null, true);
-          DV.Quests.setObj('the_choosing', 'choose', 'done', 'You lit ' + DV.Build2.BOWL[f].verb + '. You are sworn to ' + DV.Factions.name(f) + '.');
+          DV.Quests.setObj('the_choosing', 'choose', 'done', 'You took ' + DV.Build2.BOWL[f].verb + ' round your wrist. You are sworn to ' + DV.Factions.name(f) + '.');
           Ch.shot([C.x, 6, STAND_Z + 9], [C.x, 1.4, STAND_Z]);
           return 1.6;
         },
@@ -651,7 +653,7 @@
         if (!walking) { Ch.setFlag('finale'); this.exodus(Ch, zone); }
       }
     },
-    // the Houses file out — the Wardens run for it
+    // the Houses file out — the Steadfast run for it
     exodus(Ch, zone) {
       const mine = DV.Build2.chosen();
       Ch.setFlag('exitOpen');
@@ -660,7 +662,7 @@
       DV.Quests.start('new_faction');
       const door = [23, 33.2];
       const out = (a, delay, run) => Ch.after(delay, () => a.walk([[a.x, Math.max(a.z, 26)], [door[0] + (Math.random() - 0.5) * 2, 30.5], [door[0], 36.5]], run ? 4.4 : 1.4, (b) => { b.model.root.visible = false; b.ghost = true; }));
-      // The Wardens first, at a run, whooping
+      // The Steadfast first, at a run, whooping
       let d = 0.3;
       for (const a of Ch.sections.dauntless || []) { a.action = 'cheer'; out(a, (d += 0.15), true); }
       for (const a of Ch.cands) if (a.cand && a.cand.to === 'dauntless') { out(a, (d += 0.2), true); }
@@ -669,7 +671,7 @@
       if (mine === 'dauntless') {
         DV.UI.subtitle('Nate Russo', 'Come ON, ' + DV.State.data.player.name + '! Run!', 3);
         DV.Player.pinned = false;
-        DV.Quests.activate('new_faction', 'arrive', 'Run with the Wardens — out of the Hub and down to the tracks.');
+        DV.Quests.activate('new_faction', 'arrive', 'Run with the Steadfast — out of the Hub and down to the tracks.');
       } else {
         // the others follow at a walk; yours includes you
         let t = 5;
@@ -703,13 +705,13 @@
   const spot2rot = (s) => s.rot;
   const f2delay = () => 6;
 
-  // the moment at the lamp
+  // the moment at the ink
   const BOWL_LINES = {
-    abnegation: 'The iron is worn smooth where a hundred years of hands have steadied it.',
-    erudite: 'Through the blue glass the hall looks like it\'s under water. Every wire in it is theirs.',
-    candor: 'Someone has polished it until you can see the whole hall in its side, and yourself.',
-    amity: 'There\'s soil in the cracks of its copper cap. Somebody carried it in from the fields this morning.',
-    dauntless: 'The red glass is warm already. Behind you, the Wardens are already on their feet.',
+    abnegation: 'Ash grey. You have seen it on every wrist that ever handed you bread.',
+    erudite: 'Slate blue, the colour of the coats in the Loomhouse. Every wire in this hall is theirs.',
+    candor: 'Black as print. Every page of the Register is written in it.',
+    amity: 'Green as new wheat. Somebody carried this pot in from the fields this morning; there is soil on the handle.',
+    dauntless: 'Rust red, the colour of the Wall at dawn. Behind you, the Steadfast are already on their feet.',
   };
   DV.DialogueDB.add('ceremony_bowl', {
     entry: 'start',
@@ -720,8 +722,8 @@
         text: () => {
           const f = DV.Chapter.pendingBowl;
           const st = DV.State.data, apt = st.aptitude, pl = st.player;
-          const lines = ['[The taper burns down toward your fingers. In front of you: ' + DV.Build2.BOWL[f].what + '. ' + BOWL_LINES[f] + ']'];
-          if (apt.divergent) lines.push('Blank. Claire\'s word. ' + (apt.results && apt.results.indexOf(f) >= 0 ? 'Even an empty Reading flickers somewhere. It flickered here.' : 'The Reading couldn\'t write a word on you. Nobody can tell you which lamp is yours.'));
+          const lines = ['[The inker dips the brush and waits, the point an inch from your skin. In front of you: ' + DV.Build2.BOWL[f].what + '. ' + BOWL_LINES[f] + ']'];
+          if (apt.divergent) lines.push('Blank. Claire\'s word. ' + (apt.results && apt.results.indexOf(f) >= 0 ? 'Even an empty Reading catches a thread somewhere. It caught here.' : 'The Reading couldn\'t write a word on you. Nobody can tell you which band is yours.'));
           else if (apt.result === f) lines.push('Your test said ' + DV.Factions.name(f) + '. It would be the easy thing.');
           else if (apt.result) lines.push('Your test said ' + DV.Factions.name(apt.result) + '. Not this.');
           if (f === pl.upbringing) lines.push('Your parents are watching from the ' + DV.Factions.name(f) + ' section. You could stay. You could go home tonight.');
@@ -730,7 +732,7 @@
           return lines.join('\n\n');
         },
         choices: [
-          { text: () => 'Light ' + DV.Build2.BOWL[DV.Chapter.pendingBowl].verb + '.', end: true, effect: () => { const Ch = DV.Chapter; Ch.after(0.05, () => Ch.script.choose(Ch, DV.World.current, Ch.pendingBowl)); } },
+          { text: () => 'Take ' + DV.Build2.BOWL[DV.Chapter.pendingBowl].verb + '.', end: true, effect: () => { const Ch = DV.Chapter; Ch.after(0.05, () => Ch.script.choose(Ch, DV.World.current, Ch.pendingBowl)); } },
           { text: 'Not this one.', end: true },
         ],
       },

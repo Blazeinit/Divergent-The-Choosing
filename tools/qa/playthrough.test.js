@@ -4,7 +4,7 @@
 // suite that catches what fast-forwarded tests can't:
 //   - Claire's results talk read slowly: the completion banner must wait for the talk to end, and
 //     the camera must come back afterwards (it used to stay stuck in the conversation framing);
-//   - out of the Lantern House on foot, through the front gate, to the bus;
+//   - out of the Loomhouse on foot, through the front gate, to the bus;
 //   - Oathday for each of the five Houses: hurry the names, walk to the knife,
 //     walk to a bowl, choose, walk over to your new House (through the crowd of novices, who
 //     used to block you short of your place so the ceremony waited forever), and leave with them.
@@ -85,8 +85,8 @@ L.run('playthrough: walked and read like a player', async (p, T, errs) => {
     const knife = await ev(() => { walkTo(23, 13.55); return pressE(); });
     await ev(() => { let n = 0; while (DV.Game.state !== 'playing' && n++ < 400) QA.step(0.05); });
     const bowl = await ev((f) => { walkTo(DV.Hub.BOWLS[f], 13.35); return pressE(); }, f);
-    T.ok(knife === 'cer_knife' && bowl === 'cer_bowl_' + f, f + ': take the taper, then go to the lamp', [knife, bowl]);
-    await ev(() => { QA.pick('light the'); QA.step(0.3); let n = 0; while (DV.Game.state !== 'playing' && n++ < 1000) QA.step(0.05); });
+    T.ok(knife === 'cer_knife' && bowl === 'cer_bowl_' + f, f + ': bare your wrist, then go to the ink', [knife, bowl]);
+    await ev(() => { QA.pick('take the'); QA.step(0.3); let n = 0; while (DV.Game.state !== 'playing' && n++ < 1000) QA.step(0.05); });
     // walk over to your House; the crowd stops you short, and that has to be enough
     const join = await ev(() => { const s = DV.Chapter.mySpot; const r = walkTo(s.x, s.z); let n = 0; while (!DV.Chapter.flag('placed') && n++ < 400) QA.step(0.05); return { walk: r, placed: DV.Chapter.flag('placed'), faction: DV.State.data.player.faction }; });
     T.ok(join.placed && join.faction === f, f + ': walk over to your new House and you take your place among them (got to ' + join.walk.d + ' m)', join);

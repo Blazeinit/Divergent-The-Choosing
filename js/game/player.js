@@ -426,7 +426,7 @@
       this.model.animate(dt, { speed: 0, action: 'idle', pk });
       this.regen(dt * 0.5);
     },
-    // falling hurts: the wind goes out of you and your legs won't run for a second. The Wardens
+    // falling hurts: the wind goes out of you and your legs won't run for a second. The Steadfast
     // learn to roll (Train-Hopper), and keep going
     hardLanding(ctx) {
       if (DV.Perks && DV.Perks.on('fall.immune')) { DV.Audio.play('hop'); this.lastLanding = 'roll'; return; }

@@ -24,7 +24,7 @@ L.run('the campaign: director, casebook, proof, trust, saves', async (p, T, errs
   await ev(() => DV.Campaign.afterBanner('candor'));
   const s0 = await ev(() => ({ started: DV.Campaign.started(), q: DV.Quests.state('camp_main'), next: DV.Campaign.next().id, act: DV.Campaign.st().act, flag: !!DV.State.flag('camp_started') }));
   T.ok(s0.started && s0.flag && /active|updated/.test(s0.q), 'the first week ends: The Chalk Year opens', s0);
-  T.eq(s0.next, 'camp_c1', 'a Teller player is offered the Tellers\' case first (The Sister)');
+  T.eq(s0.next, 'camp_c1', 'a Veracity player is offered Veracity\'s case first (The Sister)');
   T.eq(await ev(() => DV.Campaign.episode('camp_a1').faction), 'abnegation', 'each House has its own case');
 
   // trust starts from what you did in the first weeks
@@ -45,8 +45,8 @@ L.run('the campaign: director, casebook, proof, trust, saves', async (p, T, errs
     const K = DV.Campaign, a = K.give('ledger', 'kept'), b = K.give('ledger', 'kept'), c = K.give('manifest', 'handed');
     K.clue('night_log_dc', 'The night log is initialled D.C.', { suspect: 'dana' });
     K.clue('night_log_dc', 'again');
-    K.clue('park_dc', 'Dr. Park\'s notes name a Warden liaison: D.C.', { suspect: 'dana' });
-    K.clue('mary_tin', 'A Warden woman collects the tin.', { suspect: 'mary' });
+    K.clue('park_dc', 'Dr. Park\'s notes name a Steadfast liaison: D.C.', { suspect: 'dana' });
+    K.clue('mary_tin', 'A Steadfast woman collects the tin.', { suspect: 'mary' });
     return { a, b, c, count: K.count(), proof: K.proofCount(), dana: K.suspectScore('dana'), mary: K.suspectScore('mary'), clues: K.st().clues.filter((x) => x.kind === 'clue').length };
   });
   T.ok(pf.a && !pf.b && pf.c && pf.count === 2 && pf.proof === 2, 'a piece is given once (and `kept` beats `handed`)', pf);

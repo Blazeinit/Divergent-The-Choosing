@@ -1,10 +1,10 @@
-// Build 3, the Wardens, days 2–4: the compound as a living district. Arriving on Day 2, the
+// Build 3, the Steadfast, days 2–4: the compound as a living district. Arriving on Day 2, the
 // class about the Hollow, sleeping in your bunk; Day 3's blocks (the range, the bags, sparring
 // Joey) scored and posted; the evening with Daniel at the bags; Day 4's knives, range and
 // ranked fight; the board at 17:00; the line-check off the Needle with Bo — and a
 // save made in the middle of a day loading back to the same place and time.
 const L = require('./lib.js');
-L.run('Build 3: the Wardens, days 2–4', async (p, T, errs) => {
+L.run('Build 3: the Steadfast, days 2–4', async (p, T, errs) => {
   await L.quickStart(p);
   await L.b3(p);
   const ev = (fn, a) => p.evaluate(fn, a);

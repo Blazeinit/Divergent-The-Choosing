@@ -130,7 +130,7 @@
     return t;
   }
 
-  // one instance per zone (the menu rooftop and the Lantern House each have their own)
+  // one instance per zone (the menu rooftop and the Loomhouse each have their own)
   const proto = {
     // o = { flocks:[{x0,z0,x1,z1,n}], perches:[[x,y,z]], circlers:{n, centre, r, y}, litter:{rect, n} }
     init(zone, o) {

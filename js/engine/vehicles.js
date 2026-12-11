@@ -413,7 +413,7 @@
       const wheels = wheelSet(M, [uF, uR], W, r, 0.19, body, Object.assign({ arches: true, inset: 0.012 }, o));
       return { length: L, width: W, height: 1.42, wheels };
     },
-    // a panel van (Lumen's labs, the Order, the Hearth supply runs)
+    // a panel van (Acumen's labs, the Order, the Temperance supply runs)
     van(M, o) {
       const L = 5.2, W = 1.98, r = 0.36, R = r + 0.08, y0 = 0.34, H = 2.28;
       const body = o.color ? hex(o.color) : [0.82, 0.82, 0.8];
@@ -443,7 +443,7 @@
       const wheels = wheelSet(M, [uF, uR], W, r, 0.22, body, Object.assign({ arches: true, inset: 0.012 }, o));
       return { length: L, width: W, height: H, wheels };
     },
-    // a pickup with a plank bed (the Tillers, bringing produce in)
+    // a pickup with a plank bed (Concord, bringing produce in)
     pickup(M, o) {
       const L = 5.3, W = 1.92, r = 0.37, R = r + 0.08, y0 = 0.38;
       const body = o.color ? hex(o.color) : [0.62, 0.22, 0.16];
@@ -472,7 +472,7 @@
       const wheels = wheelSet(M, [uF, uR], W, r, 0.24, body, Object.assign({ arches: true, inset: 0.012 }, o));
       return { length: L, width: W, height: 1.9, wheels };
     },
-    // an open patrol jeep (Warden): a slab-sided tub, a fold-flat screen, a roll bar, the spare on the back
+    // an open patrol jeep (Steadfast): a slab-sided tub, a fold-flat screen, a roll bar, the spare on the back
     jeep(M, o) {
       const L = 4.1, W = 1.82, r = 0.42, R = r + 0.09, y0 = 0.55;
       const body = o.color ? hex(o.color) : [0.16, 0.16, 0.17];

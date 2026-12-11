@@ -1,6 +1,6 @@
 // The RPG layer: experience and levels (the fanfare, points), spending points through the menu,
-// every perk tree (skills, the five Houses, Blank), what perks do (a check that passes, the Tellers'
-// lie mark and Cross-Examine, Tiller talking someone down, a seam, a roll instead of a hard landing,
+// every perk tree (skills, the five Houses, Blank), what perks do (a check that passes, Veracity's
+// lie mark and Cross-Examine, Concord talking someone down, a seam, a roll instead of a hard landing,
 // a transfer's perks going dormant), every page of the Tab menu by keyboard and mouse, a save round
 // trip, and a v3 save migrating to v4.
 const L = require('./lib.js');
@@ -102,7 +102,7 @@ L.run('RPG: experience, perks, Houses, menus, saves', async (p, T, errs) => {
   /* ---------------- what perks do ---------------- */
   const fx = await ev(() => {
     const r = {};
-    // The Tellers: the lie is marked, with its tell; Cross-Examine calls it; The Whole Truth gets it
+    // Veracity: the lie is marked, with its tell; Cross-Examine calls it; The Whole Truth gets it
     DV.Game.state = 'playing';
     DV.State.npc('alan_pierce').mem.postTest = true; // (past his after-the-test word)
     QA.talk('alan_pierce'); QA.pick('irregular');
@@ -118,10 +118,10 @@ L.run('RPG: experience, perks, Houses, menus, saves', async (p, T, errs) => {
     // ...and it isn't offered twice
     QA.talk('alan_pierce'); QA.pick('irregular');
     r.once = !DV.Dialogue.active.view.choices.some((x) => /re-test anyone/.test(x.label));
-    // Lumen's Analyze: the numbers in the dialogue head
+    // Acumen's Analyze: the numbers in the dialogue head
     r.analyze = /personal/.test(document.querySelector('#dialogue .disp').textContent);
     QA.end();
-    // The Tillers' Soothing Word on someone hostile (and off Kindness Is Law's floor for the test)
+    // Concord's Soothing Word on someone hostile (and off Kindness Is Law's floor for the test)
     const id = 'frank_kowalski';
     delete DV.State.data.player.perks.ami_kind; DV.Perks.changed();
     DV.State.npc(id).rel = -70;
@@ -138,7 +138,7 @@ L.run('RPG: experience, perks, Houses, menus, saves', async (p, T, errs) => {
     const s = DV.Dialogue.active.view.choices.find((x) => x.raw.seam);
     r.seam = !!s && /SEAM/.test(s.ptag);
     QA.end();
-    // Warden Train-Hopper: a hard landing becomes a roll
+    // Steadfast Train-Hopper: a hard landing becomes a roll
     DV.Player.staggerT = 0; DV.Player.hardLanding({});
     r.roll = DV.Player.lastLanding === 'roll' && !(DV.Player.staggerT > 0);
     // Stealth: staff see you from less far
@@ -146,7 +146,7 @@ L.run('RPG: experience, perks, Houses, menus, saves', async (p, T, errs) => {
     // a fight: the player hits harder
     const F = new DV.Combat.Fighter({ isPlayer: true, stats: { strength: 5, resolve: 5 } }), G = new DV.Combat.Fighter({ stats: { strength: 5, resolve: 5 } });
     r.dmg = F.dmgMul > G.dmgMul && F.armor < G.armor;
-    // The Tillers' herbs each morning, Lumen's workbench
+    // Concord's herbs each morning, Acumen's workbench
     const h0 = DV.Inventory.count('healing_herbs');
     DV.Perks.newDay();
     r.herbs = DV.Inventory.count('healing_herbs') - h0;
@@ -155,7 +155,7 @@ L.run('RPG: experience, perks, Houses, menus, saves', async (p, T, errs) => {
     return r;
   });
   T.ok(fx.lie && fx.mark, 'Ear for Lies: Pierce\'s lie is marked in the dialogue window, with its tell', fx);
-  T.ok(/TELLERS/.test(fx.callTag || '') && fx.truth && fx.once, 'Cross-Examine calls the lie; The Whole Truth gets the truth, once', fx);
+  T.ok(/VERACITY/.test(fx.callTag || '') && fx.truth && fx.once, 'Cross-Examine calls the lie; The Whole Truth gets the truth, once', fx);
   T.ok(fx.analyze, 'Analyze shows disposition, personal and House shares, and trust');
   T.ok(fx.calm === 'absent' || (/ok/.test(fx.calm) && fx.d1 > fx.d0 && fx.d1 > -15), 'Soothing Word talks a hostile NPC down', fx);
   T.ok(fx.seam, 'See the Seams: a hidden choice appears, marked');
@@ -165,7 +165,7 @@ L.run('RPG: experience, perks, Houses, menus, saves', async (p, T, errs) => {
   /* ---------------- standing, titles, transfer ---------------- */
   const tr = await ev(() => {
     const d = DV.State.data, r = {};
-    // a fresh character: raised Lumen, undecided
+    // a fresh character: raised Acumen, undecided
     d.player.perks = {}; d.player.perkPoints = 5;
     for (const f in d.reputation) d.reputation[f] = 0;
     d.player.faction = null; d.player.upbringing = 'erudite';
@@ -183,7 +183,7 @@ L.run('RPG: experience, perks, Houses, menus, saves', async (p, T, errs) => {
     r.note = d.journal.slice(-3).map((j) => j.text).join(' | ');
     return r;
   });
-  T.ok(tr.title0 === 'Pupil' && tr.u && tr.act0, 'raised Lumen: a "Pupil", with tier I of the Lumen tree open', tr);
+  T.ok(tr.title0 === 'Pupil' && tr.u && tr.act0, 'raised Acumen: a "Pupil", with tier I of the Acumen tree open', tr);
   T.ok(tr.titleD === 'Brave' && tr.member.member && tr.member.title === 'Veteran' && tr.dauntlessIII, 'standing tiers carry titles; a member is called by the member\'s title, two ranks ahead', tr.member);
   T.ok(!tr.act1 && tr.dormant.indexOf('eru_method') >= 0 && /cost you|Leaving/.test(tr.note), 'transferring out puts the home House\'s perks to sleep (Oath over kin)', tr);
 
@@ -194,7 +194,7 @@ L.run('RPG: experience, perks, Houses, menus, saves', async (p, T, errs) => {
     const n = DV.NPCs.all.find((x) => x.present && x.def.faction === 'dauntless' && DV.Dialogue.treeFor(x.id));
     if (!n) return 'no dauntless npc here';
     QA.talk(n.id);
-    const c = DV.Dialogue.active && DV.Dialogue.active.view.choices.find((x) => x.ptag && /WARDENS/.test(x.ptag));
+    const c = DV.Dialogue.active && DV.Dialogue.active.view.choices.find((x) => x.ptag && /STEADFAST/.test(x.ptag));
     const r = { id: n.id, tag: c && c.ptag };
     if (c) { const r0 = DV.State.npc(n.id).rel; DV.Dialogue.choose(c.index); r.rel = DV.State.npc(n.id).rel - r0; }
     QA.end();
@@ -262,14 +262,14 @@ L.run('RPG: experience, perks, Houses, menus, saves', async (p, T, errs) => {
     r.xp = document.querySelector('#rpgmenu .jbody').innerText;
     QA.click('#rpgmenu .subtab', 'Notes');
     r.notes = document.querySelectorAll('#rpgmenu .notes .log').length;
-    DV.State.data.reputation.erudite = 60; // (a transfer's Lumen perks only wake for standing)
+    DV.State.data.reputation.erudite = 60; // (a transfer's Acumen perks only wake for standing)
     DV.Perks.p().perks.eru_chem = { day: 1 }; DV.Perks.changed();
     DV.RPGMenu.invCat = 'bench'; DV.RPGMenu.show('inventory');
     r.bench = document.querySelectorAll('#rpgmenu [data-recipe]').length;
-    DV.State.data.reputation.erudite = -6; DV.Perks.changed(); // (and back: Lumen has forgotten you again)
+    DV.State.data.reputation.erudite = -6; DV.Perks.changed(); // (and back: Acumen has forgotten you again)
     return r;
   });
-  T.ok(/WARDENS/.test(pg.fac) && /Veteran|Leader/.test(pg.fac) && /Manifesto/i.test(pg.fac), 'Houses: standing, title and manifesto', pg.fac.slice(0, 200));
+  T.ok(/STEADFAST/.test(pg.fac) && /Veteran|Leader/.test(pg.fac) && /Manifesto/i.test(pg.fac), 'Houses: standing, title and manifesto', pg.fac.slice(0, 200));
   T.ok(/Where Experience Comes From/i.test(pg.xp) && /Discovery/.test(pg.xp) && pg.notes > 0, 'the Journal: quests, notes and the experience table', pg);
   T.ok(pg.bench === 3, 'the Workbench appears with Applied Chemistry', pg);
   await ev(() => { DV.RPGMenu.show('factions'); });

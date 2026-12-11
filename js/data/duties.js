@@ -21,12 +21,12 @@
   'use strict';
   const DV = window.DV;
 
-  // places that aren't on the city map's landmark list (the Commons is the Lantern House's own)
+  // places that aren't on the city map's landmark list (the Commons is the Loomhouse's own)
   const PLACES = {
     commons_rations: { name: 'the ration market in the Commons', at: [3, 128.5] },
     commons_camp: { name: 'the unsworn camp in the Commons', at: [58.5, 129] },
     commons_court: { name: 'the Unity statue in the Commons', at: [40, 112] },
-    testing_gate: { name: 'the Lantern House gate', at: [40, 78] },
+    testing_gate: { name: 'the Loomhouse gate', at: [40, 78] },
   };
 
   const D = {
@@ -44,11 +44,11 @@
         { type: 'feed', n: 3, brief: 'The kitchens are short and the line\'s long. Take these rolls — three — and give them to unsworn people in the street. Don\'t make a show of it. Hand them over the way you\'d pass the salt.' },
         { type: 'carry', n: 2, brief: 'People carrying things on their own, all over the city. Help two of them. That\'s the whole task. It\'s never the whole task, but it\'s the task.' },
         { type: 'deliver', what: 'a ration parcel', to: 'commons_camp', brief: 'A parcel for the unsworn camp in the Commons, by the drum fires. Leave it with whoever\'s there. Don\'t wait to be thanked.' },
-        { type: 'deliver', what: 'the stores ledger, copied out', to: 'merciless_mart', brief: 'Teller asked to see the stores ledger. Every crate, every kitchen. Take them this copy at the Hall. If the Lumen want to read it too, they can walk to the Hall like anyone else.' },
+        { type: 'deliver', what: 'the stores ledger, copied out', to: 'merciless_mart', brief: 'Veracity asked to see the stores ledger. Every crate, every kitchen. Take them this copy at the Hall. If the Acumen want to read it too, they can walk to the Hall like anyone else.' },
       ],
     },
     erudite: {
-      officer: { id: 'duty_erudite', name: 'Simon Hurst', age: 41, sex: 'm', title: 'Directorate survey office, Lumen HQ', at: [276, 288.5, Math.PI],
+      officer: { id: 'duty_erudite', name: 'Simon Hurst', age: 41, sex: 'm', title: 'Directorate survey office, Acumen HQ', at: [276, 288.5, Math.PI],
         personality: 'Spectacles he doesn\'t need, a clipboard he does. Believes every argument can be ended with a large enough sample.' },
       greet: ['Ah. A pair of legs and, I hope, a pencil.', 'You again. Your last numbers were clean. I like clean numbers.'],
       lore: 'Ignorance made the war. That\'s what the founders believed, and they weren\'t wrong — people who don\'t understand each other end up shooting each other. [He polishes the spectacles.] The Directorate believes the city should understand itself. Some of my colleagues believe the city should be understood by the Directorate. Those aren\'t the same thing. Write that down somewhere I can\'t see it.',

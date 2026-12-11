@@ -1,6 +1,6 @@
 /* ==========================================================================
    OATHBOUND — arms
-   The Warden pistol, their rifle, and a throwing knife, built the way the
+   The Steadfast pistol, their rifle, and a throwing knife, built the way the
    vehicles are: low-poly solids with vertex colours shaded by a fixed sun,
    one mesh (one draw call) each, so they sit in the world like everything
    else instead of looking like grey boxes. +z is the muzzle (the point, for

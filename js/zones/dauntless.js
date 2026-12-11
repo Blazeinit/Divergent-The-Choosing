@@ -1,6 +1,6 @@
 /* ==========================================================================
-   OATHBOUND — Build 2, chapter 3 (Warden): getting in
-   The Wardens don't walk to their compound. You run for a moving tram
+   OATHBOUND — Build 2, chapter 3 (Steadfast): getting in
+   The Steadfast don't walk to their compound. You run for a moving tram
    and jump into an open door; ride it across the city; jump from the tram
    onto a roof (too early or too late and you fall, or ride on to nowhere);
    then step off a ledge into the dark — into the Cistern — and the Hollow.
@@ -12,8 +12,8 @@
 
   const PL = () => DV.State.data.player;
   const isTransfer = () => PL().upbringing !== 'dauntless';
-  // who's with you: the Warden novices from the ceremony
-  // the novices who chose the Wardens with you, in black now
+  // who's with you: the Steadfast novices from the ceremony
+  // the novices who chose the Steadfast with you, in black now
   const initiates = () => (DV.Hub ? DV.Hub.initiatesOf('dauntless') : []);
   const adult = (app, h) => { app.height = (app.height || 1) * (h || 1.05); return app; };
   const member = (i, sex) => adult(DV.Character.fromFaction('dauntless', sex || (i % 2 ? 'f' : 'm'), 'member:' + i, { age: 20 + ((i * 7) % 20) }));
@@ -95,7 +95,7 @@
       const people = initiates().slice(0, 5);
       Ch.runners = [];
       people.forEach((p, i) => Ch.runners.push(Ch.actor({ id: p.id, name: p.name, app: p.app, x: 24 + i * 3.2, z: 0.7 + (i % 2) * 0.9, rot: -Math.PI / 2, action: 'idle' })));
-      for (let i = 0; i < 4; i++) Ch.runners.push(Ch.actor({ id: 'm' + i, name: 'Wardens', app: member(i), x: 40 + i * 4, z: 1.2 + (i % 2) * 0.6, rot: -Math.PI / 2, action: 'idle' }));
+      for (let i = 0; i < 4; i++) Ch.runners.push(Ch.actor({ id: 'm' + i, name: 'Steadfast', app: member(i), x: 40 + i * 4, z: 1.2 + (i % 2) * 0.6, rot: -Math.PI / 2, action: 'idle' }));
       Ch.after(1.0, () => { DV.Audio.play('horn', { volume: 1 }); Ch.say(Ch.runners[0], 'Here it comes! Don\'t think — RUN!', 3); });
       Ch.after(2.5, () => DV.UI.notify('Run alongside the tram (hold Shift) and jump (Space) into an open door.', 'info'));
     },
@@ -153,7 +153,7 @@
     nodes: {
       start: {
         speaker: '',
-        text: '[The last car clatters past and away down the line. Somewhere ahead, a cheer goes up from the open doors. You are standing on the tracks alone.]\n\nThe Wardens don\'t wait for anyone. Miss the tram, and you are unsworn.',
+        text: '[The last car clatters past and away down the line. Somewhere ahead, a cheer goes up from the open doors. You are standing on the tracks alone.]\n\nThe Steadfast don\'t wait for anyone. Miss the tram, and you are unsworn.',
         choices: [
           { text: 'Run for the next one. (Try again)', end: true, effect: () => { DV.Chapter.retry = true; } },
         ],
@@ -248,8 +248,8 @@
         () => 1.2,
         say(byId('nate_russo'), 'WOOOO! We made it!'),
         say(byId('kat_malone'), 'You made it. Barely. I watched.'),
-        say(byId('joey_brennan'), transfer ? 'A transfer, on the first try? Huh. Didn\'t have you down for that.' : 'Warden-born. Bet you\'ve done this a hundred times.'),
-        say(byId('josh_miller'), 'For the record — I\'m terrified. The Tellers. We say it out loud.', 3.4),
+        say(byId('joey_brennan'), transfer ? 'A transfer, on the first try? Huh. Didn\'t have you down for that.' : 'Steadfast-born. Bet you\'ve done this a hundred times.'),
+        say(byId('josh_miller'), 'For the record — I\'m terrified. Veracity. We say it out loud.', 3.4),
         say(Ch.member, 'Listen up! This tram doesn\'t stop for novices. We get off on the roof up ahead.', 3.6),
         say(Ch.member, 'You jump when I say jump. Stay on, and you ride it to the end of the line — unsworn.', 3.8),
       ], 'banter');
@@ -330,7 +330,7 @@
         speaker: '',
         text: () => (DV.Chapter.failWhy === 'early'
           ? '[You jump too soon. There is no roof under you yet — only the gap between buildings, and the street, a very long way down.]\n\nThat\'s how novices die on the first day. It happens every year.'
-          : '[The roof slides past. By the time you move, it\'s gone, and the tram is carrying you away from the others, toward the end of the line.]\n\nThe Wardens won\'t come back for you.'),
+          : '[The roof slides past. By the time you move, it\'s gone, and the tram is carrying you away from the others, toward the end of the line.]\n\nThe Steadfast won\'t come back for you.'),
         choices: [{ text: 'Try again.', end: true }],
       },
     },
@@ -346,7 +346,7 @@
     ];
     DV.Zones.define('d_roof', {
       name: 'Rooftop',
-      region: 'Above the Warden compound',
+      region: 'Above the Steadfast compound',
       chapter: true,
       noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 28, z1: 42 },
@@ -404,7 +404,7 @@
       Ch.jumpedFirst = false;
       const ppl = initiates();
       Ch.inits = ppl.slice(0, 7).map((p, i) => Ch.actor({ id: p.id, name: p.name, app: p.app, x: 9 + (i % 4) * 2.2, z: 6 + Math.floor(i / 4) * 2.4, rot: 0, action: i === 2 ? 'crouch' : 'idle' }));
-      Ch.members = [0, 1, 2].map((i) => Ch.actor({ id: 'rm' + i, name: 'Wardens', app: member(i + 20), x: 3 + i * 1.5, z: 9 + i, rot: 0.6, action: 'arms_crossed' }));
+      Ch.members = [0, 1, 2].map((i) => Ch.actor({ id: 'rm' + i, name: 'Steadfast', app: member(i + 20), x: 3 + i * 1.5, z: 9 + i, rot: 0.6, action: 'arms_crossed' }));
       Ch.leader = Ch.actor({ id: 'dana', name: 'Dana Cole', app: LEADER(), x: 13, z: 17.55, y: 0.9, rot: Math.PI, action: 'idle' });
       // the landing
       DV.Player.place(6.5, 3.6, 0.4);
@@ -672,7 +672,7 @@
     DV.DauntlessPit = { SHELVES, LANTERNS, rooms: pitRooms, doors: pitDoors, props: pitProps, build: buildPit };
     DV.Zones.define('d_pit', {
       name: 'The Hollow',
-      region: 'Warden compound',
+      region: 'Steadfast compound',
       chapter: true,
       underground: true,
       relaxed: true,
@@ -708,7 +708,7 @@
         { x: 18, z: -6, rot: 1.2 }, { x: 22, z: -9, rot: 0.6 }, { x: 52, z: -8, rot: -0.7 }, { x: 56, z: -2, rot: -1.4 },
         { x: 30, z: 4, rot: 0 }, { x: 33, z: 3, rot: 0.3 }, { x: 46, z: 6, rot: -0.4 },
       ], { faction: 'dauntless', prefix: 'pit_', seed: 'pit', adults: true });
-      Ch.crowdM.forEach((a) => { a.name = 'Wardens'; a.lookAt([15, 5]); });
+      Ch.crowdM.forEach((a) => { a.name = 'Steadfast'; a.lookAt([15, 5]); });
       // the others who jumped before you
       const ppl = initiates();
       Ch.inits = ppl.slice(0, 6).map((p, i) => Ch.actor({ id: p.id, name: p.name, app: p.app, x: 2 + (i % 3) * 1.3, z: 8 + Math.floor(i / 3) * 1.0, rot: Math.PI, action: 'idle' }));
@@ -776,10 +776,10 @@
         () => { DV.Audio.setMusic('dauntless'); },
         () => {
           DV.Build2.dressFor('dauntless', 'Mark tosses you a bundle of black: a jacket, boots, a shirt that has clearly been somebody else\'s first.');
-          DV.Quests.setObj('new_faction', 'arrive', 'done', 'You made it into the Warden compound.');
+          DV.Quests.setObj('new_faction', 'arrive', 'done', 'You made it into the Steadfast compound.');
           DV.Quests.complete('new_faction', 'dauntless');
           Ch.checkpoint('done');
-          Ch.banner('WELCOME TO THE WATCH', 'NOVITIATE BEGINS AT DAWN.', 'Click or press any key to continue · Build 3: The First Watch', () => {
+          Ch.banner('WELCOME TO STEADFAST', 'NOVITIATE BEGINS AT DAWN.', 'Click or press any key to continue · Build 3: The First Watch', () => {
             // the Hollow becomes the whole compound, with everyone in it (Build 3)
             const P = DV.Player;
             DV.District.enter('dauntless', { spawn: [P.x, P.z, P.rot], fadeOut: 700, fadeIn: 1000 });
@@ -789,7 +789,7 @@
     },
   });
 
-  // out of the water: the roster. A Warden may take a watch-name, the name the Wall calls you by (the
+  // out of the water: the roster. A Steadfast may take a watch-name, the name the Wall calls you by (the
   // first thing you see from it at dawn, by custom); most keep their own
   const WATCH = ['Ember', 'Kestrel', 'Gale', 'Flint'];
   const watchName = () => WATCH[(DV.State.data.player.name.length + (DV.State.data.player.upbringing || '').length) % WATCH.length];

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   OATHBOUND — Build 3: the people of the Warden compound
-   The novices are the people who chose the Wardens at the ceremony (some
+   OATHBOUND — Build 3: the people of the Steadfast compound
+   The novices are the people who chose the Steadfast at the ceremony (some
    of them you met on Reading Day — they remember you: `memOf` shares one
    memory between the two of them). The instructor, the leader who will
    make the cut, the tattoo artist, the cook, the doctor, and members who
@@ -23,16 +23,16 @@
   /* ============================== the class ============================== */
   add({
     id: 'd_nate', memOf: 'nate_russo', name: 'Nate Russo', age: 16, sex: 'm', role: 'initiate', tier: 3,
-    title: 'Novice (Warden-born)',
+    title: 'Novice (Steadfast-born)',
     personality: 'Loud, restless, born on the Hollow floor. Takes every dare and most of the falls. Under the noise, loyal to anyone who ever took one of his dares seriously.',
     when: inClass('d_nate'), appearanceFn: () => DV.Hub.initiateApp('nate_russo', 'dauntless'),
     scheduleFn: classDay('d_nate'), dialogue: 'd_nate',
     greetFn: () => (D() >= 3 && Math.random() < 0.5 ? U.pick(['Rankings! Where are you? Top half? Liar.', 'My knuckles hurt. Yours?', 'Race you to the railing. Kidding. Unless.']) : null),
-    barks: ['Did you see that? Tell me you saw that.', 'Ow. Worth it.', 'The Wardens!'],
+    barks: ['Did you see that? Tell me you saw that.', 'Ow. Worth it.', 'The Steadfast!'],
   });
   add({
     id: 'd_kat', memOf: 'kat_malone', name: 'Kat Malone', age: 16, sex: 'f', role: 'initiate', tier: 2,
-    title: 'Novice (Warden-born)',
+    title: 'Novice (Steadfast-born)',
     personality: 'Cool, dry, quick. Treats Nate like a younger brother she didn\'t ask for. Knows exactly where she stands in the rankings at all times.',
     when: inClass('d_kat'), appearanceFn: () => DV.Hub.initiateApp('kat_malone', 'dauntless'),
     scheduleFn: classDay('d_kat'), dialogue: 'd_kat',
@@ -40,7 +40,7 @@
   });
   add({
     id: 'd_joey', memOf: 'joey_brennan', name: 'Joey Brennan', age: 16, sex: 'm', role: 'initiate', tier: 2,
-    title: 'Novice (Warden-born)',
+    title: 'Novice (Steadfast-born)',
     personality: 'Huge, gentle, laughs with his whole body. Grew up in the compound and still can\'t look at a needle.',
     when: inClass('d_joey'), appearanceFn: () => DV.Hub.initiateApp('joey_brennan', 'dauntless'),
     scheduleFn: classDay('d_joey'), dialogue: 'd_joey',
@@ -48,7 +48,7 @@
   });
   add({
     id: 'd_ella', name: 'Ella Young', age: 16, sex: 'f', role: 'initiate', tier: 2,
-    title: 'Novice (Warden-born)',
+    title: 'Novice (Steadfast-born)',
     personality: 'Called first at the ceremony and has been first at everything since. Polite, precise and not your friend: it\'s a competition and she\'s winning it.',
     when: inClass('d_ella'), appearanceFn: () => DV.Hub.initiateApp('young_ella', 'dauntless'),
     scheduleFn: classDay('d_ella'), dialogue: 'd_ella',
@@ -56,8 +56,8 @@
   });
   add({
     id: 'd_josh', memOf: 'josh_miller', name: 'Josh Miller', age: 16, sex: 'm', role: 'initiate', tier: 3,
-    title: 'Novice (Teller transfer)',
-    personality: 'Big, booming, raised to say what he thinks — and in Warden he\'s found out what he thinks is mostly cruel. Picks the weakest person in any room. Afraid of being that person.',
+    title: 'Novice (Veracity transfer)',
+    personality: 'Big, booming, raised to say what he thinks — and in Steadfast he\'s found out what he thinks is mostly cruel. Picks the weakest person in any room. Afraid of being that person.',
     when: inClass('d_josh'), appearanceFn: () => DV.Hub.initiateApp('josh_miller', 'dauntless'),
     scheduleFn: classDay('d_josh'), dialogue: 'd_josh',
     greetFn: () => (Math.random() < 0.6 ? U.pick(['Look who it is.', 'Still here? Huh.', 'Mind your step. Floor\'s slippery near the railing.', '"Novice." Ha.']) : null),
@@ -65,32 +65,32 @@
   });
   add({
     id: 'd_marcus', name: 'Garrick Reed', age: 16, sex: 'm', role: 'initiate', tier: 1,
-    title: 'Novice (Lumen transfer)',
-    personality: 'Lumen to the bone, the Wardens by choice. Calculating, quiet, attaches himself to whoever is strongest. Right now that\'s Josh.',
+    title: 'Novice (Acumen transfer)',
+    personality: 'Acumen to the bone, the Steadfast by choice. Calculating, quiet, attaches himself to whoever is strongest. Right now that\'s Josh.',
     when: inClass('d_marcus'),
     appearance: { build: 'slim', face: 3, skin: '#d9b08c', hair: 'slicked', hairColor: '#2b1d14', height: 1.0 },
     scheduleFn: classDay('d_marcus'),
     talk: {
       greet: ['...Yes?', 'You again.'],
       role: 'Novitiate is a ranking problem. Most of them treat it like a fight. I treat it like a ranking problem.',
-      faction: 'Lumen to the Wardens are the second most common transfer. Did you know that? Nobody ever asks what the most common is.',
+      faction: 'Acumen to the Steadfast are the second most common transfer. Did you know that? Nobody ever asks what the most common is.',
       advice: 'Don\'t be in the bottom two. That\'s all the advice there is.',
-      rumor: (c) => (D() >= 5 ? 'Josh says some people are "slipping" lately. I\'d stay in bright places, if I were someone.' : 'They keep the simulation room locked. The Second Watch runs on draughts from Lumen. I\'d like to see the formulation.'),
+      rumor: (c) => (D() >= 5 ? 'Josh says some people are "slipping" lately. I\'d stay in bright places, if I were someone.' : 'They keep the simulation room locked. The Second Watch runs on draughts from Acumen. I\'d like to see the formulation.'),
       extra: [{ q: 'Why do you stick with Josh?', a: 'Because he\'s going to finish high and he\'s going to remember who stood next to him. That\'s not friendship. It\'s arithmetic.' }],
     },
     barks: ['Hm.', 'Statistically, someone falls this week.', '...'],
   });
   add({
     id: 'd_bryce', name: 'Bryce Nolan', age: 16, sex: 'm', role: 'initiate', tier: 1,
-    title: 'Novice (Teller transfer)',
-    personality: 'Josh\'s shadow from the same Teller block. Laughs a beat after Josh does. Not cruel by himself, which is no excuse.',
+    title: 'Novice (Veracity transfer)',
+    personality: 'Josh\'s shadow from the same Veracity block. Laughs a beat after Josh does. Not cruel by himself, which is no excuse.',
     when: inClass('d_bryce'),
     appearance: { build: 'heavy', face: 6, skin: '#e8c3a4', hair: 'buzzed', hairColor: '#8a6a3a', height: 1.04 },
     scheduleFn: classDay('d_bryce'),
     talk: {
       greet: ['Yeah?', 'What.'],
       role: 'It\'s fine. It\'s great. My hands are wrecked. It\'s great.',
-      faction: 'The Tellers. Me and Josh both. You say what you think and you get hit for it, here. At least it\'s honest.',
+      faction: 'Veracity. Me and Josh both. You say what you think and you get hit for it, here. At least it\'s honest.',
       advice: 'Stay out of Josh\'s way. He\'s not — look, just stay out of his way.',
       rumor: (c) => (D() >= 4 ? 'Rankings went up. Half the room hasn\'t looked. Everybody looked.' : 'Somebody said the knives are real. Like, sharp. Who decided that?'),
     },
@@ -98,7 +98,7 @@
   });
   add({
     id: 'd_daniel', memOf: 'daniel_webb', name: 'Daniel Webb', age: 16, sex: 'm', role: 'initiate', tier: 3,
-    title: 'Novice (Hearth transfer)',
+    title: 'Novice (Temperance transfer)',
     personality: 'The council member\'s son who chose the coals. Scrupulously polite, very afraid, getting thinner by the day. Has never hit anyone in his life and is about to have to.',
     when: inClass('d_daniel'), appearanceFn: () => DV.Hub.initiateApp('daniel_webb', 'dauntless'),
     scheduleFn: classDay('d_daniel'), dialogue: 'd_daniel',
@@ -108,21 +108,21 @@
   /* ---- the rest of the class (a Oathday's worth of transfers and born members) ---- */
   const more = (id, name, sex, from, look, lines, barks) => add({
     id, name, age: 16, sex, role: 'initiate', tier: 1,
-    title: from === 'dauntless' ? 'Novice (Warden-born)' : 'Novice (' + from[0].toUpperCase() + from.slice(1) + ' transfer)',
+    title: from === 'dauntless' ? 'Novice (Steadfast-born)' : 'Novice (' + from[0].toUpperCase() + from.slice(1) + ' transfer)',
     personality: lines.personality,
     when: inClass(id), appearanceFn: () => DV.Hub.initiateApp(look, 'dauntless'),
     scheduleFn: classDay(id),
     talk: { greet: lines.greet, role: lines.role, faction: lines.faction, advice: lines.advice, rumor: () => lines.rumor },
     barks,
   });
-  more('d_ruben', 'Ruben Castillo', 'm', 'candor', 'wo_castillo', { personality: 'The Tellers to the bone: says what he sees, and what he sees is mostly your feet. Likes Josh until Josh is looking at him.', greet: ['Hey.', 'Honestly? Hi.'], role: 'I came for the honesty of a punch. Turns out it has a lot to say.', faction: 'The Tellers. We talk too much. Here nobody asks.', advice: 'Keep your chin down and your opinions up. Wait. The other way round.', rumor: 'They say Dana Cole counts every one of us at lights out. I believe it.' }, ['Honestly.', 'Ow.', 'Fair.']);
-  more('d_saskia', 'Saskia Brandt', 'f', 'erudite', 'wo_brandt', { personality: 'Lumen, careful, quick. Keeps a notebook she thinks nobody has seen.', greet: ['Hello.', 'Yes? Be brief.'], role: 'The First Watch is mostly a distribution of outcomes. I intend to stay in the upper half of it.', faction: 'Lumen. We read about courage. I wanted to find out if the book was right.', advice: 'Watch who watches the board.', rumor: 'The Second Watch runs on a draught. The formulation is Lumen\'s. I am not sure I want to know whose.' }, ['Hm.', 'Noted.', 'Interesting.']);
-  more('d_tomas', 'Tomas Ibarra', 'm', 'amity', 'wo_ibarra', { personality: 'Tiller-born, laughs when he is frightened, which is often. Brought his own bread.', greet: ['Hi! Sorry. Hi.', 'Oh, hello!'], role: 'I wanted to feel something that was not calm. I regret it every morning.', faction: 'The Tillers. Everyone is kind there. It is quite a lot to be kind all day.', advice: 'Eat. Even when you are scared. Especially.', rumor: 'My mother sends bread. It tastes different from the bread here. Better. Odd.' }, ['Sorry!', 'Ha — ow.', 'I am fine, I am fine.']);
-  more('d_imani', 'Imani Okafor', 'f', 'abnegation', 'wo_okafor', { personality: 'Hearth-born and tired of being told what she wants. Silent, steady, strangely hard to hit.', greet: ['Mm.', 'Yes.'], role: 'I stopped asking permission. It is harder than it looks.', faction: 'Hearth. Eighteen years of looking at other people. Now I look at the ceiling.', advice: 'Do not apologise. They hear it as a door left open.', rumor: 'There are men on the grey streets after curfew. The Wardens, with torches. I did not leave my family for that.' }, ['...', 'No.', 'Thank you.']);
-  more('d_callum', 'Callum Doyle', 'm', 'dauntless', 'wo_doyle', { personality: 'Born in the Hollow, fearless at the edge and afraid of his father. Moves like water.', greet: ['Hey, transfer.', 'Mind the rail.'], role: 'I grew up on this floor. The First Watch is a formality. Do not tell Mark.', faction: 'The Wardens. Born to it. Which is the problem: nobody checks.', advice: 'Hit first or do not hit.', rumor: 'My dad says the Order wants more of us on night duty. He says it like it is an honour.' }, ['Ha.', 'Come on.', 'Too slow.']);
-  more('d_priya', 'Priya Nair', 'f', 'erudite', 'wo_nair', { personality: 'Lumen, ambitious, secretly scared of heights. Tests everything twice.', greet: ['Hi.', 'Do you need something?'], role: 'I am here to be good at the thing I am worst at.', faction: 'Lumen. The Directorate wants us everywhere. I wanted somewhere they are not.', advice: 'Never be the first. Never be the last.', rumor: 'There are people on the Directorate\'s list who are not on ours. Ask the Lumen novices why.' }, ['Again.', 'Okay, okay.', 'Do not look down.']);
-  more('d_wes', 'Wes Calloway', 'm', 'candor', 'wo_calloway', { personality: 'The Tellers, big and loud, soft underneath. Josh\'s friend by proximity and not proud of it.', greet: ['Yo.', 'Hey, you.'], role: 'I like the noise. I like how nobody lies in a fight.', faction: 'The Tellers. Raised to say it. Here, saying it gets you a bruise.', advice: 'Stay near Mark. Josh does not like an audience.', rumor: 'I saw Josh at the rift after lights out. I am not saying anything. Honestly.' }, ['Yo!', 'Ow, hey.', 'Honest mistake.']);
-  more('d_lena', 'Lena Marlow', 'f', 'dauntless', 'wo_marlow', { personality: 'Warden-born and good at it, and tired of being asked if it is easy. Kind in a sideways way.', greet: ['Hey.', 'You are the jumper, right?'], role: 'Someone has to be good. I try not to make a thing of it.', faction: 'The Wardens. My mother runs the high line. My father runs from it.', advice: 'Look where you are going, not where you are.', rumor: 'There is a patrol rota on the board. Night duty for the best of us. It is not an honour, whatever they say.' }, ['Hey.', 'Mm.', 'Keep up.']);
+  more('d_ruben', 'Ruben Castillo', 'm', 'candor', 'wo_castillo', { personality: 'Veracity to the bone: says what he sees, and what he sees is mostly your feet. Likes Josh until Josh is looking at him.', greet: ['Hey.', 'Honestly? Hi.'], role: 'I came for the honesty of a punch. Turns out it has a lot to say.', faction: 'Veracity. We talk too much. Here nobody asks.', advice: 'Keep your chin down and your opinions up. Wait. The other way round.', rumor: 'They say Dana Cole counts every one of us at lights out. I believe it.' }, ['Honestly.', 'Ow.', 'Fair.']);
+  more('d_saskia', 'Saskia Brandt', 'f', 'erudite', 'wo_brandt', { personality: 'Acumen, careful, quick. Keeps a notebook she thinks nobody has seen.', greet: ['Hello.', 'Yes? Be brief.'], role: 'The First Watch is mostly a distribution of outcomes. I intend to stay in the upper half of it.', faction: 'Acumen. We read about courage. I wanted to find out if the book was right.', advice: 'Watch who watches the board.', rumor: 'The Second Watch runs on a draught. The formulation is Acumen\'s. I am not sure I want to know whose.' }, ['Hm.', 'Noted.', 'Interesting.']);
+  more('d_tomas', 'Tomas Ibarra', 'm', 'amity', 'wo_ibarra', { personality: 'Concord-born, laughs when he is frightened, which is often. Brought his own bread.', greet: ['Hi! Sorry. Hi.', 'Oh, hello!'], role: 'I wanted to feel something that was not calm. I regret it every morning.', faction: 'Concord. Everyone is kind there. It is quite a lot to be kind all day.', advice: 'Eat. Even when you are scared. Especially.', rumor: 'My mother sends bread. It tastes different from the bread here. Better. Odd.' }, ['Sorry!', 'Ha — ow.', 'I am fine, I am fine.']);
+  more('d_imani', 'Imani Okafor', 'f', 'abnegation', 'wo_okafor', { personality: 'Temperance-born and tired of being told what she wants. Silent, steady, strangely hard to hit.', greet: ['Mm.', 'Yes.'], role: 'I stopped asking permission. It is harder than it looks.', faction: 'Temperance. Eighteen years of looking at other people. Now I look at the ceiling.', advice: 'Do not apologise. They hear it as a door left open.', rumor: 'There are men on the grey streets after curfew. The Steadfast, with torches. I did not leave my family for that.' }, ['...', 'No.', 'Thank you.']);
+  more('d_callum', 'Callum Doyle', 'm', 'dauntless', 'wo_doyle', { personality: 'Born in the Hollow, fearless at the edge and afraid of his father. Moves like water.', greet: ['Hey, transfer.', 'Mind the rail.'], role: 'I grew up on this floor. The First Watch is a formality. Do not tell Mark.', faction: 'The Steadfast. Born to it. Which is the problem: nobody checks.', advice: 'Hit first or do not hit.', rumor: 'My dad says the Order wants more of us on night duty. He says it like it is an honour.' }, ['Ha.', 'Come on.', 'Too slow.']);
+  more('d_priya', 'Priya Nair', 'f', 'erudite', 'wo_nair', { personality: 'Acumen, ambitious, secretly scared of heights. Tests everything twice.', greet: ['Hi.', 'Do you need something?'], role: 'I am here to be good at the thing I am worst at.', faction: 'Acumen. The Directorate wants us everywhere. I wanted somewhere they are not.', advice: 'Never be the first. Never be the last.', rumor: 'There are people on the Directorate\'s list who are not on ours. Ask the Acumen novices why.' }, ['Again.', 'Okay, okay.', 'Do not look down.']);
+  more('d_wes', 'Wes Calloway', 'm', 'candor', 'wo_calloway', { personality: 'Veracity, big and loud, soft underneath. Josh\'s friend by proximity and not proud of it.', greet: ['Yo.', 'Hey, you.'], role: 'I like the noise. I like how nobody lies in a fight.', faction: 'Veracity. Raised to say it. Here, saying it gets you a bruise.', advice: 'Stay near Mark. Josh does not like an audience.', rumor: 'I saw Josh at the rift after lights out. I am not saying anything. Honestly.' }, ['Yo!', 'Ow, hey.', 'Honest mistake.']);
+  more('d_lena', 'Lena Marlow', 'f', 'dauntless', 'wo_marlow', { personality: 'Steadfast-born and good at it, and tired of being asked if it is easy. Kind in a sideways way.', greet: ['Hey.', 'You are the jumper, right?'], role: 'Someone has to be good. I try not to make a thing of it.', faction: 'The Steadfast. My mother runs the high line. My father runs from it.', advice: 'Look where you are going, not where you are.', rumor: 'There is a patrol rota on the board. Night duty for the best of us. It is not an honour, whatever they say.' }, ['Hey.', 'Mm.', 'Keep up.']);
 
   /* ============================== the people who run it ============================== */
   add({
@@ -136,8 +136,8 @@
   });
   add({
     id: 'd_dana', name: 'Dana Cole', age: 34, sex: 'f', role: 'staff', tier: 2,
-    title: 'Warden leader',
-    personality: 'Lumen-born, the Wardens by conviction, and by now more the Wardens than anyone born to it. Believes in efficiency, rankings and the cut. Smiles like she\'s grading you.',
+    title: 'Steadfast leader',
+    personality: 'Acumen-born, the Steadfast by conviction, and by now more the Steadfast than anyone born to it. Believes in efficiency, rankings and the cut. Smiles like she\'s grading you.',
     appearanceFn: () => DV.DauntlessCast.LEADER(), access: ['members', 'simroom'],
     scheduleFn: () => DV.Initiation.danaSchedule(), dialogue: 'd_dana',
     barks: ['Carry on.', 'Interesting.', 'Write that down, Rivera.'],
@@ -168,7 +168,7 @@
     schedule: [{ t: '05:50', do: 'arrive', to: 'cook', act: 'type' }, { t: '21:30', do: 'leave' }],
     talk: {
       greet: ['Novice! Plate. Eat.', 'Back again! Good. You\'re too thin.'],
-      role: 'I cook. They eat. Everybody\'s the Wardens at a table, novice — the bravest thing most of them do all day is try my chili.',
+      role: 'I cook. They eat. Everybody\'s the Steadfast at a table, novice — the bravest thing most of them do all day is try my chili.',
       faction: 'Forty years. Born up top, came down, never went back up. What would I go up there for? The sky? Overrated.',
       advice: 'Eat breakfast. The ones who skip breakfast are the ones I see in the infirmary by Thursday.',
       rumor: (c) => (D() >= 5 ? 'Late nights, raised voices by the rift. I don\'t hear things. But I hear things.' : 'Somebody wants cake for the end of the First Watch. There\'s always cake. I\'ve never once been asked, and there\'s always cake.'),
@@ -179,7 +179,7 @@
   add({
     id: 'd_ama', name: 'Dr. Ama Mensah', age: 44, sex: 'f', role: 'staff', tier: 2,
     title: 'Infirmary',
-    personality: 'Tiller-born, the Wardens for twenty years, and the only person in the compound who can make Dana Cole wait. Stitches you up and tells you exactly how stupid you were.',
+    personality: 'Concord-born, the Steadfast for twenty years, and the only person in the compound who can make Dana Cole wait. Stitches you up and tells you exactly how stupid you were.',
     appearance: { build: 'slim', face: 4, skin: '#5a3a24', hair: 'bun', hairColor: '#141210', height: 1.0, outfit: { top: 'labcoat', topColor: '#1d1d1f', coatColor: '#e4e4dc', bottomColor: '#1a1a1c', shoes: 'boots' } },
     access: ['members'],
     schedule: [{ t: '07:00', do: 'arrive', to: 'doc', act: 'type' }, { t: '12:45', do: 'go', to: 'dt0_b6', act: 'sit' }, { t: '13:30', do: 'go', to: 'doc', act: 'type' }, { t: '23:00', do: 'leave' }],
@@ -214,7 +214,7 @@
     talk: {
       greet: ['Keep moving, novice.', 'You again. Lost?'],
       role: 'Patrol. Up and down. You\'d be amazed how many people try to sleep on the railing.',
-      faction: 'Hearth-born. Don\'t look at me like that. Somebody has to be the first one off the roof.',
+      faction: 'Temperance-born. Don\'t look at me like that. Somebody has to be the first one off the roof.',
       advice: 'At night, walk in twos. Nobody\'s going to tell you why. I just did.',
       rumor: (c) => (D() >= 5 ? 'Couple of your class were down by the rift after lights-out. Big one and two little ones. Up to nothing good, I\'d bet.' : 'Wall duty after the Third Watch, if you make it. Best view in the city. Worst coffee.'),
     },
@@ -230,7 +230,7 @@
     talk: {
       greet: ['Oh — an novice! Hi! How\'s it going? Don\'t answer, it\'s going badly, it always is.', 'Hey, you!'],
       role: 'Me? Wall crew, mostly. I was ranked ninth out of eleven. NINTH. And now look at me. A member.',
-      faction: 'Tiller-born, if you can believe it. I hit someone on my first day here and cried for an hour after. Nobody tells you crying\'s allowed. It is.',
+      faction: 'Concord-born, if you can believe it. I hit someone on my first day here and cried for an hour after. Nobody tells you crying\'s allowed. It is.',
       advice: 'Get a tattoo. Seriously. It sounds stupid but it makes it real. Nina\'s the best, go see Nina.',
       rumor: (c) => (D() >= 6 ? 'The Second Watch today! You get a simulation. Everyone gets a different one. Mine was moths. Don\'t laugh.' : D() >= 5 ? 'People are saying an novice went over the railing a few years back and it wasn\'t an accident. People say a lot of things.' : 'Bo\'s doing a line-check run this week. Off the top of the Needle. If he asks you, say yes. If he doesn\'t, ask.'),
     },
@@ -246,7 +246,7 @@
     convos: [[[0, 'Remember our First Watch?'], [1, 'I remember you crying at the knife wall.'], [0, 'I remember YOU crying at the knife wall.'], [1, '...That\'s fair.']], [[0, 'That one keeps looking over here.'], [1, 'They\'re new. Everything\'s worth looking at.']]],
     talk: {
       greet: ['Hey, novice.', 'Back for more wisdom?'],
-      role: 'I train the little ones. Warden-born kids, eight, nine years old. They\'re braver than you. They\'re also smaller, so.',
+      role: 'I train the little ones. Steadfast-born kids, eight, nine years old. They\'re braver than you. They\'re also smaller, so.',
       faction: 'Born here. My mum jumped first in her year. I jumped fourth. She brings it up.',
       advice: 'Don\'t fight angry. Angry\'s slow.',
       rumor: (c) => 'Ike says Dana Cole wants a smaller class this year. Fewer members, better members. Whatever that means.',
@@ -262,7 +262,7 @@
     talk: {
       greet: ['Novice! You still have all your fingers? Good.', 'Hey!'],
       role: 'Armoury. Those pistols you\'re shooting? I clean them. Every night. You\'re welcome.',
-      faction: 'Lumen-born. Yeah. I know.',
+      faction: 'Acumen-born. Yeah. I know.',
       advice: 'At the range, breathe out and stop. Don\'t hold a big breath — let one go and shoot in the gap.',
       rumor: (c) => (D() >= 5 ? 'Your instructor\'s been in the leaders\' wing twice this week. Mark doesn\'t go up there unless somebody makes him.' : 'The rankings board used to be in the Hollow, where everyone could see it. They moved it after somebody threw a chair through it.'),
     },
@@ -270,7 +270,7 @@
   add({
     id: 'd_greg', name: 'Greg Lindqvist', age: 38, sex: 'm', role: 'staff', tier: 1,
     title: 'Simulation technician',
-    personality: 'Lumen on loan to the Wardens for the Second Watch. Polite, pale, keeps his blue tie on under the black jacket.',
+    personality: 'Acumen on loan to the Steadfast for the Second Watch. Polite, pale, keeps his blue tie on under the black jacket.',
     faction: 'erudite',
     appearance: { build: 'slim', face: 3, skin: '#f0d0b4', hair: 'short', hairColor: '#6d5a3a', height: 1.0, outfit: { top: 'shirt', topColor: '#2f5f9e', bottomColor: '#1d2f4e', acc: ['glasses', 'tie'], tieColor: '#16305a' } },
     access: ['members', 'simroom'],
@@ -279,7 +279,7 @@
     talk: {
       greet: ['Ah. An novice. Please don\'t touch anything.', 'Hello again.'],
       role: 'The draught is a transmitter. The simulation is a stimulus. You are the variable. That\'s all I\'m permitted to say.',
-      faction: 'Lumen, yes. Warden asks for our help with the Second Watch every year. Some years they even say please.',
+      faction: 'Acumen, yes. Steadfast asks for our help with the Second Watch every year. Some years they even say please.',
       advice: 'Your heart rate is the only thing I\'m measuring. Lower is better. Lower is always better.',
       rumor: (c) => 'Some candidates respond to the draught… atypically. Very rare. We\'re asked to note it. I just note it.',
     },
@@ -293,7 +293,7 @@
     const topics = (c) => {
       const ch = [];
       ch.push({ text: initiate ? 'How\'s novitiate treating you?' : 'What do you do here?', to: 'role' });
-      ch.push({ text: initiate ? 'Where are you from?' : 'How long have you been a Warden?', to: 'faction' });
+      ch.push({ text: initiate ? 'Where are you from?' : 'How long have you been a Steadfast?', to: 'faction' });
       if (L.advice) ch.push({ text: 'Any advice?', to: 'advice' });
       (L.extra || []).forEach((e, i) => ch.push({ text: e.q, to: 'extra' + i, if: e.if }));
       if (L.rumor) ch.push({ text: 'Heard anything?', to: 'rumor' });

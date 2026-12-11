@@ -1,10 +1,10 @@
 /* ==========================================================================
    OATHBOUND — public order
-   Lumen's police. The Office of Public Order keeps the Order Station on
-   Arbor Avenue (the building is js/engine/city.js's); Lumen runs it and
-   the Warden walk it. Guards in black with the Office's blue armband walk
-   the pavements in twos, a Lumen supervisor with a tablet behind some of
-   them; Lumen's drones go over the streets on their rounds, and now and
+   Acumen's police. The Office of Public Order keeps the Order Station on
+   Arbor Avenue (the building is js/engine/city.js's); Acumen runs it and
+   the Steadfast walk it. Guards in black with the Office's blue armband walk
+   the pavements in twos, an Acumen supervisor with a tablet behind some of
+   them; Acumen's drones go over the streets on their rounds, and now and
    then stop over somebody and look at them (a blue light, a second or two).
 
    Talk to a patrol and they'll talk back (about the drones, about who gives
@@ -53,8 +53,8 @@
   };
 
   /* ---------------- the uniforms ---------------- */
-  // a Warden guard on Order duty: black vest and boots, the Office's blue armband, a badge;
-  // or the Lumen supervisor walking behind them: blue coat, glasses, a tablet
+  // a Steadfast guard on Order duty: black vest and boots, the Office's blue armband, a badge;
+  // or the Acumen supervisor walking behind them: blue coat, glasses, a tablet
   function uniform(sup, sex, seed, age) {
     const app = DV.Character.fromFaction(sup ? 'erudite' : 'dauntless', sex, 'order:' + seed, { age });
     const o = app.outfit;
@@ -657,7 +657,7 @@
     /* ---- every frame ---- */
     update(dt) {
       const P = DV.Player, px = P.x, pz = P.z;
-      // inside a building (the Lantern House's lobby included), or the dev menu emptied the streets:
+      // inside a building (the Loomhouse's lobby included), or the dev menu emptied the streets:
       // nobody about, nothing overhead (and nothing drawn)
       const room = this.zone.roomAt(px, pz), away = this.life.shown !== true || (room && !room.exterior);
       this.show(!away);
@@ -780,9 +780,9 @@
           { text: 'Nothing. Sorry.', end: true },
         ],
       },
-      why: { text: 'Order. Lumen\'s figures say the streets are quieter when we\'re seen on them. So we\'re seen on them.', next: 'start', nextText: 'I see.' },
-      orders: { text: 'The Office of Public Order. Lumen runs it; Warden walks it. [A nod up at the sky.] They do the thinking. We do the walking.', onEnter: (c) => c.setFlag('order_asked_orders'), next: 'start', nextText: 'Right.' },
-      drones: { text: 'Lumen\'s. They see more than we do and they never get tired. [Dry.] Smile for them. They like that.', next: 'start', nextText: 'Noted.' },
+      why: { text: 'Order. Acumen\'s figures say the streets are quieter when we\'re seen on them. So we\'re seen on them.', next: 'start', nextText: 'I see.' },
+      orders: { text: 'The Office of Public Order. Acumen runs it; Steadfast walks it. [A nod up at the sky.] They do the thinking. We do the walking.', onEnter: (c) => c.setFlag('order_asked_orders'), next: 'start', nextText: 'Right.' },
+      drones: { text: 'Acumen\'s. They see more than we do and they never get tired. [Dry.] Smile for them. They like that.', next: 'start', nextText: 'Noted.' },
       doubt: { text: '[He looks at the drone over the junction before he answers.] ...Oath over kin. That\'s all I\'ll say about it. [Quieter.] Watch what you say under those things.', onEnter: (c) => { c.setFlag('order_doubter'); c.rep('dauntless', 1); }, next: 'start', nextText: 'I will.' },
       doubt_no: { text: 'I like my job fine. Move along.', next: 'start', nextText: 'Sorry.' },
       report: { text: 'The Order Station. Arbor Avenue, up past Cloister Street, at the north end. They\'ll take it down. They take everything down.', next: 'start', nextText: 'Thanks.' },
@@ -791,7 +791,7 @@
     },
   });
 
-  // the Lumen behind them, with the tablet
+  // the Acumen behind them, with the tablet
   T('order_supervisor', {
     entry: 'start',
     nodes: {
@@ -799,13 +799,13 @@
         text: '[She doesn\'t look up from the tablet.] If you\'ve been stopped, answer the officer. If you haven\'t, I\'m busy.',
         choices: [
           { text: 'What are you writing?', to: 'writing', once: true },
-          { text: 'Why is Lumen running the police?', check: { attr: 'intelligence', dc: 6 }, to: 'why_ok', fail: 'why_no' },
+          { text: 'Why is Acumen running the police?', check: { attr: 'intelligence', dc: 6 }, to: 'why_ok', fail: 'why_no' },
           { text: 'What happens if the drones see something?', to: 'drones', once: true },
           { text: 'Sorry to bother you.', end: true },
         ],
       },
       writing: { text: 'Everything. Who\'s out, where, at what time. [Now she looks at you.] Patterns. People are very predictable, once you have enough of them written down.', next: 'start', nextText: 'I see.' },
-      why_ok: { text: '[A thin smile.] Because someone has to think about it. The Wardens are brave; bravery isn\'t a method. Hearth runs the council, and kindness isn\'t a method either. We measure. Then we act.', onEnter: (c) => c.rep('erudite', 1), next: 'start', nextText: 'And the drones measure.' },
+      why_ok: { text: '[A thin smile.] Because someone has to think about it. The Steadfast are brave; bravery isn\'t a method. Temperance runs the council, and kindness isn\'t a method either. We measure. Then we act.', onEnter: (c) => c.rep('erudite', 1), next: 'start', nextText: 'And the drones measure.' },
       why_no: { text: 'Because we\'re good at it. [Back to the tablet.] Was there anything else?', next: 'start', nextText: 'No.' },
       drones: { text: 'Then it\'s written down, and someone like me reads it. [She tilts her head.] Is there something you\'d like me to read about you?', onEnter: notice(3), next: 'start', nextText: 'No.' },
     },

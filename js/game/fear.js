@@ -36,7 +36,7 @@
     shot: { label: 'Did as you were told', k: 0.55 },
     blackout: { label: 'Blacked out', k: 0.3 },
   };
-  // the fears a Warden class meets, and what the board calls them
+  // the fears a Steadfast class meets, and what the board calls them
   const NAMES = {
     tank: 'Drowning', beam: 'Falling', crows: 'The crows', box: 'The box', fire: 'Fire', family: 'Your family', own: 'Your own fear',
   };

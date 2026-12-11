@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OATHBOUND — Warden the Second Watch and the Third Watch
+   OATHBOUND — Steadfast the Second Watch and the Third Watch
    After the cut, the class goes into the chair every morning. Day 6 was
    the first fear (js/zones/fearsim.js). Day 7: the crows and the box.
    Day 8: fire, your family, and the fear that's only yours. Each session
@@ -7,16 +7,16 @@
    Pit for everyone to read. Mark reads your times before anyone else does;
    what he does with them depends on whether you listened to him.
    Day 9 is the Third Watch: every fear, one after another, in front of the
-   leaders (Dana Cole, Hector Alvarez, and a guest from Lumen who watches
+   leaders (Dana Cole, Hector Alvarez, and a guest from Acumen who watches
    the heart monitor more than the screen). The final ranking decides who
    chooses a job first, and then the new members get their "tracker".
 
-     DV.StageTwo.applies()       a Warden novice past the cut, with the Second Watch still to come
+     DV.StageTwo.applies()       a Steadfast novice past the cut, with the Second Watch still to come
      DV.StageTwo.next()          { n: 2 | 3 | 'final', day } (null when there's nothing left)
      DV.StageTwo.chairReady()    the chair will take you now
      DV.StageTwo.sit()           the needle, and the run of fears (DV.Fear.run)
      DV.StageTwo.afterRun(run)   back from the simulation: the debrief, the board
-     DV.StageTwo.devSetup(day)   (the dev menu and QA) a Warden game at the start of the Second Watch
+     DV.StageTwo.devSetup(day)   (the dev menu and QA) a Steadfast game at the start of the Second Watch
 
    Saved in DV.State.data.story.stage2 (DV.Fear.st()).
    ========================================================================== */
@@ -36,7 +36,7 @@
     { id: 'leader', name: 'Leadership training', who: 'In Dana Cole\'s office, learning to run the House.', best: 1 },
     { id: 'instructor', name: 'Instructor', who: 'Next year\'s novices, with Mark Rivera.', best: 3 },
     { id: 'control', name: 'The control room', who: 'The cameras, the gates, and the feeds from the drones.', best: 5 },
-    { id: 'order', name: 'The Order\'s night duty', who: 'Dana\'s patrols, in the city, after curfew. Lumen asked for us.', best: 99 },
+    { id: 'order', name: 'The Order\'s night duty', who: 'Dana\'s patrols, in the city, after curfew. Acumen asked for us.', best: 99 },
     { id: 'pit', name: 'The Hollow', who: 'Nina\'s parlour and the stalls. The compound\'s own life.', best: 99 },
     { id: 'fence', name: 'The Wall', who: 'Patrols on the wall, out past the farms, with Bo.', best: 99 },
   ];
@@ -222,7 +222,7 @@
     },
 
     /* ------------------------------ the Third Watch ------------------------------ */
-    // the leaders: Dana and Hector from the leaders' wing, and a guest from Lumen
+    // the leaders: Dana and Hector from the leaders' wing, and a guest from Acumen
     guest(app, name, x, z, rot, action) {
       const m = DV.Character.create(app);
       DV.Game.scene.add(m.root);
@@ -256,7 +256,7 @@
       SO.seq([
         () => { DV.UI.narrate('THE THIRD WATCH\nTHE NIGHTSCAPE', 3.6); return 3.0; },
         () => { SO.say('d_dana', 'The Third Watch. Every fear you\'ve shown us, one after another, no breaks. We watch from here.', 4.4); return 4.6; },
-        () => { SO.shot([29.6, 1.75, -18.4], [27.8, 1.6, -16.4], false); say('Dr. Alan Pierce', '[A Lumen in a grey suit, a guest of the leaders, with a tablet he doesn\'t look at.] Don\'t mind me. I only watch the heart.', 4.4); return 4.6; },
+        () => { SO.shot([29.6, 1.75, -18.4], [27.8, 1.6, -16.4], false); say('Dr. Alan Pierce', '[An Acumen in a grey suit, a guest of the leaders, with a tablet he doesn\'t look at.] Don\'t mind me. I only watch the heart.', 4.4); return 4.6; },
         () => { SO.say('d_mark', '[As he fastens the strap, low:] Six of them. Be afraid in every one. Get out of every one. That\'s all.', 4.4); SO.shot([31.2, 1.55, -17.8], [30.5, 1.2, -19.2], false); return 4.6; },
         () => { DV.Audio.play('drink', { volume: 0.4 }); return 1.6; },
         () => { SO.cut(false); SO.releaseAll(); this.clearGuests(); st().lastDay = DV.Clock.day(); DV.Fear.run({ kind: 'final', queue: FINAL, fast: true }); },
@@ -292,7 +292,7 @@
         SO.say('d_mark', aware && !warned ? '[He finds you in the crowd, and doesn\'t smile.] Your times were the best anybody\'s seen. That\'s exactly the problem. Watch yourself.' : aware ? '[He finds you in the crowd.] A glitch on the monitor, twice. Funny. [He means: I covered for you.] Well done.' : r <= 3 ? '[He finds you in the crowd, and nods once. From Mark, that\'s a parade.]' : '[He finds you in the crowd.] Member. That\'s the only word that matters today.', 5.5);
         return 5.7;
       });
-      if (aware && !warned) beats.push(() => { DV.State.setFlag('stage3_seen'); if (DV.Campaign) DV.Campaign.clue('pierce_watched', 'Dr. Pierce came from Lumen to watch the Third Watch, and took notes only on your heart.', {}); return 0; });
+      if (aware && !warned) beats.push(() => { DV.State.setFlag('stage3_seen'); if (DV.Campaign) DV.Campaign.clue('pierce_watched', 'Dr. Pierce came from Acumen to watch the Third Watch, and took notes only on your heart.', {}); return 0; });
       beats.push(() => {
         SO.say('d_dana', 'Jobs, in the order of the board. ' + I().nameOf('player') + '?', 3);
         S().onDlg = (e) => { if (e.tree === 's3_jobs') this.afterJob(); };
@@ -307,9 +307,9 @@
       DV.State.setFlag('job_' + id);
       DV.State.note('Novitiate is over. My job: ' + J.name + '.');
       const K = DV.Campaign;
-      if (id === 'leader') { DV.Reputation.addRel('d_dana', 6, true); if (K) K.clue('dana_line', 'Dana Cole\'s office has a telephone that only rings one place: the Lumen Directorate.', { suspect: 'dana' }); }
+      if (id === 'leader') { DV.Reputation.addRel('d_dana', 6, true); if (K) K.clue('dana_line', 'Dana Cole\'s office has a telephone that only rings one place: the Acumen Directorate.', { suspect: 'dana' }); }
       if (id === 'instructor' && K) K.trust('mark', 1, 'You chose to teach with him.');
-      if (id === 'control' && K) K.clue('control_feeds', 'In the control room, the drones\' feeds go to Lumen first and to the Wardens after.', {});
+      if (id === 'control' && K) K.clue('control_feeds', 'In the control room, the drones\' feeds go to Acumen first and to the Steadfast after.', {});
       if (id === 'order') DV.Reputation.add('dauntless', 2);
       if (id === 'pit' && K) K.trust('nina', 1, 'You chose the Hollow, and her parlour.');
       if (id === 'fence' && K) K.trust('bo', 1, 'You chose the Wall, with him.');
@@ -333,10 +333,10 @@
       const div = !!DV.State.data.aptitude.divergent;
       SO.seq([
         () => { SO.say('d_dana', 'Members get one more thing before the party. A tracker, left arm. In case one of you falls in the rift and we need to find what\'s left.', 5); DV.Audio.play('murmur', { secs: 1.4 }); return 5.2; },
-        () => { if (npc('d_greg')) SO.puppet('d_greg', 36.4, 2.6, Math.PI * 0.8, 'idle'); DV.Audio.play('drink', { volume: 0.4 }); DV.UI.subtitle('', div ? '[A needle in your arm. The vial is Lumen blue. Something cold goes up your arm toward your heart — and stops, and fades, as if it couldn\'t find anywhere to hold on.]' : '[A needle in your arm. The vial is Lumen blue. Something cold goes up toward your shoulder, and then you can\'t feel it at all.]', 6); return 6.2; },
+        () => { if (npc('d_greg')) SO.puppet('d_greg', 36.4, 2.6, Math.PI * 0.8, 'idle'); DV.Audio.play('drink', { volume: 0.4 }); DV.UI.subtitle('', div ? '[A needle in your arm. The vial is Acumen blue. Something cold goes up your arm toward your heart — and stops, and fades, as if it couldn\'t find anywhere to hold on.]' : '[A needle in your arm. The vial is Acumen blue. Something cold goes up toward your shoulder, and then you can\'t feel it at all.]', 6); return 6.2; },
         () => {
           DV.State.setFlag('stage3_tracker');
-          if (DV.Campaign) DV.Campaign.clue('tracker_serum', 'Every new member got a "tracker" after the Third Watch, from vials marked in Lumen blue.' + (div ? ' On you it didn\'t seem to take.' : ''), {});
+          if (DV.Campaign) DV.Campaign.clue('tracker_serum', 'Every new member got a "tracker" after the Third Watch, from vials marked in Acumen blue.' + (div ? ' On you it didn\'t seem to take.' : ''), {});
           SO.cut(false); SO.releaseAll();
           DV.Audio.play('roar', { secs: 2.4, volume: 0.8 });
           DV.Quests.setObj('stage_two', 'job', 'done', 'Your job: ' + J.name + '.');
@@ -352,14 +352,14 @@
             DV.Input.requestLock();
             DV.Save.write('auto');
             DV.UI.showReading('Jobs, in the order of the board', this.jobsBoard().join('\n') + '\n\nThe party in the Hollow goes on until the drums give out.');
-            DV.UI.notify(DV.Campaign && DV.Campaign.available() ? 'Dana Cole wants to see you about the circles.' : 'You are a Warden. The compound is yours.', 'info');
+            DV.UI.notify(DV.Campaign && DV.Campaign.available() ? 'Dana Cole wants to see you about the circles.' : 'You are a Steadfast. The compound is yours.', 'info');
           });
         },
       ], 's3jobs');
     },
 
     /* ------------------------------ the dev menu, and QA ------------------------------ */
-    // a Warden game at the start of the Second Watch: The First Watch played and passed, the first fear behind you
+    // a Steadfast game at the start of the Second Watch: The First Watch played and passed, the first fear behind you
     devSetup(day, o) {
       o = o || {};
       const st0 = DV.State.data;
@@ -416,7 +416,7 @@
       { id: 'job', text: 'Choose your job', hidden: true },
     ],
     rewards: { xp: 300, rep: { dauntless: 10 } },
-    completeText: 'Novitiate is over. You are a Warden, and you have a job.',
+    completeText: 'Novitiate is over. You are a Steadfast, and you have a job.',
   });
 
   /* ------------------------------ the board in the Hollow ------------------------------ */
@@ -429,7 +429,7 @@
   };
 
   /* ------------------------------ the Chalk Year waits its turn ------------------------------ */
-  // a Warden novice rides Night Duty after the second session, reads the Night Log after the
+  // a Steadfast novice rides Night Duty after the second session, reads the Night Log after the
   // third, and only meets the seventh circle as a member (older saves, and everyone else: no change)
   if (DV.Campaign) {
     const gate = (k) => () => !S2.applies() || (k === 'final' ? S2.finalDone() : S2.sessionsDone() >= k);

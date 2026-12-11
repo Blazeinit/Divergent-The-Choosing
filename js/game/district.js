@@ -2,7 +2,7 @@
    OATHBOUND — districts (Build 3)
    A district is a place you live in rather than pass through: a persistent
    zone with its own clock-driven people (NPC schedules), its own rules
-   (doors, triggers, events) and a bed to sleep in. The Lantern House was
+   (doors, triggers, events) and a bed to sleep in. the Loomhouse was
    the first one; your House's compound is the next.
 
      DV.District.define(id, {
@@ -154,8 +154,8 @@
     },
   };
 
-  // the first district: the Lantern House (its rules live in story.js)
-  D.define('testing_center', { zone: 'testing_center', name: 'Lantern House', script: null });
+  // the first district: the Loomhouse (its rules live in story.js)
+  D.define('testing_center', { zone: 'testing_center', name: 'Loomhouse', script: null });
 
   DV.District = D;
 })();

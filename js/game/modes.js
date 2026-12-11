@@ -5,7 +5,7 @@
    saves (DV.Save.write refuses while one is running); the bests and medals
    are kept in their own record (localStorage, 'oathbound_modes').
 
-   HUNTED  The Lantern House has your name. From twenty to ten until dawn,
+   HUNTED  the Loomhouse has your name. From twenty to ten until dawn,
            in eight waves an hour apart (a minute each), the Order comes for
            you: the patrols, then the drones, then every squad in the sector.
            Break contact between waves (it scores), stay out of their hands.
@@ -13,7 +13,7 @@
    CHALLENGES  Straight to one thing, with a medal for it:
            the street runs (bronze, silver, gold against the clock),
            the Ring (a bout against any name on Moss Okafor's board),
-           the Lantern Raid (a match on the pier, chalk-shot and all).
+           the Ring Raid (a match on the pier, chalk-shot and all).
 
      DV.Modes.begin(kind, arg)  'hunted' | 'run' (course id) | 'ring' (rung) | 'raid'
      DV.Modes.current           the run in progress (or null)
@@ -43,7 +43,7 @@
     save(r) { try { localStorage.setItem(KEY, JSON.stringify(r)); } catch (e) { /* (private window) */ } },
 
     /* ---------------- starting one ---------------- */
-    // a fresh Blank, out of the Lantern House's gate; then the mode's own set-up
+    // a fresh Blank, out of the Loomhouse's gate; then the mode's own set-up
     begin(kind, arg) {
       this.end(null, true);
       DV.State.reset();
@@ -86,7 +86,7 @@
       DV.Player.place(x, z, 0); DV.Game.rig.follow(true);
       Object.assign(c, { phase: 'run', wave: 0, waveT: 6, contacts: 0, t: 0 });
       this.hud(true);
-      DV.UI.notify('HUNTED — The Lantern House has your name. Stay free until dawn.', 'quest_fail');
+      DV.UI.notify('HUNTED — the Loomhouse has your name. Stay free until dawn.', 'quest_fail');
       const fn = (e) => {
         if (this.current !== c || c.phase !== 'run') return;
         if (e.lost) { c.contacts++; DV.UI.notify('Contact broken. +150', 'quest'); }
@@ -188,7 +188,7 @@
         lines.push(why || (ok ? 'You beat ' + this.ringName(c.arg) + '.' : this.ringName(c.arg) + ' had the better of you.'));
       } else if (c.kind === 'raid') {
         R.raid.played++; if (ok) R.raid.won++;
-        title = ok ? 'THEIR LANTERN IS YOURS' : 'THEY TOOK YOURS';
+        title = ok ? 'THEIR RING IS YOURS' : 'THEY TOOK YOURS';
         lines.push('Raids won: ' + R.raid.won + ' of ' + R.raid.played);
       }
       this.save(R);

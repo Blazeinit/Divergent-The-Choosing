@@ -16,8 +16,8 @@
   const DV = window.DV;
   const U = DV.U;
 
-  // first names, by sex, with each House's flavour on top: plain and old for Hearth,
-  // learned and a little formal for Lumen, direct for the Tellers, warm for the Tillers, short and hard for the Wardens
+  // first names, by sex, with each House's flavour on top: plain and old for Temperance,
+  // learned and a little formal for Acumen, direct for Veracity, warm for Concord, short and hard for the Steadfast
   const FIRST = {
     f: {
       common: ['Maya', 'Ines', 'Rhea', 'Lena', 'Odette', 'Priya', 'Nadia', 'Carla', 'Zoe', 'Hana', 'Greta', 'Alma', 'Dina', 'Leah', 'Mira', 'Talia', 'Yara', 'Esme', 'Noor', 'Paloma', 'Sunita', 'Tamsin', 'Vera', 'Willa', 'Imani', 'Joelle', 'Kira', 'Lourdes', 'Marisol', 'Neve'],
@@ -37,7 +37,7 @@
     },
   };
   const LAST = ['Abara', 'Adler', 'Aguilar', 'Alder', 'Amsel', 'Banerjee', 'Barrow', 'Bellamy', 'Brandt', 'Calloway', 'Cardoso', 'Carver', 'Chandra', 'Cho', 'Cortez', 'Dawes', 'Demir', 'Dunmore', 'Ellery', 'Esposito', 'Farrow', 'Feld', 'Fontaine', 'Garza', 'Gill', 'Haddad', 'Halloran', 'Hart', 'Hobbs', 'Iyer', 'Jansen', 'Kaplan', 'Keane', 'Khan', 'Kovac', 'Lacey', 'Lindgren', 'Lowe', 'Maddox', 'Marlow', 'Mbeki', 'Mercer', 'Nakamura', 'Navarro', 'Nwosu', 'Okafor', 'Ostrow', 'Pace', 'Palmer', 'Pratt', 'Quill', 'Rahman', 'Rask', 'Rowe', 'Saito', 'Salazar', 'Sato', 'Sharpe', 'Sloane', 'Stroud', 'Tamura', 'Thorne', 'Ueda', 'Valdez', 'Voss', 'Wade', 'Whitlock', 'Wolfe', 'Yoon', 'Zaman', 'Ashby', 'Beck', 'Crane', 'Doyle', 'Eames', 'Finch', 'Gantry', 'Hale', 'Ingram', 'Joyce', 'Kerr', 'Lund', 'Moss', 'Nolan', 'Orr', 'Pruitt', 'Quinn', 'Rudd', 'Shaw', 'Tate', 'Underhill', 'Vickers', 'Wray', 'York'];
-  // Hearth keep to plain surnames; the Tillers take from the land
+  // Temperance keep to plain surnames; Concord take from the land
   const LAST_FLAVOUR = {
     abnegation: ['Ashby', 'Beck', 'Crane', 'Doyle', 'Hale', 'Joyce', 'Kerr', 'Moss', 'Orr', 'Shaw', 'Tate', 'Wade', 'York', 'Pratt', 'Rowe', 'Lund'],
     amity: ['Alder', 'Barrow', 'Fontaine', 'Hart', 'Lacey', 'Marlow', 'Thorne', 'Wray', 'Farrow', 'Ellery', 'Finch', 'Carver'],

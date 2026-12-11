@@ -1,6 +1,6 @@
 /* ==========================================================================
-   OATHBOUND — Build 3: the Tellers, the first week ("The Whole Truth")
-   Day 3   The Hollis case. A crate of medicine is missing from the Teller
+   OATHBOUND — Build 3: Veracity, the first week ("The Whole Truth")
+   Day 3   The Hollis case. A crate of medicine is missing from the Veracity
            dispensary and the night clerk says he was home in bed. Read the
            evidence, then sit across the table from him and listen: he
            pauses, he looks at the door, his hand goes to his neck — or it
@@ -8,7 +8,7 @@
            truth stand. Then tell Rosa what you found. All of it, or not.
    Day 3   Evening: the truth game in the dormitory.
    Day 5   The Hearing. Truthwater, a chair in the middle of the room, and
-           every the Tellers in the building on the benches. Whatever you are, it
+           every Veracity in the building on the benches. Whatever you are, it
            comes out — unless you can hold it in, and nobody sees you try.
    ========================================================================== */
 (function () {
@@ -54,7 +54,7 @@
     for (const x of [3, 29]) add('column', x, 27, { h: 7, size: 0.8, mat: 'white' });
     DV.Zones.define('cand_upper', {
       name: 'The Register Hall',
-      region: 'Teller headquarters, the upper floors',
+      region: 'Veracity headquarters, the upper floors',
       chapter: true, noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 34, z1: 32 },
       buildingHeight: 12,
@@ -95,7 +95,7 @@
     { text: 'I never touched the stores cabinet. I don\'t even carry that key.', lie: true, ev: 'ledger', cue: 'his hand goes to the back of his neck', crack: '[He looks at his initials in the cabinet log for a long time.] I carry the key.', wrong: 'Says who?' },
     { text: 'Anybody could have taken that crate. The back door hasn\'t locked properly in a year.', lie: false, cue: 'he rubs the back of his neck', nervous: true, defend: 'It hasn\'t! Ask anyone who works nights. Ask maintenance — I\'ve filed three requests.' },
     { text: 'I don\'t know anybody who needs those medicines. Why would I?', lie: true, ev: 'note', cue: 'he swallows, and won\'t look at you', crack: '[He sees the note and something in his face gives way.] That\'s — where did you — that\'s my sister\'s writing.', wrong: 'No. Nobody.' },
-    { text: 'I have never lied to the Tellers in my life.', lie: true, ev: 'any', cue: 'he folds his arms, and leans away from the table', crack: '[A short, awful laugh.] No. I suppose I have now.', wrong: 'Never.' },
+    { text: 'I have never lied to Veracity in my life.', lie: true, ev: 'any', cue: 'he folds his arms, and leans away from the table', crack: '[A short, awful laugh.] No. I suppose I have now.', wrong: 'Never.' },
   ];
   const EVIDENCE = {
     ledger: { key: '1', name: 'The dispensary ledger', short: 'Ledger' },
@@ -365,13 +365,13 @@
 
   /* ============================== the week ============================== */
   const STEPS = {
-    case: { day: 3, time: '07:50', title: 'TELLERS\nTHE FIRST WEEK · DAY 3' },
+    case: { day: 3, time: '07:50', title: 'VERACITY\nTHE FIRST WEEK · DAY 3' },
     evening: { day: 3, time: '20:40', title: 'DAY 3 · EVENING' },
     hearing: { day: 5, time: '09:40', title: 'DAY 5\nTHE HEARING' },
     end: { day: 5, time: '12:10' },
   };
   const step = (o) => STEPS[(o && o.step) || 'case'] || STEPS.case;
-  // the class: the people from your Reading Day who chose the Tellers, and one who was born to it
+  // the class: the people from your Reading Day who chose Veracity, and one who was born to it
   const OWEN = { id: 'owen_price', name: 'Owen Price', app: adult('candor', 'm', 'owen-price', 16, 1.0), bias: 66 };
   const peers = () => FW().classOf('candor', [OWEN]).map((p) => Object.assign({ bias: { nora_kelly: 74, grace_chen: 70, jenna_morales: 78, patel_arjun: 58, quinn_tyler: 61 }[p.id] || 64 }, p));
 
@@ -451,7 +451,7 @@
           if (k >= 6 || e.tipped) {
             DV.Audio.play('paper');
             if (k >= 6) DV.Stats.practice('observation', 1);
-            read('note', 'A Note, Sewn into the Lining', 'Folded small, the paper soft from handling. A woman\'s handwriting, Hearth-plain:\n\n"Dale — Tilly\'s fever is worse. Four days now. The clinic has nothing left, they say Lumen hasn\'t sent the order. I wouldn\'t ask if there were anyone else. Please. — M."\n\nOn the back, in his careful clerk\'s hand: a list. Fever tablets. Antibiotics. Salts.')();
+            read('note', 'A Note, Sewn into the Lining', 'Folded small, the paper soft from handling. A woman\'s handwriting, Temperance-plain:\n\n"Dale — Tilly\'s fever is worse. Four days now. The clinic has nothing left, they say Acumen hasn\'t sent the order. I wouldn\'t ask if there were anyone else. Please. — M."\n\nOn the back, in his careful clerk\'s hand: a list. Fever tablets. Antibiotics. Salts.')();
           } else DV.UI.showReading('His Coat — the Lining', 'You run your hands over the lining. A seam that might have been mended, a loose thread. Nothing you can be sure of.');
         } });
     },
@@ -515,7 +515,7 @@
       FW().sleepSpot(Ch, { x: 21.2, z: 8.5, to: 'hearing', title: STEPS.hearing.title, label: 'Sleep (until the Hearing)', cond: () => FW().was('rosa_night') });
     },
     rosaVisit(Ch) {
-      // she's been listening at the door, as the Tellers do
+      // she's been listening at the door, as Veracity do
       Ch.rosa.walk([[26, 11.4], [26, 8.8]], 1.3, (a) => a.face(DV.Player.x, DV.Player.z));
       Ch.seq([
         () => () => !Ch.rosa.moving,
@@ -529,14 +529,14 @@
       // (a save from after the draught: straight to the standings)
       if (FW().was('serum')) { Ch.setFlag('sat'); Ch.after(0.5, () => this.finish(Ch)); }
       DV.Quests.activate('week_candor', 'serum');
-      // every the Tellers in the building, on the benches; the novices on the two nearest the door
+      // every Veracity in the building, on the benches; the novices on the two nearest the door
       const seats = [];
       for (let k = 0; k < 10; k++) for (let j = 0; j < 4; j++) { const sp = zone.spot('hb' + k + '_s' + j); if (sp) seats.push(sp); }
       const byDoor = seats.slice().sort((a, b) => a.z - b.z);
       const mine = byDoor.slice(0, Ch.peers.length);
       const theirs = seats.filter((sp) => mine.indexOf(sp) < 0 && (sp.x * 7 + sp.z * 3) % 5 > 0.9);
       Ch.crowdH = Ch.crowd(theirs.map((sp) => ({ x: sp.x, z: sp.z, rot: sp.rot, action: 'sit' })), { faction: 'candor', seed: 'hearing', adults: true });
-      Ch.crowdH.forEach((a) => { a.name = 'Tellers'; });
+      Ch.crowdH.forEach((a) => { a.name = 'Veracity'; });
       Ch.peerActors = Ch.peers.map((p, i) => Ch.actor({ id: p.id, name: p.name, faction: 'candor', app: p.app, x: mine[i].x, z: mine[i].z, rot: mine[i].rot, action: 'sit' }));
       Ch.rosa.place(16, 24.6, Math.PI); Ch.rosa.action = 'arms_crossed';
       FW().placePlayer(16, 12.2, 0);
@@ -554,7 +554,7 @@
       Ch.rosa.walk([[16.9, 22.9]], 1.0, (a) => a.face(16, 22));
       Ch.seq([
         () => { DV.Audio.play('murmur', { secs: 2.2, volume: 0.6 }); return 2.6; },
-        () => { Ch.shot([22.4, 1.9, 27.2], [16, 1.1, 22], false); Ch.say(Ch.rosa, 'Sixty people, one chair. The Tellers don\'t punish anything said in it. Only what is kept out of it.', 4.4); return 4.6; },
+        () => { Ch.shot([22.4, 1.9, 27.2], [16, 1.1, 22], false); Ch.say(Ch.rosa, 'Sixty people, one chair. Veracity doesn\'t punish anything said in it. Only what is kept out of it.', 4.4); return 4.6; },
         () => { Ch.shot([14.2, 1.7, 24.6], [16, 1.0, 22], false); return 0.6; },
         FW().say(Ch, Ch.rosa, 'The draught will make you feel heavy. Don\'t fight it. Nobody can fight it.', 3.8),
         () => { Ch.shot([16.8, 1.45, 22.7], [16, 1.35, 22], false); DV.Audio.play('drink', { volume: 0.4 }); DV.UI.notify('A needle in the side of your neck. Cold, then warm, then heavy.', 'info'); DV.Fear.look(0, 'blur(0.8px) saturate(1.2)'); setTimeout(() => DV.Fear.look(0), 2600); return 2.6; },
@@ -584,7 +584,7 @@
       q.push({ id: 'family', hard: true, q: 'Did you tell your family what you were going to choose?', truth: transfer ? 'No. They found out with everybody else. I watched my mother\'s face.' : 'They knew. They always knew. They were glad, and I hated that they were glad.', lie: transfer ? 'Yes. We talked about it the night before.' : null });
       const second = (APT().results || []).find((f) => f !== 'candor') || (PL().upbringing !== 'candor' ? PL().upbringing : 'dauntless');
       q.push({ id: 'other', hard: true, q: 'Is there a House you wish you had chosen instead?', truth: 'Sometimes. ' + DV.Factions.name(second) + '. At night, mostly.', lie: 'No. Never. Not once.' });
-      q.push({ id: 'why', q: 'Last one. Why did you choose the Tellers?', truth: FW().was('why_candor') || 'Because I\'d rather know. Even when it hurts. Especially then.' });
+      q.push({ id: 'why', q: 'Last one. Why did you choose Veracity?', truth: FW().was('why_candor') || 'Because I\'d rather know. Even when it hurts. Especially then.' });
       return q;
     },
     afterSerum(Ch, r) {
@@ -592,7 +592,7 @@
       const apt = r.answers.find((a) => a.id === 'apt');
       const fought = r.visible >= 2.8;
       FW().note('serum', { lies: lies.length, fought, strain: Math.round(r.strain * 10) / 10 });
-      // Teller marks you for what came out of your mouth — and for letting it
+      // Veracity marks you for what came out of your mouth — and for letting it
       const honest = r.answers.filter((a) => a.said === 'truth').length;
       FW().mark('serum', honest * 2 + (r.strain < 0.5 ? 2 : 0) - (fought && lies.length ? 2 : 0), r.answers.length * 2 + 2, 'The Hearing: ' + honest + ' of ' + r.answers.length + ' answers true' + (fought ? ', and everyone saw you fight it.' : '.'));
       if (apt && apt.said === 'truth') { DV.State.setFlag('divergence_exposed'); FW().note('exposed', true); }
@@ -607,7 +607,7 @@
           ? ['[A murmur round the benches. They saw your jaw lock. They saw your hands.]', 'Interesting. That\'s all for today.']
           : lies.length
             ? ['[Nobody seems to notice anything. Rosa\'s eyes stay on you a moment too long.]', 'Thank you, novice. That will do.']
-            : ['[Applause — Teller applause, brisk and approving. You told them everything.]', 'Every word. Thank you, novice.'];
+            : ['[Applause — Veracity applause, brisk and approving. You told them everything.]', 'Every word. Thank you, novice.'];
       Ch.seq([
         () => { DV.UI.subtitle('', lines[0], 4); return 4.2; },
         FW().say(Ch, Ch.rosa, lines[1].replace('{name}', PL().name), 3.8),
@@ -664,7 +664,7 @@
     nodes: {
       broke: {
         speaker: 'Dale Hollis', faction: 'candor',
-        text: () => (H().motive ? '[He\'s looking at the note.] Tilly is six. Four days of fever. The clinic in Sector 3 had nothing, and Lumen keeps losing the order, and I had a key. I\'d do it again. Write that down too.' : 'I took it. Yes. All right? I took the crate. [He won\'t say any more than that.]'),
+        text: () => (H().motive ? '[He\'s looking at the note.] Tilly is six. Four days of fever. The clinic in Sector 3 had nothing, and Acumen keeps losing the order, and I had a key. I\'d do it again. Write that down too.' : 'I took it. Yes. All right? I took the crate. [He won\'t say any more than that.]'),
         choices: [
           { text: 'Why did you take it?', to: 'why', if: () => !H().motive },
           { text: '[CHARISMA 7] "I\'m not here to hurt you. Tell me who it was for."', to: 'why_open', check: { attr: 'charisma', dc: 7 }, if: () => !H().motive, effect: () => { const h = H(); h.motive = true; } },
@@ -706,11 +706,11 @@
     nodes: {
       start: {
         speaker: 'Nora Kelly', faction: 'candor',
-        text: () => (ev().ticket && !ev().note ? 'You found the ticket. Did you check the lining? Teller clerks sew things in. Old habit — the pockets get searched, the lining doesn\'t.' : 'Ask me something. I like questions. I like them better when they\'re hard.'),
+        text: () => (ev().ticket && !ev().note ? 'You found the ticket. Did you check the lining? Veracity clerks sew things in. Old habit — the pockets get searched, the lining doesn\'t.' : 'Ask me something. I like questions. I like them better when they\'re hard.'),
         choices: [
           { text: 'Thanks. I\'ll look.', end: true, if: () => ev().ticket && !ev().note, effect: () => { ev().tipped = true; ev().liningTried = false; } },
           { text: 'What do you make of Hollis?', to: 'hollis', if: () => !FW().was('hollis') },
-          { text: 'How do you like the Tellers, now you\'re in it?', to: 'like' },
+          { text: 'How do you like Veracity, now you\'re in it?', to: 'like' },
           { text: 'Later.', end: true },
         ],
       },
@@ -740,7 +740,7 @@
     nodes: {
       start: {
         speaker: 'Owen Price', faction: 'candor',
-        text: 'Rules: you get asked, you answer. No "pass". Arjun went first and admitted he still sleeps with a sock his grandmother knitted, so the bar is low. {name}: why the Tellers? The real reason.',
+        text: 'Rules: you get asked, you answer. No "pass". Arjun went first and admitted he still sleeps with a sock his grandmother knitted, so the bar is low. {name}: why Veracity? The real reason.',
         choices: [
           { text: 'Because I\'d rather know. Even when it hurts.', to: 'q2', effect: () => FW().note('why_candor', 'Because I\'d rather know. Even when it hurts. Especially then.') },
           { text: 'Because everyone I grew up with lied about small things, all the time, and I hated it.', to: 'q2', effect: () => FW().note('why_candor', 'Because everyone I grew up with lied about small things, and it made me feel like I was going mad.') },
@@ -803,7 +803,7 @@
           { text: 'Can you help me?', to: 'help' },
         ],
       }),
-      what: r({ text: 'I don\'t know. That\'s the truth, and I hate it. Some people think your kind are a mistake in the tests. Some people think you\'re something worse. Lumen will want to know. Lumen always wants to know.', endText: '...', onEnter: () => DV.State.setFlag('rosa_protects') }),
+      what: r({ text: 'I don\'t know. That\'s the truth, and I hate it. Some people think your kind are a mistake in the tests. Some people think you\'re something worse. Acumen will want to know. Acumen always wants to know.', endText: '...', onEnter: () => DV.State.setFlag('rosa_protects') }),
       help: r({ text: 'I can make the minutes of today\'s Hearing very boring. [A thin smile.] It won\'t be enough. It\'s what I have.', endText: 'Thank you.', onEnter: () => DV.State.setFlag('rosa_protects') }),
       held: r({
         text: '[After the others have gone, she sits on the bench next to you.] I\'ve put that needle in four hundred necks. I watch the hands, always. Yours didn\'t move. [Quietly.] Nobody holds against the draught. Nobody — except one kind of person.',
@@ -812,7 +812,7 @@
           { text: 'Are you going to report it?', to: 'report' },
         ],
       }),
-      truth: r({ text: 'You\'re in the Tellers, novice. Don\'t lie to me twice in one morning. [She gets up.] I won\'t say anything. Learn to make your hands move. People expect to see a struggle.', endText: '...', onEnter: () => DV.State.setFlag('rosa_knows') }),
+      truth: r({ text: 'You\'re in Veracity, novice. Don\'t lie to me twice in one morning. [She gets up.] I won\'t say anything. Learn to make your hands move. People expect to see a struggle.', endText: '...', onEnter: () => DV.State.setFlag('rosa_knows') }),
       report: r({ text: 'To whom? [She means it as a real question.] No. But I\'m not the only person who watches hands. Learn to make yours move, next time. People expect to see a struggle.', endText: 'I will.', onEnter: () => DV.State.setFlag('rosa_knows') }),
     },
   });

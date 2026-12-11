@@ -222,7 +222,7 @@
         rows.push([row, at]);
       }
       el('div', 'sep', null, body);
-      el('div', 'faint', 'Every attribute starts at ' + DV.RPG.ATTR_BASE + '. Spend ' + DV.RPG.ATTR_POOL + ' points (max ' + DV.RPG.ATTR_MAX_CREATE + ' at creation). You may lower an attribute to 2 to gain a point. House and attributes are separate: a strong the Tellers, a clever the Wardens — all valid.', body).style.fontSize = '12px';
+      el('div', 'faint', 'Every attribute starts at ' + DV.RPG.ATTR_BASE + '. Spend ' + DV.RPG.ATTR_POOL + ' points (max ' + DV.RPG.ATTR_MAX_CREATE + ' at creation). You may lower an attribute to 2 to gain a point. House and attributes are separate: a strong Veracity, a clever the Steadfast — all valid.', body).style.fontSize = '12px';
       const presets = el('div', null, null, body);
       presets.style.marginTop = '8px';
       for (const [name, a] of [['Balanced', [5, 5, 5, 5, 5, 5]], ['Bruiser', [8, 6, 3, 4, 4, 5]], ['Thinker', [3, 4, 8, 7, 4, 4]], ['Talker', [3, 4, 5, 6, 8, 4]], ['Steady', [5, 4, 4, 5, 4, 8]]]) {

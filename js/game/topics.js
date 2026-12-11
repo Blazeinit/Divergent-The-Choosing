@@ -2,7 +2,7 @@
    OATHBOUND — talking to the city, by topics
    Walk up to anyone in the street and press E: they stop, and you talk the
    way you would in Morrowind — a greeting that depends on what they think of
-   you, then topics (the news, rumours, the council, the Lumen reports, the
+   you, then topics (the news, rumours, the council, the Acumen reports, the
    unsworn, the Wall, the Order, their House, their work, directions;
    'Blank' once you've heard the word; a secret if they like you enough),
    and Persuade: admire (Charisma), intimidate (Strength), bribe (scrip).
@@ -123,7 +123,7 @@
           speaker: p.name, faction: p.f,
           onEnter: () => {
             // asking out loud is noticed: the Office of Public Order hears what the street hears (js/game/order.js);
-            // a Lumen notes it down, a Warden mentions it to somebody, a Hearth only tells you to hush
+            // an Acumen notes it down, a Steadfast mentions it to somebody, a Temperance only tells you to hush
             const n = p.f === 'erudite' ? 8 : p.f === 'dauntless' ? 5 : p.f === 'candor' ? 3 : p.f === 'factionless' ? 0 : 2;
             const O = DV.Order && DV.Order.current;
             if (n) { if (O) O.addNotice(n, p.f === 'erudite' ? p.first + ' wrote something down.' : null); else { const w = DV.State.data.world; w.order = w.order || { notice: 0, stops: 0, scans: 0, detained: 0, cleared: 0 }; w.order.notice = U.clamp(w.order.notice + n, 0, 100); } }

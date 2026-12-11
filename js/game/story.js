@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OATHBOUND — Build 1 story rules for the Lantern House
+   OATHBOUND — Build 1 story rules for the Loomhouse
    Clock-driven events (PA calls, deadlines), zone triggers, world actions
    (vending, coffee theft, lockpicking, drawers, Lost & Found) and the data
    behind the testing status board. Kept separate from the engine so new
@@ -93,7 +93,7 @@
           if (DV.Quests.isActive('cold_feet')) DV.Quests.log('cold_feet', 'Daniel should be finished with his test by now — he\'ll probably be in the courtyard.');
         }
         if (m === T('12:00')) once('lunch', () => this.pa('Staff lunch rotation is now in effect. Candidates who have completed testing may use the courtyard.'));
-        if (m === T('17:00')) once('close', () => this.pa('The Lantern House will close to candidates shortly. Please collect your belongings. Oathday begins tomorrow at the Hub.'));
+        if (m === T('17:00')) once('close', () => this.pa('the Loomhouse will close to candidates shortly. Please collect your belongings. Oathday begins tomorrow at the Hub.'));
       }
       // random announcements
       if (m - this.lastRandomPA > 50 + Math.random() * 30 && Math.random() < 0.08 && m > T('08:10')) {
@@ -328,7 +328,7 @@
       }
       setFlag('lostfound_searched');
       DV.Stats.practice('observation', 1);
-      const text = 'You rummage through the bin: odd gloves, a cracked wristwatch, a single shoe, a dog-eared Lumen primer, three umbrellas...' +
+      const text = 'You rummage through the bin: odd gloves, a cracked wristwatch, a single shoe, a dog-eared Acumen primer, three umbrellas...' +
         (found.length ? '\n\nYou find ' + found.join(', and ') + '.' : '\n\nNothing else of note.');
       DV.UI.showReading('Lost & Found', text);
       return null;
@@ -351,7 +351,7 @@
       setFlag('took_pierce_key');
       DV.Stats.practice('stealth', 2);
       if (!DV.Inventory.has('records_key')) DV.Inventory.add('records_key');
-      DV.UI.showReading('Desk Drawer', 'Inside: a fountain pen, a stack of ration slips, a photograph turned face-down — a young man in Lumen blue, laughing — and a small steel key tagged RECORDS.\n\nYou take the key.');
+      DV.UI.showReading('Desk Drawer', 'Inside: a fountain pen, a stack of ration slips, a photograph turned face-down — a young man in Acumen blue, laughing — and a small steel key tagged RECORDS.\n\nYou take the key.');
       if (DV.Quests.isActive('protocol_d')) DV.Quests.activate('protocol_d', 'archive', 'You took the Records key from Dr. Pierce\'s drawer.');
       return null;
     },
@@ -395,7 +395,7 @@
 
   function envelopeText() {
     const p = DV.State.data.player;
-    return 'SCHEDULE AMENDMENT — SECTOR 4 — CONFIDENTIAL\nTo: Dr. A. Pierce, Director\n\nCandidates flagged for additional review under PROTOCOL D (pre-assessment indicators):\n\n  • D. WEBB (Hearth) — Council family. Handle discreetly.\n  • CANDIDATE 4-17, ' + p.name.toUpperCase() + ' (' + DV.Factions.name(p.upbringing) + ') — requested neutral garments. Monitor.\n  • J. MORALES (Teller) — has been asking questions of staff.\n\nTechnicians are NOT to be informed of flags.\n\n— Lumen Oversight';
+    return 'SCHEDULE AMENDMENT — SECTOR 4 — CONFIDENTIAL\nTo: Dr. A. Pierce, Director\n\nCandidates flagged for additional review under PROTOCOL D (pre-assessment indicators):\n\n  • D. WEBB (Temperance) — Council family. Handle discreetly.\n  • CANDIDATE 4-17, ' + p.name.toUpperCase() + ' (' + DV.Factions.name(p.upbringing) + ') — requested neutral garments. Monitor.\n  • J. MORALES (Veracity) — has been asking questions of staff.\n\nTechnicians are NOT to be informed of flags.\n\n— Acumen Oversight';
   }
 
   DV.DialogueDB.add('envelope_choice', {

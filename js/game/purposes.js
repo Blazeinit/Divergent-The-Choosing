@@ -1,9 +1,9 @@
 /* ==========================================================================
    OATHBOUND — what the city's buildings are for. Every office front in the
    city (js/game/lives.js's fronts) has a name and a use, by its sector, the
-   same every time (from where it stands): Lumen's bureaus and annexes,
-   the Tellers' records and the Daily's print floor, Hearth's ration and
-   housing offices, the Warden rota and armoury, downtown's transit and
+   same every time (from where it stands): Acumen's bureaus and annexes,
+   Veracity's records and the Daily's print floor, Temperance's ration and
+   housing offices, the Steadfast rota and armoury, downtown's transit and
    water and works; in the ruins and the outer wards, the shells of the old
    city's companies, empty since before the Wall. The place line on the HUD
    names the building at its door; the people who work there say where; the
@@ -17,8 +17,8 @@
   const DV = window.DV;
 
   const NAMES = {
-    erudite: [['Bureau of Statistics', 'where the Lumen count everything'], ['Office of Weights and Measures', 'the city\'s standards, kept under glass'], ['Archive Annex', 'the Directorate\'s overflow, floor to ceiling'], ['Institute of Applied Method', 'experiments nobody explains'], ['Survey Office', 'questionnaires, and the people who answer them'], ['Office of Public Information', 'the Report is written here'], ['Laboratory Stores', 'glassware and reagents, signed out by the gram'], ['Directorate Records', 'files on files']],
-    candor: [['Tribunal Records Annex', 'every statement ever sworn, in order'], ['Daily Tell — Print Floor', 'the presses run at four in the morning'], ['Office of Sworn Statements', 'say it, sign it'], ['Teller Legal Library', 'precedents, argued over at lunch'], ['Hearing Rooms', 'small cases, loud voices'], ['Office of Complaints', 'open to anyone, always busy']],
+    erudite: [['Bureau of Statistics', 'where the Acumen count everything'], ['Office of Weights and Measures', 'the city\'s standards, kept under glass'], ['Archive Annex', 'the Directorate\'s overflow, floor to ceiling'], ['Institute of Applied Method', 'experiments nobody explains'], ['Survey Office', 'questionnaires, and the people who answer them'], ['Office of Public Information', 'the Report is written here'], ['Laboratory Stores', 'glassware and reagents, signed out by the gram'], ['Directorate Records', 'files on files']],
+    candor: [['Tribunal Records Annex', 'every statement ever sworn, in order'], ['Daily Tell — Print Floor', 'the presses run at four in the morning'], ['Office of Sworn Statements', 'say it, sign it'], ['Veracity Legal Library', 'precedents, argued over at lunch'], ['Hearing Rooms', 'small cases, loud voices'], ['Office of Complaints', 'open to anyone, always busy']],
     abnegation: [['Ration Office', 'cards issued, cards renewed'], ['Office of Housing Allocation', 'who lives where, decided quietly'], ['Hall Stores', 'coats, blankets, bread flour'], ['Charity House', 'for the unsworn, no questions'], ['Council Clerks', 'the minutes of every meeting'], ['Grey Issue Clothing', 'two sets a year, the same grey']],
     dauntless: [['Wall Rota Office', 'who walks the wall tonight'], ['Armoury Depot', 'signed out, signed back in'], ['Night Watch Office', 'the Order\'s night duty, arranged'], ['Training Annex', 'mats, bags, bruises'], ['Vehicle Pool', 'the trucks for the Wall and the farms']],
     city: [['City Transit Authority', 'the Circle Line\'s timetables'], ['Power and Water', 'the city\'s meters, read and argued over'], ['Council Records Office', 'every vote, every rule'], ['Textile Works', 'House cloth, by the bolt'], ['Office of Supply', 'what goes where, and how much'], ['Water Board', 'the lake\'s pipes, what is left of them'], ['Bureau of Trades', 'licences for the stalls and the shops'], ['The Assessor\'s Office', 'what everything is worth'], ['Post and Parcels', 'letters between the sectors'], ['Office of Works', 'repairs, when there\'s the steel for them']],

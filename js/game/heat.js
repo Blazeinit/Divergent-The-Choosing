@@ -7,7 +7,7 @@
    hold their light on you; at three more patrols come. Out of their sight long
    enough (longer the hotter you are; quicker indoors) and they lose you. Caught:
    the white room at the station, and a fine.
-   Money: your House's allowance every third morning (Hearth's members
+   Money: your House's allowance every third morning (Temperance's members
    take none: it goes to the kitchens); prices that follow your name with the
    shop's House (a little off when they like you, more when they don't, and
    no sale at all when they truly don't).
@@ -99,7 +99,7 @@
       const w = S.world || (S.world = {});
       if (m < 7 * 60 || day % 3 !== 0 || w.allowanceDay === day) return;
       w.allowanceDay = day;
-      if (f === 'abnegation') { DV.UI.notify('Allowance day. Hearth take nothing for themselves: your share went to the kitchens.', 'info'); return; }
+      if (f === 'abnegation') { DV.UI.notify('Allowance day. Temperance take nothing for themselves: your share went to the kitchens.', 'info'); return; }
       const n = ALLOWANCE[f] || 0;
       if (n) DV.Wallet.add(n, DV.Factions.name(f) + ' allowance');
     },

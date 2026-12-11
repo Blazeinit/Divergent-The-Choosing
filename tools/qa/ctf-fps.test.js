@@ -1,9 +1,9 @@
-// the Lantern Raid in first person (js/zones/ctf.js, js/game/camera.js 'fps'): out on the pier the camera is at
+// the Ring Raid in first person (js/zones/ctf.js, js/game/camera.js 'fps'): out on the pier the camera is at
 // your eyes (you're not drawn), the crosshair is up and the marker is in front of you; it fires where you look;
 // right mouse zooms; V goes back over your shoulder (you're drawn again) and back; tagged out, the camera
 // comes back over your shoulder.
 const L = require('./lib.js');
-L.run('the Lantern Raid, first person', async (p, T, errs) => {
+L.run('the Ring Raid, first person', async (p, T, errs) => {
   const ev = (fn, a) => p.evaluate(fn, a);
   await L.quickStart(p);
   await L.b3(p);

@@ -22,7 +22,7 @@
         {
           who: { id: 'ch_wren', name: 'Wren', sex: 'f', age: 40, faction: 'factionless', title: 'Keeps the Camp', at: [-244, 350], hours: [7, 22] },
           goal: 'Find Wren by Gaines\' Repairs in the ruins',
-          text: 'Coats? [She laughs, once.] Nine grey coats, still folded, came round the camp a fortnight ago. A Teller man selling them, two scrip apiece. Said they were "surplus." People bought them. People were cold. I don\'t ask a coat where it\'s been.',
+          text: 'Coats? [She laughs, once.] Nine grey coats, still folded, came round the camp a fortnight ago. A Veracity man selling them, two scrip apiece. Said they were "surplus." People bought them. People were cold. I don\'t ask a coat where it\'s been.',
           choices: [
             { text: 'Tell me the trader\'s name. The tribunal will want it.', next: 2, set: 'ch_abn_tribunal', rep: { candor: 2, factionless: -2 }, say: 'Pell Varro. You\'ll make an enemy of him, and he\'ll make one of us. Fine. I\'ve had worse.' },
             { text: 'I\'ll pay back what people paid. [18 scrip]', next: 2, set: 'ch_abn_paid', cost: 18, rep: { factionless: 4, abnegation: 2 }, say: '[She takes it slowly, as if it might be taken back.] I\'ll see it gets to the ones who paid. Nobody\'s done that before.' },
@@ -43,7 +43,7 @@
       steps: [
         {
           who: { id: 'ch_tamsin', name: 'Tamsin Oyelaran', sex: 'f', age: 26, faction: 'erudite', title: 'Junior Researcher', at: [276, 296], hours: [8, 19] },
-          goal: 'Talk to Tamsin Oyelaran by Lumen\'s steps',
+          goal: 'Talk to Tamsin Oyelaran by Acumen\'s steps',
           text: 'I\'m surveying how often the drones stop over people, and whom. It\'s meant to be dull: a baseline. But the numbers came back strange — the drones stop over some streets ten times as often as others. I need someone who can talk to people I can\'t. The unsworn won\'t speak to a blue coat.',
           choices: [{ text: 'Who should I ask?', next: 1, say: 'There\'s a man called Abel who sleeps under the old rail bridge in the West Yards. He kept a tally, I\'m told. Of the drones. Ask him what he counted.' }],
         },
@@ -52,7 +52,7 @@
           goal: 'Find Abel Kostic in the West Yards',
           text: '[He opens a tin and shows you a strip of cardboard covered in marks.] Every night for a year. They don\'t stop over everyone. They stop over people who\'ve been to the Hall for a hearing, and people who came out of the testing with a long face, and the families on the grey street with a door that sticks. They\'re not looking. They\'re checking.',
           choices: [
-            { text: 'I\'ll take your tally to her, exactly as it is.', next: 2, set: 'ch_eru_true', rep: { factionless: 2 }, say: 'Then give her this too: they never stop over Lumen. Not once in a year.' },
+            { text: 'I\'ll take your tally to her, exactly as it is.', next: 2, set: 'ch_eru_true', rep: { factionless: 2 }, say: 'Then give her this too: they never stop over Acumen. Not once in a year.' },
             { text: 'I\'ll tell her you counted nothing worth writing down.', next: 2, set: 'ch_eru_hide', rep: { factionless: 3 }, say: '[He nods slowly.] Better for her. Better for me. Go on, then.' },
           ],
         },
@@ -71,7 +71,7 @@
         {
           who: { id: 'ch_odell', name: 'Odell Marsh', sex: 'm', age: 34, faction: 'candor', title: 'Writes for the Daily Tell', at: [-118, 280], hours: [9, 20] },
           goal: 'Talk to Odell Marsh by the Register Hall',
-          text: 'A boy was stopped on Moor last week and held three hours. The Report says he "obstructed an officer." His mother says he stood still and gave his name. I have one side. Teller prints both or prints nothing. The Order won\'t talk to the Daily. They might talk to you.',
+          text: 'A boy was stopped on Moor last week and held three hours. The Report says he "obstructed an officer." His mother says he stood still and gave his name. I have one side. Veracity prints both or prints nothing. The Order won\'t talk to the Daily. They might talk to you.',
           choices: [{ text: 'Who do I ask?', next: 1, say: 'Sergeant Ilse Varga. She takes her coffee at the stall by the Order Station before the night shift. Off duty, she\'s almost human.' }],
         },
         {
@@ -80,7 +80,7 @@
           text: '[She looks at you over the cup.] Off the record? The boy did nothing. The stop was on a list I didn\'t write, and the hold was on an order I didn\'t sign. I did my job. That\'s all I\'ll say. On the record, I said nothing at all.',
           choices: [
             { text: 'Can I print what you just said, without your name?', next: 2, set: 'ch_can_print', rep: { candor: 3, dauntless: -2 }, say: '[A long pause.] Without my name. And if anyone comes asking, I\'ll say I never saw you.' },
-            { text: 'Then you said nothing. I\'ll tell him the Order declined.', next: 2, set: 'ch_can_soft', rep: { dauntless: 2 }, say: 'Good. [She almost smiles.] You\'d have made a decent the Wardens.' },
+            { text: 'Then you said nothing. I\'ll tell him the Order declined.', next: 2, set: 'ch_can_soft', rep: { dauntless: 2 }, say: 'Good. [She almost smiles.] You\'d have made a decent the Steadfast.' },
           ],
         },
         {
@@ -97,14 +97,14 @@
       steps: [
         {
           who: { id: 'ch_kip', name: 'Kip Arroyo', sex: 'm', age: 20, faction: 'dauntless', title: 'Bored, and Proud of It', at: [320, -96], hours: [10, 23] },
-          goal: 'Talk to Kip Arroyo by the Warden compound',
+          goal: 'Talk to Kip Arroyo by the Steadfast compound',
           text: 'There\'s a red flag on top of the water tower on Alder, out in the North Wards. Somebody put it up in my first year and nobody\'s brought it down since, because the old woman who lives under the tower throws things. Bring it back and you\'re a legend by supper. Don\'t, and you\'re not.',
           choices: [{ text: 'Consider it brought.', next: 1, say: 'Ha! The North Wards, the tower on Alder. Mind Nan. She has a good arm.' }],
         },
         {
           who: { id: 'ch_nan', name: 'Old Nan Pryce', sex: 'f', age: 74, faction: 'factionless', title: 'Lives Under the Tower', at: [-40, -680], hours: [6, 23] },
           goal: 'Find the water tower on Alder, in the North Wards',
-          text: '[A small, fierce woman sits on a crate under the tower, sorting nails.] You\'re after the flag. They always are. [She doesn\'t look up.] My grandson put that flag up. He went the Wardens and didn\'t come back to see it. Every fool who climbs for it, I throw a nail at. Well? Do you climb?',
+          text: '[A small, fierce woman sits on a crate under the tower, sorting nails.] You\'re after the flag. They always are. [She doesn\'t look up.] My grandson put that flag up. He went the Steadfast and didn\'t come back to see it. Every fool who climbs for it, I throw a nail at. Well? Do you climb?',
           choices: [
             { text: 'No. Tell me about your grandson instead.', next: 2, set: 'ch_dau_listen', rep: { factionless: 4 }, say: '[She talks for a long while. When you leave, she presses a single bent nail into your hand.] Give that to whoever sent you. Tell him the flag stays.' },
             { text: 'I climb. [Take the flag.]', next: 2, set: 'ch_dau_flag', rep: { dauntless: 3, factionless: -3 }, say: '[A nail pings off the ladder beside your hand all the way up. At the top the wind takes your breath. When you come down she\'s gone inside.]' },
@@ -124,14 +124,14 @@
       steps: [
         {
           who: { id: 'ch_juniper', name: 'Juniper Oakes', sex: 'f', age: 29, faction: 'amity', title: 'Drives the Farm Truck', at: [-690, 282], hours: [6, 19] },
-          goal: 'Talk to Juniper Oakes by the Tiller truck',
+          goal: 'Talk to Juniper Oakes by the Concord truck',
           text: 'Silly thing, really. The crates for the ration depot — the apple crates — they\'re heavier than apples. I lift them every day, I know what apples weigh. I don\'t want to make trouble. I just want to know what I\'m carrying, so I can sing about it properly.',
           choices: [{ text: 'I\'ll ask at the depot.', next: 1, say: 'Oh, would you? The man who signs for them is Benedek. He\'s kind. He looks tired.' }],
         },
         {
           who: { id: 'ch_benedek', name: 'Benedek Szabo', sex: 'm', age: 47, faction: 'abnegation', title: 'Signs for the Depot\'s Deliveries', at: [-198, -140], hours: [7, 18] },
           goal: 'Find Benedek Szabo at the ration depot on Granary Ave',
-          text: '[He looks up from a ledger with the look of a man who has been waiting for this question.] The crates are apples. And under the apples, in every fourth crate, a box from the Lumen dispensary, addressed to the depot\'s cellar, which I don\'t have a key to. I sign. I don\'t open. I\'ve been told not to open.',
+          text: '[He looks up from a ledger with the look of a man who has been waiting for this question.] The crates are apples. And under the apples, in every fourth crate, a box from the Acumen dispensary, addressed to the depot\'s cellar, which I don\'t have a key to. I sign. I don\'t open. I\'ve been told not to open.',
           choices: [
             { text: 'Show me the manifest.', next: 2, set: 'ch_ami_manifest', rep: { abnegation: -1 }, say: '[He turns the ledger round. "Supplementary: 12 units. Code 33." That\'s all it says. He turns it back.] I didn\'t show you that.' },
             { text: 'Then don\'t open them. I won\'t ask again.', next: 2, set: 'ch_ami_leave', rep: { abnegation: 2 }, say: '[He lets out a breath.] Thank you. Tell her they\'re apples. Mostly.' },
@@ -152,7 +152,7 @@
   // what you say decides what they become to you
   const FRIENDS = [
     {
-      id: 'f_lena', faction: 'abnegation', title: 'Lena Vos', friend: 'A Hearth volunteer at the bread line, who wonders what she would have chosen.',
+      id: 'f_lena', faction: 'abnegation', title: 'Lena Vos', friend: 'A Temperance volunteer at the bread line, who wonders what she would have chosen.',
       steps: [
         {
           who: { id: 'fr_lena', name: 'Lena Vos', sex: 'f', age: 19, faction: 'abnegation', title: 'Bread Line Volunteer', at: [-262, -70], hours: [10, 17] },
@@ -182,11 +182,11 @@
       ],
     },
     {
-      id: 'f_rafe', faction: 'erudite', title: 'Rafe Calloway', friend: 'A Lumen archivist with a forbidden love of old maps.',
+      id: 'f_rafe', faction: 'erudite', title: 'Rafe Calloway', friend: 'An Acumen archivist with a forbidden love of old maps.',
       steps: [
         {
           who: { id: 'fr_rafe', name: 'Rafe Calloway', sex: 'm', age: 27, faction: 'erudite', title: 'Archivist', at: [300, 286], hours: [9, 18] },
-          goal: 'Meet Rafe Calloway by Lumen Headquarters',
+          goal: 'Meet Rafe Calloway by Acumen Headquarters',
           text: '[He is holding a map up to the light, very carefully.] Look at this. A bus route. Forty stops, all over the city, out past where the Wall is now. Nobody in the archive will tell me when it was drawn. I think they don\'t know. I think that frightens them more than they say.',
           choices: [
             { text: 'Show me where the route goes.', next: 1, rel: 8, say: '[He traces it for you, stop by stop, and forgets you\'re there for a while.] Come back. I find more of these than anyone wants me to.' },
@@ -212,12 +212,12 @@
       ],
     },
     {
-      id: 'f_saskia', faction: 'candor', title: 'Saskia Moreau', friend: 'A Teller debater who cannot lie, and sometimes wishes she could.',
+      id: 'f_saskia', faction: 'candor', title: 'Saskia Moreau', friend: 'A Veracity debater who cannot lie, and sometimes wishes she could.',
       steps: [
         {
           who: { id: 'fr_saskia', name: 'Saskia Moreau', sex: 'f', age: 22, faction: 'candor', title: 'Debater', at: [-140, 270], hours: [11, 20] },
           goal: 'Meet Saskia Moreau by the Register Hall',
-          text: 'My friend asked me if her new coat suited her. It does not. It makes her look like a wet umbrella. I said so. She hasn\'t spoken to me in four days. [She frowns.] the Tellers say the truth is a kindness. Nobody told me what to do when it isn\'t.',
+          text: 'My friend asked me if her new coat suited her. It does not. It makes her look like a wet umbrella. I said so. She hasn\'t spoken to me in four days. [She frowns.] Veracity say the truth is a kindness. Nobody told me what to do when it isn\'t.',
           choices: [
             { text: 'You could have said what you did like about it.', next: 1, rel: 8, say: '[She thinks about that for a long moment.] That\'s... still true. That\'s allowed. Why did nobody ever say that\'s allowed?' },
             { text: 'Some people want the truth. Find them.', next: 1, rel: 5, say: 'You want the truth? Good. You have terrible posture. [She grins.] See? Friends already.' },
@@ -226,10 +226,10 @@
         {
           who: 'fr_saskia', later: true,
           goal: 'See Saskia again (another day)',
-          text: 'I tried your trick. I told her the colour was good on her. It was. She cried and hugged me. [She looks baffled.] I didn\'t lie. I chose. I\'ve never chosen before. It felt like lying, and it wasn\'t. Am I still a Teller?',
+          text: 'I tried your trick. I told her the colour was good on her. It was. She cried and hugged me. [She looks baffled.] I didn\'t lie. I chose. I\'ve never chosen before. It felt like lying, and it wasn\'t. Am I still a Veracity?',
           choices: [
-            { text: 'The Tellers\' about not lying, not about saying everything.', next: 2, rel: 10, say: '[She writes that down. Actually writes it, on her arm.] I\'m going to argue that in front of the whole hall, and I\'m going to win.' },
-            { text: 'Does it matter what you are, if you\'re kind?', next: 2, rel: 6, say: 'That\'s a very un-Teller question. [Pause.] I\'ll think about it. Honestly.' },
+            { text: 'Veracity\'s about not lying, not about saying everything.', next: 2, rel: 10, say: '[She writes that down. Actually writes it, on her arm.] I\'m going to argue that in front of the whole hall, and I\'m going to win.' },
+            { text: 'Does it matter what you are, if you\'re kind?', next: 2, rel: 6, say: 'That\'s a very un-Veracity question. [Pause.] I\'ll think about it. Honestly.' },
           ],
         },
         {
@@ -242,11 +242,11 @@
       ],
     },
     {
-      id: 'f_bram', faction: 'dauntless', title: 'Bram Okonkwo', friend: 'A Warden guard who walks the Wall and wonders what is past it.',
+      id: 'f_bram', faction: 'dauntless', title: 'Bram Okonkwo', friend: 'A Steadfast guard who walks the Wall and wonders what is past it.',
       steps: [
         {
           who: { id: 'fr_bram', name: 'Bram Okonkwo', sex: 'm', age: 24, faction: 'dauntless', title: 'Wall Guard, Off Shift', at: [340, -84], hours: [12, 23] },
-          goal: 'Meet Bram Okonkwo by the Warden compound',
+          goal: 'Meet Bram Okonkwo by the Steadfast compound',
           text: 'Six months on the Wall. You know what you see from up there? Grass. Miles of it. Nothing out there trying to get in. [He shrugs.] So I started asking who the guns are for. Turns out that\'s not a question you ask out loud.',
           choices: [
             { text: 'Ask it to me. I won\'t tell.', next: 1, rel: 8, say: '[He looks at you a long time.] Another day. Somewhere quieter. You\'re all right.' },
@@ -272,11 +272,11 @@
       ],
     },
     {
-      id: 'f_fennel', faction: 'amity', title: 'Fennel Brooks', friend: 'A boy off the Tiller truck who would rather stay in the city.',
+      id: 'f_fennel', faction: 'amity', title: 'Fennel Brooks', friend: 'A boy off the Concord truck who would rather stay in the city.',
       steps: [
         {
           who: { id: 'fr_fennel', name: 'Fennel Brooks', sex: 'm', age: 17, faction: 'amity', title: 'Rides the Farm Truck', at: [-680, 290], hours: [8, 18] },
-          goal: 'Meet Fennel Brooks by the Tiller truck',
+          goal: 'Meet Fennel Brooks by the Concord truck',
           text: '[He is staring down Meridian Street at the towers.] Everyone at home is so... nice. All the time. Here people shout and argue and run for trains. I love it. Is that terrible? I think I\'m supposed to find it frightening.',
           choices: [
             { text: 'It\'s not terrible. The city\'s worth loving.', next: 1, rel: 8, say: '[His face lights up.] Next time I\'m in, show me something? Anything. A street I\'ve never seen.' },
@@ -286,7 +286,7 @@
         {
           who: 'fr_fennel', later: true,
           goal: 'See Fennel again (another day)',
-          text: 'I asked the elders if I could do my service in the city. Work the depot, or the printers. They said "we\'ll see," which in Tiller means no, with a hug. [He kicks the truck\'s tyre gently.] Is it worth a fight, to want something?',
+          text: 'I asked the elders if I could do my service in the city. Work the depot, or the printers. They said "we\'ll see," which in Concord means no, with a hug. [He kicks the truck\'s tyre gently.] Is it worth a fight, to want something?',
           choices: [
             { text: 'Ask again. Ask every season. Wanting things isn\'t a fight.', next: 2, rel: 10, say: '[He nods, determined.] Every season. They\'ll get tired of hugging me.' },
             { text: 'Maybe the farm needs you more.', next: 2, rel: 4, say: '[His shoulders drop a little.] Maybe. Probably. I\'ll still come in on the truck.' },

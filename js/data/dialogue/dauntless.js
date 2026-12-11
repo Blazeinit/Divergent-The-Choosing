@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OATHBOUND — Build 3: dialogue in the Warden compound
+   OATHBOUND — Build 3: dialogue in the Steadfast compound
    Mark Rivera (instructor), Dana Cole (leader), Nina Kaur (tattoos),
    Dr. Ama Mensah (infirmary), Bo Kaminski (the line-check), and the class:
    Nate, Kat, Joey, Ella, Josh and Daniel. The ones you met on Reading
@@ -94,11 +94,11 @@
         choices: [
           { text: 'All three of them.', to: 'expel', effect: () => DV.StageOne && DV.StageOne.reportJosh('all') },
           { text: 'Just Josh. The others just did what he said.', to: 'expel', effect: () => DV.StageOne && DV.StageOne.reportJosh('josh') },
-          { text: 'Forget it. Warden handle their own.', to: 'handle', effect: () => DV.StageOne && DV.StageOne.reportJosh('none') },
+          { text: 'Forget it. Steadfast handle their own.', to: 'handle', effect: () => DV.StageOne && DV.StageOne.reportJosh('none') },
         ],
       },
       expel: { text: 'Leave it with me. [He\'s already walking toward the leaders\' wing.] And — novice. You went to the railing alone after I told you not to. Next time I\'ll let them drop you.', endText: '...Thanks.' },
-      handle: { text: '[He looks at you a long time.] That\'s a very Warden thing to say. It\'s also a stupid one. Your call.', endText: 'My call.' },
+      handle: { text: '[He looks at you a long time.] That\'s a very Steadfast thing to say. It\'s also a stupid one. Your call.', endText: 'My call.' },
       personal: {
         text: (c) => { c.setMem('personal1'); return '[He doesn\'t look at you.] You get one.'; },
         choices: [
@@ -109,9 +109,9 @@
       },
       p_scared: { text: 'Every minute. You think it stops. It doesn\'t stop. You just get better at doing things anyway. That\'s all brave is. Doing it anyway.', endText: 'Doing it anyway.', onEnter: (c) => c.addRel(4, true) },
       p_like: { text: 'I like the ones who make it. I don\'t sleep the night of the cut. [A shrug.] So: half and half.', endText: 'Half and half.', onEnter: (c) => c.addRel(4, true) },
-      p_from: { text: 'The Tellers. Don\'t tell anyone, they\'ll expect me to be honest. [Almost a smile.]', endText: 'Your secret\'s safe.', onEnter: (c) => c.addRel(4, true) },
+      p_from: { text: 'Veracity. Don\'t tell anyone, they\'ll expect me to be honest. [Almost a smile.]', endText: 'Your secret\'s safe.', onEnter: (c) => c.addRel(4, true) },
       personal2: {
-        text: 'Because in the Tellers, I told the truth about someone, once, the way I was raised to — every word of it true — and it cost them everything they had. Here, at least, when I hurt somebody, I do it in front of them. [He pushes off the railing.] That\'s more than you get. Go to bed.',
+        text: 'Because in Veracity, I told the truth about someone, once, the way I was raised to — every word of it true — and it cost them everything they had. Here, at least, when I hurt somebody, I do it in front of them. [He pushes off the railing.] That\'s more than you get. Go to bed.',
         endText: 'Goodnight, Mark.', onEnter: (c) => { c.addRel(6, true); c.setMem('told_why'); },
       },
       watched: {
@@ -138,7 +138,7 @@
         choices: (c) => [
           { text: 'Why cut anyone at all?', to: 'why' },
           { text: 'Josh Miller is bullying people.', to: 'josh', if: () => DV.Quests.isActive('bad_blood'), once: 'josh' },
-          { text: 'Mark says you were Lumen.', to: 'eru', once: 'eru' },
+          { text: 'Mark says you were Acumen.', to: 'eru', once: 'eru' },
           { text: 'How am I doing?', to: 'doing', if: () => c.day() >= 4 },
           { text: () => DV.Campaign.mentorLine(), if: () => DV.Campaign.available(), end: true, effect: () => DV.Campaign.takeNextSoon() },
           { text: 'I\'m going out into the city for a while.', if: () => !!(DV.CityQuests && DV.CityQuests.canGoOut()), end: true, effect: () => DV.CityQuests.goOutSoon() }, // (between cases: js/game/cityquests.js)
@@ -147,7 +147,7 @@
       },
       why: { text: 'A House is only as brave as the least brave person in it. The First Watch finds that person. [Pleasantly.] We\'d rather it was in a training room than on the fence with a gun.', next: 'start', nextText: '...I see.' },
       josh: { text: 'Novitiate is meant to be hard, novice. If the strong prey on the weak, perhaps the weak should consider being stronger. [She makes a small note.] Was there anything else?', next: 'start', nextText: 'No.', onEnter: (c) => c.addRel(-3, true) },
-      eru: { text: 'Born. I chose otherwise, the way you did. Lumen taught me how to measure things. The Wardens gave me something worth measuring. [Smiles.] You\'ll find I\'m very good at it.', next: 'start', nextText: 'I believe you.' },
+      eru: { text: 'Born. I chose otherwise, the way you did. Acumen taught me how to measure things. The Steadfast gave me something worth measuring. [Smiles.] You\'ll find I\'m very good at it.', next: 'start', nextText: 'I believe you.' },
       doing: { text: (c) => { const { r, n, bottom } = rankLine(); return 'You\'re ' + I().ordinal(r) + ' of ' + n + '. ' + (bottom ? 'Below the line. I\'d find that motivating.' : r <= 2 ? 'Near the top. Interesting — for a transfer.' : 'Unremarkable. Which is not a criticism, yet.'); }, next: 'start', nextText: 'Thank you.' },
     },
   });
@@ -155,7 +155,7 @@
   /* ============================== NINA KAUR ============================== */
   const DESIGNS = [
     { id: 'ravens', name: 'Three ravens in flight', where: 'collarbone', slot: 'neck', note: 'One for each fear you mean to beat.' },
-    { id: 'flame', name: 'The Warden flame', where: 'forearm', slot: 'armR', note: 'Everybody gets one. Everybody should.' },
+    { id: 'flame', name: 'The Steadfast flame', where: 'forearm', slot: 'armR', note: 'Everybody gets one. Everybody should.' },
     { id: 'wings', name: 'A pair of open wings', where: 'shoulder', slot: 'armL', note: 'For the jump. You never forget the first one.' },
     { id: 'blade', name: 'A throwing knife, point down', where: 'forearm', slot: 'armL', note: 'Point first. Always point first.' },
     { id: 'five', name: 'The five House symbols, together', where: 'back of the neck', slot: 'neck', note: 'Hm. That one people notice.' },
@@ -226,13 +226,13 @@
         choices: (c) => [
           { text: 'Can you patch me up?', to: 'patch' },
           { text: 'Do you see a lot of novices?', to: 'seen', once: 'seen' },
-          { text: 'You weren\'t born the Wardens, were you?', to: 'amity', once: 'amity' },
+          { text: 'You weren\'t born the Steadfast, were you?', to: 'amity', once: 'amity' },
           { text: 'I\'m fine. Thanks.', end: true },
         ],
       },
       patch: { text: '[Tape, ice, something that stings and then doesn\'t.] There. Stamina\'s a resource, not a personality. Sleep tonight.', next: 'start', nextText: 'Thanks, Doc.', onEnter: (c) => { DV.Player.stamina = 100; DV.Player.exhausted = false; c.addRel(1, true); } },
       seen: { text: (c) => 'Every year, the same week. Knuckles, ribs, a nose or two. ' + underName() + ' has been in twice already this week, and I don\'t think the bags did it. [She looks at you over her glasses.] If you\'re his friend, be his friend at night too.', next: 'start', nextText: 'I will.', onEnter: (c) => { if (!DV.Quests.started('bad_blood')) DV.StageOne && DV.StageOne.startBadBlood(); } },
-      amity: { text: 'The Tillers. Twenty years ago. I hit someone at my first harvest festival — he deserved it — and I realised I wasn\'t sorry. [A small smile.] So I came here to learn how to put people back together after it. Turns out I\'m better at that half.', next: 'start', nextText: 'Me too, maybe.', onEnter: (c) => c.addRel(3, true) },
+      amity: { text: 'Concord. Twenty years ago. I hit someone at my first harvest festival — he deserved it — and I realised I wasn\'t sorry. [A small smile.] So I came here to learn how to put people back together after it. Turns out I\'m better at that half.', next: 'start', nextText: 'Me too, maybe.', onEnter: (c) => c.addRel(3, true) },
     },
   });
 
@@ -274,14 +274,14 @@
     ud_fight: {
       text: who === 'd_daniel'
         ? '[He studies his hands, bandaged across the knuckles.] I\'ve never hit anyone. Not once in my life. We don\'t — at home, you don\'t. And on Day Four they\'re going to put me in that ring and I\'m going to stand there and apologise until somebody knocks me down.'
-        : '[Joey laughs, then doesn\'t.] I\'m big, right? Everybody thinks big means… But I don\'t like it. Hitting. I\'ve never liked it. Warden-born and I can\'t throw a punch. My dad\'s going to be in the crowd.',
+        : '[Joey laughs, then doesn\'t.] I\'m big, right? Everybody thinks big means… But I don\'t like it. Hitting. I\'ve never liked it. Steadfast-born and I can\'t throw a punch. My dad\'s going to be in the crowd.',
       choices: [
         { text: 'Then let me show you. Evenings, at the bags. Nobody watching.', to: 'ud_yes', effect: () => DV.Quests.start('hands_up') },
         { text: 'Everybody\'s scared. You\'ll be fine.', to: 'ud_fine' },
       ],
     },
     ud_yes: {
-      text: who === 'd_daniel' ? 'You — would you? [Hearth pours out of him: he almost refuses on reflex. Then:] Yes. Please. After dinner. Thank you. I\'ll — I\'ll try not to apologise.' : 'Seriously? After dinner? Yeah. Yeah! Okay. Don\'t laugh at me. Laugh a little.',
+      text: who === 'd_daniel' ? 'You — would you? [Temperance pours out of him: he almost refuses on reflex. Then:] Yes. Please. After dinner. Thank you. I\'ll — I\'ll try not to apologise.' : 'Seriously? After dinner? Yeah. Yeah! Okay. Don\'t laugh at me. Laugh a little.',
       endText: 'After dinner, then.',
       onEnter: (c) => { DV.Quests.setObj('hands_up', 'ask', 'done', 'You offered to train ' + underName() + ' in the evenings.'); DV.Quests.activate('hands_up', 'train'); c.addRel(8, true); },
     },
@@ -289,7 +289,7 @@
     ud_tonight: { text: (c) => (c.after('20:00') && c.before('22:00') ? 'Now? Yes. I\'ll — I\'ll be at the bags. Give me a minute.' : 'After dinner. Eight o\'clock, the bags. I\'ll be there. I\'ll be there early.'), endText: 'See you there.', onEnter: () => DV.StageOne && DV.StageOne.underdogToBags() },
     ud_josh: {
       text: who === 'd_daniel'
-        ? '[A flinch he tries to turn into a shrug.] He calls me "Stiff". Knocks my tray. Last night somebody put my mattress in the shower. It\'s fine. It\'s nothing. In Hearth you\'re taught that being humiliated is a small price for —' : '[He rubs his ribs.] He keeps "accidentally" walking into me. Three times today. Big guy, Josh. I\'m bigger. Doesn\'t matter, does it? You have to want to.',
+        ? '[A flinch he tries to turn into a shrug.] He calls me "Stiff". Knocks my tray. Last night somebody put my mattress in the shower. It\'s fine. It\'s nothing. In Temperance you\'re taught that being humiliated is a small price for —' : '[He rubs his ribs.] He keeps "accidentally" walking into me. Three times today. Big guy, Josh. I\'m bigger. Doesn\'t matter, does it? You have to want to.',
       lie: who === 'd_daniel' ? {
         tell: '"It\'s nothing" — and his hand goes to his ribs while he says it.',
         call: 'It\'s not nothing. What else has he done?',
@@ -313,20 +313,20 @@
           if (!c.mem('met_compound')) {
             c.setMem('met_compound');
             if (c.flag('daniel_convinced')) return '[He stares at you, and then he laughs — once, surprised out of him.] You. You talked me into my test, and then I walked past the stones and chose the coals and I thought, well, at least nobody I know will see me die. And here you are.';
-            return 'Oh — hello. Daniel. Webb. Hearth — I mean. Not anymore. I don\'t know what to call myself yet.';
+            return 'Oh — hello. Daniel. Webb. Temperance — I mean. Not anymore. I don\'t know what to call myself yet.';
           }
           if (c.after('20:00') && c.before('22:00') && DV.Quests.obj('hands_up', 'train') === 'active') return 'Hands up, right? Hands up.';
           return c.greet({ first: 'Hello.', again: U.pick(['Hello again.', 'Oh — hi.', 'Hi. Sorry. Hi.']), friend: 'Hey! You.' });
         },
         choices: (c) => underdogChoices(c, 'd_daniel').concat([
-          { text: 'Why did you choose the Wardens?', to: 'why', once: 'why' },
+          { text: 'Why did you choose the Steadfast?', to: 'why', once: 'why' },
           { text: 'Have you talked to your family?', to: 'family', once: 'family', if: () => c.day() >= 3 },
           { text: 'How are you holding up?', to: 'how' },
           { text: 'See you.', end: true },
         ]),
       },
       why: { text: (c) => (c.flag('daniel_convinced') ? 'Because of what you said, on Reading Day. That I could be afraid and do it anyway. I wanted to find out if that was true about me. [Small smile.] Jury\'s out.' : 'I don\'t know. Because I was so afraid of it. Because every day in grey I was a little bit afraid, and I wanted to be afraid of something big instead, all at once.'), next: 'start', nextText: 'That makes sense.', onEnter: (c) => c.addRel(3, true) },
-      family: { text: 'Kin Day isn\'t until the Second Watch. My father won\'t come. He\'ll want to. He won\'t, because it would be selfish. [He swallows.] That\'s Hearth. You love someone exactly enough not to visit them.', next: 'start', nextText: 'I\'m sorry, Daniel.', onEnter: (c) => c.addRel(3, true) },
+      family: { text: 'Kin Day isn\'t until the Second Watch. My father won\'t come. He\'ll want to. He won\'t, because it would be selfish. [He swallows.] That\'s Temperance. You love someone exactly enough not to visit them.', next: 'start', nextText: 'I\'m sorry, Daniel.', onEnter: (c) => c.addRel(3, true) },
       how: {
         text: (c) => {
           const t = I().st().training.d_daniel || 0;
@@ -372,9 +372,9 @@
           if (!c.mem('met_compound')) {
             c.setMem('met_compound');
             const q = DV.State.data.quests.initiation;
-            if (q && q.outcome === 'stolen') return 'THE COFFEE THIEF! [He hugs you before you can stop him.] I told you! I said, that one\'s the Wardens, they just don\'t know it yet! ' + (c.flag('first_jumper') ? 'And then you jumped FIRST. I\'m never forgiving you for that.' : '');
+            if (q && q.outcome === 'stolen') return 'THE COFFEE THIEF! [He hugs you before you can stop him.] I told you! I said, that one\'s the Steadfast, they just don\'t know it yet! ' + (c.flag('first_jumper') ? 'And then you jumped FIRST. I\'m never forgiving you for that.' : '');
             if (q && q.outcome === 'asked') return 'Huh. The one who asked permission. [He grins anyway.] Didn\'t think you\'d make the roof. Glad you did.';
-            return 'Hey — you were at the Lantern House! The neutral clothes! ' + (c.flag('first_jumper') ? 'And now you\'re the FIRST JUMPER. Who ARE you?' : 'Welcome to the best place in the city.');
+            return 'Hey — you were at the Loomhouse! The neutral clothes! ' + (c.flag('first_jumper') ? 'And now you\'re the FIRST JUMPER. Who ARE you?' : 'Welcome to the best place in the city.');
           }
           return c.greet({ first: 'Hey!', again: U.pick(['Hey!', 'What\'s up?', 'You!']), friend: 'My favourite transfer!' });
         },
@@ -404,7 +404,7 @@
     entry: 'start',
     nodes: {
       start: {
-        text: (c) => (c.firstTime ? '[She looks you over, unimpressed and not unkind.] Kat. You were at the Lantern House. You\'re the one Nate won\'t shut up about.' : c.greet({ first: 'Hey.', again: U.pick(['Hey.', 'Mm.', 'What?']), friend: 'Hey, you.' })),
+        text: (c) => (c.firstTime ? '[She looks you over, unimpressed and not unkind.] Kat. You were at the Loomhouse. You\'re the one Nate won\'t shut up about.' : c.greet({ first: 'Hey.', again: U.pick(['Hey.', 'Mm.', 'What?']), friend: 'Hey, you.' })),
         choices: (c) => [
           { text: 'Any advice for the ring?', to: 'ring', once: 'ring' },
           { text: 'You and Nate — family?', to: 'nate', once: 'nate' },
@@ -441,7 +441,7 @@
       },
       top: { text: 'I\'m aware. [Not smug — informational.] I\'ve been training for this since I was six. It would be embarrassing to be anywhere else.', next: 'start', nextText: 'Sure.' },
       behind: { text: '[A pause.] Yes. You are. [She looks at you properly for the first time.] Well done. It won\'t last. But well done.', next: 'start', nextText: 'We\'ll see.', onEnter: (c) => c.addRel(4, true) },
-      fair: { text: 'Fair to whom? It\'s fair to the House. A Warden who can\'t fight is a Warden who gets someone killed on the fence. [She glances, once, at ' + underName() + '.] I\'m not cruel. I just know how counting works.', next: 'start', nextText: 'That\'s cold.', onEnter: (c) => c.addRel(-1, true) },
+      fair: { text: 'Fair to whom? It\'s fair to the House. A Steadfast who can\'t fight is a Steadfast who gets someone killed on the fence. [She glances, once, at ' + underName() + '.] I\'m not cruel. I just know how counting works.', next: 'start', nextText: 'That\'s cold.', onEnter: (c) => c.addRel(-1, true) },
     },
   });
 
@@ -451,14 +451,14 @@
     nodes: {
       start: {
         text: (c) => {
-          if (c.firstTime) return 'Oh, it\'s the neutral one. From the Lantern House. [Booming laugh, too loud for the room.] Look at you in black. Like a kid in their dad\'s jacket. I\'m kidding! Honesty. Teller thing. You\'ll get used to it.';
+          if (c.firstTime) return 'Oh, it\'s the neutral one. From the Loomhouse. [Booming laugh, too loud for the room.] Look at you in black. Like a kid in their dad\'s jacket. I\'m kidding! Honesty. Veracity thing. You\'ll get used to it.';
           if (c.flag('josh_backed_off')) return '[He doesn\'t meet your eyes.] What.';
           return U.pick(['What do you want?', 'Look who it is.', 'Help you with something?']);
         },
         choices: (c) => [
           { text: 'Leave ' + underName() + ' alone.', to: 'leave', if: () => DV.Quests.isActive('bad_blood') && !c.flag('josh_confronted') },
           { text: 'What\'s your problem, Josh?', to: 'problem', once: 'problem' },
-          { text: 'You were a Teller. What happened to "honest"?', to: 'candor', once: 'candor' },
+          { text: 'You were a Veracity. What happened to "honest"?', to: 'candor', once: 'candor' },
           { text: 'Nothing.', end: true },
         ],
       },
@@ -477,7 +477,7 @@
       cha_fail: { text: 'Oh, a speech! Did they teach you that in your little grey — or whatever — house? [Bryce laughs.] Nice try.', endText: '...', onEnter: (c) => c.setFlag('josh_confronted') },
       insult: { text: '[The room goes quiet around you.] Say that again. [You don\'t have to; he heard. He smiles.] Okay. Okay. We\'ll see who\'s a coward.', endText: '...', onEnter: (c) => { c.setFlag('josh_confronted'); c.setFlag('josh_targets_you'); c.addRel(-10, true); DV.Reputation.add('dauntless', 1, true); } },
       problem: { text: 'My problem? I don\'t have a problem. I\'m the only one here who says it out loud: half this room doesn\'t belong. Stiffs. Crybabies. People who chose black because they liked the jackets. [Shrugs.] Somebody has to say it.', next: 'start', nextText: 'Right.' },
-      candor: { text: 'Honest? I am honest. I\'m the most honest person in this pit. [He laughs.] Honest doesn\'t mean nice. In Teller they just never let you find that out.', next: 'start', nextText: 'That\'s convenient.' },
+      candor: { text: 'Honest? I am honest. I\'m the most honest person in this pit. [He laughs.] Honest doesn\'t mean nice. In Veracity they just never let you find that out.', next: 'start', nextText: 'That\'s convenient.' },
     },
   });
 

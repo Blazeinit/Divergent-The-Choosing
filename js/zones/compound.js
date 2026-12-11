@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OATHBOUND — Build 3: the Warden compound
+   OATHBOUND — Build 3: the Steadfast compound
    The Hollow from Build 2, and everything cut into the rock around it:
      west  — the tunnel from the net, the transfer dormitory and its washroom
      north — the Training Room (the range, the knife wall, the bags, the
@@ -133,7 +133,7 @@
     (zone.knifeBoards || (zone.knifeBoards = [])).push(board);
   });
 
-  // the ring: red mat, white edge line, Warden emblem in the middle, corner posts and chains
+  // the ring: red mat, white edge line, Steadfast emblem in the middle, corner posts and chains
   DV.Props.define('fight_ring', (ctx, p, B) => {
     const s = (p.size || 7) / 2;
     B.flat(ctx.M('mat_red'), -s, -s, s, s, 0.03);
@@ -495,7 +495,7 @@
     };
     // the north wall: the flame, eight metres high, and the name under it
     decal(DV.Tex.emblem('dauntless', '#e8502a', null, 256), 37, 12.2, -13.97, 0, 7.5, 7.5, { tint: 0xc8c8c8 });
-    decal(sprayTex('dauntless', 'WARDENS', '#e8e2d6', 1024, 160), 37, 7.35, -13.96, 0, 18, 2.8);
+    decal(sprayTex('dauntless', 'STEADFAST', '#e8e2d6', 1024, 160), 37, 7.35, -13.96, 0, 18, 2.8);
     // slogans between the paths on the side walls
     decal(sprayTex('nojump', 'NO ONE JUMPS ALONE', '#d8402a', 1024, 128), 13.03, 6.7, 2.5, Math.PI / 2, 11, 1.4);
     decal(sprayTex('fear', 'FEAR IS A CHOICE', '#e8e2d6', 1024, 128), 60.97, 6.7, 3.5, -Math.PI / 2, 10, 1.25);
@@ -547,7 +547,7 @@
       return out;
     };
     return {
-      faction: 'dauntless', title: 'Wardens', seed: 31,
+      faction: 'dauntless', title: 'Steadfast', seed: 31,
       lines: [
         'Novice. You\'re standing in my light.',
         'First week? Don\'t eat the stew. Trust me.',
@@ -621,8 +621,8 @@
   }
 
   DV.Zones.define('d_compound', {
-    name: 'Warden Compound',
-    region: 'Warden compound',
+    name: 'Steadfast Compound',
+    region: 'Steadfast compound',
     noDiscover: false,
     relaxed: true, // nobody here tells you to walk
     underground: true,

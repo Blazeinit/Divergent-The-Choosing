@@ -33,7 +33,7 @@
      notice.gain/decay, div.hide  the Order Office (Order)
      npc.disp / npc.analyze  disposition shown / analysed in the dialogue window
      npc.calm          a way to talk down someone hostile (Dialogue)
-     lie.detect/call/truth  the Tellers: see a lie, call it, hear the truth (Dialogue, DialogueUI)
+     lie.detect/call/truth  Veracity: see a lie, call it, hear the truth (Dialogue, DialogueUI)
      seams             hidden choices (seam: true) show up (Dialogue)
      terminal          bypass a keycard reader (Game.tryDoor)
      craft             the workbench in the inventory (Perks.craft)
@@ -117,18 +117,18 @@
     /* ------------------------------ Houses ------------------------------ */
     {
       id: 'dauntless', kind: 'faction', faction: 'dauntless', glyph: '♨',
-      blurb: 'Bodies that don\'t hesitate. Opened by standing with the Wardens; members start two ranks ahead.',
+      blurb: 'Bodies that don\'t hesitate. Opened by standing with the Steadfast; members start two ranks ahead.',
       perks: [
         { id: 'dau_sprint', tier: 1, name: 'Fearless Sprint', desc: 'Run like the train won\'t wait: a third less stamina, a little faster.', mods: { 'sprint.drain': -0.35, 'sprint.speed': 0.05 } },
         { id: 'dau_fall', tier: 1, name: 'Train-Hopper', desc: 'Hard landings never knock the wind out of you. You roll and keep going.', mods: { 'fall.immune': 1 } },
-        { id: 'dau_stare', tier: 2, name: 'Warden Stare', desc: '+2 Strength in checks. People step aside before you ask.', mods: { 'check.strength': 2 } },
+        { id: 'dau_stare', tier: 2, name: 'Steadfast Stare', desc: '+2 Strength in checks. People step aside before you ask.', mods: { 'check.strength': 2 } },
         { id: 'dau_pit', tier: 2, name: 'Pit Fighter', desc: 'You hit 10% harder and take 10% less.', mods: { 'melee.dmg': 0.1, 'melee.armor': -0.1 } },
         { id: 'dau_choice', tier: 3, name: 'Fear Is a Choice', desc: 'Fear in simulations is a third weaker, and +1 Resolve in checks.', mods: { 'sim.fear': -0.3, 'check.resolve': 1 } },
       ],
     },
     {
       id: 'erudite', kind: 'faction', faction: 'erudite', glyph: '☉',
-      blurb: 'Minds that take things apart. Opened by standing with Lumen.',
+      blurb: 'Minds that take things apart. Opened by standing with Acumen.',
       perks: [
         { id: 'eru_analyze', tier: 1, name: 'Analyze', desc: 'In conversation you read the numbers: disposition, trust, and how far their House\'s opinion of you weighs on it.', mods: { 'npc.analyze': 1, 'npc.disp': 1 } },
         { id: 'eru_method', tier: 1, name: 'Scientific Method', desc: '+1 Intelligence in checks.', mods: { 'check.intelligence': 1 } },
@@ -139,29 +139,29 @@
     },
     {
       id: 'candor', kind: 'faction', faction: 'candor', glyph: '⚖',
-      blurb: 'Ears that hear the lie in a sentence. Opened by standing with the Tellers.',
+      blurb: 'Ears that hear the lie in a sentence. Opened by standing with Veracity.',
       perks: [
         { id: 'can_ear', tier: 1, name: 'Ear for Lies', desc: 'When someone lies to you, the line is marked — and you see the tell that gave it away.', mods: { 'lie.detect': 1 } },
         { id: 'can_plain', tier: 1, name: 'Plain Speech', desc: '+1 Perception in checks. You look at people while they talk.', mods: { 'check.perception': 1 } },
         { id: 'can_cross', tier: 2, name: 'Cross-Examine', desc: 'Call a lie out to its face. They\'ll squirm, and you learn from it.', mods: { 'lie.call': 1 } },
-        { id: 'can_witness', tier: 2, name: 'Credible Witness', desc: '+2 in checks with Lumen and the Order. Facts, stated plainly, are hard to argue with.', mods: { 'checkvs.erudite': 2, 'checkvs.order': 2 } },
+        { id: 'can_witness', tier: 2, name: 'Credible Witness', desc: '+2 in checks with Acumen and the Order. Facts, stated plainly, are hard to argue with.', mods: { 'checkvs.erudite': 2, 'checkvs.order': 2 } },
         { id: 'can_truth', tier: 3, name: 'The Whole Truth', desc: 'A lie you call out gets you the truth behind it — and their respect.', mods: { 'lie.truth': 1 } },
       ],
     },
     {
       id: 'abnegation', kind: 'faction', faction: 'abnegation', glyph: '❂',
-      blurb: 'Hands that give. Opened by standing with Hearth.',
+      blurb: 'Hands that give. Opened by standing with Temperance.',
       perks: [
         { id: 'abn_trust', tier: 1, name: 'Selfless Reputation', desc: 'People trust you: relationships grow a quarter faster and sour a quarter slower.', mods: { 'rel.gain': 0.25, 'rel.loss': -0.25 } },
         { id: 'abn_plenty', tier: 1, name: 'Shared Plenty', desc: 'The city has no prices, only generosity: stallholders and volunteers hand you a second, dispensers restock twice as fast.', mods: { 'vendor.extra': 1 } },
         { id: 'abn_grey', tier: 2, name: 'Grey Coat', desc: 'Nobody looks twice at grey. The Order Office takes 40% less notice of you.', mods: { 'notice.gain': -0.4 } },
-        { id: 'abn_calm', tier: 2, name: 'Calming Presence', desc: 'Crowds settle around you: the Office\'s notice fades twice as fast, and +1 Charisma with the Tillers and Hearth.', mods: { 'notice.decay': 1, 'checkvs.amity': 1, 'checkvs.abnegation': 1 } },
+        { id: 'abn_calm', tier: 2, name: 'Calming Presence', desc: 'Crowds settle around you: the Office\'s notice fades twice as fast, and +1 Charisma with Concord and Temperance.', mods: { 'notice.decay': 1, 'checkvs.amity': 1, 'checkvs.abnegation': 1 } },
         { id: 'abn_service', tier: 3, name: 'Service Before Self', desc: 'Every House\'s good opinion of you grows half again as fast.', mods: { 'rep.gain': 0.5 } },
       ],
     },
     {
       id: 'amity', kind: 'faction', faction: 'amity', glyph: '☘',
-      blurb: 'Voices that settle a room. Opened by standing with the Tillers.',
+      blurb: 'Voices that settle a room. Opened by standing with Concord.',
       perks: [
         { id: 'ami_soothe', tier: 1, name: 'Soothing Word', desc: 'Someone cold or hostile can be talked down: a way to start again appears in the conversation.', mods: { 'npc.calm': 1 } },
         { id: 'ami_herbs', tier: 1, name: 'Herb Lore', desc: 'Every morning you gather two bundles of healing herbs: stamina, and a calmer head.', mods: { 'herbs': 1 } },
@@ -183,10 +183,10 @@
     },
   ];
 
-  /* Lumen's workbench (Applied Chemistry): what you can make from what you carry */
+  /* Acumen's workbench (Applied Chemistry): what you can make from what you carry */
   const recipes = [
     { id: 'stim', out: 'erudite_stim', name: 'Stimulant', needs: { coffee: 1, ration_bar: 1 }, desc: 'Coffee, sugar and a ration bar\'s worth of salt, reduced.' },
-    { id: 'tonic', out: 'herbal_tonic', name: 'Herbal Tonic', needs: { healing_herbs: 1, water_cup: 1 }, desc: 'Herbs steeped in water: the Tiller cure, measured.' },
+    { id: 'tonic', out: 'herbal_tonic', name: 'Herbal Tonic', needs: { healing_herbs: 1, water_cup: 1 }, desc: 'Herbs steeped in water: the Concord cure, measured.' },
     { id: 'focus', out: 'focus_draught', name: 'Focus Draught', needs: { coffee: 1, healing_herbs: 1 }, desc: 'Bitter, clean, and it makes the room come into focus.' },
   ];
 

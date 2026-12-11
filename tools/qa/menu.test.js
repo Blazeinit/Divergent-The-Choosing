@@ -1,7 +1,7 @@
 // The main menu: the game's own bronze-and-serif front end and the Houses' highlights reel behind
 // it. The menu has its logo and oath, a framed plate of buttons, the bowls of Oathday (one for
 // the city and each House, with the reel's progress) and the keys along the foot; the reel opens on the city
-// with the Warden coming out onto the roofs across the street; the free-running line keeps to
+// with the Steadfast coming out onto the roofs across the street; the free-running line keeps to
 // what's there (every step on a roof or an obstacle, nothing run through, everything cleared,
 // three lanes that never meet) and has every move in it (vault, leap, roll, kong, climb, flip),
 // and the flip turns the body right over; each House's highlight plays in its own place, with
@@ -13,7 +13,7 @@
 // aside and the volume from Settings; YouTube's player takes over if SoundCloud says no, the menu's
 // own music if neither will; and it fades on the way out.
 const L = require('./lib.js');
-const HOUSE = { dauntless: 'wardens', abnegation: 'hearth', erudite: 'lumen', candor: 'tellers', amity: 'tillers' }; // (the reel's captions: the Houses' names)
+const HOUSE = { dauntless: 'steadfast', abnegation: 'temperance', erudite: 'acumen', candor: 'veracity', amity: 'concord' }; // (the reel's captions: the Houses' names)
 L.run('main menu: the front end and the highlights reel', async (p, T, errs) => {
   const ev = (fn, a) => p.evaluate(fn, a);
   // the reel, run on faster than real time (software GL is slow)
@@ -117,9 +117,9 @@ L.run('main menu: the front end and the highlights reel', async (p, T, errs) => 
   await ev(() => DV.Settings.set('menuTheme', true));
   T.ok(await ev(() => !document.querySelector('.mm-theme') && DV.Settings.get('menuTheme')), 'and Settings turns it back on (here, from disk, that still means the menu\'s own music)');
 
-  // the city, and the Warden coming out onto the roofs
+  // the city, and the Steadfast coming out onto the roofs
   const city = await ev(() => ({ info: DV.Reel.info(), cam: DV.Game.camera.position.toArray() }));
-  T.ok(city.info.running && city.info.zone === 'menu_bg' && city.info.actors === 3, 'over the city from the rooftop, three the Wardens on the roofs across the street', city.info);
+  T.ok(city.info.running && city.info.zone === 'menu_bg' && city.info.actors === 3, 'over the city from the rooftop, three the Steadfast on the roofs across the street', city.info);
 
   // the line itself
   const line = await ev(() => {
@@ -215,14 +215,14 @@ L.run('main menu: the front end and the highlights reel', async (p, T, errs) => 
   }
   // a bowl, clicked
   await p.click('#mainmenu .bowl[data-f="candor"]');
-  T.ok(await ev(() => !!DV.Reel.trans && DV.Reel.trans.to === DV.Reel.SEGMENTS.findIndex((s) => s.id === 'candor')), 'clicking the Tellers\' bowl (the glass) cuts to the Tellers');
+  T.ok(await ev(() => !!DV.Reel.trans && DV.Reel.trans.to === DV.Reel.SEGMENTS.findIndex((s) => s.id === 'candor')), 'clicking Veracity\'s bowl (the glass) cuts to Veracity');
   await settle();
   // and on by itself, round to the start
   const next = await ev(() => { DV.Reel.t = DV.Reel.SEGMENTS[DV.Reel.i].dur - 0.1; return DV.Reel.info().id; });
   const after = await spin(30, () => DV.Reel.info().id !== 'candor' && !DV.Reel.trans);
   T.ok(next === 'candor' && after.id === 'amity', 'when a highlight ends the reel goes on to the next by itself (' + next + ' → ' + after.id + ')');
   const wrap = await ev(() => { DV.Reel.t = DV.Reel.SEGMENTS[DV.Reel.i].dur - 0.1; return 1; }).then(() => spin(30, () => DV.Reel.info().id !== 'amity' && !DV.Reel.trans));
-  T.ok(wrap.id === 'city' && wrap.zone === 'menu_bg', 'and after the Tillers, back to the city');
+  T.ok(wrap.id === 'city' && wrap.zone === 'menu_bg', 'and after Concord, back to the city');
 
   // New Game from the middle of it, away from the rooftop
   await ev(() => DV.Reel.jump('erudite'));

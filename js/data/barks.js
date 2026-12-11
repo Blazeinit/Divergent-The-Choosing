@@ -32,7 +32,7 @@
     'dauntless|dauntless': [
       [[0, 'Bet you I\'m out of there in ten minutes.'], [1, 'Bet you puke on the technician.'], [0, 'At least I\'d do it bravely.']],
       [[0, 'You hear the trains this morning?'], [1, 'Jumped one on the way here. Obviously.'], [0, 'Liar.'], [1, 'Prove it.']],
-      [[0, 'What if it says Lumen?'], [1, 'Then the test is broken.'], [0, 'Yeah. Yeah, obviously.']],
+      [[0, 'What if it says Acumen?'], [1, 'Then the test is broken.'], [0, 'Yeah. Yeah, obviously.']],
     ],
     'erudite|erudite': [
       [[0, 'The draught acts on the hippocampus. I read the abstract.'], [1, 'The public abstract is edited.'], [0, 'Edited by whom?'], [1, 'By people smarter than the public.']],
@@ -54,7 +54,7 @@
       [[0, 'Room three is still offline.'], [1, 'Calibration again?'], [0, 'Something in the draught lot. Don\'t ask me.']],
       [[0, 'How many today?'], [1, 'Forty-one in our sector. Seven left.'], [0, 'Coffee first.']],
       [[0, 'Pierce wants every inconclusive flagged in person.'], [1, 'There won\'t be any.'], [0, 'There never are. Officially.']],
-      [[0, 'Did you see the Tiller kid crying?'], [1, 'They all cry. The Warden ones just hide it worse.']],
+      [[0, 'Did you see the Concord kid crying?'], [1, 'They all cry. The Steadfast ones just hide it worse.']],
     ],
     mixed: [
       [[0, 'What House are you from?'], [1, 'Can\'t you tell?'], [0, 'I can. I was being polite.']],

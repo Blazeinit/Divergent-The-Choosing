@@ -25,7 +25,7 @@
     add(f, delta, silent) {
       const r = DV.State.data.reputation;
       if (!(f in r)) return;
-      // Hearth's Service Before Self: good opinion grows faster
+      // Temperance's Service Before Self: good opinion grows faster
       if (delta > 0 && DV.Perks) delta = Math.round(delta * (1 + DV.Perks.mod('rep.gain')));
       const before = this.standing(f).idx;
       r[f] = U.clamp(r[f] + delta, -100, 100);

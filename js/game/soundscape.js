@@ -19,7 +19,7 @@
     lobby: 'atrium', hall: 'hall', courtyard: 'yard', plaza: 'exterior', street: 'exterior',
     tc_corr: 'corridor', acorr: 'corridor', scorr: 'corridor', wpass: 'corridor', epass: 'corridor',
     restroom: 'tiled', checkpoint: 'concrete', storage: 'concrete', maint: 'concrete', closet: 'concrete',
-    // the Warden compound
+    // the Steadfast compound
     the_pit: 'atrium', training: 'hall', dining: 'hall', dorm: 'concrete', dorm_wash: 'tiled', net_room: 'concrete',
     pit_tunnel: 'corridor', dorm_corr: 'corridor', tr_corr: 'corridor', quarters: 'corridor', tattoo: 'office', infirmary: 'office', sim_room: 'office',
   };

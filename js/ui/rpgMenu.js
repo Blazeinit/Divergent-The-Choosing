@@ -741,7 +741,7 @@
       if (DV.Dialogue.isActive()) this.close();
       this.render();
     },
-    // Lumen's Applied Chemistry: what you can make from what you carry
+    // Acumen's Applied Chemistry: what you can make from what you carry
     render_bench(a, detail) {
       const K = DV.Perks;
       el('div', 'h', 'Workbench', a);

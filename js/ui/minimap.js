@@ -121,7 +121,7 @@
         if (q[4] < 2.4 || q[2] - q[0] < 1.5 || q[3] - q[1] < 1.5) continue;
         rect(q, q[4] > 20 ? '#8a8578' : '#79756a');
       }
-      // the Lantern House's grounds
+      // the Loomhouse's grounds
       const cp = CM.campus;
       rect(cp, '#8a7650');
       g.restore();

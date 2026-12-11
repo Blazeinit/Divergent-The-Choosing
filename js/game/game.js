@@ -90,7 +90,7 @@
     zone() {
       return DV.World.current;
     },
-    // the zone you live in: the Lantern House in Build 1, your House's compound later
+    // the zone you live in: the Loomhouse in Build 1, your House's compound later
     homeZoneId() {
       return DV.District.zoneId();
     },
@@ -100,7 +100,7 @@
     inChapter() {
       return !!(DV.World.current && DV.World.current.def.chapter && DV.Chapter && DV.Chapter.active);
     },
-    // whoever is scripting the current zone: a simulation, a story chapter, or nobody (the Lantern House day)
+    // whoever is scripting the current zone: a simulation, a story chapter, or nobody (the Loomhouse day)
     ctrl() {
       if (this.inSimulation()) return DV.Sim || null;
       if (this.inChapter()) return DV.Chapter;
@@ -193,7 +193,7 @@
       const lines = [
         'After the war, the founders built a fence around what was left of the city.',
         'They believed that the cause of the war was human nature itself —\nand that every person must cultivate the virtue that stood against it.',
-        'HEARTH, the selfless.   WARDENS, the brave.\nERUDITE, the intelligent.   TELLERS, the honest.   TILLERS, the peaceful.',
+        'TEMPERANCE, the selfless.   STEADFAST, the brave.\nERUDITE, the intelligent.   VERACITY, the honest.   CONCORD, the peaceful.',
         'At sixteen, every citizen takes the Reading.\nThe next day, at Oathday, they choose — for life.',
         'Oath over kin.',
         name + ', you were raised ' + DV.Factions.name(DV.State.data.player.upbringing) + '.\nYou have chosen to test in neutral clothes.',
@@ -282,7 +282,7 @@
           const district = DV.District.current();
           if (!fromLoad && HZ === HOME) {
             DV.Quests.start('aptitude_day');
-            DV.Story.pa('Welcome to the Sector 4 Reading Lantern House. Candidates, please check in at reception, then present your name badge at security.');
+            DV.Story.pa('Welcome to the Sector 4 Loomhouse. Candidates, please check in at reception, then present your name badge at security.');
           } else {
             DV.Quests.tracked = st.questsTracked || DV.Quests.firstActive();
             if (HZ === HOME) DV.Build2.beginGoingHome(); // a save made after the results (also from Build 1)
@@ -681,7 +681,7 @@
         return;
       }
       DV.Audio.play('locked');
-      // Lumen's Override: a keycard reader is only a circuit
+      // Acumen's Override: a keycard reader is only a circuit
       const hack = { proctor: 7, security: 8 }[door.lock];
       if (hack && DV.Perks.on('terminal') && !this.inChapter()) { this.overrideDoor(door, hack); return; }
       const pick = { storage: 6, records: 8 }[door.lock];
@@ -735,7 +735,7 @@
             speaker: d.label || 'Card Reader', faction: 'erudite',
             text: (d.lockMsg || 'The reader blinks red.') + ' [Under the plate: four screws, a ribbon cable, and a test header nobody bothered to seal.]',
             choices: [
-              { text: 'Short the test header and walk it through a reset.', ptag: 'LUMEN \u00b7 Override', pfaction: 'erudite', check: { attr: 'intelligence', dc, skill: 'logic', xp: 20 }, to: 'try', fail: 'fail' },
+              { text: 'Short the test header and walk it through a reset.', ptag: 'ACUMEN \u00b7 Override', pfaction: 'erudite', check: { attr: 'intelligence', dc, skill: 'logic', xp: 20 }, to: 'try', fail: 'fail' },
               { text: 'Leave it.', end: true },
             ],
           },
@@ -846,7 +846,7 @@
       DV.Aptitude.compute();
       DV.UI.fade(1, 1500, true).then(() => {
         DV.Sim.cleanup();
-        const zone = DV.World.activate(HOME); // (the Reading only happens at the Lantern House)
+        const zone = DV.World.activate(HOME); // (the Reading only happens at the Loomhouse)
         DV.NPCs.attach(HOME);
         this.scene.add(DV.Player.model.root);
         DV.UI.simMode(false);

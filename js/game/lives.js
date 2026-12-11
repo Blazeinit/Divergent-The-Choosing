@@ -5,10 +5,10 @@
    House, a front door in that House's sector, a job, and a day that runs
    by the clock: up at six, out to work (on foot, or by the Circle Line when
    it's far), lunch on a bench or at a stall or in the bread line, an errand
-   on the way home, the evening their own House's way (Teller arguing on a
-   corner, Lumen reading on a bench, the unsworn round a fire, the
-   the Wardens at the bar long after the others have gone in), and home before
-   the curfew at nine. The Wardens keep their own hours.
+   on the way home, the evening their own House's way (Veracity arguing on a
+   corner, Acumen reading on a bench, the unsworn round a fire, the
+   the Steadfast at the bar long after the others have gone in), and home before
+   the curfew at nine. The Steadfast keep their own hours.
 
    Each person's day is planned at dawn, from the day itself, so where anyone
    is at any minute is a matter of looking it up: wait an hour (T), load a
@@ -21,7 +21,7 @@
    does, step out of your way, and remember you: help one carry a crate and
    they'll thank you next time; knock one flat running and they won't forget
    it (DV.Reputation hears about both). The unsworn keep out of the
-   Order's way; the Tellers tell the patrols what they think of them. A fight
+   Order's way; Veracity tell the patrols what they think of them. A fight
    draws a crowd, people out of the shops included; a siren hurries everyone
    along; rain sends them in.
 
@@ -36,12 +36,12 @@
   const DV = window.DV;
   const U = DV.U;
 
-  // how many of each House live in the city (the Tiller mostly on the farms, in on the truck)
+  // how many of each House live in the city (the Concord mostly on the farms, in on the truck)
   const POP = { abnegation: 80, erudite: 72, candor: 66, dauntless: 64, factionless: 62, amity: 36 };
   const DRAW_R = 70, KEEP_R = 78, PATH_R = 170, MAX_DRAWN = 22, MODEL_CAP = 40;
   const DAY0 = 300; // a day's plan runs from 05:00 to 05:00 the next morning
-  const IN_BY = 20 * 60 + 52; // everyone but the Wardens are in by then (the curfew's at nine)
-  const LATE = 25 * 60; // the Wardens are in by one
+  const IN_BY = 20 * 60 + 52; // everyone but the Steadfast are in by then (the curfew's at nine)
+  const LATE = 25 * 60; // the Steadfast are in by one
   const ROLES = {
     abnegation: { home: 8, shop: 1, work: 1 },
     erudite: { home: 5, work: 3, shop: 1, cafe: 1 },
@@ -51,7 +51,7 @@
     downtown: { work: 5, shop: 3, cafe: 2, bar: 1 },
     testing: { work: 3, shop: 3, cafe: 1 },
   };
-  const FNAME = { abnegation: 'Hearth', erudite: 'Lumen', candor: 'Tellers', amity: 'Tillers', dauntless: 'Wardens', factionless: 'Unsworn' };
+  const FNAME = { abnegation: 'Temperance', erudite: 'Acumen', candor: 'Veracity', amity: 'Concord', dauntless: 'Steadfast', factionless: 'Unsworn' };
 
   /* ---------------- what they say ---------------- */
   const pick = (r, l) => l[Math.floor(r() * l.length)];
@@ -114,11 +114,11 @@
     watch: ['Move along.', 'Quiet street. Let\'s keep it that way.', 'Nothing to see. Go on.'],
     compound: ['Back to the Hollow. Shift starts at eight.', 'You don\'t want to know what we do down there.'],
     depot: ['Crates to the train. Crates off the train. Crates.', 'Shift at the depot. Heavy work.'],
-    order: ['Order duty. Lumen\'s rules, our boots.', 'Station shift. Long one.'],
+    order: ['Order duty. Acumen\'s rules, our boots.', 'Station shift. Long one.'],
     haul: ['Somebody\'s got to carry it.', 'Don\'t mind me. It\'s heavy.'],
     scavenge: ['You\'d be surprised what they throw out.', 'Keep walking. Nothing here for you.'],
     none: ['Nowhere to be. That\'s the trouble.', 'They don\'t give us much to do.'],
-    fruit: ['Apples from the orchards this morning!', 'Tiller grows enough for everyone.'],
+    fruit: ['Apples from the orchards this morning!', 'Concord grows enough for everyone.'],
     farm: ['The truck goes back at sundown.'],
   };
   const SHOVED = {
@@ -245,7 +245,7 @@
         const A = W.nodes[e.a], B = W.nodes[e.b], ux = (B.x - A.x) / e.len, uz = (B.z - A.z) / e.len;
         for (let t = 3.5; t < e.len - 3; t += 10) {
           const lx = A.x + ux * t, lz = A.z + uz * t;
-          if (lx > camp[0] - 8 && lx < camp[2] + 8 && lz > camp[1] - 8 && lz < camp[3] + 12) continue; // (the Lantern House's own)
+          if (lx > camp[0] - 8 && lx < camp[2] + 8 && lz > camp[1] - 8 && lz < camp[3] + 12) continue; // (the Loomhouse's own)
           for (const s of [1, -1]) {
             const nx = -uz * s, nz = ux * s;
             // a building on this side, a couple of metres off the line (and not on the other)
@@ -339,10 +339,10 @@
         const ln = this.nearestLine(S.x + f[0] * 1.6, S.z + f[1] * 1.6, 14);
         return ln ? { id: 'st:' + S.id, kind: 'metro', i, S, x: S.x + f[0] * 0.3, z: S.z + f[1] * 0.3, lx: ln.x, lz: ln.z, edge: ln.edge, t: ln.t, indoor: true, name: S.name + ' station' } : null;
       }).filter(Boolean);
-      // the Tiller truck at the end of Meridian Street: in from the farms in the morning, back at sundown
+      // the Concord truck at the end of Meridian Street: in from the farms in the morning, back at sundown
       const ta = CM.homes.amity, tl = this.nearestLine(ta.x + 2, ta.z, 12);
       this.truck = tl ? { id: 'truck', kind: 'truck', x: tl.x, z: tl.z, lx: tl.x, lz: tl.z, edge: tl.edge, t: tl.t, indoor: true, away: true, name: 'the farms' } : null;
-      const am = CM.landmarks.find((l) => l.id === 'amity') || { x: -720, z: 420 }; // (the Tillers' place on the map)
+      const am = CM.landmarks.find((l) => l.id === 'amity') || { x: -720, z: 420 }; // (Concord's place on the map)
       this.farms = { id: 'farms', kind: 'farms', x: am.x, z: am.z, lx: am.x, lz: am.z, edge: -1, indoor: true, away: true, name: 'the farms' };
       // (lookups by 64 m cell)
       this.grid = new Map();
@@ -453,7 +453,7 @@
           const sex = r() < 0.5 ? 'f' : 'm', age = f === 'dauntless' || f === 'factionless' ? 18 + Math.floor(r() * 40) : 18 + Math.floor(r() * 54);
           const p = { id, i: this.pop.length, f, sex, age, r, name: DV.Names.person(f, sex, 'life:' + id), seed: U.hashString(id), pace: (age > 55 ? 1.05 : 1.25) + r() * 0.28, plans: {}, lat: (r() - 0.5) * 0.7 };
           p.first = p.name.split(' ')[0];
-          // home: a front door in their own sector (the Tillers live on the farms)
+          // home: a front door in their own sector (Concord live on the farms)
           if (f === 'amity') p.home = this.truck || this.farms;
           else { const H = this.homesOf[f]; if (!H.length) continue; p.home = this.inside(H[Math.floor(r() * H.length)]); }
           const h = p.home;
@@ -657,7 +657,7 @@
         const arrive = Math.max(from, now + cost(cur.place, V.slots.vendor[0]));
         const slot = this.book(V.slots.vendor, day, arrive, to);
         if (slot) { go(slot, from, { tag: 'work', act: slot.act, hold: slot.hold }); stay(to); }
-        // (no room at the stall today: the Tiller stay out on the farms, the Tellers go in to the Hall)
+        // (no room at the stall today: the Concord stay out on the farms, Veracity go in to the Hall)
         else if (k === 'fruit') { cur = { place: this.farms, act: 'idle', tag: 'work' }; stay(to); }
         else if (k === 'papers' && this.hqCandor) { go(this.inside(this.hqCandor), from, { tag: 'work', act: 'work' }); stay(to); }
         if (k === 'bread' && job.place && fits(job.place, 60)) { go(job.place, now, { tag: 'work', act: 'work' }); stay(Math.max(now + 30, 1020)); }
@@ -1053,7 +1053,7 @@
             if (a.s - segStart < 0.4 && !this.life.mayCross(this.W.edges[sg.e])) { spd = 0; a.s = segStart; }
             else a.okCross = q0.i;
           }
-          // the Order about: the unsworn keep out of its way, the Tellers tell it what they think
+          // the Order about: the unsworn keep out of its way, Veracity tell it what they think
           spd = this.mindTheOrder(a, spd, dt, now);
           if (a.listen > 0 || a.argue) spd = 0;
           // you in the way: stop, then step round
@@ -1116,7 +1116,7 @@
       const L = this.zone.lightAt(a.x, a.z);
       a.model.setTint(U.clamp(L[0] * 0.9, 0.25, 1.3), U.clamp(L[1] * 0.9, 0.25, 1.3), U.clamp(L[2] * 0.9, 0.25, 1.3));
     }
-    // the patrols and the drones: the unsworn keep to the wall till they've gone by; Teller argue
+    // the patrols and the drones: the unsworn keep to the wall till they've gone by; Veracity argue
     mindTheOrder(a, spd, dt, now) {
       const O = this.zone.order;
       if (!O) return spd;
@@ -1274,7 +1274,7 @@
         a.listen = 0; a.hide = 0;
         return true;
       };
-      // (the fighters: the nearest the Wardens or unsworn, or whoever's nearest)
+      // (the fighters: the nearest the Steadfast or unsworn, or whoever's nearest)
       if (mid.length) {
         const near = [...this.agents.values()].filter((a) => !a.react && Math.hypot(a.x - x, a.z - z) < R).sort((a, b) => (a.f === 'dauntless' || a.f === 'factionless' ? 0 : 30) + Math.hypot(a.x - x, a.z - z) - (b.f === 'dauntless' || b.f === 'factionless' ? 0 : 30) - Math.hypot(b.x - x, b.z - z));
         for (const a of near) { if (ev.fighters.length >= 2) break; join(a, [a.x, a.z], true); }

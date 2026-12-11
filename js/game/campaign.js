@@ -33,9 +33,9 @@
     ledger: { name: 'Marta\'s statement and the Hollis ledger', from: 'The Sister', faction: 'candor', hard: true, text: 'A sealed statement from a living victim of the Quiet, and the dispensary ledger that shows what her brother had to steal to keep her breathing. It names who signed for lot 33.' },
     lot33: { name: 'Dr. Park\'s calibration notes', from: 'Lot Thirty-Three', faction: 'erudite', hard: true, text: 'Series 7 calibration notes: proof that the Reading does not measure a temperament but writes one in, the strength raised on purpose for the Blank, the failure rate, and the lot the Directorate pulled when it went wrong.' },
     tally: { name: 'Joan\'s tally', from: 'The Tally', faction: 'abnegation', hard: true, text: 'Forty names in a plain hand, each ticked or crossed. Set against the red folder it is the same list, and every one of the crossed names is a circle in the road.' },
-    manifest: { name: 'The dispensary manifests', from: 'The Bread', faction: 'amity', hard: true, text: 'Delivery manifests with the same lot numbers as the calibration room, on their way into the Tillers\' peace tin. It is in the food.' },
-    page: { name: 'Your own page of the red folder', from: 'Lumen week', hard: false, text: 'The page you tore out of the red folder in Dr. Park\'s office: your name, "access: EASY", "follow-up recommended".' },
-    witness: { name: 'Claire Dawson\'s word', from: 'The Lantern House', hard: false, text: 'The proctor who warned you will say, in front of anyone, that results are overridden by hand at Sector 4.' },
+    manifest: { name: 'The dispensary manifests', from: 'The Bread', faction: 'amity', hard: true, text: 'Delivery manifests with the same lot numbers as the calibration room, on their way into Concord\'s peace tin. It is in the food.' },
+    page: { name: 'Your own page of the red folder', from: 'Acumen week', hard: false, text: 'The page you tore out of the red folder in Dr. Park\'s office: your name, "access: EASY", "follow-up recommended".' },
+    witness: { name: 'Claire Dawson\'s word', from: 'the Loomhouse', hard: false, text: 'The proctor who warned you will say, in front of anyone, that results are overridden by hand at Sector 4.' },
   };
 
   /* ------------------------------ the allies ------------------------------ */
@@ -62,7 +62,7 @@
   // `House`: whose case it is (null = everyone). The chapter of the same id is defined in js/zones/camp_*.js.
   // `needs`: the ids that must be done first (all of them). `day`/`time`: when it is (the chapter sets the clock).
   const EPISODES = [
-    { id: 'camp_d1', act: 2, faction: 'dauntless', title: 'Night Duty', day: 7, time: '21:30', needs: [], summary: 'Dana Cole has put you on the night patrol, and the Order has asked for the Wardens on the sixth circle. Ride out with Bo under the drones.' },
+    { id: 'camp_d1', act: 2, faction: 'dauntless', title: 'Night Duty', day: 7, time: '21:30', needs: [], summary: 'Dana Cole has put you on the night patrol, and the Order has asked for the Steadfast on the sixth circle. Ride out with Bo under the drones.' },
     { id: 'camp_d2', act: 2, faction: 'dauntless', title: 'The Night Log', day: 8, time: '22:30', needs: ['camp_d1'], summary: 'The chalk was dry before the body was cold. Somebody signs the night log. Find out whose initials they are, and what to do with them.' },
     { id: 'camp_c1', act: 2, faction: 'candor', title: 'The Sister', day: 7, time: '09:00', needs: [], summary: 'Dale Hollis stole medicine for a sister nobody had heard of. Rosa wants her found, and she wants you to do it, because you are the one he told.' },
     { id: 'camp_c2', act: 2, faction: 'candor', title: 'Sealed', day: 8, time: '15:00', needs: ['camp_c1'], summary: 'Marta Hollis will give her statement to the tribunal and to no one else. The tribunal has its seal on more than the statement.' },
@@ -202,7 +202,7 @@
     open(e) {
       if (this.done(e.id)) return false;
       if (e.faction && e.faction !== this.faction()) return false;
-      if (e.gate && !e.gate()) return false; // (the Wardens: the Second and Third Watches come first, js/game/stagetwo.js)
+      if (e.gate && !e.gate()) return false; // (the Steadfast: the Second and Third Watches come first, js/game/stagetwo.js)
       return (e.needs || []).every((n) => (n === '@case' ? this.caseDone() : this.done(n)));
     },
     // both chapters of the player's own case are done
@@ -306,7 +306,7 @@
       const st = this.st();
       const lines = [];
       lines.push('Six people have been found inside a circle of chalk, in five sectors. The Order says it is one man, and has put drones over the city between nine and six.');
-      if (this.hasClue('red_folder_names')) lines.push('The dead are on a list the Lantern House keeps: the red folder, "Protocol D".');
+      if (this.hasClue('red_folder_names')) lines.push('The dead are on a list the Loomhouse keeps: the red folder, "Protocol D".');
       if (this.has('lot33') || this.hasClue('lot33_note')) lines.push('The Directorate has a draught, Series 7, "the Quiet". It was raised past the safe dose on purpose.');
       if (this.has('manifest')) lines.push('Its lot numbers are in the peace tin: it is going into the food.');
       if (this.has('chalk')) lines.push('The chalk is drawn afterwards, by the Order\'s own people.');

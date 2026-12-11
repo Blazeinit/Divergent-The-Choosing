@@ -2,7 +2,7 @@
    OATHBOUND — the roads
    The street grid as a network: every junction inside the Wall (where an
    avenue crosses a street), its kerbs, whether it has working signals (the
-   ruins' went dark years ago, and some of the Warden sector's are down),
+   ruins' went dark years ago, and some of the Steadfast sector's are down),
    and what each signal shows right now. Traffic stops at the line on red,
    people cross on the white man, and the lamps on the poles say the same.
 
@@ -49,11 +49,11 @@
           const q = net ? net.junction(ai, si) : null;
           if (net ? !q : Math.hypot(x - c[0], z - c[1]) > lim) return;
           if (ax1 > shore - 2) return;
-          // not on the Lantern House's own grounds, and not where something's built over it (the Hub)
+          // not on the Loomhouse's own grounds, and not where something's built over it (the Hub)
           if (ax1 > campus[0] - 1 && ax0 < campus[2] + 1 && sz1 > campus[1] - 1 && sz0 < campus[3] + 1) return;
           if (blocked && blocked(x, z, 1.5)) return;
           const dd = CM.district(x, z), district = dd.d && dd.k > 0.2 ? dd.d.id : 'testing';
-          // the ruins' signals went dark years ago; a third of the Warden sector's are down
+          // the ruins' signals went dark years ago; a third of the Steadfast sector's are down
           const dead = district === 'factionless' || (district === 'dauntless' && hash(x, z) < 0.35);
           // a green wave along the streets (≈ 11 m/s between junctions), a looser one up the avenues
           const offset = ((-x / 11 + z / 23) % CYCLE + CYCLE) % CYCLE;

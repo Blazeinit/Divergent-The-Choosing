@@ -153,7 +153,7 @@
       if (S.faction && S.faction !== 'factionless') DV.Reputation.add(S.faction, 1);
       return true;
     },
-    // Hearth feed whoever comes to the door: short of scrip, a ration bar, once a day
+    // Temperance feed whoever comes to the door: short of scrip, a ration bar, once a day
     charityOK(S) { S = get(S); return !!S.charity && this.inShop() && this.here.id === S.id && DV.Wallet.get() < 3 && this.state(S).charity !== DV.Clock.day(); },
     giveCharity(S) { S = get(S); if (!this.charityOK(S)) return; this.state(S).charity = DV.Clock.day(); DV.Inventory.add(S.charity.item, 1); },
 

@@ -15,7 +15,7 @@
   const DV = window.DV;
   const U = DV.U;
 
-  const MAIN_STREETS = { 'Shore St': 1, 'Meridian St': 1, 'Norther Ave': 1, 'Halcyon Ave': 1, 'Vane St': 1, 'Hale St': 1, 'Steward St': 1, 'Larch Ave': 1, 'Westerly Ave': 1, 'Lantern Ave': 1, 'Harrow Ave': 1 };
+  const MAIN_STREETS = { 'Shore St': 1, 'Meridian St': 1, 'Norther Ave': 1, 'Halcyon Ave': 1, 'Vane St': 1, 'Hale St': 1, 'Steward St': 1, 'Larch Ave': 1, 'Westerly Ave': 1, 'Harbour Ave': 1, 'Harrow Ave': 1 };
   const FACTIONS = ['abnegation', 'amity', 'candor', 'dauntless', 'erudite'];
   const ICON = { seal: '◎', hub: '▲', candor: '⚖', erudite: '◉', abnegation: '✋', dauntless: '✦', wheel: '❂', tower: '▮', gate: '⛩', amity: '❀', order: '⛨', park: '♣' };
 
@@ -67,7 +67,7 @@
 
       // outside the Wall: the waste nobody farms
       g.fillStyle = '#121109'; g.fillRect(0, 0, w, h);
-      // inside it: the Tillers' farmland, then the city
+      // inside it: Concord's farmland, then the city
       g.save();
       g.beginPath(); g.arc(X(C[0]), Y(C[1]), F * s, 0, Math.PI * 2); g.clip();
       g.fillStyle = '#1b2114'; g.fillRect(0, 0, w, h);
@@ -113,7 +113,7 @@
           g.fillRect(X(q[0]), Y(q[1]), Math.max(1, (q[2] - q[0]) * s), Math.max(1, (q[3] - q[1]) * s));
         }
       }
-      // the Lantern House's grounds
+      // the Loomhouse's grounds
       const cp = CM.campus;
       g.fillStyle = '#6a5a38';
       g.fillRect(X(cp[0]), Y(cp[1]), (cp[2] - cp[0]) * s, (cp[3] - cp[1]) * s);
@@ -272,7 +272,7 @@
         label(d.name.toUpperCase(), X(at[0]), Y(at[1]), Math.max(11, Math.min(18, 13 * Math.sqrt(this.zoom))), true, visited[d.id] ? 'rgba(240,226,190,0.92)' : 'rgba(200,190,170,0.5)', 2);
       }
       label('THE MARSH', X(CM.marshX + 110), Y(C[1] + 40), 13, true, 'rgba(160,190,185,0.6)', 3);
-      label('TILLERS FARMLAND', X(C[0] - F - 40), Y(C[1] + F * 0.7 + 60), 13, true, 'rgba(170,190,120,0.55)', 2);
+      label('CONCORD FARMLAND', X(C[0] - F - 40), Y(C[1] + F * 0.7 + 60), 13, true, 'rgba(170,190,120,0.55)', 2);
       // street names (the main ones until you zoom in)
       const all = this.zoom >= 1.8, sp = Math.max(9, Math.min(12, 9 * s * 3));
       for (const st of CM.streets) {
@@ -362,7 +362,7 @@
         }
         if (!(DV.Dev && DV.Dev.on()) || !shift || !this.T) return;
         const zone = DV.World.current;
-        if (!zone || zone.id !== 'testing_center') { DV.UI.notify('Dev: the city map only goes places from the Lantern House\'s streets.'); return; }
+        if (!zone || zone.id !== 'testing_center') { DV.UI.notify('Dev: the city map only goes places from the Loomhouse\'s streets.'); return; }
         const p = pos(e), x = this.T.cx + (p[0] - this.T.w / 2) / this.T.s, z = this.T.cz + (p[1] - this.T.h / 2) / this.T.s;
         if (DV.Dev.go(x, z)) DV.Game.closeOverlay();
       };

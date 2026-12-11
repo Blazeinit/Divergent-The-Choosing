@@ -41,7 +41,7 @@
     { id: 'ring5', name: 'Off the Board', text: 'Beat every fighter on Moss Okafor\'s board.', test: () => ((past().ring || {}).rung || 0) >= 5 },
     { id: 'file1', name: 'The Sentence That Disagrees', text: 'Find the lie in a tribunal file.', test: () => ((past().cases || {}).right || 0) >= 1 },
     { id: 'file5', name: 'Clerk\'s Favourite', text: 'Get five tribunal files right.', test: () => ((past().cases || {}).right || 0) >= 5 },
-    { id: 'board1', name: 'A Pencil and Five Scrip', text: 'Solve a problem on Lumen\'s board.', test: () => ((past().board || {}).right || 0) >= 1 },
+    { id: 'board1', name: 'A Pencil and Five Scrip', text: 'Solve a problem on Acumen\'s board.', test: () => ((past().board || {}).right || 0) >= 1 },
     { id: 'papers', name: 'Read All About It', text: 'Read five newspapers.', test: () => n('papers') >= 5 },
     { id: 'talk', name: 'Small Talk', text: 'Ask the people in the street about twenty things.', test: () => n('topics') >= 20 },
     { id: 'help', name: 'A Good Neighbour', text: 'Help three people in the street (a crate carried, bread given).', test: () => n('helped') >= 3 },

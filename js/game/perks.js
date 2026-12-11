@@ -8,9 +8,9 @@
    perks can go dormant until you earn the standing back. Oath over kin.
 
    The dialogue hooks live here too: checks (checkBonus), lines that are lies
-   (lieOf — The Tellers see them), and the choices only some players are offered
+   (lieOf — Veracity see them), and the choices only some players are offered
    (extraChoices: talking down someone hostile, a House's own tone, calling a
-   lie). The Tillers' herbs come each morning; Lumen's workbench is craft().
+   lie). Concord's herbs come each morning; Acumen's workbench is craft().
    ========================================================================== */
 (function () {
   'use strict';
@@ -198,10 +198,10 @@
       const out = [];
       const lie = this.lieOf(node, c);
       const nodeKey = s.tree.id + ':' + s.node;
-      // The Tellers: call it
+      // Veracity: call it
       if (lie && this.on('lie.call') && !(c.s.mem.liesCalled && c.s.mem.liesCalled[nodeKey])) {
         out.push({
-          text: lie.call || 'That isn\'t true.', ptag: 'TELLERS · Cross-Examine', pfaction: 'candor',
+          text: lie.call || 'That isn\'t true.', ptag: 'VERACITY · Cross-Examine', pfaction: 'candor',
           effect: (cc) => {
             (cc.s.mem.liesCalled || (cc.s.mem.liesCalled = {}))[nodeKey] = true;
             const truth = this.on('lie.truth');
@@ -218,10 +218,10 @@
       const entry = s.npcId && s.history.length === 1 && c.def && !s.tree.noPerks;
       if (!entry) return out;
       const disp = DV.Reputation.disposition(s.npcId);
-      // The Tillers: talk down someone cold or hostile
+      // Concord: talk down someone cold or hostile
       if (this.on('npc.calm') && disp <= -15 && c.s.mem.calmedDay !== DV.Clock.day()) {
         out.push({
-          text: '(Breathe, and let them see it.) I think we started badly. Can we start again?', ptag: 'TILLERS · Soothing Word', pfaction: 'amity',
+          text: '(Breathe, and let them see it.) I think we started badly. Can we start again?', ptag: 'CONCORD · Soothing Word', pfaction: 'amity',
           effect: (cc) => {
             cc.s.mem.calmedDay = DV.Clock.day();
             cc.s.mem.insulted = false;
@@ -266,7 +266,7 @@
       s.redirect = '__perk';
     },
 
-    /* ---------------- the Tillers' herbs, Lumen's bench ---------------- */
+    /* ---------------- Concord's herbs, Acumen's bench ---------------- */
     giveHerbs() {
       DV.Inventory.add('healing_herbs', 2, true);
       DV.Events.emit('notify', { text: 'You gather two bundles of healing herbs.', kind: 'item' });
@@ -278,7 +278,7 @@
     canCraft(rid) {
       const r = this.recipes().find((x) => x.id === rid);
       if (!r) return { ok: false, why: 'No such recipe.' };
-      if (!this.on('craft')) return { ok: false, why: 'Requires Applied Chemistry (Lumen).' };
+      if (!this.on('craft')) return { ok: false, why: 'Requires Applied Chemistry (Acumen).' };
       for (const id in r.needs) if (DV.Inventory.count(id) < r.needs[id]) return { ok: false, why: 'Missing ' + DV.Items.get(id).name + '.' };
       return { ok: true, why: '' };
     },

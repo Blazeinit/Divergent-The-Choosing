@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OATHBOUND — Build 3: Lumen, the first week ("Method")
+   OATHBOUND — Build 3: Acumen, the first week ("Method")
    Day 3   Two benches in Dr. Park's lab. Bench one: three flasks and no
            measuring marks — get exactly four litres of reagent, then five,
            in as few pours as you can. Bench two: a relay board where every
@@ -48,7 +48,7 @@
     for (const [x, z] of [[19, 19.5], [27, 19.5]]) add('table', x, z, { w: 3, d: 1.2, chairs: 4, top: 'wood', id: 'lib_' + x });
     add('rug', 23, 20, { w: 14, d: 6, mat: 'carpet_blue' });
     DV.Zones.define('eru_lab', {
-      name: 'Lumen Headquarters',
+      name: 'Acumen Headquarters',
       region: 'The laboratories, fourth floor',
       chapter: true, noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 36, z1: 28 },
@@ -316,7 +316,7 @@
 
   /* ============================== the week ============================== */
   const STEPS = {
-    lab: { day: 3, time: '08:30', title: 'LUMEN\nTHE FIRST WEEK · DAY 3' },
+    lab: { day: 3, time: '08:30', title: 'ACUMEN\nTHE FIRST WEEK · DAY 3' },
     night: { day: 4, time: '21:25', title: 'DAY 4 · 21:25' },
     exam: { day: 5, time: '09:55', title: 'DAY 5\nTHE EXAMINATION' },
     end: { day: 5, time: '11:30' },
@@ -448,7 +448,7 @@
       const tech = 'C. Dawson';
       const text = 'ANOMALOUS READING RESULTS — SECTOR 4 TESTING CENTER\nFOR THE DIRECTOR. NOT FOR CIRCULATION.\n\n' +
         'Results recorded manually, or overridden, by testing staff. Each to be followed up.\n\n' +
-        (div ? '  ' + PL().name.toUpperCase() + ' — recorded: ' + DV.Factions.name(APT().recordedAs || APT().result || 'erudite') + '. Technician: ' + tech + '.\n      Simulation log incomplete. Follow-up: RECOMMENDED.\n      Current House: LUMEN (novice). Access: EASY.\n' : '') +
+        (div ? '  ' + PL().name.toUpperCase() + ' — recorded: ' + DV.Factions.name(APT().recordedAs || APT().result || 'erudite') + '. Technician: ' + tech + '.\n      Simulation log incomplete. Follow-up: RECOMMENDED.\n      Current House: ACUMEN (novice). Access: EASY.\n' : '') +
         others().map((n) => '  ' + n.toUpperCase() + ' — recorded: manual. Follow-up: pending.').join('\n') +
         '\n\nThe last page is a list of dates, a column of initials, and the words "draught response: FLAT" underlined twice.';
       DV.UI.showReading('A Red Folder', text, () => { if (first) Ch.scene('eru_red'); });
@@ -550,7 +550,7 @@
           { text: 'Nothing.', end: true },
         ],
       }),
-      moves: p({ text: 'Because anybody can be fast. Speed is a talent. Economy is a discipline — it means you understood the problem before you touched it. Lumen can teach discipline.', next: 'start', nextText: 'I see.' }),
+      moves: p({ text: 'Because anybody can be fast. Speed is a talent. Economy is a discipline — it means you understood the problem before you touched it. Acumen can teach discipline.', next: 'start', nextText: 'I see.' }),
       really: p({ text: '[She almost smiles.] Good. Everything here is for something else. The benches measure how you search for an answer: methodically, or by flailing. Some minds do neither. They simply... see it. We are very interested in those minds.', next: 'start', nextText: '...', onEnter: () => FW().note('park_interested') }),
     },
   });
@@ -559,7 +559,7 @@
     nodes: {
       start: {
         speaker: '', faction: 'erudite',
-        text: () => (APT().divergent ? '[Your own name, typed, between two people you saw at the Lantern House. "Access: EASY." Your hands are cold.]' : '[Names you know from Reading Day. "Follow-up." Whatever that means, it doesn\'t sound like a welcome.]') + '\n\nThe footsteps in the corridor are getting closer.',
+        text: () => (APT().divergent ? '[Your own name, typed, between two people you saw at the Loomhouse. "Access: EASY." Your hands are cold.]' : '[Names you know from Reading Day. "Follow-up." Whatever that means, it doesn\'t sound like a welcome.]') + '\n\nThe footsteps in the corridor are getting closer.',
         choices: [
           { text: 'Tear out your page and take it.', if: () => !!APT().divergent, to: 'took', effect: () => { FW().note('red_taken'); DV.State.setFlag('took_red_page'); } },
           { text: '[INTELLIGENCE 7] Memorise every name and date, and put it back exactly as it was.', check: { attr: 'intelligence', dc: 7 }, to: 'memorised', effect: () => { FW().note('red_memorised'); DV.State.setFlag('memorised_red_folder'); } },
@@ -687,7 +687,7 @@
     nodes: {
       start: {
         speaker: 'Theo Lang', faction: 'erudite',
-        text: 'Lumen-born. Fourth generation. Before you ask: yes, it\'s exactly as much pressure as it sounds. [He doesn\'t look up from his notes.]',
+        text: 'Acumen-born. Fourth generation. Before you ask: yes, it\'s exactly as much pressure as it sounds. [He doesn\'t look up from his notes.]',
         choices: [
           { text: 'What do you know about Dr. Park?', to: 'park' },
           { text: 'See you later, Theo.', end: true },

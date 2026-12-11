@@ -23,7 +23,7 @@
       },
       {
         id: 'intelligence', name: 'Intelligence', abbr: 'INT',
-        desc: 'Reasoning and technical knowledge. Influences puzzles, Lumen interactions and understanding the nature of a simulation.',
+        desc: 'Reasoning and technical knowledge. Influences puzzles, Acumen interactions and understanding the nature of a simulation.',
       },
       {
         id: 'perception', name: 'Perception', abbr: 'PER',
@@ -73,7 +73,7 @@
       discovery: { xp: 10, once: true, label: 'Discovery', note: 'A named room, office or hall the first time you walk into it.' },
       sector: { xp: 25, once: true, label: 'Discovery', note: 'A sector of the city, the farmland or the Marsh, the first time you set foot in it.' },
       check: { xp: 10, label: 'Check passed', note: 'Any attribute check you pass in conversation (harder ones pay more).' },
-      lie: { xp: 15, once: true, label: 'Lie seen through', note: 'Calling out a lie with the Tellers\' Cross-Examine.' },
+      lie: { xp: 15, once: true, label: 'Lie seen through', note: 'Calling out a lie with Veracity\'s Cross-Examine.' },
       read: { xp: 5, once: true, label: 'Reading', note: 'A letter, a notice or a book, the first time you read it.' },
       codex: { xp: 2, once: true, label: 'Lore', note: 'A new Codex entry.' },
       fight_win: { xp: 30, label: 'Fight won', note: 'Winning a fight in the ring or out of it.' },
@@ -83,11 +83,11 @@
       perk: { label: 'Perk', note: 'Perks never cost experience, only perk points.' },
     },
     upbringings: [
-      { id: 'abnegation', name: 'Hearth', desc: 'You grew up in undyed wool by the ration halls, taught to take the last seat and give away the first bowl.', item: 'grey_handkerchief' },
-      { id: 'dauntless', name: 'Wardens', desc: 'You grew up under the Wall, in the noise of the Hollow, falling asleep to the change of the watch.', item: 'leather_band' },
-      { id: 'erudite', name: 'Lumen', desc: 'You grew up among wires and archive stacks in the Lantern quarter, where every question deserved a measured answer.', item: 'pocket_notebook' },
-      { id: 'candor', name: 'Tellers', desc: 'You grew up in the Register Hall, where everything said was written down, and everything written down was read aloud.', item: 'tie_pin' },
-      { id: 'amity', name: 'Tillers', desc: 'You grew up in the fields past the inner wall, where every quarrel went to the circle under the orchard trees.', item: 'dried_flower' },
+      { id: 'abnegation', name: 'Temperance', desc: 'You grew up in undyed wool by the ration halls, taught to take the last seat and give away the first bowl.', item: 'grey_handkerchief' },
+      { id: 'dauntless', name: 'Steadfast', desc: 'You grew up under the Wall, in the noise of the Hollow, falling asleep to the change of the watch.', item: 'leather_band' },
+      { id: 'erudite', name: 'Acumen', desc: 'You grew up among wires and archive stacks in the Loom quarter, where every question deserved a measured answer.', item: 'pocket_notebook' },
+      { id: 'candor', name: 'Veracity', desc: 'You grew up in the Register Hall, where everything said was written down, and everything written down was read aloud.', item: 'tie_pin' },
+      { id: 'amity', name: 'Concord', desc: 'You grew up in the fields past the inner wall, where every quarrel went to the circle under the orchard trees.', item: 'dried_flower' },
     ],
   };
 })();

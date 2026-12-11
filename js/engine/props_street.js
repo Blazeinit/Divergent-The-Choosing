@@ -111,7 +111,7 @@
     ctx.collide(-0.18, -0.18, 0.18, 0.18, { y1: 0.75, camera: false });
   });
 
-  // newspaper boxes: the Teller daily, free
+  // newspaper boxes: the Veracity daily, free
   def('news_box', (ctx, p, B) => {
     const n = p.n || 2;
     for (let k = 0; k < n; k++) {

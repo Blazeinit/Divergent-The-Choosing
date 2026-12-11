@@ -10,7 +10,7 @@
    exam room), which has the bolted door out to the alley the keeper comes
    and goes by. Then each one dressed the way its people keep a shop: the
    depot's bare tins, the printer's racks and her press, the bookseller's
-   shelves to the ceiling, the flash on the tattooist's wall, the Tillers' bins,
+   shelves to the ceiling, the flash on the tattooist's wall, Concord's bins,
    the repairman's clutter, the diner's stools and booths, the clinic's
    cabinets and its waiting chairs.
 
@@ -335,7 +335,7 @@
       { type: 'sacks', x: 3.7, z: 5.7, n: 6 },
       { type: 'bench', x: -3.0, z: 0.75, len: 1.8 },
       { type: 'sign', x: 4.88, z: 5.9, rotDeg: -90, text: 'TAKE ONLY WHAT YOU NEED', y: 2.3, w: 2.0, h: 0.32, bg: '#d8d4c8', color: '#2a2826', size: 22, border: false },
-      { type: 'noticeboard', x: -4.88, z: 6.5, rotDeg: 90, w: 1.0, h: 0.8, title: 'Depot Rules', text: 'SECTOR 9 RATION DEPOT\n\nOne allowance per household per day.\nBring your own bag. Return the tins.\nThose without scrip will not be turned away.\n\nDeliveries from the Tillers: 06:00. Doors: 07:00.\nThe depot closes at 18:00, when the ledger goes to the Council Hall.\n\nPinned underneath, in pencil: "Mrs. Avery on Harrow needs a visit — no one has seen her since Sunday."' },
+      { type: 'noticeboard', x: -4.88, z: 6.5, rotDeg: 90, w: 1.0, h: 0.8, title: 'Depot Rules', text: 'SECTOR 9 RATION DEPOT\n\nOne allowance per household per day.\nBring your own bag. Return the tins.\nThose without scrip will not be turned away.\n\nDeliveries from Concord: 06:00. Doors: 07:00.\nThe depot closes at 18:00, when the ledger goes to the Council Hall.\n\nPinned underneath, in pencil: "Mrs. Avery on Harrow needs a visit — no one has seen her since Sunday."' },
       // the storeroom
       { type: 'pallet', x: 2.4, z: 9.6 }, { type: 'sacks', x: 2.4, z: 9.6, elev: 0.14, n: 6 },
       { type: 'crate', x: -4.3, z: 9.0, size: 0.8, stack: true }, { type: 'crate', x: -4.3, z: 10.0, size: 0.8 },
@@ -355,7 +355,7 @@
       { type: 'news_rack', x: 4.62, z: 2.6, rotDeg: -90, len: 2.6 },
       { type: 'goods_shelf', x: -4.72, z: 3.4, rotDeg: 90, len: 4.4, goods: 'papers', frame: 'black', id: 'pr1' },
       { type: 'paper_stack', x: 1.6, z: 5.3, n: 6 }, { type: 'paper_stack', x: 2.1, z: 5.3, n: 4 },
-      { type: 'noticeboard', x: 4.88, z: 5.4, rotDeg: -90, w: 1.6, h: 1.0, title: 'Front Pages', text: 'Front pages, pinned up in a row, the oldest yellow:\n\n"COUNCIL VOTE WAS RIGGED, SAYS COUNCILWOMAN" — and under it, a week later: "SHE WAS RIGHT."\n"FIVE LORRIES SENT. FOUR ARRIVED."\n"LUMEN: WATER REPORT DELAYED \'FOR ACCURACY\'"\n"WARDENS NOVICE BREAKS BOTH LEGS, SAYS IT WAS WORTH IT"\n\nA card underneath: WE PRINT THE CORRECTIONS ON THE FRONT PAGE. — G. HALE' },
+      { type: 'noticeboard', x: 4.88, z: 5.4, rotDeg: -90, w: 1.6, h: 1.0, title: 'Front Pages', text: 'Front pages, pinned up in a row, the oldest yellow:\n\n"COUNCIL VOTE WAS RIGGED, SAYS COUNCILWOMAN" — and under it, a week later: "SHE WAS RIGHT."\n"FIVE LORRIES SENT. FOUR ARRIVED."\n"ACUMEN: WATER REPORT DELAYED \'FOR ACCURACY\'"\n"STEADFAST NOVICE BREAKS BOTH LEGS, SAYS IT WAS WORTH IT"\n\nA card underneath: WE PRINT THE CORRECTIONS ON THE FRONT PAGE. — G. HALE' },
       { type: 'poster', x: -4.88, z: 6.6, rotDeg: 90, kind: 'factions' },
       // the press room
       { type: 'print_press', x: -0.6, z: 10.3 },

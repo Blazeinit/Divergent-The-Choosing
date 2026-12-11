@@ -11,20 +11,20 @@
 
   const FACTIONS = ['abnegation', 'amity', 'candor', 'dauntless', 'erudite'];
   // what lies in each bowl at the ceremony
-  // the five lamps on the Oath Stair: each House's glass, and what lighting it says
+  // the five inks at the Banding: each House's band, and how it's said
   const BOWL = {
-    abnegation: { what: 'the iron lamp with the plain glass', verb: 'the plain iron lamp', color: 0xd8cfb8 },
-    erudite: { what: 'the brass lamp with the blue glass', verb: 'the blue lamp', color: 0x6aa8e8 },
-    candor: { what: 'the white lamp banded in black', verb: 'the banded white lamp', color: 0xf4f2ea },
-    amity: { what: 'the green lamp with the copper cap', verb: 'the green lamp', color: 0x8ac860 },
-    dauntless: { what: 'the red-glass lamp on its iron hook', verb: 'the red lamp', color: 0xe8603a },
+    abnegation: { what: 'the Temperance ink, ash grey', verb: 'the grey band of Temperance', color: 0x9a968c },
+    erudite: { what: 'the Acumen ink, slate blue', verb: 'the blue band of Acumen', color: 0x3f6fa8 },
+    candor: { what: 'the Veracity ink, black as print', verb: 'the black band of Veracity', color: 0x1c1c1e },
+    amity: { what: 'the Concord ink, green as new wheat', verb: 'the green band of Concord', color: 0x4f8a3a },
+    dauntless: { what: 'the Steadfast ink, rust red', verb: 'the red band of the Steadfast', color: 0xa83a24 },
   };
 
   const B2 = {
     FACTIONS,
     BOWL,
 
-    /* ---------------- leaving the Lantern House ---------------- */
+    /* ---------------- leaving the Loomhouse ---------------- */
     beginGoingHome() {
       if (!DV.State.flag('results_discussed') || DV.Quests.started('the_choosing')) return;
       DV.Quests.start('the_choosing');
@@ -36,7 +36,7 @@
     rideHome() {
       DV.Dialogue.startScene('ride_home');
     },
-    // walked all the way to your own front door (or, from the Tillers, to the truck where the city ends and the farms begin)
+    // walked all the way to your own front door (or, from Concord, to the truck where the city ends and the farms begin)
     walkHome() {
       DV.Dialogue.startScene(DV.State.data.player.upbringing === 'amity' ? 'truck_home' : 'walk_home');
     },
@@ -90,7 +90,7 @@
     nodes: {
       start: {
         speaker: 'Bus Driver', faction: 'abnegation',
-        text: '[The northbound bus idles at the curb, half empty. The driver, in Hearth grey, nods you aboard.]\n\nLast run before curfew. Going home?',
+        text: '[The northbound bus idles at the curb, half empty. The driver, in Temperance grey, nods you aboard.]\n\nLast run before curfew. Going home?',
         choices: [
           { text: 'Yes. Take me home.', end: true, effect: () => { DV.Chapter.start('home'); } },
           { text: 'Not yet.', end: true },
@@ -123,8 +123,8 @@
     entry: 'start',
     nodes: {
       start: {
-        speaker: 'Tiller Driver', faction: 'amity',
-        text: '[A Tiller truck idles where Meridian Street gives out into the fields, its bed half full of empty apple crates. The driver waves you over with a smile.]\n\nHeading back to the farms? Climb up — there\'s room on the crates.',
+        speaker: 'Concord Driver', faction: 'amity',
+        text: '[A Concord truck idles where Meridian Street gives out into the fields, its bed half full of empty apple crates. The driver waves you over with a smile.]\n\nHeading back to the farms? Climb up — there\'s room on the crates.',
         choices: [
           { text: 'Climb up. Take me home.', end: true, effect: () => { DV.Chapter.start('home', { walked: true }); } },
           { text: 'Not yet.', end: true },

@@ -214,7 +214,7 @@
     blotches(c, w, h, r, 4, 'rgba(16,16,15,0.3)', 10, 26); // oil, old spills
     for (let i = 0; i < 6; i++) crack(c, w, h, r, r() * w, r() * h, r() * 6.3, 20 + r() * 60, 'rgba(18,18,16,0.6)', 1 + r() * 0.6);
   });
-  // raw cut rock (the Warden Pit): bedding planes run across it, warped, with ledges catching the
+  // raw cut rock (the Steadfast Pit): bedding planes run across it, warped, with ledges catching the
   // light above and the dark of the seams under them; fractures down through the layers, wet seeps
   def('rock', 512, 512, 3.2, (c, w, h, r) => {
     const warp = fbm(w, h, r, 2, 5, 0.55), body = fbm(w, h, r, 4, 6, 0.6), fine = fbm(w, h, r, 32, 2, 0.5);
@@ -269,7 +269,7 @@
     grain(c, w, h, r, 0.3, 0.05, 0.05);
     stainBy(c, w, h, fbm(w, h, r, 3, 4, 0.6), 0.68, 0.18, [80, 92, 60], 0.45); // moss
   });
-  // board-formed concrete panels (the Lantern House, the lobby): one 3 m panel a tile, the joint
+  // board-formed concrete panels (the Loomhouse, the lobby): one 3 m panel a tile, the joint
   // round it set back, the faint print of the formwork boards, two rows of tie holes plugged with a
   // darker cone, rust bled from the ties, water runs from the joint, a lighter cast skin in places
   def('concrete_panel', 512, 512, 3.0, (c, w, h, r) => {
@@ -711,7 +711,7 @@
     brickWall(c, w, h, r, { rows: 32, cols: 10, mortar: 3, soot: 30, bloom: 0.3, grime: 0.32 });
   });
 
-  // the Lantern House's outside wall: board-formed concrete, a ribbon of windows on each upper floor
+  // the Loomhouse's outside wall: board-formed concrete, a ribbon of windows on each upper floor
   // (v = 0 is the ground)
   def('facade', 256, 256, 9.0, (c, w, h, r) => {
     concreteBody(c, w, h, r, '#8c887f', { mottle: 0.12, stain: [60, 56, 50], stainA: 0.35, grain: 0.1, pores: 0.02 });
@@ -977,63 +977,52 @@
     c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
     c.lineWidth = w * 0.035;
     if (id === 'abnegation') {
-      // two open hands meeting
-      for (const s of [-1, 1]) {
-        c.beginPath();
-        c.moveTo(cx + s * R * 0.08, cy + R * 0.55);
-        c.quadraticCurveTo(cx + s * R * 0.75, cy + R * 0.35, cx + s * R * 0.55, cy - R * 0.25);
-        c.lineTo(cx + s * R * 0.25, cy - R * 0.6);
-        c.stroke();
-        for (let k = 0; k < 3; k++) {
-          c.beginPath();
-          c.moveTo(cx + s * R * (0.5 - k * 0.1), cy - R * (0.2 + k * 0.12));
-          c.lineTo(cx + s * R * (0.12 + k * 0.04), cy - R * (0.35 + k * 0.1));
-          c.stroke();
-        }
-      }
+      // Temperance: the tally cord, a loop with three knots (one for every debt let go)
+      c.beginPath(); c.arc(cx, cy - R * 0.05, R * 0.5, 0, Math.PI * 2); c.stroke();
+      for (const a of [-2.2, -0.95, 0.3]) { c.beginPath(); c.ellipse(cx + Math.cos(a) * R * 0.5, cy - R * 0.05 + Math.sin(a) * R * 0.5, R * 0.13, R * 0.09, a, 0, Math.PI * 2); c.fill(); }
+      c.beginPath(); c.moveTo(cx + R * 0.12, cy + R * 0.44); c.quadraticCurveTo(cx + R * 0.05, cy + R * 0.62, cx + R * 0.22, cy + R * 0.72); c.stroke();
+      c.beginPath(); c.moveTo(cx - R * 0.12, cy + R * 0.44); c.quadraticCurveTo(cx - R * 0.05, cy + R * 0.62, cx - R * 0.2, cy + R * 0.74); c.stroke();
     } else if (id === 'dauntless') {
-      // flames
-      for (const [ox, sc] of [[-0.32, 0.7], [0.32, 0.7], [0, 1]]) {
-        c.beginPath();
-        const bx = cx + ox * R, by = cy + R * 0.6;
-        c.moveTo(bx - R * 0.22 * sc, by);
-        c.quadraticCurveTo(bx - R * 0.35 * sc, by - R * 0.6 * sc, bx, by - R * 1.25 * sc);
-        c.quadraticCurveTo(bx + R * 0.1 * sc, by - R * 0.7 * sc, bx + R * 0.3 * sc, by - R * 0.55 * sc);
-        c.quadraticCurveTo(bx + R * 0.32 * sc, by - R * 0.2 * sc, bx + R * 0.22 * sc, by);
-        c.closePath();
-        c.fill();
-      }
-    } else if (id === 'erudite') {
-      // an eye
+      // the Steadfast: the Wall, crenellated, and the dawn star over it
+      const y0 = cy + R * 0.5, y1 = cy - R * 0.05, x0 = cx - R * 0.62, x1 = cx + R * 0.62, mw = (x1 - x0) / 7;
+      c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0, y1);
+      for (let k = 0; k < 7; k++) { const xa = x0 + k * mw; c.lineTo(xa, k % 2 ? y1 : y1 - R * 0.16); c.lineTo(xa + mw, k % 2 ? y1 : y1 - R * 0.16); }
+      c.lineTo(x1, y0); c.closePath(); c.fill();
+      c.fillStyle = bg || 'rgba(0,0,0,0)'; if (!bg) c.globalCompositeOperation = 'destination-out';
+      c.beginPath(); c.moveTo(cx - R * 0.13, y0); c.lineTo(cx - R * 0.13, cy + R * 0.22); c.arc(cx, cy + R * 0.22, R * 0.13, Math.PI, 0); c.lineTo(cx + R * 0.13, y0); c.closePath(); c.fill();
+      c.globalCompositeOperation = 'source-over'; c.fillStyle = color;
       c.beginPath();
-      c.moveTo(cx - R * 0.75, cy);
-      c.quadraticCurveTo(cx, cy - R * 0.75, cx + R * 0.75, cy);
-      c.quadraticCurveTo(cx, cy + R * 0.75, cx - R * 0.75, cy);
-      c.stroke();
-      c.beginPath(); c.arc(cx, cy, R * 0.22, 0, Math.PI * 2); c.fill();
-      c.beginPath(); c.moveTo(cx - R * 0.5, cy - R * 0.62); c.lineTo(cx + R * 0.5, cy - R * 0.62); c.stroke();
+      for (let k = 0; k < 8; k++) { const a = -Math.PI / 2 + k * Math.PI / 4, rr = k % 2 ? R * 0.07 : R * 0.2; c.lineTo(cx + Math.cos(a) * rr, cy - R * 0.5 + Math.sin(a) * rr); }
+      c.closePath(); c.fill();
+    } else if (id === 'erudite') {
+      // Acumen: the lake turbine's wheel, six curved blades round a hub
+      c.beginPath(); c.arc(cx, cy, R * 0.14, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.arc(cx, cy, R * 0.62, 0, Math.PI * 2); c.stroke();
+      for (let k = 0; k < 6; k++) {
+        const a = k * Math.PI / 3;
+        c.beginPath(); c.moveTo(cx + Math.cos(a) * R * 0.14, cy + Math.sin(a) * R * 0.14);
+        c.quadraticCurveTo(cx + Math.cos(a + 0.55) * R * 0.45, cy + Math.sin(a + 0.55) * R * 0.45, cx + Math.cos(a + 0.35) * R * 0.62, cy + Math.sin(a + 0.35) * R * 0.62);
+        c.stroke();
+      }
     } else if (id === 'candor') {
-      // balance scales
-      c.beginPath(); c.moveTo(cx, cy - R * 0.65); c.lineTo(cx, cy + R * 0.55); c.stroke();
-      c.beginPath(); c.moveTo(cx - R * 0.6, cy - R * 0.4); c.lineTo(cx + R * 0.6, cy - R * 0.4); c.stroke();
-      c.beginPath(); c.moveTo(cx - R * 0.3, cy + R * 0.55); c.lineTo(cx + R * 0.3, cy + R * 0.55); c.stroke();
-      for (const s of [-1, 1]) {
-        c.beginPath(); c.moveTo(cx + s * R * 0.6, cy - R * 0.4); c.lineTo(cx + s * R * 0.42, cy + R * 0.05);
-        c.lineTo(cx + s * R * 0.78, cy + R * 0.05); c.closePath(); c.stroke();
-        c.beginPath(); c.arc(cx + s * R * 0.6, cy + R * 0.05, R * 0.18, 0, Math.PI); c.fill();
+      // Veracity: the Register open, and the nib standing on it
+      for (const s2 of [-1, 1]) {
+        c.beginPath(); c.moveTo(cx, cy + R * 0.12); c.quadraticCurveTo(cx + s2 * R * 0.3, cy - R * 0.02, cx + s2 * R * 0.66, cy + R * 0.08);
+        c.lineTo(cx + s2 * R * 0.66, cy + R * 0.52); c.quadraticCurveTo(cx + s2 * R * 0.3, cy + R * 0.42, cx, cy + R * 0.56); c.closePath(); c.stroke();
+        for (let k = 0; k < 3; k++) { c.beginPath(); c.moveTo(cx + s2 * R * 0.14, cy + R * (0.2 + k * 0.1)); c.lineTo(cx + s2 * R * 0.52, cy + R * (0.18 + k * 0.1)); c.stroke(); }
       }
+      c.beginPath(); c.moveTo(cx, cy + R * 0.06); c.lineTo(cx - R * 0.11, cy - R * 0.3); c.lineTo(cx, cy - R * 0.68); c.lineTo(cx + R * 0.11, cy - R * 0.3); c.closePath(); c.fill();
     } else if (id === 'amity') {
-      // tree
-      c.beginPath(); c.moveTo(cx, cy + R * 0.65); c.lineTo(cx, cy - R * 0.1); c.stroke();
-      for (const [dx, dy] of [[-0.35, -0.15], [0.35, -0.15], [0, -0.45]]) {
-        c.beginPath(); c.moveTo(cx, cy + R * 0.1); c.lineTo(cx + dx * R * 0.6, cy + dy * R * 0.4); c.stroke();
+      // Concord: the first sheaf, bound at the waist
+      for (const sx of [-0.28, 0, 0.28]) {
+        c.beginPath(); c.moveTo(cx + sx * R * 0.4, cy + R * 0.62); c.quadraticCurveTo(cx + sx * R * 0.2, cy, cx + sx * R, cy - R * 0.35); c.stroke();
+        for (let k = 0; k < 4; k++) { const yy = cy - R * (0.32 + k * 0.1), xx = cx + sx * R * (1 + k * 0.05); c.beginPath(); c.ellipse(xx, yy, R * 0.06, R * 0.11, sx * 1.2, 0, Math.PI * 2); c.fill(); }
       }
-      for (const [dx, dy, rr] of [[0, -0.4, 0.3], [-0.32, -0.15, 0.24], [0.32, -0.15, 0.24], [-0.18, -0.55, 0.2], [0.18, -0.55, 0.2]]) {
-        c.beginPath(); c.arc(cx + dx * R, cy + dy * R, rr * R, 0, Math.PI * 2); c.fill();
-      }
-      c.beginPath(); c.moveTo(cx - R * 0.4, cy + R * 0.65); c.lineTo(cx + R * 0.4, cy + R * 0.65); c.stroke();
+      c.beginPath(); c.moveTo(cx - R * 0.2, cy + R * 0.2); c.lineTo(cx + R * 0.2, cy + R * 0.2); c.lineWidth = w * 0.06; c.stroke();
     } else if (id === 'factionless') {
-      c.beginPath(); c.moveTo(cx - R * 0.5, cy - R * 0.5); c.lineTo(cx + R * 0.5, cy + R * 0.5); c.stroke();
+      // the Unsworn: a band broken open
+      c.lineWidth = w * 0.07;
+      c.beginPath(); c.arc(cx, cy, R * 0.5, -Math.PI * 0.35, Math.PI * 1.15); c.stroke();
     } else {
       // five-House seal: five dots on a ring
       for (let k = 0; k < 5; k++) {
@@ -1183,9 +1172,9 @@
         test: ['#c9d0d6', '#1c2a3a', '#3c5f86', ['THE TEST', 'IS A GUIDE'], 'erudite'],
         quiet: ['#cfcdc4', '#26282a', '#6f7374', ['PLEASE', 'REMAIN QUIET'], 'abnegation'],
         safety: ['#d6d2c4', '#2a2422', '#8a3a30', ['REPORT ANYTHING', 'UNUSUAL'], 'dauntless'],
-        harvest: ['#d8d0b8', '#2e2a20', '#8a6a34', ['TILLERS HARVEST', 'FESTIVAL'], 'amity'],
+        harvest: ['#d8d0b8', '#2e2a20', '#8a6a34', ['CONCORD HARVEST', 'FESTIVAL'], 'amity'],
         choose: ['#1d1f21', '#e4e1d8', '#8a8f94', ['HOUSE', 'BEFORE BLOOD'], 'seal'],
-        dauntless: ['#1d1f21', '#e4e1d8', '#8a3a30', ['WARDENS', 'HOLD THE LINE'], 'dauntless'],
+        dauntless: ['#1d1f21', '#e4e1d8', '#8a3a30', ['STEADFAST', 'HOLD THE LINE'], 'dauntless'],
       };
       const p = posters[kind] || posters.factions;
       c.fillStyle = p[0]; c.fillRect(0, 0, w, h);

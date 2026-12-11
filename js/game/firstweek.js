@@ -1,6 +1,6 @@
 /* ==========================================================================
-   OATHBOUND — Build 3: the first week (the Tellers, Lumen, Hearth, the Tillers)
-   the Wardens get the First Watch. The other four Houses get a first week each,
+   OATHBOUND — Build 3: the first week (Veracity, Acumen, Temperance, Concord)
+   the Steadfast get the First Watch. The other four Houses get a first week each,
    built the same way:
      - a chapter that runs over several days, one step per beat (each step
        is a checkpoint: a save drops you back at the start of it),
@@ -159,9 +159,9 @@
     // what you broke on Reading Day, in a sentence you'd say under the draught
     worstThing() {
       const F = (n) => DV.State.flag(n);
-      if (F('took_pierce_key') || F('kept_keycard')) return 'I stole a keycard at the Lantern House and let someone else get blamed for it.';
+      if (F('took_pierce_key') || F('kept_keycard')) return 'I stole a keycard at the Loomhouse and let someone else get blamed for it.';
       if (F('read_envelope')) return 'I opened somebody else\'s results envelope. I wanted to know.';
-      if (F('coffee_stolen')) return 'I took coffee from the staff room at the Lantern House. It\'s stupid. I still think about it.';
+      if (F('coffee_stolen')) return 'I took coffee from the staff room at the Loomhouse. It\'s stupid. I still think about it.';
       if (F('ducked_barrier')) return 'I ducked under a barrier I was told not to cross. I\'d do it again.';
       if (DV.State.data.player.upbringing !== DV.State.data.player.faction) return 'I left my family at Oathday without telling them first. I let them find out with everyone else.';
       return 'Nothing much. I think I\'m more ashamed of that than anything.';
@@ -172,7 +172,7 @@
   const Q = (d) => DV.QuestDB.add(d);
   Q({
     id: 'week_candor', title: 'The Whole Truth', type: 'main', giver: null,
-    summary: 'Teller novitiate, the first week. Learn to hear a lie — and then sit in the chair yourself, with the draught in your arm and everyone listening.',
+    summary: 'Veracity novitiate, the first week. Learn to hear a lie — and then sit in the chair yourself, with the draught in your arm and everyone listening.',
     startText: 'Rosa Medina: "This week you learn to listen. At the end of it, we listen to you."',
     objectives: [
       { id: 'evidence', text: 'Examine the evidence in the Hollis case (evidence room, west end of the corridor)', target: { x: 4.5, z: 5 } },
@@ -181,11 +181,11 @@
       { id: 'serum', text: 'The Hearing: the truthwater (Hearing Room, Day 5, 10:00)', hidden: true, target: { x: 16, z: 22 } },
     ],
     rewards: { xp: 200, rep: { candor: 10 } },
-    completeText: 'Your first week in the Tellers are over. Everyone in the Hearing Room knows something about you now.',
+    completeText: 'Your first week in Veracity are over. Everyone in the Hearing Room knows something about you now.',
   });
   Q({
     id: 'week_erudite', title: 'Method', type: 'main', giver: null,
-    summary: 'Lumen novitiate, the first week. Dr. Park doesn\'t care what you know. She cares how you find out.',
+    summary: 'Acumen novitiate, the first week. Dr. Park doesn\'t care what you know. She cares how you find out.',
     startText: 'Dr. Helen Park: "Knowledge is cheap. Method is not. Benches, please."',
     objectives: [
       { id: 'vessels', text: 'Bench one: measure the reagent (the lab, west bench)', target: { x: 6, z: 6.5 } },
@@ -194,11 +194,11 @@
       { id: 'exam', text: 'The examination (the lab, Day 5, 10:00)', hidden: true, target: { x: 12, z: 8 } },
     ],
     rewards: { xp: 200, rep: { erudite: 10 } },
-    completeText: 'Your first week in Lumen is over. You have more questions than you came in with. That is the point.',
+    completeText: 'Your first week in Acumen is over. You have more questions than you came in with. That is the point.',
   });
   Q({
     id: 'week_abnegation', title: 'Nothing for Yourself', type: 'main', giver: null,
-    summary: 'Hearth novitiate, the first week. There\'s no test. There\'s the work, and how you do it, and who you do it for.',
+    summary: 'Temperance novitiate, the first week. There\'s no test. There\'s the work, and how you do it, and who you do it for.',
     startText: 'Elder Joan Hayes: "There\'s never enough. That\'s the first thing to learn. The second is what to do about it."',
     objectives: [
       { id: 'distribute', text: 'Hand out the supplies on the cart — find out what each person needs first', target: { x: 8, z: 10.5 } },
@@ -207,11 +207,11 @@
       { id: 'reflect', text: 'Sit with Joan', hidden: true, target: { x: 30, z: 13 } },
     ],
     rewards: { xp: 200, rep: { abnegation: 10 } },
-    completeText: 'Your first week in Hearth is over. Nobody thanked you for any of it. That was rather the point.',
+    completeText: 'Your first week in Temperance is over. Nobody thanked you for any of it. That was rather the point.',
   });
   Q({
     id: 'week_amity', title: 'Common Ground', type: 'main', giver: null,
-    summary: 'Tiller novitiate, the first week. Two neighbours, one stream, and the whole orchard waiting to see if the new novice can help them find a way.',
+    summary: 'Concord novitiate, the first week. Two neighbours, one stream, and the whole orchard waiting to see if the new novice can help them find a way.',
     startText: 'Mary Ellis: "We don\'t have judges. We have each other, and the circle. Go and listen to them both."',
     objectives: [
       { id: 'listen', text: 'Hear both sides: Ruth Calder (the orchard) and Tom Asher (the seedbeds)', target: { x: 30, z: 26 } },
@@ -220,7 +220,7 @@
       { id: 'supper', text: 'Supper with the orchard', hidden: true, target: { x: 15, z: 12 } },
     ],
     rewards: { xp: 200, rep: { amity: 10 } },
-    completeText: 'Your first week in the Tillers are over. The water runs to both sides of the orchard.',
+    completeText: 'Your first week in Concord are over. The water runs to both sides of the orchard.',
   });
 
   DV.FirstWeek = FW;

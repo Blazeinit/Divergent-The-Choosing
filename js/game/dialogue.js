@@ -265,10 +265,10 @@
         choices.push({ index: choices.length, label, enabled, checkLabel, checkPass, checkBonus, tag: ch.tag || null, ptag, pfaction, raw: ch, onceKey });
       });
       if (!choices.some((x) => x.enabled)) choices.push({ index: choices.length, label: s.npcId ? 'Goodbye.' : 'Continue.', enabled: true, raw: { end: true } });
-      // The Tellers: a lie, and its tell, for those with the ear for it
+      // Veracity: a lie, and its tell, for those with the ear for it
       const lie = DV.Perks && DV.Perks.lieOf(node, c);
       const seenLie = lie && DV.Perks.on('lie.detect') ? { tell: lie.tell || 'Something in the way it was said.' } : null;
-      // Lumen / Empathy: what they think of you
+      // Acumen / Empathy: what they think of you
       let read = null;
       if (s.npcId && DV.Perks && (DV.Perks.on('npc.disp') || DV.Stats.skill('empathy') >= 30)) {
         const d = DV.Reputation.disposition(s.npcId);

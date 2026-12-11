@@ -19,7 +19,7 @@ L.run('House storylines: five stories, choices that matter', async (p, T, errs) 
   });
   T.ok(placed.length === 10 && placed.every((q) => !q.solid && !q.road), 'five storylines and five friends, each first person on a pavement (' + placed.map((q) => q.id).join(', ') + ')', placed.filter((q) => q.solid || q.road));
 
-  // the Hearth story, paying back the coats
+  // the Temperance story, paying back the coats
   const abn = await ev(() => {
     const talk = (id) => DV.Dialogue.startScene('chain:' + id, { speaker: id, faction: 'abnegation' });
     const out = {};
@@ -40,7 +40,7 @@ L.run('House storylines: five stories, choices that matter', async (p, T, errs) 
   T.ok(/^ok/.test(abn.b) && abn.paid === 18, 'with it, you pay them back (18 scrip)');
   T.ok(/paid them back yourself/.test(abn.last) && abn.done && abn.after === 'complete', 'and Elias\'s last word is about what you did; the story done');
 
-  // the Warden story, the other way: listen instead of climbing
+  // the Steadfast story, the other way: listen instead of climbing
   const dau = await ev(() => {
     const talk = (id) => DV.Dialogue.startScene('chain:' + id, { speaker: id, faction: 'dauntless' });
     const marks0 = DV.MapMarks.list().filter((m) => /Flag on Alder/.test(m.label)).length;

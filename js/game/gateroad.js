@@ -1,6 +1,6 @@
 /* ==========================================================================
    OATHBOUND — Shore Street outside the gate
-   The stretch of Shore Street in front of the Lantern House, laid again as
+   The stretch of Shore Street in front of the Loomhouse, laid again as
    one surface: the city's own asphalt (the same texture, the same scale, so
    it runs on into the street either side without a seam), with everything on
    it painted into one texture over that: the continental crossing at the

@@ -1,10 +1,10 @@
 /* ==========================================================================
    OATHBOUND — the main menu's highlights reel
    Behind the menu the city goes about its day, one House at a time, the
-   way an old attract mode showed a game off: the Warden free-running
-   the rooftops at dusk, Hearth handing bread to the unsworn,
-   Lumen at the reading hall's long tables, Teller arguing it out in the
-   circle, the Tillers' harvest and the song round the fire. Each is a real place
+   way an old attract mode showed a game off: the Steadfast free-running
+   the rooftops at dusk, Temperance handing bread to the unsworn,
+   Acumen at the reading hall's long tables, Veracity arguing it out in the
+   circle, Concord's harvest and the song round the fire. Each is a real place
    in the game with its own people doing their day, shot with a few camera
    moves and cut together through a dip to black. A place is built the first
    time the reel reaches it, behind the wipe (so the hitch is never seen);
@@ -292,7 +292,7 @@
     },
   };
 
-  /* ------------------------------ the Wardens on the roofs ------------------------------ */
+  /* ------------------------------ the Steadfast on the roofs ------------------------------ */
   function runners(Rl, delay0) {
     const C = DV.MenuCourse;
     return [0, 1, 2].map((i) => {
@@ -312,7 +312,7 @@
         return {
           update(t, dt) { for (const r of run) r.update(t, dt); },
           // past the flags and across the roof to its corner, and round onto the roofs across the
-          // street as the Wardens come out onto them, closing in on a long lens
+          // street as the Steadfast come out onto them, closing in on a long lens
           shots: [{ at: 0, fn: move([-1.6, 3.0, 6.6], [7.0, 2.7, -4.5], [14, -0.4, -40], [60, -1.6, -37], FOV(), 30) }],
         };
       },
@@ -380,7 +380,7 @@
       },
     },
     {
-      id: 'erudite', faction: 'erudite', zone: 'eru_hall', dur: 11.5, time: '14:10', place: 'Lumen HQ \u00b7 the reading hall',
+      id: 'erudite', faction: 'erudite', zone: 'eru_hall', dur: 11.5, time: '14:10', place: 'Acumen HQ \u00b7 the reading hall',
       line: 'The reading hall never closes. Some of them never leave it.',
       setup(Rl) {
         const E = 'erudite', BOOKS = [0x2c4a7a, 0x7a2c2c, 0x3a5a3a, 0x8a7a50, 0x1e2e4e];

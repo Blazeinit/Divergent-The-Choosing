@@ -410,7 +410,7 @@
         }
       }
       if (o.kit !== false) this.roofKit(o, rects, top, slab);
-      this.roofDeck = { rects }; // (not zone.roof: that is the roof the Warden jump onto)
+      this.roofDeck = { rects }; // (not zone.roof: that is the roof the Steadfast jump onto)
       return this.roofDeck;
     }
 
@@ -1726,7 +1726,7 @@
         city.shared.hazeK.value = city.baseHazeK * (1 + 9 * fgc * fgc + 1.5 * fgc);
         if (fgc > 0 && fb) city.shared.hazeColor.value.lerp(fb.b.c, 0.85 * fgc);
         city.shared.ambient.value.setScalar(0.38 + 0.62 * T.sky);
-        // the lights ordinance: at midnight the city's windows go dark (all but a few — and Lumen's, js/game/cityplaces.js)
+        // the lights ordinance: at midnight the city's windows go dark (all but a few — and Acumen's, js/game/cityplaces.js)
         const ord = m >= 1430 ? 1 - 0.85 * (m - 1430) / 10 : m < 315 ? 0.15 : m < 330 ? 0.15 + 0.85 * (m - 315) / 15 : 1;
         city.shared.litAmt.value = T.lit * ord;
       }

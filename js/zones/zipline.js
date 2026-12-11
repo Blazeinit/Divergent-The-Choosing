@@ -1,7 +1,7 @@
 /* ==========================================================================
    OATHBOUND — Build 3: the line-check (an optional night out with Bo)
    The Needle was the old city's broadcast mast; its guy-cable still runs
-   from the top down to an anchor by the lake, and every season the Wardens
+   from the top down to an anchor by the lake, and every season the Steadfast
    check it the only way anyone's found: by riding it. A service lift, a
    platform in the wind, and the cable dropping toward the lights. You're strapped in
    face down. Spread your arms, look around — and brake when the end comes
@@ -201,7 +201,7 @@
       Ch.shot([P.x - 6, P.y + 2.5, P.z - 4], [P.x, P.y + 0.4, P.z], true);
       Ch.seq([
         () => { Ch.voice('', res.how === 'slam' ? '[You hit the end stop like a sack of flour and hang there laughing, upside down, while somebody below you cheers.]' : '[For the length of the cable you are not an novice, not a transfer, not a number on a board. You are just fast.]', 5); return 5.2; },
-        () => { Ch.voice('Bo Kaminski', 'Welcome to the Wardens. Properly, this time.', 3.5); return 3.6; },
+        () => { Ch.voice('Bo Kaminski', 'Welcome to the Steadfast. Properly, this time.', 3.5); return 3.6; },
         () => {
           // the train back, and bed
           const t = U.parseTime('23:50');

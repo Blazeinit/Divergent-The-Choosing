@@ -1,7 +1,7 @@
 /* ==========================================================================
    OATHBOUND — ZONE: main menu backdrop (a rooftop over the city at dusk)
    Across the street and down a little, a row of roofs makes a line the
-   the Wardens run at dusk: out of a stairhouse, over an air-conditioner,
+   the Steadfast run at dusk: out of a stairhouse, over an air-conditioner,
    across an alley, a kong over a vent, up a wall, and a flip down onto the
    last roof. DV.MenuCourse lays the line out (DV.Freerun) for the menu's
    highlights reel (js/ui/menuReel.js).

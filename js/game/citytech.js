@@ -1,12 +1,12 @@
 /* =============================================================================
-   The city's machinery: Lumen's eyes and voice, and the power to run them.
+   The city's machinery: Acumen's eyes and voice, and the power to run them.
 
-   The city in the films is old brick and new steel. The steel is Lumen's:
+   The city in the films is old brick and new steel. The steel is Acumen's:
    - surveillance pylons on the corners: a slim mast, a camera head, a red lamp
      that blinks in time all over the city, and cables slung pole to pole;
    - the screens: great panels on the building fronts over the main streets,
      cycling the city's notices (the Houses, the curfew, the census, the
-     Oathday) in Lumen blue, brighter after dark;
+     Oathday) in Acumen blue, brighter after dark;
    - the turbines along the top of the Wall, turning in the wind off the
      plain, and the masts between them.
    All of it built once into a few meshes: a handful of draw calls.
@@ -24,7 +24,7 @@
     ['CURFEW 21:00', 'THE STREETS CLOSE AT NINE · CARRY YOUR CARD'],
     ['THE CENSUS CONTINUES', 'REPORT WHAT DOES NOT FIT'],
     ['OATHDAY', 'YOUR FUTURE IS BEFORE YOU · CHOOSE WISELY'],
-    ['KNOWLEDGE IS PEACE', 'LUMEN HEADQUARTERS · WELLS ST'],
+    ['KNOWLEDGE IS PEACE', 'ACUMEN HEADQUARTERS · WELLS ST'],
     ['THE WALL PROTECTS US', 'WHAT IS OUTSIDE STAYS OUTSIDE'],
   ];
   function screenTexture() {
@@ -37,7 +37,7 @@
       c.fillStyle = g; c.fillRect(0, y, W, 64);
       c.fillStyle = 'rgba(80,160,220,0.18)'; for (let s = y; s < y + 64; s += 3) c.fillRect(0, s, W, 1); // (the scan lines)
       c.strokeStyle = '#3d8fd0'; c.lineWidth = 2; c.strokeRect(4, y + 4, W - 8, 56);
-      // the Lumen eye
+      // the Acumen eye
       c.strokeStyle = '#8fd0ff'; c.lineWidth = 3; c.beginPath(); c.ellipse(36, y + 32, 20, 12, 0, 0, Math.PI * 2); c.stroke();
       c.fillStyle = '#8fd0ff'; c.beginPath(); c.arc(36, y + 32, 6, 0, Math.PI * 2); c.fill();
       c.fillStyle = '#e8f4ff'; c.font = 'bold 26px "Arial Narrow", Arial, sans-serif'; c.textBaseline = 'middle';
@@ -178,7 +178,7 @@
       out.dummy = new THREE.Object3D();
       out.update = (dt) => {
         out.t += dt;
-        // (indoors, none of it: the Lantern House's lobby is the busiest view in the game)
+        // (indoors, none of it: the Loomhouse's lobby is the busiest view in the game)
         const cam = DV.Game && DV.Game.camera, room = cam && zone.roomAt(cam.position.x, cam.position.z);
         group.visible = !(room && !room.exterior);
         if (!group.visible) return;

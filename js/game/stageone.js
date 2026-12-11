@@ -1,6 +1,6 @@
 /* ==========================================================================
    OATHBOUND — Build 3: The First Watch, the story of the week
-   The Warden compound as a district (DV.District), and everything that
+   The Steadfast compound as a district (DV.District), and everything that
    happens in it besides training: the morning calls, the rankings going
    up, teaching the weakest novice to fight, Nina's needle, Mark's knife
    lesson, Josh Miller deciding someone should fall into the rift, the
@@ -37,7 +37,7 @@
       }
       if (!flag('arrived')) {
         setFlag('arrived');
-        DV.UI.notify('The Warden compound is yours to explore. Your bunk is in the dormitory, west of the Hollow.', 'info');
+        DV.UI.notify('The Steadfast compound is yours to explore. Your bunk is in the dormitory, west of the Hollow.', 'info');
         this.after(2.5, () => { const m = npc('d_mark'); if (m && m.present && m.dist < 25) { m.say('Novices! Bunks are west, past the noticeboard. Training Room\'s north. Eight sharp.', 5); } });
       }
       // a load in the middle of a scene: put everyone back on their schedules
@@ -478,10 +478,10 @@
         if (I().here('d_josh')) this.puppet('d_josh', 36.0, -35.4, 2.2, 'arms_crossed');
         this.shot([35.2, 2.0, -34.8], [41, 1.3, -38], true);
         this.seq([
-          () => { this.say('d_mark', 'The lantern hold. One of you stands at the board with a lamp held up at arm\'s length. I put three knives through the glass. Not the hand. Trust goes both ways or it doesn\'t go.', 4.4); return 4.6; },
+          () => { this.say('d_mark', 'The slate hold. One of you stands at the board with a roof slate held up at arm\'s length. I split it with three knives. Not the hand. Trust goes both ways or it doesn\'t go.', 4.4); return 4.6; },
           () => { this.say('d_mark', I().first(u) + '. You flinched yesterday. Board.', 2.6); return 2.8; },
           () => { this.say(u, u === 'd_daniel' ? 'I — no. No. I\'m sorry. I can\'t.' : 'Ha. Yeah. No. No, I don\'t think so, Mark.', 3); return 3.2; },
-          () => { this.say('d_mark', 'Then you\'re out of the class. Lamp, or door. Choose.', 3); return 3.2; },
+          () => { this.say('d_mark', 'Then you\'re out of the class. Slate, or door. Choose.', 3); return 3.2; },
           () => { this.onDlg = (e) => { if (e.tree === 'knife_lesson') this.lessonGo(); }; DV.Dialogue.startScene('knife_lesson'); DV.Game.onSceneStart(); },
         ], 'lesson');
       }, 600);
@@ -511,10 +511,10 @@
         return 1.6;
       };
       this.seq([
-        () => { this.say('d_mark', me ? 'Brave. Or stupid. Arm up, lamp still, and we\'ll find out which.' : 'Arm up. Lamp still. Eyes open.', 3); return 3.2; },
+        () => { this.say('d_mark', me ? 'Brave. Or stupid. Arm up, slate still, and we\'ll find out which.' : 'Arm up. Slate still. Eyes open.', 3); return 3.2; },
         throwOne(0.35, 0.35), throwOne(-0.35, 0.1), throwOne(0.38, -0.3),
         () => {
-          if (me) { DV.UI.subtitle('', '[The first two go through the glass with a crack you feel in your teeth. The third takes the lamp\'s cap off, close enough that you feel the air move, and then something warm runs down your ear.]', 4.2); DV.Game.rig.shake = 0.25; DV.State.setFlag('ear_scar'); }
+          if (me) { DV.UI.subtitle('', '[The first two split the slate with a crack you feel in your teeth. The third takes the last corner off it, close enough that you feel the air move, and then something warm runs down your ear.]', 4.2); DV.Game.rig.shake = 0.25; DV.State.setFlag('ear_scar'); }
           else { this.say(u, u === 'd_daniel' ? '...[a sound that isn\'t quite a word]' : 'Okay. Okay okay okay.', 2.5); if (I().here('d_josh')) this.after(1.2, () => this.say('d_josh', 'Ha! Look at his face!', 2.2)); }
           return throwOne(-0.05, 0.62)();
         },
@@ -568,7 +568,7 @@
       const beats = [
         () => { this.say('d_dana', 'The First Watch is over. The rankings are final. Rivera?', 3); return 3.2; },
         () => { this.say('d_mark', 'Final rankings, the First Watch.', 2.2); this.shot([28.4, 1.95, -24.8], [28.4, 1.95, -22.1], false); return 3.6; },
-        () => { this.shot([26.5, 2.0, -24.5], [28.4, 1.3, -27], false); this.say('d_dana', 'Two of you will leave the compound today. You won\'t be a Warden. You won\'t be anything else either.', 4.2); return 4.4; },
+        () => { this.shot([26.5, 2.0, -24.5], [28.4, 1.3, -27], false); this.say('d_dana', 'Two of you will leave the compound today. You won\'t be a Steadfast. You won\'t be anything else either.', 4.2); return 4.4; },
       ];
       cut.forEach((id, k) => beats.push(() => {
         DV.Audio.play('murmur', { secs: 1.2, volume: 0.5 });
@@ -622,7 +622,7 @@
           DV.UI.modalOpen = null;
           G.state = 'playing';
           DV.UI.fade(0, 1200);
-          // out into the city: the grey streets, where the unsworn wait for Hearth's bread
+          // out into the city: the grey streets, where the unsworn wait for Temperance's bread
           DV.Chapter.start('factionless_epilogue', { instant: true });
         });
       });
@@ -716,9 +716,9 @@
     nodes: {
       start: {
         speaker: 'Mark Rivera', faction: 'dauntless',
-        text: () => '[' + I().first(I().underdog()) + ' isn\'t moving. The lamp is on the floor at his feet. Everyone is looking at him, and then — because you\'ve moved, or because you haven\'t — at you.]',
+        text: () => '[' + I().first(I().underdog()) + ' isn\'t moving. The slate is on the floor at his feet. Everyone is looking at him, and then — because you\'ve moved, or because you haven\'t — at you.]',
         choices: [
-          { text: '"Give me the lamp. I\'ll hold it."', end: true, effect: () => { DV.State.setFlag('took_the_board'); DV.Stats.practice('composure', 2); } },
+          { text: '"Give me the slate. I\'ll hold it."', end: true, effect: () => { DV.State.setFlag('took_the_board'); DV.Stats.practice('composure', 2); } },
           { text: '(Stay where you are.)', end: true },
         ],
       },
@@ -727,7 +727,7 @@
 
   /* ------------------------------ the district ------------------------------ */
   DV.District.define('dauntless', {
-    zone: 'd_compound', name: 'Warden Compound',
+    zone: 'd_compound', name: 'Steadfast Compound',
     spawn: { x: 3, z: -4, rot: Math.PI },
     bed: { x: 1.75, z: -2.3, rot: 0 },
     wake: '06:30',

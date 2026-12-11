@@ -4,14 +4,14 @@
 
    Pedestrians walk the pavements: a network of walking lines along every
    kerb, joined at the corners and across the streets (they wait at the kerb
-   for traffic). Who you meet depends on the sector: grey in Hearth, black
-   and white in the Tellers, blue in Lumen, Warden black by the tracks, the
+   for traffic). Who you meet depends on the sector: grey in Temperance, black
+   and white in Veracity, blue in Acumen, Steadfast black by the tracks, the
    unsworn in the ruins; a mix downtown. Walk up and talk (E) and they'll
    say something; brush past and some will say something anyway. They step
    round you, and you can't walk through them.
 
    Traffic keeps right on the two-way streets, westbound on Shore Street under
-   the high line. Buses, cars, Lumen vans, Tiller trucks, Warden jeeps; they keep
+   the high line. Buses, cars, Acumen vans, Concord trucks, Steadfast jeeps; they keep
    their distance, stop for you (and lean on the horn if you stand there),
    and you can't walk through them either. Each one you're near has its own
    engine sound. They have weight: they pull away and brake progressively,
@@ -39,7 +39,7 @@
     candor: ['You look lost. Are you lost?', 'Tested today? How did it go — and don\'t lie to me.', 'Honestly? You look terrified.', 'The Hall\'s that way, if you\'re looking for the truth.', 'That\'s a terrible way to stand. Stand up straight.', 'You\'re staring. Just say what you\'re thinking.'],
     amity: ['Lovely afternoon for it, isn\'t it?', 'Here — have an apple. Go on.', 'Peace be with you.', 'Whatever the test said, you\'ll find your place.', 'The truck back to the farms leaves from the end of Madison at sundown.', 'You look like you need a hug. No? All right.'],
     dauntless: ['Out of the way.', 'Train\'s due any minute. Gotta run.', 'What are you looking at?', 'Tomorrow\'s Oathday. Don\'t be boring.', 'Jump on a moving train yet? You should.', 'Watch yourself out here after dark.'],
-    factionless: ['Spare anything?', '…', 'Don\'t look at me like that.', 'They\'ll test you, and then they\'ll forget you.', 'Keep walking, kid.', 'Hearth brings bread on Thursdays. The rest of them don\'t bother.'],
+    factionless: ['Spare anything?', '…', 'Don\'t look at me like that.', 'They\'ll test you, and then they\'ll forget you.', 'Keep walking, kid.', 'Temperance brings bread on Thursdays. The rest of them don\'t bother.'],
   };
   const PASSING = {
     abnegation: ['Excuse me.', 'Sorry.', 'Pardon.'],
@@ -58,7 +58,7 @@
     dauntless: ['Ha! Walk it off.', 'Get up. Come on.', 'Should\'ve jumped.'],
     factionless: ['…you all right, kid?', 'Happens all the time out here.', 'They never stop for us either.'],
   };
-  const FACTION_NAME = { abnegation: 'Hearth', erudite: 'Lumen', candor: 'Tellers', amity: 'Tillers', dauntless: 'Wardens', factionless: 'Unsworn' };
+  const FACTION_NAME = { abnegation: 'Temperance', erudite: 'Acumen', candor: 'Veracity', amity: 'Concord', dauntless: 'Steadfast', factionless: 'Unsworn' };
 
   /* ---------------- the pavements: a walking network ---------------- */
   class Walkways {
@@ -512,7 +512,7 @@
       const dd = DV.CityMap.district(x, z), id = dd.d && dd.k > 0.2 ? (dd.d.look || dd.d.id) : 'testing', q = this.r();
       const busRoute = lane.line.name === 'Shore St' || lane.line.name === 'Meridian St' || lane.line.name === 'Hale St';
       if (busRoute && q < 0.28) return { kind: 'bus', stripe: 0xb08a2a };
-      if (q < 0.1) return { kind: 'pickup' }; // The Tillers, bringing produce in
+      if (q < 0.1) return { kind: 'pickup' }; // Concord, bringing produce in
       switch (id) {
         case 'erudite': return q < 0.5 ? { kind: 'van', color: 0xd6d8d8, stripe: 0x2a4a8a } : { kind: 'sedan', color: 0x3e4a5a };
         case 'candor': return { kind: 'sedan', color: q < 0.6 ? 0x1c1c1e : 0xd8d8d2 };
@@ -965,11 +965,11 @@
       if (did !== this.distId) {
         const was = this.distId;
         this.distId = did;
-        if (did && was !== undefined && this.exposed() && !this.zone.roomAt(px, pz)) DV.UI.notify(did === 'marsh' ? 'The Marsh' : did === 'farm' ? 'Tiller Farmland' : here.d.name, 'info');
+        if (did && was !== undefined && this.exposed() && !this.zone.roomAt(px, pz)) DV.UI.notify(did === 'marsh' ? 'The Marsh' : did === 'farm' ? 'Concord Farmland' : here.d.name, 'info');
         if (did) {
           const w = DV.State.data.world;
           (w.visited || (w.visited = {}))[did] = true;
-          if (was !== undefined) DV.Stats.award('sector', did, 'Discovered ' + (did === 'marsh' ? 'the Marsh' : did === 'farm' ? 'Tiller Farmland' : here.d.name));
+          if (was !== undefined) DV.Stats.award('sector', did, 'Discovered ' + (did === 'marsh' ? 'the Marsh' : did === 'farm' ? 'Concord Farmland' : here.d.name));
         }
       }
       const busy = this.busy(px, pz);

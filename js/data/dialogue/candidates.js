@@ -25,7 +25,7 @@
         choices: [
           { text: 'What happens inside?', to: 'inside' },
           { text: 'You don\'t look nervous.', to: 'notnervous', once: 'notnervous' },
-          { text: 'Tell me about the Tellers.', to: 'candor' },
+          { text: 'Tell me about Veracity.', to: 'candor' },
           { text: 'You\'re hiding something.', check: { attr: 'perception', dc: 6 }, to: 'hiding', once: 'hiding' },
           { text: 'Everyone\'s nervous, genius. It\'s everyone\'s first test.', to: 'rude', tag: 'Rude' },
           bye,
@@ -62,7 +62,7 @@
         text: (c) => c.greet({
           first: 'Back again?',
           again: 'Back again?',
-          helped: 'I still owe you for earlier. I don\'t forget debts — it\'s a Teller thing.',
+          helped: 'I still owe you for earlier. I don\'t forget debts — it\'s a Veracity thing.',
           friend: '{name}. Good. Talk to me.',
           cold: 'What.',
         }),
@@ -102,8 +102,8 @@
       envelope_back: { text: '[She stares.] You don\'t start a sentence like that and walk away. ...Fine. When you\'re ready.', onEnter: (c) => c.addRel(-2, true), next: 'hub', nextText: '...' },
       choose: {
         text: (c) => (c.aptDone() && c.mem('sharedHers')
-          ? 'The Tellers. Probably. I like knowing where I stand. Even if I now know the floor isn\'t as solid as they said.'
-          : 'The Tellers, probably. I like knowing where I stand. ...Ask me again after my test.'),
+          ? 'Veracity. Probably. I like knowing where I stand. Even if I now know the floor isn\'t as solid as they said.'
+          : 'Veracity, probably. I like knowing where I stand. ...Ask me again after my test.'),
         next: 'hub', nextText: 'I will.',
       },
       daniel: { text: 'Council son. Quiet. Treats every word like it costs money. If he\'s scared, it isn\'t of the test — it\'s of disappointing someone. Find out who.', next: 'hub', nextText: 'Good advice.' },
@@ -172,11 +172,11 @@
       },
       post_normal: {
         text: (c) => ({
-          abnegation: 'Hearth. [She tilts her head.] I can see it. You held the door for two people this morning and didn\'t notice you did it.',
-          dauntless: 'The Wardens. Huh. You don\'t swagger. That\'s either very good or very bad for them.',
-          erudite: 'Lumen. That tracks. You look at rooms like you\'re counting the exits.',
-          candor: 'The Tellers? [A real smile.] Then I\'ll see you at our tables. Bring thick skin.',
-          amity: 'The Tillers. [She considers that seriously.] You do make people less afraid. I hadn\'t put a word to it.',
+          abnegation: 'Temperance. [She tilts her head.] I can see it. You held the door for two people this morning and didn\'t notice you did it.',
+          dauntless: 'The Steadfast. Huh. You don\'t swagger. That\'s either very good or very bad for them.',
+          erudite: 'Acumen. That tracks. You look at rooms like you\'re counting the exits.',
+          candor: 'Veracity? [A real smile.] Then I\'ll see you at our tables. Bring thick skin.',
+          amity: 'Concord. [She considers that seriously.] You do make people less afraid. I hadn\'t put a word to it.',
         }[c.result()] || 'Huh.'),
         next: 'hub', nextText: 'Do you think it fits?',
       },
@@ -192,7 +192,7 @@
       },
       post_rules: { text: 'Since when do you follow rules? ...Fine. Fair. I\'m not supposed to want to know, either.', next: 'hub', nextText: '...' },
       post_hers: {
-        text: 'The Tellers. Obviously. [Pause.] It also said Lumen. A little. The technician said "that\'s normal" too quickly. I don\'t think he was being honest. [Dry.] Which is ironic, given his clothes.',
+        text: 'Veracity. Obviously. [Pause.] It also said Acumen. A little. The technician said "that\'s normal" too quickly. I don\'t think he was being honest. [Dry.] Which is ironic, given his clothes.',
         onEnter: (c) => { c.setMem('sharedHers', true); c.addTrust(6); },
         next: 'hub', nextText: 'Your secret\'s safe.',
       },
@@ -233,7 +233,7 @@
           bye,
         ],
       },
-      bench_nerv: { text: 'No. Yes. Hearth don\'t — it\'s fine. Thank you for asking. Truly.', next: 'bench', nextText: '...' },
+      bench_nerv: { text: 'No. Yes. Temperance don\'t — it\'s fine. Thank you for asking. Truly.', next: 'bench', nextText: '...' },
       bench_name: { text: 'Daniel. Webb. It\'s — nice to meet you. [He says it like a rule he was taught.]', onEnter: (c) => c.setMem('gaveName', true), next: 'bench', nextText: 'Nice to meet you too.' },
       found: {
         text: '[He\'s crouched in the corner by the stalls, knees drawn up. He startles.] Please — I\'m fine. I\'m just... waiting. Here.',
@@ -241,7 +241,7 @@
         lie: {
           tell: 'He says "fine" to his knees. His hands are white where they hold them.',
           call: 'You\'re not fine, Daniel.',
-          press: '[He hugs his knees tighter.] I am. I will be. That\'s the same thing, in Hearth.',
+          press: '[He hugs his knees tighter.] I am. I will be. That\'s the same thing, in Temperance.',
           truth: '[His voice cracks on the second word.] I\'m not. I haven\'t been fine since breakfast. I think if I stand up I\'ll be sick. [A breath.] Thank you for not pretending I am.',
           onTruth: (c) => c.addRel(3, true),
           back: 'hub', backText: '...',
@@ -253,7 +253,7 @@
           { text: 'I\'ll leave you alone.', end: true },
         ],
       },
-      notfine: { text: 'Hearth are always fine. That\'s practically the motto. "Service before self, and also, always fine."', next: 'hub', nextText: '...' },
+      notfine: { text: 'Temperance are always fine. That\'s practically the motto. "Service before self, and also, always fine."', next: 'hub', nextText: '...' },
       time: { text: '[Quietly.] I know when it is. I\'ve known for a week. I\'ve known for sixteen years, really.', next: 'hub', nextText: 'Then why are you here?' },
       hub: {
         text: (c) => (c.flag('daniel_reason') ? '[He looks up.] You came back.' : '[He hugs his knees tighter.] ...Yes?'),
@@ -264,7 +264,7 @@
           { text: 'The test reads tendencies, not loyalty. And skipping it gets you "reviewed" anyway — you\'d be giving them exactly what you fear.', check: { attr: 'intelligence', dc: 6 }, to: 'conv_logic', if: (c) => c.flag('daniel_reason') },
           { text: 'I\'m scared too. Everyone goes in scared. That\'s the only way anyone goes in.', check: { attr: 'resolve', dc: 6 }, to: 'conv_courage', if: (c) => c.flag('daniel_reason') },
           { text: 'I\'ve seen a list. Your name is on it — "additional review." Hiding won\'t protect you.', to: 'conv_truth', if: (c) => c.flag('daniel_reason') && c.flag('read_envelope'), tag: 'Truth' },
-          { text: 'Get up. You\'re Hearth — think of the people waiting on you.', to: 'conv_push', if: (c) => c.flag('daniel_reason'), tag: 'Intimidate' },
+          { text: 'Get up. You\'re Temperance — think of the people waiting on you.', to: 'conv_push', if: (c) => c.flag('daniel_reason'), tag: 'Intimidate' },
           { text: 'Then don\'t go. Choose tomorrow without the test.', to: 'dontgo', if: (c) => c.flag('daniel_reason') && !c.mem('toldDontGo') },
           { text: 'I\'ll come back.', end: true },
         ],
@@ -288,7 +288,7 @@
       },
       pushed_early: { text: '...Thank you for your concern. [He turns his face to the wall.]', onEnter: (c) => c.addRel(-5), end: true },
       reason: {
-        text: '[A long breath.] My father sits on the Council. Everyone knows what our family is supposed to be. If the test says I\'m not Hearth — if it says anything else — everyone will know I never really was. [Smaller.] And there are rumors. Results that come back "wrong." Candidates who get "reviewed." Whose families stop saying their names.',
+        text: '[A long breath.] My father sits on the Council. Everyone knows what our family is supposed to be. If the test says I\'m not Temperance — if it says anything else — everyone will know I never really was. [Smaller.] And there are rumors. Results that come back "wrong." Candidates who get "reviewed." Whose families stop saying their names.',
         onEnter: (c) => {
           c.setFlag('daniel_reason');
           c.setObj('cold_feet', 'find', 'done', 'Daniel is hiding because his father is on the Council, and he fears what the test might reveal — and what happens to "wrong" results.');
@@ -316,15 +316,15 @@
           bye,
         ],
       },
-      w_fine: { text: 'Hearth are always fine. [This time it sounds like a joke.]', next: 'waiting', nextText: 'Ha.' },
-      w_choose: { text: 'Hearth. I think. Or I think I think. Ask me again after.', next: 'waiting', nextText: 'I will.' },
+      w_fine: { text: 'Temperance are always fine. [This time it sounds like a joke.]', next: 'waiting', nextText: 'Ha.' },
+      w_choose: { text: 'Temperance. I think. Or I think I think. Ask me again after.', next: 'waiting', nextText: 'I will.' },
       after: {
         text: (c) => (c.mem('pushed')
-          ? '[He looks dazed, but steadier.] I did it. You were right to push me. I didn\'t like it. I\'m glad you did. [Pause.] The technician said "Hearth." Then she looked at me like she wanted to say more — and didn\'t.'
-          : '[He looks dazed, but steadier.] I did it. It was... a room full of people and only one door. I held it open. [Quietly.] The technician — Dawson — said "Hearth." And then she looked at me like she wanted to say more. And didn\'t.'),
+          ? '[He looks dazed, but steadier.] I did it. You were right to push me. I didn\'t like it. I\'m glad you did. [Pause.] The technician said "Temperance." Then she looked at me like she wanted to say more — and didn\'t.'
+          : '[He looks dazed, but steadier.] I did it. It was... a room full of people and only one door. I held it open. [Quietly.] The technician — Dawson — said "Temperance." And then she looked at me like she wanted to say more. And didn\'t.'),
         onEnter: (c) => {
           c.setMem('thanked', true);
-          c.setObj('cold_feet', 'after', 'done', 'Daniel took his test. The technician recorded Hearth.');
+          c.setObj('cold_feet', 'after', 'done', 'Daniel took his test. The technician recorded Temperance.');
           c.completeQuest('cold_feet', c.mem('pushed') ? 'pushed' : 'supported');
         },
         choices: [
@@ -340,8 +340,8 @@
           bye,
         ],
       },
-      after_choose: { text: 'Hearth. Probably. Because I want to, now — not because I\'m afraid not to. That\'s different. You made it different.', next: 'after_hub', nextText: 'Good.' },
-      missed: { text: '[He doesn\'t look up.] Noon came and went. They\'ll test me at the Hub now. "Under supervision." [Quietly.] It\'s fine. Hearth are always fine.', end: true },
+      after_choose: { text: 'Temperance. Probably. Because I want to, now — not because I\'m afraid not to. That\'s different. You made it different.', next: 'after_hub', nextText: 'Good.' },
+      missed: { text: '[He doesn\'t look up.] Noon came and went. They\'ll test me at the Hub now. "Under supervision." [Quietly.] It\'s fine. Temperance are always fine.', end: true },
     },
   });
 
@@ -384,13 +384,13 @@
           { text: 'Where did you last have it?', to: 'last' },
           { text: 'You emptied your pockets at security? Then someone swept it up.', check: { attr: 'perception', dc: 5 }, to: 'insight', if: (c) => c.mem('heardLast') && c.qObj('lost_bird', 'storage') === 'hidden' },
           { text: 'Nervous about the test?', to: 'nervous', if: (c) => !c.aptDone() },
-          { text: 'Tell me about the Tillers.', to: 'amity' },
+          { text: 'Tell me about Concord.', to: 'amity' },
           bye,
         ],
       },
       last: { text: 'In the lobby, by the kiosk. Then I checked in, and at security the guard made me empty my pockets into a tray — and I was so flustered getting my badge clipped back on that... I don\'t know.', onEnter: (c) => c.setMem('heardLast', true), next: 'hub', nextText: 'Hm.' },
       insight: { text: 'Swept — the custodian! Gus! He sweeps up everything. Oh — I\'d never dare ask him. He looks like a bear that\'s tired of bees.', onEnter: (c) => { c.activate('lost_bird', 'storage', 'Lucy emptied her pockets at security. The custodian, Gus, sweeps up everything — and keeps it in the storage room.'); c.xp(10); }, next: 'hub', nextText: 'I\'ll ask him.' },
-      nervous: { text: 'Terrified! But the Tillers say fear is just excitement that forgot to breathe. So I\'m breathing. Very loudly. Sorry.', next: 'hub', nextText: 'Keep breathing.' },
+      nervous: { text: 'Terrified! But Concord say fear is just excitement that forgot to breathe. So I\'m breathing. Very loudly. Sorry.', next: 'hub', nextText: 'Keep breathing.' },
       amity: { text: 'Orchards and long tables and everyone talking at once. We settle arguments with songs. Well — we try. Sometimes the songs become arguments.', next: 'hub', nextText: 'Sounds nice.' },
       return: {
         text: '[Her eyes go wide.] You found it! You — that\'s it, that\'s really it!',
@@ -438,7 +438,7 @@
         end: true,
       },
       thanks: {
-        text: (c) => (c.aptDone() ? 'My brave little bird came in with me. I think it helped. Don\'t tell the Lumen — they\'ll want to study it.' : 'My brave little bird is back. I\'ll be brave for both of us now.'),
+        text: (c) => (c.aptDone() ? 'My brave little bird came in with me. I think it helped. Don\'t tell the Acumen — they\'ll want to study it.' : 'My brave little bird is back. I\'ll be brave for both of us now.'),
         choices: [bye],
       },
       kept: {
@@ -474,7 +474,7 @@
         ],
       },
       brave: { text: 'Prove it.', next: 'dare', nextText: 'How?' },
-      lost: { text: 'Ha! Honest. The Tellers\'d like you. [He grins.] Still. Want to be brave for a minute?', next: 'dare', nextText: 'Depends.' },
+      lost: { text: 'Ha! Honest. Veracity\'sd like you. [He grins.] Still. Want to be brave for a minute?', next: 'dare', nextText: 'Depends.' },
       who: { text: 'Nate Russo. Future legend. Current candidate. You?', next: 'dare', nextText: '{name}.' },
       dare: {
         text: 'Here\'s a dare. Staff break room, east wing. Coffee machine. STAFF coffee — the real stuff, not this water-cooler swill. Get me a cup without anyone catching you.',
@@ -492,7 +492,7 @@
         choices: [
           { text: 'About that dare...', to: 'dare', if: (c) => !c.qStarted('initiation') },
           { text: 'Where exactly is the coffee?', to: 'where', if: (c) => c.qActive('initiation') && !c.has('coffee') },
-          { text: 'What\'s Warden really like?', to: 'dauntless' },
+          { text: 'What\'s Steadfast really like?', to: 'dauntless' },
           { text: 'I could take you.', check: { attr: 'strength', dc: 7 }, to: 'take', once: 'take' },
           { text: 'Nervous about the test?', to: 'nervous', if: (c) => !c.aptDone() },
           bye,
@@ -511,7 +511,7 @@
         ],
       },
       stole: {
-        text: 'LEGEND. [He drinks it in one go and immediately regrets it.] Hot. Very hot. Worth it. You\'re definitely the Wardens. Or a thief. Same thing some days.',
+        text: 'LEGEND. [He drinks it in one go and immediately regrets it.] Hot. Very hot. Worth it. You\'re definitely the Steadfast. Or a thief. Same thing some days.',
         onEnter: (c) => {
           c.take('coffee');
           c.setObj('initiation', 'return', 'done');

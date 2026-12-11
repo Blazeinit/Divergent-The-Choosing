@@ -6,8 +6,8 @@
      cows, goats and sheep grazing their pastures, hens round the coops: one
      instanced mesh a kind, each beast wandering about in its field, head down
      to eat now and then, lifting it to look at you when you come near
-     the Tillers in the fields by day (hoeing, picking, carrying a basket), grey
-     Hearth in the allotments, a word for you when you talk to them (E)
+     Concord in the fields by day (hoeing, picking, carrying a basket), grey
+     Temperance in the allotments, a word for you when you talk to them (E)
 
    Everything is made when you come within reach of it and let go after, so a
    farmland's worth of beasts and people costs a few dozen of each at a time.

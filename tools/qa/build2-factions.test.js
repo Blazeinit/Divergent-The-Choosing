@@ -1,4 +1,4 @@
-// Build 2, after the ceremony: the Warden way in (catch the moving train, jump to the roof,
+// Build 2, after the ceremony: the Steadfast way in (catch the moving train, jump to the roof,
 // step off the ledge into the net, the Hollow) including the ways it goes wrong, and the arrival in
 // each of the other four Houses — each ending on the Build 2 banner, and a save made after it
 // loading back into free roam rather than replaying the scene.
@@ -15,7 +15,7 @@ L.run('Build 2: getting into your House', async (p, T, errs) => {
     DV.Chapter.start(id, { instant: true });
   }, [id, f]);
 
-  /* ---------- the Wardens: missing the train ---------- */
+  /* ---------- the Steadfast: missing the train ---------- */
   await start('dauntless_run', 'dauntless');
   await L.until(p, () => DV.Chapter.id === 'dauntless_run' && DV.Game.state === 'playing');
   const miss = await ev(() => { let n = 0; while (!DV.Dialogue.isActive() && n++ < 2000) QA.step(0.05); return [DV.Chapter.flag('missed'), DV.Dialogue.active && DV.Dialogue.active.tree.id]; });
@@ -60,9 +60,9 @@ L.run('Build 2: getting into your House', async (p, T, errs) => {
   const name = await ev(() => { QA.pick('put me down'); QA.step(1); return [DV.State.data.story.dauntlessName, !!DV.State.flag('first_jumper'), !!DV.State.flag('dauntless_new_name')]; });
   T.ok(['Ember', 'Kestrel', 'Gale', 'Flint'].includes(name[0]) && name[1] && name[2], 'first in the water — and on the roster as "' + name[0] + '", a watch-name');
   await ev(() => { DV.Player.place(30, 9, 0.3); });
-  T.ok(await L.until(p, () => !!document.getElementById('banner'), 60000), 'the Hollow, the rift, Mark\'s welcome — WELCOME TO THE WATCH');
-  T.eq(await ev(() => DV.Quests.q('new_faction').state), 'complete', 'Build 2 complete (Warden)');
-  T.eq(await ev(() => DV.State.data.player.outfit), 'dauntless', 'and you\'re in Warden black');
+  T.ok(await L.until(p, () => !!document.getElementById('banner'), 60000), 'the Hollow, the rift, Mark\'s welcome — WELCOME TO STEADFAST');
+  T.eq(await ev(() => DV.Quests.q('new_faction').state), 'complete', 'Build 2 complete (Steadfast)');
+  T.eq(await ev(() => DV.State.data.player.outfit), 'dauntless', 'and you\'re in Steadfast black');
 
   /* ---------- the other four ---------- */
   const tasks = {

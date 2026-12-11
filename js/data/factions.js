@@ -13,68 +13,68 @@
     list: {
       abnegation: {
         id: 'abnegation',
-        name: 'Hearth',
-        virtue: 'The Keepers',
-        motto: 'Keep the fire for others.',
+        name: 'Temperance',
+        virtue: 'Restraint',
+        motto: 'Take less. Leave enough.',
         color: '#8d8d86',
         accent: '#b9b8ae',
         description:
-          'Hearth swore, after the Quieting, that no one in Halcyon would go cold or hungry while one of them had a coal to share. They run the ration halls, the housing lists and the Council\'s kitchens, wear undyed wool and patched elbows, and take the last seat at every table. The Council sits in their meeting house because nobody else would agree to sit anywhere.',
-        future: 'Community, the Council, rations and housing, care, quiet authority.',
+          'In the first winter after the Quieting, the granary on Hale Street held enough for half the city. The keepers took the same share as the youngest child in the queue, wrote every loaf in a tally book, and three of them starved with the keys in their pockets rather than open the door for themselves. The ones who lived through the Tally Winter swore to the tally: take less, leave enough, and write it down so no one can say otherwise. They are Temperance.\n\nThey run the ration halls, the housing lists and the Council, which has met in their tally house for a hundred years because no other House would trust any other to hold the book. They wear undyed wool and a knotted cord at the wrist, one knot for every debt they have forgiven, and eat last at every table. Their doors are never locked. Their second book, the one that counts people rather than bread, is.',
+        future: 'The Council, the ration halls, the housing lists, the tally books, quiet authority.',
       },
       dauntless: {
         id: 'dauntless',
-        name: 'Wardens',
-        virtue: 'The Watch',
-        motto: 'Hold the line.',
+        name: 'Steadfast',
+        virtue: 'Endurance',
+        motto: 'Hold until morning.',
         color: '#2a2a2a',
         accent: '#c4432c',
         description:
-          'The Wardens keep the Wall, the lake lamps and the night. They were the ones who climbed the Wall the year it was finished and stayed up there, and every Warden since has earned their brass ring by standing a Long Night alone on it. Rust-red coats, slate and leather; drills on the Wall stairs at dawn; loud in the Hollow, silent on watch.',
-        future: 'The Wall, combat, climbing, the Long Night, the Watch\'s night patrols.',
+          'The night the Wall was finished, something came out of the dark beyond it: nobody living agrees what. Forty people climbed the new stone with lamps and held the top until dawn. Thirty-one came down. They are the Steadfast, and every Steadfast since has earned the name the same way: one Long Night alone on the Wall, with one torch that must not go out.\n\nThey live in the Hollow, the old quarry cut under the Wall, drill on its stairs at first light and walk its top all night. Rust-red coats, slate and leather, a brass ring on a cord for every Long Night stood; a watch-name if they want one. Loud in the Hollow, silent on the stone. In a hundred years none of them has been past the Wall, and the oldest of them no longer say out loud which way they think it faces.',
+        future: 'The Wall, the Long Night, the watch, climbing, combat, the lake lamps.',
       },
       erudite: {
         id: 'erudite',
-        name: 'Lumen',
-        virtue: 'The Lamplighters',
-        motto: 'Light is owed to everyone.',
+        name: 'Acumen',
+        virtue: 'Insight',
+        motto: 'Mend what is broken. Know why it broke.',
         color: '#2f5f9e',
         accent: '#8fb6e3',
         description:
-          'Lumen keep Halcyon\'s power, its wires and pumps, its archive and its schools, and the Lantern House, where every seventeen-year-old sits the Reading. They dress in grey-blue with brass instruments at the belt, speak carefully, and measure everything twice. The drones that hum over the streets at night are theirs.',
-        future: 'The Lantern House, engineering, the archive, the drones, the Reading itself.',
+          'For eighteen months after the Quieting there was no light in Halcyon after dark. Then a few hundred people who could still read a schematic walked out to the dead turbines on the lake, rebuilt them by hand from what they could salvage, and on the first night of the Turbine Year a single bulb came on in the hall that became the Loomhouse. They are Acumen.\n\nThey keep the power, the pumps, the wires, the archive and the schools; the drones that hum over the streets at night are theirs. Grey-blue coats, a pencil and a screwdriver on every belt, a habit of measuring everything twice. They built the great Loom the Reading is given in, out of the old city\'s broadcast gear. They know better than anyone what it does.',
+        future: 'the Loomhouse, the turbines and wires, the archive, the drones, the Reading itself.',
       },
       candor: {
         id: 'candor',
-        name: 'Tellers',
-        virtue: 'The Record',
-        motto: 'Say it plain, and sign it.',
+        name: 'Veracity',
+        virtue: 'Truthfulness',
+        motto: 'Say it, sign it, stand by it.',
         color: '#e8e6e0',
         accent: '#1b1b1b',
         description:
-          'The Tellers keep the Register: every oath, every sale of land, every hearing and every quarrel that went to the Hall, written down and read aloud. They print the Daily Tell, sit as judges, and will say to your face what anyone else would say behind your back. Ink-black coats, white collars, a pen on a cord.',
-        future: 'The Register, hearings, the Daily Tell, the art of the sworn statement.',
+          'In the dark years, rumour killed more people than hunger did. The worst was the Pump Riot, when someone shouted that the north pumps were poisoned and two hundred people died fighting over the south ones, which were. Afterwards a schoolteacher named Odile Marsh set a table in the square with a book on it and began writing down what people said had happened, with their names, and reading it aloud at noon. Those who swore to the book are Veracity.\n\nThey keep the Register: every oath, every land sale, every hearing, every quarrel that went to the Hall. They print the Daily Tell and sit as judges. Ink-black coats, white collars, a pen on a cord; their children learn to sign before they can write. A novice\'s rite is to stand in the square and read their own Register page aloud, all of it. Some pages, everyone knows, are sealed.',
+        future: 'The Register, the hearings, the Daily Tell, the sworn statement, the Hall.',
       },
       amity: {
         id: 'amity',
-        name: 'Tillers',
-        virtue: 'The Growers',
-        motto: 'Plant what you\'ll never eat.',
+        name: 'Concord',
+        virtue: 'Harmony',
+        motto: 'Settle it in the field.',
         color: '#c9762a',
         accent: '#e2b23f',
         description:
-          'The Tillers took the poisoned fields outside the inner wall and made them grow again; Halcyon eats because of them. They farm, mend, sing at the harvest and settle their quarrels in a circle under the orchard trees until everyone can live with the answer. Ochre and green work clothes, hats against the sun, dirt under the nails.',
-        future: 'The fields, the orchards, mending and making, the harvest circles, peace.',
+          'The Quieting left the fields past the inner wall under a grey ash that killed whatever was sown in it. In the second spring a few hundred people walked out anyway with seed in their pockets and spades on their shoulders, turned the ash under by hand, and brought the first harvest back through the gate on their backs. They are Concord.\n\nThey farm the fields and orchards, run the mills and the barges, and feed the city; they sing at the harvest and settle every quarrel in the circle under the orchard trees, where nobody leaves until everyone can live with the answer. Ochre and green work clothes, wide hats, dirt under the nails. Each novice plants a tree they will never eat from. The calm of the circle is real. So, some say, is what goes into the bread to help it.',
+        future: 'The fields and orchards, the mills, the circle, mending and making, the harvest.',
       },
       factionless: {
         id: 'factionless',
         name: 'Unsworn',
-        virtue: 'The Oathless',
+        virtue: 'No oath',
         motto: '—',
         color: '#6b5a48',
         accent: '#9a8873',
         description:
-          'Those who never swore, broke their oath, or were sent away from their House. They live in the ruined wards past the old rail yards, do the work the Houses won\'t put their names to, and trade at night under one lamp somebody wired off the old mains. No colours. Whatever keeps the rain off.',
+          'Those who never swore, broke their oath, or were sent away from their House. They live in the ruined wards past the old rail yards, do the work the Houses won\'t put their names to, and trade at night under one lamp somebody wired off the old mains. No colours. Whatever keeps the rain off. The Unsworn keep no book, they say, so nobody can burn it.',
         future: 'Survival, salvage, the night markets, knowing who\'s owed what.',
       },
       neutral: {
@@ -245,41 +245,36 @@
   /* The manifestos: what each House tells its children, in its own voice. Read in the
      Codex (and the Houses page) — the founding words every novice is made to learn. */
   DV.Factions.list.abnegation.manifesto =
-    'We do not ask what the city owes us. We ask what we owe the city, and we pay it before breakfast.\n\n' +
-    'The founders saw that every war began with someone who wanted more: more food, more room, more of other people\'s attention. ' +
-    'So we keep less. We wear grey so no one is looked at longer than anyone else. We cover our mirrors so we do not forget the faces across the table. ' +
-    'We govern because no one else would take a job with no reward in it.\n\n' +
-    'A Hearth house is never locked. If you come to our door hungry, you will leave fed, and nobody will write down your name.\n\n' +
-    'Service before self. Not because the self is nothing — because it is never the only one in the room.';
+    'Count it. Share it. Write it down.\n\n' +
+    'We remember the Tally Winter, and the three who died with the granary keys in their pockets. They could have eaten. They counted instead, and the city lived. ' +
+    'Everything we have is on loan from the person behind us in the queue.\n\n' +
+    'So we take less, and we leave enough. We knot a cord for every debt we let go, and we wear the cords where people can see them. We sit on the Council because somebody must hold the book, and we would rather it were someone who expects nothing from it.\n\n' +
+    'Take less. Leave enough. The tally is how the city remembers it is still a city.';
   DV.Factions.list.dauntless.manifesto =
-    'Bravery is not the absence of fear. It is what you do with your hands while the fear is talking.\n\n' +
-    'Fear does not go away. You learn to stand next to it. You stand your Long Night on the Wall because somebody has to; you climb because the stair is there; ' +
-    'you walk the beam in the simulation because one day there will be a real one and nobody to tell you it isn\'t real.\n\n' +
-    'We guard the Wall so the rest of the city can sleep. We are loud because silence is where cowardice hides. ' +
-    'We fight each other in the Hollow so that we never have to wonder what we would do.\n\n' +
-    'Fear is a choice. Choose again, every day, and keep choosing.';
+    'Forty went up. Thirty-one came down. We say all forty names at every muster.\n\n' +
+    'We do not promise to be fearless. We promise to stay. The torch in your hand, the stone under your feet, the dark in front of you, and the whole city asleep behind you because you are there.\n\n' +
+    'Every one of us has stood a Long Night alone. Every one of us has wanted to come down before dawn, and not come down. That is the only thing the ring on the cord means.\n\n' +
+    'Hold until morning. Morning always comes. Somebody has to be there when it does.';
   DV.Factions.list.erudite.manifesto =
-    'Ignorance is the root of every cruelty. A man who does not understand his neighbour fears him; a city that does not understand itself tears itself apart.\n\n' +
-    'So we read. We measure. We test everything twice, and the second time we test the test. ' +
-    'We built the water plant, the clinics, the draughts and the simulations, and we will build what comes after them.\n\n' +
-    'We wear blue because it calms the mind, and a calm mind sees further. We keep our libraries open because knowledge locked away is only another kind of ignorance.\n\n' +
-    'Knowledge is order. Order is peace. Whoever understands the most must be trusted to decide the most — and we intend to understand everything.';
+    'For eighteen months this city had no light. We gave it back, by hand, out of salvage, and we have kept it burning every night since.\n\n' +
+    'Anything that breaks can be understood, and anything understood can be mended: a turbine, a pump, a fever, a city. ' +
+    'So we measure twice, we write it down, and we teach every child who will sit still long enough to read a circuit.\n\n' +
+    'We built the Loom in the Loomhouse so that every seventeen-year-old in Halcyon could be known, and placed where they will do the most good. Knowing people is only another kind of mending.\n\n' +
+    'Mend what is broken. Know why it broke. And never let the lights go out again.';
   DV.Factions.list.candor.manifesto =
-    'Lies are the first weapon. Every betrayal, every war, every cruelty hides behind something someone said that was not true.\n\n' +
-    'So we say what is true. When it is kind and when it is not. When it costs us and when it costs you. ' +
-    'Black and white, because the truth does not come in shades; only the excuses do.\n\n' +
-    'We keep the courts because a judge who can lie is not a judge. We drink the draught in front of our own families so they know we have nothing in our pockets.\n\n' +
-    'Say it plainly. Say it to their face. If you would not say it to their face, ask yourself why — and then say that.';
+    'The Pump Riot killed two hundred people, and not one of them died of thirst. They died of a sentence someone shouted.\n\n' +
+    'So we write everything down. Who said it, when, and under what name. We read the Register aloud at noon in the square so that no one can say later that it was never said.\n\n' +
+    'A thing signed is a thing you will stand next to when it is read back to you. We sign everything. We stand next to all of it. We do not care whether the truth is kind; we care whether it is written.\n\n' +
+    'Say it. Sign it. Stand by it.';
   DV.Factions.list.amity.manifesto =
-    'Aggression is a weed. Pull it while it is small, before it roots in the heart and chokes everything else.\n\n' +
-    'We farm the land beyond the city because people who grow their own bread have less to fight about. ' +
-    'We decide together, around the table, until everyone at it can live with the answer. It takes longer. It lasts.\n\n' +
-    'We do not lock doors and we do not keep weapons. When someone is angry we sit with them until they are not. ' +
-    'When someone is hurt we bring them in from the field and mend what we can with what grows.\n\n' +
-    'Peace is a harvest. Nobody can bring it in alone, and nobody goes hungry while it lasts.';
+    'The ash was a foot deep and nothing grew in it. We turned it under anyway, by hand, and in the autumn we carried the first sacks home through the gate.\n\n' +
+    'Every quarrel is a field gone to weeds. You do not burn the field; you get down in it together and pull, until there is room for something to grow. ' +
+    'That is the circle. Nobody leaves it angry, because nobody leaves it until they are not.\n\n' +
+    'We plant trees we will never eat from. We feed people we will never meet. We bring the harvest in together and nobody goes hungry while it lasts.\n\n' +
+    'Settle it in the field. Not in the street, not in the Hall. In the field, with your hands in the same dirt.';
   DV.Factions.list.factionless.manifesto =
     'Nobody wrote this down for us. Nobody had to.\n\n' +
-    'We are the ones who failed novitiate, or left, or were never wanted. We drive the buses and clear the rubble and mop the floors of buildings that pretend we are not in them. ' +
-    'The Hearth bring us bread on Tuesdays. Everyone else looks at the pavement.\n\n' +
-    'But there are a lot of us now. More every year. And people who have nothing left to lose are the only people in this city who are truly free to choose.';
+    'We are the ones who never swore, or broke it, or were sent away. We drive the buses and clear the rubble and mop the floors of buildings that pretend we are not in them. ' +
+    'Temperance brings bread on Tuesdays. Everyone else looks at the pavement.\n\n' +
+    'We keep no book, so nobody can burn it. And there are a lot of us now, more every year, and people with no oath to keep are the only people in this city who are free to choose one.';
 })();

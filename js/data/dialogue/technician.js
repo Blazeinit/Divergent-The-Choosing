@@ -61,7 +61,7 @@
           { text: 'Can I fail?', to: 'fail' },
           { text: 'What\'s actually in the draught?', check: { attr: 'intelligence', dc: 6 }, to: 'serum', once: 'serum' },
           { text: 'You seem nervous.', check: { attr: 'perception', dc: 6 }, to: 'nervous', once: 'nervous' },
-          { text: 'Were you always Lumen?', to: 'amityborn', once: 'amity' },
+          { text: 'Were you always Acumen?', to: 'amityborn', once: 'amity' },
           { text: 'What is Protocol D?', to: 'pd', if: (c) => (c.qStarted('protocol_d') || c.flag('read_envelope')) && !c.mem('askedPD') },
           { text: 'I\'m ready.', to: 'go' },
           { text: 'Not yet. I need a minute.', to: 'notyet' },
@@ -87,7 +87,7 @@
         onEnter: (c) => { c.setFlag('claire_hinted'); c.addRel(2); },
         next: 'ready_q', nextText: '...Okay.',
       },
-      amityborn: { text: 'Tiller-born. Orchards, songs, sticky fingers. I transferred because I wanted to understand why people are the way they are. Now I spend my days watching sixteen-year-olds dream. [She smiles.] It\'s not so far from orchards.', onEnter: (c) => c.addRel(3), next: 'ready_q', nextText: 'That\'s nice.' },
+      amityborn: { text: 'Concord-born. Orchards, songs, sticky fingers. I transferred because I wanted to understand why people are the way they are. Now I spend my days watching sixteen-year-olds dream. [She smiles.] It\'s not so far from orchards.', onEnter: (c) => c.addRel(3), next: 'ready_q', nextText: 'That\'s nice.' },
       pd: {
         text: '[She freezes, the clipboard halfway to the desk.] Where — no. Don\'t answer that. Not in here. [She glances at the mirror.] Ask me later. If there is a later.',
         onEnter: (c) => { c.setMem('askedPD', true); c.setFlag('asked_claire_pd'); },
@@ -190,14 +190,14 @@
           { text: 'Who else knows?', to: 'div_who', if: (c) => c.divergent() },
           { text: 'Do results ever surprise you?', to: 'surprise', if: (c) => !c.divergent() },
           { text: 'What is Protocol D?', to: 'pd_after', if: (c) => c.flag('asked_claire_pd') && !c.mem('pdAfter') },
-          { text: 'Tell me about the Tillers.', to: 'amityborn2' },
+          { text: 'Tell me about Concord.', to: 'amityborn2' },
           bye,
         ],
       },
       ceremony: { text: 'Oathday at the Hub. Five bowls: stones, water, glass, earth, coals. A knife. A drop of your blood in the bowl you choose. Oath over kin, they say — but it\'s your blood. Remember whose it is.', next: 'after', nextText: 'I will.' },
       div_more: { text: 'Not here. Not today. [She lowers her voice.] Be ordinary. Be boring. Don\'t let anyone see you do anything... twice. Some Houses will be safer for you than others. I can\'t tell you which.', next: 'after', nextText: '...' },
       div_who: { text: 'You. Me. Whoever you choose to tell. Choose very, very carefully.', next: 'after', nextText: 'I will.' },
-      surprise: { text: 'Every day. A Warden boy who held the dog\'s head in his lap. A Teller girl who lied beautifully for a stranger. People are never just one thing. The test only has to pretend they are.', next: 'after', nextText: '...' },
+      surprise: { text: 'Every day. A Steadfast boy who held the dog\'s head in his lap. A Veracity girl who lied beautifully for a stranger. People are never just one thing. The test only has to pretend they are.', next: 'after', nextText: '...' },
       pd_after: {
         text: (c) => (c.divergent()
           ? '[She checks the mirror is dark before she answers.] It\'s the procedure for people like you. Reported, labeled, watched through novitiate. I didn\'t report you. That\'s all you need to know.'

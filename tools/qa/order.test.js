@@ -1,4 +1,4 @@
-// Lumen's police (js/game/order.js): the Order Station on Arbor with its guards and vans, patrols
+// Acumen's police (js/game/order.js): the Order Station on Arbor with its guards and vans, patrols
 // on the pavements, drones over the streets; a word with an officer, a stop (name and House), a
 // drone's scan, and what happens when the Office has noticed you too much (two hours at the station).
 const L = require('./lib.js');
@@ -15,7 +15,7 @@ L.run('public order: the station, patrols, drones, stops', async (p, T, errs) =>
   const talk = await ev(() => { const o = DV.Order.active(); const m = o.squads[0].members[0]; o.talkTo(m); return { on: DV.Dialogue.isActive(), tree: DV.Dialogue.active && DV.Dialogue.active.tree.id, state: DV.Game.state }; });
   T.ok(talk.on && talk.tree === 'order_officer' && talk.state === 'dialogue', 'E on an officer: a word with them', talk);
   const said = await ev(() => [QA.pick('Who gives you'), QA.pick('Right')]);
-  T.ok(said.every((x) => /^ok/.test(x)), 'who gives the orders (Lumen runs it; Warden walks it)', said);
+  T.ok(said.every((x) => /^ok/.test(x)), 'who gives the orders (Acumen runs it; Steadfast walks it)', said);
   await ev(() => QA.end());
   // a stop: name and House
   const stop = await ev(() => {

@@ -6,10 +6,10 @@
   const DV = window.DV;
   const U = DV.U;
   const el = U.el;
-  // the colour each House reads in on the menu (the Tellers' black would vanish: its white instead)
+  // the colour each House reads in on the menu (Veracity's black would vanish: its white instead)
   const FC = { abnegation: '#c9c7bb', dauntless: '#e0553a', erudite: '#8fb6e3', candor: '#ecebe4', amity: '#e8b84a' };
-  // the House lamps of Oathday (js/game/build2.js has their glass)
-  const BOWLS = { abnegation: 'the plain lamp', dauntless: 'the red lamp', erudite: 'the blue lamp', candor: 'the banded lamp', amity: 'the green lamp' };
+  // the Houses' bands at the Banding (js/game/build2.js has their inks)
+  const BOWLS = { abnegation: 'the grey band', dauntless: 'the red band', erudite: 'the blue band', candor: 'the black band', amity: 'the green band' };
 
   const Menus = {
     /* ------------------------------ main menu ------------------------------ */
@@ -33,7 +33,7 @@
         '<div class="mm-foot"><span class="foot"></span><span class="keys"></span></div>';
       DV.Tex.drawEmblem(m.querySelector('.rule canvas').getContext('2d'), 'seal', 52, '#b8873e');
       DV.UI.ornate(m.querySelector('.reel-cap'));
-      // the lamps of Oathday, in the reel's order (and the city first); each cuts to its highlight
+      // the Houses' sigils, in the reel's order (and the city first); each cuts to its highlight
       const sig = m.querySelector('.sigils');
       (DV.Reel ? DV.Reel.SEGMENTS : []).forEach((S) => {
         const f = S.faction || '';
@@ -108,35 +108,19 @@
     },
 
     // the bowls of Oathday, seen a little from above (f: the House, '' for the city's own mark)
-    drawBowl(g, f, W, H) { // (the House lamps of Oathday, as the Oath Stair has them; '' for the city's own mark)
+    drawBowl(g, f, W, H) { // (each House's sigil over the band of its ink; '' for the city's own mark)
       g.clearRect(0, 0, W, H);
       if (!f) { this.drawCity(g, W, H); return; }
-      const cx = W / 2, TAU = Math.PI * 2, base = H * 0.9, top = H * 0.14;
-      const col = '#' + DV.Build2.BOWL[f].color.toString(16).padStart(6, '0');
-      // the light it throws
-      const halo = g.createRadialGradient(cx, H * 0.5, 2, cx, H * 0.5, W * 0.5);
-      halo.addColorStop(0, col + 'aa'); halo.addColorStop(0.45, col + '33'); halo.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = halo; g.fillRect(0, 0, W, H);
-      const iron = (x0, y0, x1, y1) => { const m = g.createLinearGradient(x0, 0, x1, 0); m.addColorStop(0, '#1d1a17'); m.addColorStop(0.45, '#6b6258'); m.addColorStop(1, '#1d1a17'); g.fillStyle = m; g.fillRect(x0, y0, x1 - x0, y1 - y0); };
-      // the foot and the stem
-      g.fillStyle = 'rgba(0,0,0,0.5)'; g.beginPath(); g.ellipse(cx, base + 2, W * 0.2, H * 0.04, 0, 0, TAU); g.fill();
-      iron(cx - W * 0.16, base - H * 0.05, cx + W * 0.16, base);
-      iron(cx - W * 0.03, base - H * 0.2, cx + W * 0.03, base - H * 0.05);
-      // the glass: the House's colour, lit from inside
-      const gx0 = cx - W * 0.13, gx1 = cx + W * 0.13, gy0 = top + H * 0.16, gy1 = base - H * 0.2;
-      const gl = g.createLinearGradient(gx0, 0, gx1, 0);
-      gl.addColorStop(0, '#000'); gl.addColorStop(0.3, col); gl.addColorStop(0.55, '#fff4dc'); gl.addColorStop(0.8, col); gl.addColorStop(1, '#000');
-      g.globalAlpha = 0.9; g.fillStyle = gl; g.fillRect(gx0, gy0, gx1 - gx0, gy1 - gy0); g.globalAlpha = 1;
-      // the flame
-      const fy = (gy0 + gy1) / 2 + 4, fl = g.createRadialGradient(cx, fy, 1, cx, fy, W * 0.08);
-      fl.addColorStop(0, '#ffffff'); fl.addColorStop(0.4, '#ffd27a'); fl.addColorStop(1, 'rgba(255,140,40,0)');
-      g.fillStyle = fl; g.beginPath(); g.ellipse(cx, fy, W * 0.035, H * 0.11, 0, 0, TAU); g.fill();
-      // the cage, the cap and the ring
-      g.strokeStyle = '#26221e'; g.lineWidth = 2;
-      for (const x of [gx0, cx - W * 0.045, cx + W * 0.045, gx1]) { g.beginPath(); g.moveTo(x, gy0); g.lineTo(x, gy1); g.stroke(); }
-      iron(gx0 - 3, gy1, gx1 + 3, gy1 + 4);
-      g.fillStyle = '#2e2924'; g.beginPath(); g.moveTo(gx0 - 4, gy0); g.lineTo(cx, top + H * 0.04); g.lineTo(gx1 + 4, gy0); g.closePath(); g.fill();
-      g.strokeStyle = '#4a433b'; g.lineWidth = 2; g.beginPath(); g.ellipse(cx, top + H * 0.02, W * 0.035, H * 0.03, 0, 0, TAU); g.stroke();
+      const col = '#' + DV.Build2.BOWL[f].color.toString(16).padStart(6, '0'), cx = W / 2, cy = H / 2;
+      // the band: an inked stripe across, worn a little at the edges
+      const band = g.createLinearGradient(0, cy - H * 0.16, 0, cy + H * 0.16);
+      band.addColorStop(0, 'rgba(0,0,0,0)'); band.addColorStop(0.15, col); band.addColorStop(0.85, col); band.addColorStop(1, 'rgba(0,0,0,0)');
+      g.globalAlpha = 0.85; g.fillStyle = band; g.fillRect(0, cy - H * 0.16, W, H * 0.32); g.globalAlpha = 1;
+      // the sigil in a disc of parchment
+      g.fillStyle = '#e8dfc8'; g.beginPath(); g.arc(cx, cy, H * 0.38, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = col; g.lineWidth = 3; g.stroke();
+      const t = DV.Tex.emblem(f, f === 'candor' ? '#1c1c1e' : col, null, 128);
+      g.drawImage(t.image, cx - H * 0.34, cy - H * 0.34, H * 0.68, H * 0.68);
     },
     // the city's mark: the skyline with the Hub in the middle, the Wall along the bottom
     drawCity(g, W, H, col) {
@@ -378,11 +362,11 @@
       }).join('');
       const B = DV.PastimeData && DV.PastimeData.BOUTS;
       const ring = B ? B.ladder.map((n, i) => '<div class="mode-row"><span>' + U.esc(n.name) + '</span><span>' + (R.ring.wins[i] ? 'beaten ×' + R.ring.wins[i] : '<span class="dim">unbeaten</span>') + '</span><span class="btn" data-go="ring:' + i + '">Fight</span></div>').join('') : '';
-      b.innerHTML = '<div class="mode-block"><h3>Hunted</h3><p>The Lantern House has your name. From twenty to ten until dawn, eight waves of the Order: patrols, then drones, then every squad in the sector. Break contact between waves. Stay out of their hands.</p>' +
+      b.innerHTML = '<div class="mode-block"><h3>Hunted</h3><p>the Loomhouse has your name. From twenty to ten until dawn, eight waves of the Order: patrols, then drones, then every squad in the sector. Break contact between waves. Stay out of their hands.</p>' +
         '<p class="dim">Best ' + R.hunted.best + ' · furthest wave ' + R.hunted.waves + ' · dawns ' + R.hunted.dawns + '</p><span class="btn" data-go="hunted">Start a run</span></div>' +
         '<div class="sep"></div><div class="mode-block"><h3>Challenges</h3><p class="dim">Straight to one thing. Nothing here touches your saves.</p>' +
         '<h4>Street runs</h4>' + runs + '<h4>The Ring</h4>' + ring +
-        '<h4>The Lantern Raid</h4><div class="mode-row"><span>A match on the old pier, chalk-shot and all</span><span>' + R.raid.won + ' won of ' + R.raid.played + '</span><span class="btn" data-go="raid">Play</span></div></div>';
+        '<h4>The Ring Raid</h4><div class="mode-row"><span>A match on the old pier, chalk-shot and all</span><span>' + R.raid.won + ' won of ' + R.raid.played + '</span><span class="btn" data-go="raid">Play</span></div></div>';
       b.querySelectorAll('[data-go]').forEach((el2) => {
         el2.onclick = () => {
           DV.Audio.play('click');

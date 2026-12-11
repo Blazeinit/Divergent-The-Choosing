@@ -1,12 +1,12 @@
 /* ==========================================================================
    OATHBOUND — Build 2, chapter 3 (the other four): arrival
    What the first hour in your new House looks like:
-   - Hearth: no speech. They hand you a crate of bread and point you at
+   - Temperance: no speech. They hand you a crate of bread and point you at
      the unsworn waiting at the corner.
-   - Lumen: the reading hall at headquarters, and an entrance question.
-   - the Tellers: the black-and-white lobby, and three questions in front of
+   - Acumen: the reading hall at headquarters, and an entrance question.
+   - Veracity: the black-and-white lobby, and three questions in front of
      everyone — answered truthfully or not (they'll know).
-   - the Tillers: the orchard at sunset, an apple to share, the circle round the fire.
+   - Concord: the orchard at sunset, an apple to share, the circle round the fire.
    ========================================================================== */
 (function () {
   'use strict';
@@ -46,7 +46,7 @@
   const sayBeat = (Ch, a, line, t) => () => { Ch.say(a, DV.Dialogue.fill(line, {}), t || 3.6); return (t || 3.6) + 0.4; };
 
   /* ------------------------------ props ------------------------------ */
-  // a Hearth house: two plain grey storeys, all the same
+  // a Temperance house: two plain grey storeys, all the same
   DV.Props.define('grey_house', (ctx, p, B) => {
     const wall = ctx.M('concrete_panel'), dark = ctx.M('glass_dark'), trim = ctx.M('concrete_dark'), door = ctx.M('metal_painted');
     const w = p.w || 7, d = p.d || 8, h = p.h || 6;
@@ -58,7 +58,7 @@
     B.panel(dark, 0, 4.3, 0.012, 1.1, 1.2);
     ctx.collide(-w / 2, -d, w / 2, 0, { y1: h });
   });
-  // a bonfire (the flames are animated by the Tiller chapter)
+  // a bonfire (the flames are animated by the Concord chapter)
   DV.Props.define('fire_ring', (ctx, p, B) => {
     const stone = ctx.M('concrete_dark'), wood = ctx.M('wood');
     for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; B.box(stone, Math.cos(a) * 0.9, 0, Math.sin(a) * 0.9, 0.35, 0.25, 0.35); }
@@ -66,7 +66,7 @@
     ctx.collide(-1, -1, 1, 1, { y1: 0.6 });
   });
 
-  /* ============================== HEARTH ============================== */
+  /* ============================== TEMPERANCE ============================== */
   (function () {
     const props = [];
     const add = (type, x, z, o) => props.push(Object.assign({ type, x, z }, o || {}));
@@ -74,7 +74,7 @@
     add('lamp_post', 10.5, 1.2, { rotDeg: 90 }); add('lamp_post', 37.5, 1.2, { rotDeg: 90 }); add('lamp_post', 24, 14.8, { rotDeg: -90 }); add('lamp_post', 51, 14.8, { rotDeg: -90 });
     add('crate', 8, 13.6, { size: 0.8 }); add('bench', 30, 14.6, { rotDeg: 180, len: 2.4, seatable: false });
     DV.Zones.define('abn_street', {
-      name: 'Hearth Sector',
+      name: 'Temperance Sector',
       region: 'The grey streets',
       chapter: true, noDiscover: true,
       bounds: { x0: -2, z0: -12, x1: 64, z1: 28 },
@@ -82,7 +82,7 @@
       fog: { color: 0x9aa0a6, near: 45, far: 300 },
       sky: { top: 0x63707c, horizon: 0xa9afb4, ground: 0x5a5c5f, skyline: false },
       exterior: { sunDir: [0.4, 0.8, 0.3], sunColor: [0.9, 0.88, 0.84], ambient: [0.52, 0.53, 0.56] },
-      rooms: [{ id: 'abn_street', name: 'Hearth Sector', x0: 0, z0: 0, x1: 60, z1: 16, exterior: true, floor: 'asphalt', edge: 'none' }],
+      rooms: [{ id: 'abn_street', name: 'Temperance Sector', x0: 0, z0: 0, x1: 60, z1: 16, exterior: true, floor: 'asphalt', edge: 'none' }],
       doors: [], props,
       spawn: { x: 4, z: 8, rot: Math.PI / 2 },
       build(ctx) {
@@ -94,7 +94,7 @@
   })();
   DV.Chapter.define('arrival_abnegation', {
     zone: 'abn_street',
-    title: 'HEARTH\nTHE GREY STREETS · DAY 2',
+    title: 'TEMPERANCE\nTHE GREY STREETS · DAY 2',
     day: 2, time: '11:30',
     start(Ch, zone, opts) {
       DV.Audio.setMusic('calm');
@@ -131,13 +131,13 @@
       Ch.elder.walk([[48, 6]], 1.1, (a) => a.face(DV.Player.x, DV.Player.z));
       Ch.seq([
         () => 2.4,
-        sayBeat(Ch, Ch.elder, 'That\'s all Hearth is. Again tomorrow. And the day after.', 3.6),
+        sayBeat(Ch, Ch.elder, 'That\'s all Temperance is. Again tomorrow. And the day after.', 3.6),
         () => welcomeBanner(Ch, 'abnegation', 'NOTHING FOR YOURSELF.'),
       ], 'fin');
     },
   });
 
-  /* ============================== LUMEN ============================== */
+  /* ============================== ACUMEN ============================== */
   (function () {
     const props = [];
     const add = (type, x, z, o) => props.push(Object.assign({ type, x, z }, o || {}));
@@ -148,7 +148,7 @@
     add('sculpture', 16, 12, {});
     add('rug', 16, 12, { w: 6, d: 14, mat: 'carpet_blue' });
     DV.Zones.define('eru_hall', {
-      name: 'Lumen Headquarters',
+      name: 'Acumen Headquarters',
       region: 'The reading hall',
       chapter: true, noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 34, z1: 26 },
@@ -171,7 +171,7 @@
   })();
   DV.Chapter.define('arrival_erudite', {
     zone: 'eru_hall',
-    title: 'LUMEN\nHEADQUARTERS · DAY 2',
+    title: 'ACUMEN\nHEADQUARTERS · DAY 2',
     day: 2, time: '11:30',
     canPass() { return true; },
     start(Ch, zone, opts) {
@@ -180,7 +180,7 @@
       Ch.park = Ch.actor({ id: 'park', name: 'Dr. Helen Park', app: adult('erudite', 'f', 'helen-park', 52, 1.02), x: 16, z: 10, rot: -Math.PI / 2, action: 'clipboard' });
       Ch.inits = initiatesNear(Ch, 'erudite', 10, 12, 16, 10);
       Ch.crowdE = Ch.crowd([{ x: 8, z: 8.2, rot: 0, action: 'work' }, { x: 10, z: 9.8, rot: Math.PI, action: 'sit' }, { x: 22, z: 15.8, rot: Math.PI, action: 'sit' }, { x: 24, z: 14.2, rot: 0, action: 'read' }, { x: 28, z: 5, rot: -1.2, action: 'read' }], { faction: 'erudite', seed: 'eru', adults: true });
-      Ch.crowdE.forEach((a) => { a.name = 'Lumen'; });
+      Ch.crowdE.forEach((a) => { a.name = 'Acumen'; });
       if (opts.step === 'done') { weekWaits(Ch, 'erudite', Ch.park); return; }
       Ch.interact({ id: 'park_talk', kind: 'action', x: () => Ch.park.x, y: 1.4, z: () => Ch.park.z, radius: 1.8, label: 'Talk to', name: 'Dr. Helen Park', cond: () => !Ch.flag('quizzed'), onUse: () => { Ch.park.face(DV.Player.x, DV.Player.z); Ch.scene('erudite_entrance'); } });
       Ch.after(1.2, () => Ch.say(Ch.park, 'Novices — over here, please. Don\'t touch the books yet. Yes, I know.', 3.6));
@@ -215,7 +215,7 @@
     },
   });
 
-  /* ============================== TELLERS ============================== */
+  /* ============================== VERACITY ============================== */
   (function () {
     const props = [];
     const add = (type, x, z, o) => props.push(Object.assign({ type, x, z }, o || {}));
@@ -225,7 +225,7 @@
     add('bench', 7, 18, { rotDeg: 180, len: 3, seatable: false }); add('bench', 21, 18, { rotDeg: 180, len: 3, seatable: false });
     DV.Zones.define('cand_lobby', {
       name: 'The Register Hall',
-      region: 'Teller headquarters',
+      region: 'Veracity headquarters',
       chapter: true, noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 30, z1: 24 },
       buildingHeight: 9,
@@ -246,7 +246,7 @@
   })();
   DV.Chapter.define('arrival_candor', {
     zone: 'cand_lobby',
-    title: 'TELLERS\nTHE REGISTER HALL · DAY 2',
+    title: 'VERACITY\nTHE REGISTER HALL · DAY 2',
     day: 2, time: '11:30',
     canPass() { return true; },
     start(Ch, zone, opts) {
@@ -257,7 +257,7 @@
       const ring = [];
       for (let k = 0; k < 10; k++) { const a = (k / 10) * Math.PI * 2; ring.push({ x: 14 + Math.cos(a) * 6.2, z: 11 + Math.sin(a) * 4.8, rot: Math.atan2(-Math.cos(a), -Math.sin(a)), action: 'arms_crossed' }); }
       Ch.ring = Ch.crowd(ring.filter((r, i) => i !== 7), { faction: 'candor', seed: 'cand', adults: true });
-      Ch.ring.forEach((a) => { a.name = 'Tellers'; a.lookAt([14, 11]); });
+      Ch.ring.forEach((a) => { a.name = 'Veracity'; a.lookAt([14, 11]); });
       if (opts.step === 'done') { weekWaits(Ch, 'candor', Ch.rosa); return; }
       Ch.interact({ id: 'circle', kind: 'action', x: 14, y: 1, z: 11, radius: 1.6, label: 'Step into the circle', name: 'The Circle', cond: () => !Ch.flag('asked'), onUse: () => { Ch.setFlag('asked'); DV.Player.place(14, 11, Math.PI); Ch.rosa.face(14, 11); Ch.scene('candor_truth'); } });
       Ch.after(1.2, () => Ch.say(Ch.rosa, 'New novices! Into the middle, one at a time. Nothing to be afraid of. Unless you lie.', 3.8));
@@ -274,7 +274,7 @@
       ], 'fin');
     },
   });
-  // what Teller already knows about your Reading Day
+  // what Veracity already knows about your Reading Day
   const brokeRules = () => ['ducked_barrier', 'coffee_stolen', 'read_envelope', 'took_pierce_key', 'kept_keycard'].some((f) => DV.State.flag(f)) || (DV.State.zoneState('testing_center').doors.rec_door === 'unlocked');
   const lie = () => { const s = DV.State.data.story; s.candorLies = (s.candorLies || 0) + 1; DV.Reputation.add('candor', -4); };
   const truth = () => { DV.Reputation.add('candor', 3); DV.Stats.practice('composure', 1); };
@@ -283,7 +283,7 @@
     nodes: {
       q1: {
         speaker: 'Rosa Medina', faction: 'candor',
-        text: 'Three questions, and everyone in this room has heard every kind of answer. First: did you break any rules yesterday, at the Lantern House?',
+        text: 'Three questions, and everyone in this room has heard every kind of answer. First: did you break any rules yesterday, at the Loomhouse?',
         choices: [
           { text: 'Yes.', to: 'q1yes', effect: () => (brokeRules() ? truth() : null) },
           { text: 'No.', effect: (c) => { if (brokeRules()) { lie(); c.goto('q1lie'); } else { truth(); c.goto('q1true'); } } },
@@ -291,7 +291,7 @@
       },
       q1yes: { speaker: 'Rosa Medina', faction: 'candor', text: () => (brokeRules() ? 'And you said so. Good. [Somebody in the circle laughs, not unkindly.]' : '[She tilts her head.] Hm. You don\'t look like you did. Confessing to things you didn\'t do is its own kind of lie, you know.'), next: 'q2', nextText: '...' },
       q1true: { speaker: 'Rosa Medina', faction: 'candor', text: 'Not a single one? [She watches you a moment.] All right. I believe you.', next: 'q2', nextText: '...' },
-      q1lie: { speaker: 'Rosa Medina', faction: 'candor', text: '[The circle goes quiet.] The Lantern House sends us its incident reports, novice. Every one. Try again on the next.', next: 'q2', nextText: '...' },
+      q1lie: { speaker: 'Rosa Medina', faction: 'candor', text: '[The circle goes quiet.] the Loomhouse sends us its incident reports, novice. Every one. Try again on the next.', next: 'q2', nextText: '...' },
       q2: {
         speaker: 'Rosa Medina', faction: 'candor',
         text: 'Second. What did your Reading say?',
@@ -301,12 +301,12 @@
           { text: 'It was inconclusive.', to: 'q2div', if: () => !!DV.State.data.aptitude.divergent, tag: 'Blank', effect: () => { truth(); DV.State.setFlag('told_candor_divergent'); } },
         ],
       },
-      q2ok: { speaker: 'Rosa Medina', faction: 'candor', text: 'And still you chose us. Results aren\'t destiny. [She almost smiles.] Don\'t tell Lumen I said that.', next: 'q3', nextText: '...' },
+      q2ok: { speaker: 'Rosa Medina', faction: 'candor', text: 'And still you chose us. Results aren\'t destiny. [She almost smiles.] Don\'t tell Acumen I said that.', next: 'q3', nextText: '...' },
       q2private: { speaker: 'Rosa Medina', faction: 'candor', text: 'It is. And refusing to answer is honest too — as long as you say that\'s what you\'re doing. Which you did.', next: 'q3', nextText: '...' },
       q2div: { speaker: 'Rosa Medina', faction: 'candor', text: '[For a long second she says nothing at all. Then, very quietly, just for you:] We tell the truth here. That doesn\'t mean we tell it to everyone. Don\'t say that word in this building again.', next: 'q3', nextText: '...' },
       q3: {
         speaker: 'Rosa Medina', faction: 'candor',
-        text: 'Last one, and it\'s the only one that matters. Why the Tellers?',
+        text: 'Last one, and it\'s the only one that matters. Why Veracity?',
         choices: [
           { text: 'Because I\'m tired of people lying to me.', to: 'end', effect: () => truth() },
           { text: 'Because I\'d rather be hurt by the truth than comforted by a lie.', to: 'end', effect: () => truth() },
@@ -317,7 +317,7 @@
     },
   });
 
-  /* ============================== TILLERS ============================== */
+  /* ============================== CONCORD ============================== */
   (function () {
     const props = [];
     const add = (type, x, z, o) => props.push(Object.assign({ type, x, z }, o || {}));
@@ -328,7 +328,7 @@
     add('car', 8, 22, { rotDeg: 70, mat: 'metal_painted' });
     add('barrel', 33, 23, {}); add('crate', 34, 22, { size: 0.8, stack: true });
     DV.Zones.define('amity_farm', {
-      name: 'Tiller Orchards',
+      name: 'Concord Orchards',
       region: 'The farmland, inside the Wall',
       chapter: true, noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 48, z1: 36 },
@@ -360,7 +360,7 @@
   })();
   DV.Chapter.define('arrival_amity', {
     zone: 'amity_farm',
-    title: 'TILLERS\nTHE ORCHARDS · DAY 2 · EVENING',
+    title: 'CONCORD\nTHE ORCHARDS · DAY 2 · EVENING',
     day: 2, time: '18:40',
     start(Ch, zone, opts) {
       DV.Audio.setMusic('orchard');
@@ -370,7 +370,7 @@
       const circle = [];
       for (let k = 0; k < 9; k++) { const a = (k / 9) * Math.PI * 2; circle.push({ x: 23 + Math.cos(a) * 3.0, z: 17 + Math.sin(a) * 3.0, rot: Math.atan2(-Math.cos(a), -Math.sin(a)), action: k % 3 === 0 ? 'clap' : 'sit', seatY: 0.25 }); }
       Ch.circle = Ch.crowd(circle, { faction: 'amity', seed: 'amity', adults: true });
-      Ch.circle.forEach((a) => { a.name = 'Tillers'; });
+      Ch.circle.forEach((a) => { a.name = 'Concord'; });
       Ch.fireT = 0;
       if (opts.step === 'done') { weekWaits(Ch, 'amity', Ch.mary); return; }
       Ch.interact({ id: 'apple_tree', kind: 'action', x: 16, y: 1.4, z: 30.5, radius: 2.2, label: 'Pick an apple', name: 'Apple Tree', cond: () => !Ch.apple && !Ch.shared, onUse: () => { Ch.apple = true; DV.Audio.play('pickup'); DV.UI.notify('You pick a red apple. It\'s warm from the sun.', 'info'); } });

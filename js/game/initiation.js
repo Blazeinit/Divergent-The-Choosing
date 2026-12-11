@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OATHBOUND — Build 3: Warden novitiate, the First Watch
+   OATHBOUND — Build 3: Steadfast novitiate, the First Watch
    The rules of the week: who is in the class, what happens when (the
    training plan), how a session runs when you show up for it, how
    everything you do turns into points, the rankings board, and the cut.
@@ -19,7 +19,7 @@
   const T = U.parseTime;
 
   /* ------------------------------ the class ------------------------------ */
-  // `base`: who they were on Reading Day (they're only here if they chose the Wardens)
+  // `base`: who they were on Reading Day (they're only here if they chose the Steadfast)
   const CLASS = [
     { id: 'd_ella', base: 'young_ella', range: 84, knives: 80, power: 0.86, style: 'boxer', born: true, bunk: 'bunk_n1_lo' },
     { id: 'd_kat', base: 'kat_malone', range: 78, knives: 72, power: 0.74, style: 'boxer', born: true, bunk: 'bunk_n0_hi' },

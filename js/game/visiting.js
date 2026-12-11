@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OATHBOUND — Kin Day (the Warden compound, Day 4, after the fights)
+   OATHBOUND — Kin Day (the Steadfast compound, Day 4, after the fights)
    The families come down into the Hollow for an afternoon. Dana Cole's warning
    comes first over the speakers: don't cling — Oath over kin. Then:
      - yours (if you transferred, and they come: it depends on what you told
@@ -7,10 +7,10 @@
        House's manner, how you're ranked, the quiet warning to stay in the
        middle of the pack, and a word from the parent who was born somewhere
        else and knows more than they've said;
-     - Garrick Reed's sister, in Lumen blue, who has read the Reports and
+     - Garrick Reed's sister, in Acumen blue, who has read the Reports and
        says so to anyone in grey — with something to answer her with if
-       you've read the Tellers';
-     - Josh Miller's parents, loud, the Tellers, asking him why he isn't first;
+       you've read Veracity's;
+     - Josh Miller's parents, loud, Veracity, asking him why he isn't first;
      - Tomas Ibarra's mother, who hugs everyone;
      - and Daniel Webb at the railing on his own: his father won't come
        (it would be selfish), and you can stand with him.
@@ -31,17 +31,17 @@
 
   // how your family greets you, in your old House's way
   const GREET = {
-    abnegation: '[She doesn\'t hug you. Hearth don\'t, not in public. She puts one hand on your shoulder for a second, and that second says everything.] You look well. You look — different. Good different, I think.',
+    abnegation: '[She doesn\'t hug you. Temperance don\'t, not in public. She puts one hand on your shoulder for a second, and that second says everything.] You look well. You look — different. Good different, I think.',
     erudite: '[She looks you over as if you were a problem she has nearly solved.] You\'ve gained muscle. Two kilos, perhaps three. Are they feeding you properly? What are they feeding you?',
     candor: '[She looks you up and down.] You look exhausted, and you have a bruise the size of a plum. Tell me everything. Don\'t make it nicer than it was.',
     amity: '[She has her arms round you before you can say anything, and she smells of bread and the farms.] Oh, look at you. Look at you! Are you happy? Tell me you\'re a little bit happy.',
   };
   // what the parent born somewhere else knows (js/zones/home.js ORIGIN: who, and where from)
   const ORIGIN_WORD = {
-    abnegation: 'Your father asked me to tell you something, and to tell it to you exactly. He was Lumen once — you know that. He knew some of the people who write the tests. He says: if anyone from the Directorate ever asks about your result, you were ill that day and you don\'t remember. And keep away from anything with a lot number on it.',
-    erudite: 'I was a Tiller before your father met me, and in Tiller we learned one thing well: when everyone around you is certain, be careful. Everyone in the Directorate is very certain just now. Keep your head down, love.',
-    candor: 'Your father was a Warden, before. He says the leaders here aren\'t the leaders he knew, and that when they start asking about the simulations, you answer like everybody else. I\'m the Tellers. I hate telling you to lie. I\'m telling you to lie.',
-    amity: 'I was a Teller once. I\'ll be honest with you, the way I was raised: people are frightened in the city, and frightened people go looking for someone to blame. Don\'t give them a reason to look at you.',
+    abnegation: 'Your father asked me to tell you something, and to tell it to you exactly. He was Acumen once — you know that. He knew some of the people who write the tests. He says: if anyone from the Directorate ever asks about your result, you were ill that day and you don\'t remember. And keep away from anything with a lot number on it.',
+    erudite: 'I was a Concord before your father met me, and in Concord we learned one thing well: when everyone around you is certain, be careful. Everyone in the Directorate is very certain just now. Keep your head down, love.',
+    candor: 'Your father was a Steadfast, before. He says the leaders here aren\'t the leaders he knew, and that when they start asking about the simulations, you answer like everybody else. I\'m Veracity. I hate telling you to lie. I\'m telling you to lie.',
+    amity: 'I was a Veracity once. I\'ll be honest with you, the way I was raised: people are frightened in the city, and frightened people go looking for someone to blame. Don\'t give them a reason to look at you.',
   };
 
   const Visiting = {
@@ -73,12 +73,12 @@
         this.mom = put({ id: 'v_mom', name: 'Your mother', app: DV.Build2.parentApp('mom'), x: 30.6, z: 4.2, rot: -2.6, faction: pl.upbringing });
         if (fam.includes('dad')) this.dad = put({ id: 'v_dad', name: 'Your father', app: DV.Build2.parentApp('dad'), x: 29.4, z: 4.9, rot: 2.8, faction: pl.upbringing });
       }
-      // Garrick Reed's sister (Lumen) by the centre of the Hollow
+      // Garrick Reed's sister (Acumen) by the centre of the Hollow
       this.vera = put({ id: 'v_vera', name: 'Vera Reed', app: adult('erudite', 'f', 'vera_reed', 24), x: 44.6, z: 0.4, rot: -1.2, faction: 'erudite', action: 'arms_crossed' });
-      // Josh Miller's parents (Teller) by the railing
+      // Josh Miller's parents (Veracity) by the railing
       this.miller = [put({ id: 'v_miller1', name: 'Frank Miller', app: adult('candor', 'm', 'frank_miller', 49), x: 26.4, z: 17.4, rot: 0.3, faction: 'candor', action: 'arms_crossed' }),
         put({ id: 'v_miller2', name: 'June Miller', app: adult('candor', 'f', 'june_miller', 47), x: 27.8, z: 17.2, rot: -0.3, faction: 'candor' })];
-      // Tomas Ibarra's mother (Tiller), hugging people
+      // Tomas Ibarra's mother (Concord), hugging people
       this.ibarra = put({ id: 'v_ibarra', name: 'Rosa Ibarra', app: adult('amity', 'f', 'rosa_ibarra', 45), x: 21.8, z: -5.6, rot: 1.3, faction: 'amity' });
       // Daniel, at the railing, on his own
       if (DV.StageOne && DV.Initiation.here && DV.Initiation.here('d_daniel')) DV.StageOne.puppet('d_daniel', 51, 18.3, 0, 'lean');
@@ -171,9 +171,9 @@
       start: {
         text: () => (up() === 'abnegation'
           ? '[Her eyes go to the grey still in your way of standing.] Oh. One of them. Do you know what your old House does with the apples? Because the Report does. Forty-two crates in, three out. The rest go to "the needy", which is to say, to whoever the council likes.'
-          : '[She\'s been watching the Warden leaders\' gallery.] Garrick says you\'re one of the transfers. Have you been reading the Reports? Somebody here should be. Your leaders are, at least.'),
+          : '[She\'s been watching the Steadfast leaders\' gallery.] Garrick says you\'re one of the transfers. Have you been reading the Reports? Somebody here should be. Your leaders are, at least.'),
         choices: () => [
-          { text: 'Teller read the stores ledger. Every crate is in it. Nobody from Lumen has ever asked to see it.', if: () => DV.Codex && DV.Codex.isOpen('news_daily_3'), to: 'ledger', tag: 'The Daily Tell' },
+          { text: 'Veracity read the stores ledger. Every crate is in it. Nobody from Acumen has ever asked to see it.', if: () => DV.Codex && DV.Codex.isOpen('news_daily_3'), to: 'ledger', tag: 'The Daily Tell' },
           { text: 'Say one more word about my family and you\'ll be eating it.', check: { attr: 'strength', dc: 6, roll: true }, to: 'scare', fail: 'scare_no', if: () => up() === 'abnegation' },
           { text: 'You\'re right. Someone should be reading them carefully. [Keep your voice level.]', check: { attr: 'resolve', dc: 5, roll: true }, to: 'calm', fail: 'calm_no' },
           { text: '[Walk away.]', end: true },
@@ -181,7 +181,7 @@
       },
       ledger: { onEnter: () => { DV.Stats.practice('persuasion', 1); DV.Stats.addXP(25, 'Answered the Report with the ledger'); DV.State.setFlag('visit_vera_ledger'); }, text: '[For the first time she looks uncertain.] …Nobody\'s mentioned a ledger. [Garrick, behind her, very quietly:] I told you, Vera. I told you there was a ledger.', choices: () => [{ text: 'Read both papers. That\'s all I\'m saying.', end: true }] },
       scare: { onEnter: () => { DV.Stats.practice('intimidation', 1); DV.State.setFlag('visit_vera_threatened'); }, text: '[Garrick steps between you, palms up.] Hey. Hey — she\'s leaving. Vera, you\'re leaving. [She goes, white about the mouth. Across the Hollow, Dana Cole has seen the whole thing.]', choices: () => [{ text: '…', end: true }] },
-      scare_no: { text: '[She laughs.] That\'s what they teach you down here? Threats? How very the Wardens of you.', choices: () => [{ text: '…', end: true }] },
+      scare_no: { text: '[She laughs.] That\'s what they teach you down here? Threats? How very the Steadfast of you.', choices: () => [{ text: '…', end: true }] },
       calm: { onEnter: () => { DV.Stats.practice('composure', 1); DV.Stats.addXP(15); }, text: '[That wasn\'t what she expected. She studies you.] …Carefully. Yes. Well. [She turns back to her brother.] Garrick, your friend is less stupid than the others.', choices: () => [{ text: 'Goodbye.', end: true }] },
       calm_no: { text: '[Your voice cracks on the last word, and she hears it.] Touched a nerve? I\'d have thought you\'d be used to the truth by now.', choices: () => [{ text: '[Walk away.]', end: true }] },
     },
@@ -213,7 +213,7 @@
   DV.DialogueDB.add('visit_daniel', {
     nodes: {
       start: {
-        text: '[Daniel is leaning on the railing over the rift, watching the water, not the families.] My father won\'t come. He\'ll want to, all day. He won\'t, because wanting to would be selfish. [A small, crooked smile.] That\'s Hearth. You love someone exactly enough not to visit them.',
+        text: '[Daniel is leaning on the railing over the rift, watching the water, not the families.] My father won\'t come. He\'ll want to, all day. He won\'t, because wanting to would be selfish. [A small, crooked smile.] That\'s Temperance. You love someone exactly enough not to visit them.',
         choices: () => [
           { text: '[Lean on the railing next to him and say nothing.]', to: 'quiet' },
           { text: 'Come and meet my family.', to: 'meet', if: () => !!Visiting.mom },
@@ -221,7 +221,7 @@
         ],
       },
       quiet: { onEnter: () => { DV.State.setFlag('visit_daniel'); DV.Reputation.addRel('d_daniel', 8); DV.Stats.practice('empathy', 1); DV.Stats.addXP(15); }, text: '[You stand there together until the water\'s noise is all there is. After a while he breathes out, long and slow.] Thanks. My father used to say sometimes the best way to help someone is just to be near them. I never understood it till now.', choices: () => [{ text: '…', end: true }] },
-      meet: { onEnter: () => { DV.State.setFlag('visit_daniel'); DV.Reputation.addRel('d_daniel', 10); DV.Stats.addXP(15); }, text: '[He hesitates, then comes. Your mother sees him and does the Hearth thing — a small nod, eyes down, as though he were the one doing her a kindness. He nearly cries. He doesn\'t. Later he says it was the best part of the week.]', choices: () => [{ text: '…', end: true }] },
+      meet: { onEnter: () => { DV.State.setFlag('visit_daniel'); DV.Reputation.addRel('d_daniel', 10); DV.Stats.addXP(15); }, text: '[He hesitates, then comes. Your mother sees him and does the Temperance thing — a small nod, eyes down, as though he were the one doing her a kindness. He nearly cries. He doesn\'t. Later he says it was the best part of the week.]', choices: () => [{ text: '…', end: true }] },
       proud: { onEnter: () => { DV.State.setFlag('visit_daniel'); DV.Reputation.addRel('d_daniel', 5); }, text: '[He thinks about it seriously, the way he thinks about everything.] He wouldn\'t say so. That\'s not the same as not being. [He almost smiles.] I\'ll take it.', choices: () => [{ text: '…', end: true }] },
     },
   });

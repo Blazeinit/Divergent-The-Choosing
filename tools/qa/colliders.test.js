@@ -1,7 +1,7 @@
 // Invisible walls: nothing stops you that you can't see. A slab of rubble turned at an angle in an
 // empty lot (the one by the old FURNITURE sign) used to stop you a metre short of it, because its
 // collider was its bounding box. Every collider the city puts up is checked against the footprint
-// of what it actually built, and the Lantern House's own colliders against the triangles drawn
+// of what it actually built, and the Loomhouse's own colliders against the triangles drawn
 // where they stand. Then the player walks it: up to that rubble from every side, out of the front
 // plaza through the gate onto Shore Street and along it into the city, and into the plaza's fence,
 // which stops you where it stands.
@@ -64,7 +64,7 @@ L.run('invisible walls', async (p, T, errs) => {
   T.ok(city.n > 5000 && city.nBad === 0, 'every one of the city\'s ' + city.n + ' colliders within reach stands inside the thing it was built for (' + city.nBad + ' stand out of it by more than 25 cm)', city.bad);
   T.ok(city.turned > 500 && city.worst <= 0.25, city.turned + ' of them are for things turned at an angle (rubble, cabins, barns, the checkpoint\'s blocks), and those hug them: none stands out more than ' + city.worst + ' m');
 
-  /* ---------------- the Lantern House: every collider has something drawn in it ---------------- */
+  /* ---------------- the Loomhouse: every collider has something drawn in it ---------------- */
   const zone = await ev(() => {
     const zone = DV.World.current;
     QA.tp(40, 70, 0); QA.step(1);
@@ -97,7 +97,7 @@ L.run('invisible walls', async (p, T, errs) => {
     }
     return { n, bad };
   });
-  T.ok(zone.n > 500 && zone.bad.length === 0, 'every one of the Lantern House\'s ' + zone.n + ' walls, props and cars has something drawn where it stops you', zone.bad.slice(0, 6));
+  T.ok(zone.n > 500 && zone.bad.length === 0, 'every one of the Loomhouse\'s ' + zone.n + ' walls, props and cars has something drawn where it stops you', zone.bad.slice(0, 6));
 
   /* ---------------- walking it: the rubble in the empty lot by the FURNITURE sign ---------------- */
   const lot = await ev(() => {
@@ -106,7 +106,7 @@ L.run('invisible walls', async (p, T, errs) => {
     // the painted signs: which picture (GHOST[k]) and where; FURNITURE is k = 4
     const signs = [];
     for (let i = 0; i < pos.count; i += 4) signs.push({ k: Math.round(uv.getX(i) / 2) + 2 * Math.round(3 - uv.getY(i)), x: (pos.getX(i) + pos.getX(i + 1)) / 2, z: (pos.getZ(i) + pos.getZ(i + 1)) / 2 });
-    // ... with a turned slab of rubble in the lot in front of it, nearest the Lantern House
+    // ... with a turned slab of rubble in the lot in front of it, nearest the Loomhouse
     const rubble = c.audit.filter((a) => a[7] && a[8] && a[4] < 0 && a[5] < 2.4 && a[5] > 0.85 && Math.abs(a[8][1][0] - a[8][0][0]) > 0.05 && Math.abs(a[8][1][1] - a[8][0][1]) > 0.05);
     let best = null;
     for (const s of signs.filter((q) => q.k === 4)) for (const a of rubble) {
@@ -114,7 +114,7 @@ L.run('invisible walls', async (p, T, errs) => {
       if (d < 14 && (!best || far < best.far)) best = { a, far, sign: [+s.x.toFixed(1), +s.z.toFixed(1)] };
     }
     // (the empty lots are dressed now (gardens, markets, wrecks: js/engine/farms.js) and that slab may
-    // be gone: then the turned solid thing nearest the Lantern House, whatever it is)
+    // be gone: then the turned solid thing nearest the Loomhouse, whatever it is)
     if (!best) for (const a of rubble) {
       const mx = (a[0] + a[2]) / 2, mz = (a[1] + a[3]) / 2, far = Math.hypot(mx - 40, mz - 40);
       if (far > 90 && (!best || far < best.far)) best = { a, far, sign: 'none: ' + a[6] };
@@ -158,7 +158,7 @@ L.run('invisible walls', async (p, T, errs) => {
   const plaza = await ev(() => {
     const r = {};
     // out through the open gate, onto the pavement, and along Shore Street past the end of the
-    // Lantern House's map, both ways
+    // Loomhouse's map, both ways
     QA.tp(40, 70, 0); r.gate = walkLine(40, 78.2, 12);
     r.west = walkLine(4, 78.2, 20); r.westPlace = DV.World.current.roomAt(DV.Player.x, DV.Player.z) ? 'room' : 'city';
     QA.tp(40, 70, 0); walkLine(40, 78.2, 12); r.east = walkLine(76, 78.2, 20);
@@ -168,7 +168,7 @@ L.run('invisible walls', async (p, T, errs) => {
     QA.tp(26, 68, 0); r.fenceW = walkLine(18, 68, 6);
     return r;
   });
-  T.ok(plaza.gate.d < 0.6 && plaza.west.d < 0.6 && plaza.east.d < 0.6 && plaza.westPlace === 'city', 'out of the front plaza through the gate, and along Shore Street both ways past the end of the Lantern House\'s map', plaza);
+  T.ok(plaza.gate.d < 0.6 && plaza.west.d < 0.6 && plaza.east.d < 0.6 && plaza.westPlace === 'city', 'out of the front plaza through the gate, and along Shore Street both ways past the end of the Loomhouse\'s map', plaza);
   const fz = 76, R = await ev(() => DV.Config.PLAYER.radius);
   T.ok(Math.abs(plaza.fenceIn.at[1] - (fz - 0.08 - R)) < 0.12 && Math.abs(plaza.fenceOut.at[1] - (fz + 0.08 + R)) < 0.12 && Math.abs(plaza.fenceW.at[0] - (22 + 0.08 + R)) < 0.12,
     'the plaza\'s fence stops you right where it stands (inside at z ' + plaza.fenceIn.at[1] + ', outside at ' + plaza.fenceOut.at[1] + ', the west side at x ' + plaza.fenceW.at[0] + ')', plaza);

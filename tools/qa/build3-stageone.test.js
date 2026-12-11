@@ -1,9 +1,9 @@
-// Build 3, the Wardens, days 5–6: the story end of the First Watch. The knife lesson at the board
+// Build 3, the Steadfast, days 5–6: the story end of the First Watch. The knife lesson at the board
 // (and the scar), the second ranked fight against Josh, the ambush at the rift that night
 // (the struggle, the fight, Nate, the infirmary, Mark), Day 6's cut, and the first fear
 // simulation — ending on THE FIRST WATCH COMPLETE.
 const L = require('./lib.js');
-L.run('Build 3: the Wardens, days 5–6 (the First Watch)', async (p, T, errs) => {
+L.run('Build 3: the Steadfast, days 5–6 (the First Watch)', async (p, T, errs) => {
   await L.quickStart(p);
   await L.b3(p);
   const ev = (fn, a) => p.evaluate(fn, a);
@@ -19,9 +19,9 @@ L.run('Build 3: the Wardens, days 5–6 (the First Watch)', async (p, T, errs) =
   await ev(() => { const I = DV.Initiation; for (const d of [3, 4]) for (const b of I.blocks(d)) { I.st().blocks[I.key(b, d)] = 'done'; I.award('player', 110, b.title, b); I.simulate(b, d); } DV.Quests.setObj('stage_one', 'bunk', 'done'); DV.Quests.activate('stage_one', 'train'); });
   // the knife lesson
   await ev(() => { B.at('08:01'); B.use('knife_line'); });
-  T.ok(await L.until(p, () => DV.Dialogue.isActive() && DV.Dialogue.active.tree.id === 'knife_lesson', 30000), '08:00: Mark wants a volunteer for the lantern hold');
+  T.ok(await L.until(p, () => DV.Dialogue.isActive() && DV.Dialogue.active.tree.id === 'knife_lesson', 30000), '08:00: Mark wants a volunteer for the slate hold');
   await ev(() => QA.pick('hold it'));
-  T.ok(await L.until(p, () => DV.Activity.current && DV.Activity.current.id === 'knives', 30000), 'you hold the lamp up at the board and don\'t flinch…');
+  T.ok(await L.until(p, () => DV.Activity.current && DV.Activity.current.id === 'knives', 30000), 'you hold the slate up at the board and don\'t flinch…');
   T.ok(await ev(() => !!DV.State.flag('took_the_board') && !!DV.State.flag('ear_scar')), '…and leave with a nick out of your ear');
   await ev(() => B.finishActivity());
   await L.until(p, () => DV.Game.state === 'playing' && !DV.Activity.active(), 8000);

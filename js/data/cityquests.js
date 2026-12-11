@@ -6,13 +6,13 @@
    seeds its allies' trust from them; the Casebook takes their clues).
 
      Last Seen at Hub Central   Toby Kerr (unsworn)   the Hub → Register Hall → the ruins
-     The Night Sheets           Gordon Lyle (Lumen)     Lumen HQ → California station
-     Scan Lines                 Iris Dunn (Teller)        Register Hall → a drone on Ransom St
-     The Ration Card            Ellen Pruitt (Hearth) Marigold Ave → the Council Hall → Harrow
-     The Gap                    Sid Garrett (Warden)   Steward & Granary → a fire escape, six floors up
-     Apples After Dark          Hank Barlow (Tiller)       the city's edge → the Needle → Pell
+     The Night Sheets           Gordon Lyle (Acumen)     Acumen HQ → California station
+     Scan Lines                 Iris Dunn (Veracity)        Register Hall → a drone on Ransom St
+     The Ration Card            Ellen Pruitt (Temperance) Marigold Ave → the Council Hall → Harrow
+     The Gap                    Sid Garrett (Steadfast)   Steward & Granary → a fire escape, six floors up
+     Apples After Dark          Hank Barlow (Concord)       the city's edge → the Needle → Pell
 
-   The people here are NPCs of the Lantern House's zone that nobody
+   The people here are NPCs of the Loomhouse's zone that nobody
    schedules (`lazy`, `when: false`): js/game/cityquests.js stands them where
    their story says. Their dialogue is js/data/dialogue/city.js.
    ========================================================================== */
@@ -28,7 +28,7 @@
   // (built only when you're near: DV.CityQuests makes the model)
   const person = (d) => DV.NPCData.add(Object.assign({ role: 'city', tier: 2, zone: 'testing_center', lazy: true, when: () => false, access: [] }, d));
   const child = (f, sex, seed, age, o) => () => { const a = DV.Character.fromFaction(f, sex, seed, Object.assign({ age }, o || {})); a.child = true; return a; };
-  // a Warden guard on Order duty: black, the Office's blue armband, a badge (as js/game/order.js dresses them)
+  // a Steadfast guard on Order duty: black, the Office's blue armband, a badge (as js/game/order.js dresses them)
   const orderGuard = (seed) => () => {
     const a = DV.Character.fromFaction('dauntless', 'm', seed, { age: 31 });
     Object.assign(a.outfit, { top: 'vest', topColor: '#1b1d22', topColor2: '#262a31', bottom: 'pants', bottomColor: '#17181b', shoes: 'boots', shoeColor: '#0e0e10', acc: ['armband', 'belt', 'badge'], armbandColor: '#3a78d8', tattoos: [], piercings: [] });
@@ -42,7 +42,7 @@
     personality: 'Quick, proud, frightened and hiding it badly. Feeds her brother by stripping copper out of places it shouldn\'t come out of.',
     appearance: { hair: 'ponytail', hairColor: '#4a3020', height: 0.93, build: 'slim' } });
   person({ id: 'walt_simms', name: 'Walt Simms', age: 63, sex: 'm', faction: 'candor', title: 'Ticket clerk, Register Hall station', dialogue: 'cq_walt',
-    personality: 'Forty years in a ticket booth. Knows every regular by face and most by name. The Tellers to the bone, which means he never lies and doesn\'t always talk.',
+    personality: 'Forty years in a ticket booth. Knows every regular by face and most by name. Veracity to the bone, which means he never lies and doesn\'t always talk.',
     appearance: { hair: 'short', hairColor: '#b8b8b0', build: 'heavy' } });
   person({ id: 'gordon_lyle', name: 'Gordon Lyle', age: 46, sex: 'm', faction: 'erudite', title: 'Records clerk, Office of Public Order', dialogue: 'cq_gordon',
     personality: 'A careful man who has made one careless decision too many. Files patrol rotas for the Order and sells copies on the side.',
@@ -56,26 +56,26 @@
   person({ id: 'ellen_pruitt', name: 'Ellen Pruitt', age: 71, sex: 'f', faction: 'abnegation', title: 'Marigold Avenue', dialogue: 'cq_ellen',
     personality: 'A widow who would sooner go hungry than be a bother, and has. Raising a grandson on one ration card.',
     appearance: { hair: 'bun', hairColor: '#d8d4cc', height: 0.94 } });
-  person({ id: 'lydia_crane', name: 'Lydia Crane', age: 38, sex: 'f', faction: 'abnegation', title: 'Volunteer, Hearth Council Hall', dialogue: 'cq_lydia',
+  person({ id: 'lydia_crane', name: 'Lydia Crane', age: 38, sex: 'f', faction: 'abnegation', title: 'Volunteer, Temperance Council Hall', dialogue: 'cq_lydia',
     personality: 'Hands out bread at the Council Hall three mornings a week. Notices everyone and accuses no one.',
     appearance: { hair: 'bun', hairColor: '#5a4030' } });
   person({ id: 'danny_ruiz', name: 'Danny Ruiz', age: 14, sex: 'm', faction: 'factionless', title: 'Unsworn, Harrow Avenue', dialogue: 'cq_danny',
-    personality: 'Fourteen and the man of the house. His mother was Hearth once. He has a six-year-old brother and no ration card.',
+    personality: 'Fourteen and the man of the house. His mother was Temperance once. He has a six-year-old brother and no ration card.',
     appearance: { hair: 'messy', hairColor: '#1a1410', height: 0.92, build: 'slim' } });
-  person({ id: 'sid_garrett', name: 'Sid Garrett', age: 17, sex: 'm', faction: 'dauntless', title: 'Warden novice, Steward & Granary', dialogue: 'cq_sid',
+  person({ id: 'sid_garrett', name: 'Sid Garrett', age: 17, sex: 'm', faction: 'dauntless', title: 'Steadfast novice, Steward & Granary', dialogue: 'cq_sid',
     personality: 'Loud about everything except the one thing he didn\'t manage. Bandaged hand. Watches the roofs.',
     appearance: { hair: 'buzzed', hairColor: '#2a1d14', build: 'athletic' } });
   person({ id: 'mikey_garrett', name: 'Mikey Garrett', age: 13, sex: 'm', faction: 'dauntless', title: 'Sid\'s brother', dialogue: 'cq_mikey',
-    personality: 'Thirteen, born the Wardens, and desperate to be as brave as his brother thinks he is.',
+    personality: 'Thirteen, born the Steadfast, and desperate to be as brave as his brother thinks he is.',
     appearanceFn: child('dauntless', 'm', 'mikey_garrett', 13, { hair: 'buzzed', hairColor: '#2a1d14' }) });
-  person({ id: 'hank_barlow', name: 'Hank Barlow', age: 56, sex: 'm', faction: 'amity', title: 'Tiller driver, Meridian Street', dialogue: 'cq_hank',
+  person({ id: 'hank_barlow', name: 'Hank Barlow', age: 56, sex: 'm', faction: 'amity', title: 'Concord driver, Meridian Street', dialogue: 'cq_hank',
     personality: 'Drives apples in and empty crates out, every day for thirty years. Never raises his voice and never asks anyone why they need a ride.',
     appearance: { hair: 'short', hairColor: '#8a6a4a', build: 'heavy', height: 1.04 } });
   person({ id: 'lena_ross', name: 'Lena Ross', age: 29, sex: 'f', faction: 'erudite', title: 'Under the Needle', dialogue: 'cq_lena',
-    personality: 'A laboratory technician from the fourth floor of Lumen headquarters who refused to sign something. Has not slept properly in a week.',
+    personality: 'A laboratory technician from the fourth floor of Acumen headquarters who refused to sign something. Has not slept properly in a week.',
     appearance: { hair: 'long', hairColor: '#2a1c14', build: 'slim' } });
   person({ id: 'officer_kemp', name: 'Officer Kemp', age: 31, sex: 'm', faction: 'dauntless', title: 'Order checkpoint, Meridian & Pell', dialogue: 'cq_kemp',
-    personality: 'The Wardens on Order duty. Would rather be anywhere else, and lets you know it.',
+    personality: 'The Steadfast on Order duty. Would rather be anywhere else, and lets you know it.',
     appearanceFn: orderGuard('officer_kemp') });
 
   /* ------------------------------ where they stand ------------------------------ */
@@ -165,7 +165,7 @@
 
   /* ------------------------------ clues for the Casebook ------------------------------ */
   CQ.clueText('scan', 'A drone\'s log card from Ransom Street: most scans take two seconds, but some are held for ten and filed "READING ANOMALY — FORWARD: DIRECTORATE". The drones are looking for the Blank.');
-  CQ.clueText('lena', 'Lena Ross, a technician from the fourth floor of Lumen headquarters, refused to sign a batch release for something called Series 7. She was told it was "for calm". For food.');
+  CQ.clueText('lena', 'Lena Ross, a technician from the fourth floor of Acumen headquarters, refused to sign a batch release for something called Series 7. She was told it was "for calm". For food.');
   CQ.clueText('gordon', 'The Order feeds false patrol rotas to the people who move families out of the city, to catch them on the night the streets look empty. A lieutenant in a plain coat gave Gordon Lyle the page to sell.');
 
   /* ------------------------------ items ------------------------------ */
@@ -198,7 +198,7 @@
     },
     ellen_card: {
       name: 'Ellen Pruitt\'s Ration Card', cat: 'quest', quest: true,
-      desc: 'A grey card stamped HEARTH — HOUSEHOLD OF TWO, with a week of squares still to be punched.',
+      desc: 'A grey card stamped TEMPERANCE — HOUSEHOLD OF TWO, with a week of squares still to be punched.',
       icon: { shape: 'card', color: '#9a968c' },
     },
     grey_scarf: {
@@ -214,7 +214,7 @@
       icon: { shape: 'token', color: '#b82a1c' },
     },
     amity_honey: {
-      name: 'Jar of Tiller Honey', cat: 'consumable', stack: true, usable: true,
+      name: 'Jar of Concord Honey', cat: 'consumable', stack: true, usable: true,
       desc: 'Dark orchard honey in a jar with a cloth lid. Hank Barlow\'s, from his own hives. Steadies you. (+1 Resolve, 2 hours)',
       use: { type: 'buff', attr: 'resolve', amount: 1, minutes: 120, label: 'Honeyed', sound: 'drink' }, icon: { shape: 'bottle', color: '#d89a28' },
     },
@@ -245,8 +245,8 @@
     id: 'cq_sheets', title: 'The Night Sheets', giver: 'gordon_lyle',
     summary: 'Gordon Lyle files patrol rotas for the Office of Public Order and sells copies to people who need to know where the patrols won\'t be. He is watched, and he needs a courier.',
     objectives: [
-      { id: 'carry', text: 'Take Gordon\'s envelope to Agnes, on the bench by California station (Hearth sector)', target: { npc: 'agnes_rudd' } },
-      { id: 'gordon', text: 'Go back to Gordon at Lumen Headquarters', hidden: true, target: { npc: 'gordon_lyle' } },
+      { id: 'carry', text: 'Take Gordon\'s envelope to Agnes, on the bench by California station (Temperance sector)', target: { npc: 'agnes_rudd' } },
+      { id: 'gordon', text: 'Go back to Gordon at Acumen Headquarters', hidden: true, target: { npc: 'gordon_lyle' } },
     ],
     rewards: { xp: 120 },
     completeText: 'The night sheets have gone where they were going.',
@@ -263,9 +263,9 @@
   });
   QD({
     id: 'cq_card', title: 'The Ration Card', giver: 'ellen_pruitt',
-    summary: 'Ellen Pruitt lost her ration card at the bread line by the Council Hall. She will not report it, because Hearth do not complain. Without it there is no bread for her and her grandson this week.',
+    summary: 'Ellen Pruitt lost her ration card at the bread line by the Council Hall. She will not report it, because Temperance do not complain. Without it there is no bread for her and her grandson this week.',
     objectives: [
-      { id: 'lydia', text: 'Ask Lydia, the volunteer at the Hearth Council Hall, about the bread line', target: { npc: 'lydia_crane' } },
+      { id: 'lydia', text: 'Ask Lydia, the volunteer at the Temperance Council Hall, about the bread line', target: { npc: 'lydia_crane' } },
       { id: 'danny', text: 'Find the boy who ran west along Granary Avenue toward Harrow', hidden: true, target: { npc: 'danny_ruiz' } },
       { id: 'ellen', text: 'Go back to Ellen Pruitt on Marigold Avenue', hidden: true, target: { npc: 'ellen_pruitt' } },
       { id: 'return', text: 'Take the card back to Danny, and say you found it in the street', hidden: true, target: { npc: 'danny_ruiz' } },
@@ -285,7 +285,7 @@
   });
   QD({
     id: 'cq_apples', title: 'Apples After Dark', giver: 'hank_barlow',
-    summary: 'Hank Barlow drives a Tiller truck out to the farms every night after curfew. Tonight there is a woman to go out under the apple crates, and a new Order checkpoint at Pell that has started opening them.',
+    summary: 'Hank Barlow drives a Concord truck out to the farms every night after curfew. Tonight there is a woman to go out under the apple crates, and a new Order checkpoint at Pell that has started opening them.',
     objectives: [
       { id: 'lena', text: 'Tell the woman waiting under the Needle that the truck leaves at ten', target: { npc: 'lena_ross' } },
       { id: 'checkpoint', text: 'Find out about the Order checkpoint at Meridian & Pell', parallel: true, target: { npc: 'officer_kemp' } },
@@ -305,18 +305,18 @@
   // the rota: anyone who reads it can see what's missing
   A.cqReadSheets = () => {
     DV.State.setFlag('cq_sheets_read');
-    return { read: { title: 'Office of Public Order — Night Rota (copy)', text: 'NIGHT DUTY · 21:00–06:00 · SECTORS 1–7\n\nMON  Hearth: units 4, 9 (Western–Harrow)   the Tellers: 2   Testing: 6\nTUE  Hearth: units 4, 9   the Tellers: 2, 11   Testing: 6\nWED  Hearth: units 4, 9   the Tellers: 2   Testing: 6, 12\nTHU  Hearth: — NO UNIT ASSIGNED —   The Tellers: 2, 11   Testing: 6\nFRI  Hearth: units 4, 9   the Tellers: 2   Testing: 6\n\nDrones: rounds as standing order 7. Scans as standing order 7(b).\n\n(Every night of the week the grey streets have two units walking them. On Thursday night, none at all.)' } };
+    return { read: { title: 'Office of Public Order — Night Rota (copy)', text: 'NIGHT DUTY · 21:00–06:00 · SECTORS 1–7\n\nMON  Temperance: units 4, 9 (Western–Harrow)   Veracity: 2   Testing: 6\nTUE  Temperance: units 4, 9   Veracity: 2, 11   Testing: 6\nWED  Temperance: units 4, 9   Veracity: 2   Testing: 6, 12\nTHU  Temperance: — NO UNIT ASSIGNED —   Veracity: 2, 11   Testing: 6\nFRI  Temperance: units 4, 9   Veracity: 2   Testing: 6\n\nDrones: rounds as standing order 7. Scans as standing order 7(b).\n\n(Every night of the week the grey streets have two units walking them. On Thursday night, none at all.)' } };
   };
   // the card from the drone: the rows of a night, and the line that matters
   A.cqReadCard = () => {
     DV.State.setFlag('cq_card_read');
     const p = DV.State.data.player, div = !!DV.State.data.aptitude.divergent, me = (p.name || 'CANDIDATE').toUpperCase();
     const rows = [
-      '21:02  SCAN  WARD, S.         HEARTH   2.0s  STANDARD',
-      '21:09  SCAN  MORALES, J.      ' + (DV.State.flag('pd_shared') ? 'LUMEN      ' : 'TELLERS       ') + '9.6s  READING ANOMALY  > FWD DIRECTORATE',
+      '21:02  SCAN  WARD, S.         TEMPERANCE   2.0s  STANDARD',
+      '21:09  SCAN  MORALES, J.      ' + (DV.State.flag('pd_shared') ? 'ACUMEN      ' : 'VERACITY       ') + '9.6s  READING ANOMALY  > FWD DIRECTORATE',
       '21:14  SCAN  ' + (me + '              ').slice(0, 17) + (p.faction ? (p.faction.toUpperCase() + '          ').slice(0, 13) : 'UNDECIDED    ') + (div ? '10.2s READING ANOMALY  > FWD DIRECTORATE' : '2.1s  STANDARD'),
-      '21:31  SCAN  OKAFOR, M.       TELLERS       1.9s  STANDARD',
-      '21:40  SCAN  WEBB, D.         HEARTH   9.9s  READING ANOMALY  > FWD DIRECTORATE',
+      '21:31  SCAN  OKAFOR, M.       VERACITY       1.9s  STANDARD',
+      '21:40  SCAN  WEBB, D.         TEMPERANCE   9.9s  READING ANOMALY  > FWD DIRECTORATE',
       '21:52  FAULT ROTOR 3 · ALT LOSS · GROUND CONTACT',
     ];
     if (Q.isActive('cq_scan')) CQ.clue('scan');
@@ -325,6 +325,6 @@
   // Iris's front page, as she ran it
   A.cqReadSpecial = () => {
     const red = DV.State.flag('cq_scan_redacted');
-    return { read: { title: 'The Daily Tell — Late Edition', text: 'DRONES KEEP MORE THAN YOUR FACE\nBy Iris Dunn\n\nThe Office of Public Order says a drone scan reads a citizen\'s face, name and House, and nothing else. A log card recovered from a drone that came down on Ransom Street this week shows otherwise. Most scans last two seconds. Some last ten, and each of those is filed with the citizen\'s Reading record and marked for the Lumen Directorate.\n\n' + (red ? 'This paper has seen the names on the card. It has not printed them, at the request of the person who brought it to us. That is the first time this paper has agreed to such a request. It may not be the last.' : 'The names on the card are printed in full on page two. If yours is among them, this paper believes you have a right to know why.') + '\n\nThe Office declined to comment.' } };
+    return { read: { title: 'The Daily Tell — Late Edition', text: 'DRONES KEEP MORE THAN YOUR FACE\nBy Iris Dunn\n\nThe Office of Public Order says a drone scan reads a citizen\'s face, name and House, and nothing else. A log card recovered from a drone that came down on Ransom Street this week shows otherwise. Most scans last two seconds. Some last ten, and each of those is filed with the citizen\'s Reading record and marked for the Acumen Directorate.\n\n' + (red ? 'This paper has seen the names on the card. It has not printed them, at the request of the person who brought it to us. That is the first time this paper has agreed to such a request. It may not be the last.' : 'The names on the card are printed in full on page two. If yours is among them, this paper believes you have a right to know why.') + '\n\nThe Office declined to comment.' } };
   };
 })();

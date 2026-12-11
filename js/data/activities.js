@@ -14,11 +14,11 @@
   const RUNS = [
     { id: 'hub_loop', title: 'The Hub Loop', sector: 'Downtown', pts: [[98, 352], [150, 340], [164, 404], [110, 430], [62, 400], [98, 352]],
       chalk: 'HUB LOOP — touch every lamp with a ribbon on it. Fastest this month: B.R.' },
-    { id: 'grey_mile', title: 'The Grey Mile', sector: 'Hearth', pts: [[-300, -40], [-300, -120], [-240, -126], [-236, -44], [-300, -40]],
+    { id: 'grey_mile', title: 'The Grey Mile', sector: 'Temperance', pts: [[-300, -40], [-300, -120], [-240, -126], [-236, -44], [-300, -40]],
       chalk: 'GREY MILE. Run it quiet. They\'re asleep by nine.' },
     { id: 'lakefront', title: 'The Lakefront', sector: 'The Pier', pts: [[430, 84], [404, 148], [362, 92], [398, 22], [430, 84]],
       chalk: 'LAKEFRONT — mind the boards. Nobody\'s fixing them.' },
-    { id: 'under_tracks', title: 'Under the Tracks', sector: 'Wardens', pts: [[330, -80], [362, -138], [300, -162], [276, -92], [330, -80]],
+    { id: 'under_tracks', title: 'Under the Tracks', sector: 'Steadfast', pts: [[330, -80], [362, -138], [300, -162], [276, -92], [330, -80]],
       chalk: 'UNDER THE TRACKS. If the train\'s overhead, you\'re slow.' },
   ];
 
@@ -28,20 +28,20 @@
     { id: 'token', name: 'a transit token', at: [60, 122], note: 'Brass, with a hole through the middle, good for one fare on a line nobody alive has ridden. Someone wore it on a string until the string went.' },
     { id: 'pennant', name: 'a felt pennant', at: [150, 300], note: 'A ball team\'s pennant, the felt faded to the colour of weak tea and the name rubbed off. Whoever hung it up cheered for something every week.' },
     { id: 'keytag', name: 'a hotel key tag', at: [190, 232], note: 'Green plastic, ROOM 1208 stamped into it. The hotel is a shell of floors with the windows out. Somebody once stayed the night here because they were passing through.' },
-    { id: 'record', name: 'a gramophone record', at: [284, 290], note: 'Black vinyl in a split card sleeve. There is no machine in the city that will play it, and the Lumen who could build one say there are better uses for the time.' },
+    { id: 'record', name: 'a gramophone record', at: [284, 290], note: 'Black vinyl in a split card sleeve. There is no machine in the city that will play it, and the Acumen who could build one say there are better uses for the time.' },
     { id: 'plate', name: 'a car\'s number plate', at: [-128, 280], note: 'Letters and numbers on a blue band, bolted to nothing. Every car in the old city had one, so the city could tell them apart. There used to be that many.' },
     { id: 'glove', name: 'a ball glove', at: [-200, 300], note: 'Leather, cracked, shaped to a hand bigger than yours. The lacing still holds. Somebody oiled it every spring.' },
     { id: 'phone', name: 'a pocket telephone', at: [-300, 350], note: 'Glass and metal, the size of a palm, the glass crazed. No battery, no wires, nothing inside anyone can read. They say everybody carried one and never looked up.' },
     { id: 'menu', name: 'a diner menu', at: [-231, 352], note: 'Laminated card: eggs any style, pie by the slice, coffee with refills. The prices are in a money nobody uses. The coffee, apparently, never ran out.' },
-    { id: 'badge', name: 'a school badge', at: [-350, 210], note: 'A lamp over an open book, and a motto in a language only the Lumen still read. The school had no Houses in it. Just children, all together, every day.' },
+    { id: 'badge', name: 'a school badge', at: [-350, 210], note: 'A lamp over an open book, and a motto in a language only the Acumen still read. The school had no Houses in it. Just children, all together, every day.' },
     { id: 'stub', name: 'a concert ticket stub', at: [-300, -62], note: 'Admit one, row K. The hall on the ticket is where the unsworn sleep now, under the balconies. The band\'s name is a joke you don\'t get.' },
     { id: 'globe', name: 'a snow globe', at: [-250, -150], note: 'The skyline under glass, every tower in it lit. Shake it and it snows on a city that had all its lights on at once, all night.' },
     { id: 'compass', name: 'a brass compass', at: [-100, -100], note: 'The needle still swings to north. Of everything here, the one thing still doing exactly what it was made to do.' },
     { id: 'coin', name: 'an old coin', at: [0, -200], note: 'A stranger\'s head in profile on one side and a building with columns on the other. Somebody whose face was on money. Nobody remembers who.' },
     { id: 'map', name: 'a folded street map', at: [100, -150], note: 'The city, printed in four colours, with no Wall on it. The roads run off the edge of the paper and keep going. Fold it back up carefully. It doesn\'t want to.' },
     { id: 'camera', name: 'a camera with film in it', at: [208, -380], note: 'Twenty-four pictures, the counter says, all taken, none ever seen. Whatever somebody thought was worth keeping is still in there, in the dark.' },
-    { id: 'sign', name: 'an enamel street sign', at: [330, -100], note: 'A street name, white on blue, for a street that has been renamed twice since and is called by neither name now. The Warden use the back as a target.' },
-    { id: 'bottle', name: 'an embossed glass bottle', at: [400, -30], note: 'Pale green glass with a name moulded into it, for a drink that tasted of something you\'ll never know. The Tiller grow nothing that would make it.' },
+    { id: 'sign', name: 'an enamel street sign', at: [330, -100], note: 'A street name, white on blue, for a street that has been renamed twice since and is called by neither name now. The Steadfast use the back as a target.' },
+    { id: 'bottle', name: 'an embossed glass bottle', at: [400, -30], note: 'Pale green glass with a name moulded into it, for a drink that tasted of something you\'ll never know. The Concord grow nothing that would make it.' },
     { id: 'libcard', name: 'a library card', at: [430, 90], note: 'Stamped with a due date in a year nobody counts from any more. Whoever had it brought every book back on time.' },
     { id: 'watch', name: 'a wristwatch', at: [300, 150], note: 'Stopped at ten past two. Wind it and it ticks for a minute, sure of itself, then stops at ten past two again.' },
     { id: 'spaceman', name: 'a toy spaceman', at: [244, 300], note: 'Plastic, white, a helmet with a gold visor, one arm up as if waving from very far away. People once meant to go past the sky. Now nobody goes past the Wall.' },
@@ -59,7 +59,7 @@
   };
 
   /* ---------------- the night work (Act III: once the Order starts sweeping) ---------------- */
-  // Hester Quaile: Hearth, a widow on Marigold Avenue, who knows which doors have someone behind them
+  // Hester Quaile: Temperance, a widow on Marigold Avenue, who knows which doors have someone behind them
   const HESTER = {
     id: 'hester_quaile', name: 'Hester Quaile', age: 58, sex: 'f', faction: 'abnegation', title: 'Widow, Marigold Avenue', at: [-303, -36, Math.PI / 2],
     personality: 'Quiet, exact, never in a hurry, never wastes a word or a minute; prays without moving her lips.',

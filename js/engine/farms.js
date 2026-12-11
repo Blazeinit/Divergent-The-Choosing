@@ -1,6 +1,6 @@
 /* ==========================================================================
    OATHBOUND — the farms, and the ground between the city and them
-   the Tillers' farmland is worked land: the crops standing in their rows (wheat,
+   Concord's farmland is worked land: the crops standing in their rows (wheat,
    corn, cabbages, beans up their poles), orchards in lines, hedgerows and
    fences with gates in them, ditches along the roads, hay out on the stubble,
    scarecrows, and the farms themselves: the house with its porch, the barn,
@@ -184,10 +184,10 @@
       for (let i = 0; i < 9; i++) px(r() * w, A[0] + r() * A[1], 6 + r() * 26, 4 + r() * 12, 'rgba(150,146,136,0.85)'); // (peeled)
       for (let i = 0; i < 400; i++) px(r() * w, A[0] + r() * A[1], 1, 1, 'rgba(255,255,255,0.12)');
     };
-    ad('ad0', '#d8b44a', '#8a2a1c', 'TILLERS · PEACE & PLENTY', 'FRESH FROM THE FARMS · EVERY DAY AT THE MARKET');
-    ad('ad1', '#2c4c78', '#e8ecf0', 'KNOWLEDGE IS PROGRESS', 'LUMEN · THE LIBRARY IS OPEN TO ALL');
+    ad('ad0', '#d8b44a', '#8a2a1c', 'CONCORD · PEACE & PLENTY', 'FRESH FROM THE FARMS · EVERY DAY AT THE MARKET');
+    ad('ad1', '#2c4c78', '#e8ecf0', 'KNOWLEDGE IS PROGRESS', 'ACUMEN · THE LIBRARY IS OPEN TO ALL');
     ad('ad2', '#2a2a2a', '#e0d4b4', 'Oath over kin', 'OATHDAY · SECTOR HALLS · ALL ARE WELCOME');
-    ad('ad3', '#e0e0d8', '#1a1a1a', 'THE TRUTH IS PLAIN', 'TELLERS · REGISTER HALL · STATE & WASHINGTON');
+    ad('ad3', '#e0e0d8', '#1a1a1a', 'THE TRUTH IS PLAIN', 'VERACITY · REGISTER HALL · STATE & WASHINGTON');
     void h;
   }
   let atlasTex = null;
@@ -1050,7 +1050,7 @@
       return true;
     }
     // somewhere nothing may stand: a road (the city's, the roads out, the farm roads), a pavement, a
-    // block, the Lantern House, a landmark's ground, the Wall's cordon, the marsh
+    // block, the Loomhouse, a landmark's ground, the Wall's cordon, the marsh
     off(q, opts) {
       const c = this.c0, cx = (q[0] + q[2]) / 2, cz = (q[1] + q[3]) / 2;
       if (q[2] > this.shore - 0.5 && !(opts && opts.marsh)) return true;
@@ -1169,7 +1169,7 @@
         void trees;
       }
       for (const st of F.steads) this.stead(st);
-      // The Tillers' own: polytunnels and greenhouses out round the headquarters, the drive in
+      // Concord's own: polytunnels and greenhouses out round the headquarters, the drive in
       const am = DV.CityMap.landmark('amity');
       for (let k = 0; k < 5; k++) this.put({ k: 'tunnel', x: am.x - 30 + k * 7, z: am.z + am.d / 2 + 24, rot: 0, d: 16 });
       for (let k = 0; k < 2; k++) this.put({ k: 'greenhouse', x: am.x + 22 + k * 9, z: am.z + am.d / 2 + 22, rot: 0, d: 14 });

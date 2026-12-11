@@ -56,7 +56,7 @@
       const sc = DV.District.script();
       if (sc && sc.waitStops) for (const s of sc.waitStops(now) || []) stops.push(s);
       if (sc && sc.waitTargets) for (const t of sc.waitTargets(now) || []) targets.push(t);
-      // the Lantern House: the PA calls your name
+      // the Loomhouse: the PA calls your name
       if (DV.District.currentId() === 'testing_center' && DV.Story.callTime) {
         const c = DV.Story.callTime();
         if (isFinite(c) && !DV.State.flag('tr4_open')) {

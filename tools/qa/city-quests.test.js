@@ -39,7 +39,7 @@ L.run('city side quests', async (p, T, errs) => {
     const out = { far: null, near: null, solid: [] };
     QA.tp(40, 80, 0); QA.step(0.3);
     out.far = Object.keys(DV.CityQuests.active().info()).length;
-    // (built only near you: none of those further off than the build distance has a model yet — the Tiller duty
+    // (built only near you: none of those further off than the build distance has a model yet — the Concord duty
     // officer at the Commons allotments is near the gate)
     out.models = DV.NPCs.all.filter((n) => n.def.role === 'city' && n.model && Math.hypot(n.x - 40, n.z - 80) > 110).length;
     const z = DV.World.current;

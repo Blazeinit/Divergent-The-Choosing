@@ -48,14 +48,14 @@ L.run('Build 3: combat and training', async (p, T, errs) => {
   });
   T.ok(r3 && r3.how === 'yield' && r3.winner === 'opponent', 'holding Q yields the fight', r3);
 
-  // 5. the training room (in the Warden compound, Day 3)
+  // 5. the training room (in the Steadfast compound, Day 3)
   await ev(() => {
     DV.State.data.player.upbringing = 'erudite';
     DV.Build2.setFaction('dauntless'); DV.Build2.dressFor('dauntless');
     DV.State.data.world.day = 3; DV.State.data.world.time = DV.U.parseTime('07:50');
     DV.District.enter('dauntless', { spawn: [24, -24, Math.PI], instant: true });
   });
-  T.ok(await L.until(p, () => DV.World.current && DV.World.current.id === 'd_compound' && DV.Game.state === 'playing', 30000), 'into the Warden compound');
+  T.ok(await L.until(p, () => DV.World.current && DV.World.current.id === 'd_compound' && DV.Game.state === 'playing', 30000), 'into the Steadfast compound');
   const range = await ev(() => { B.at('08:02'); B.use('range:lane1'); const id = DV.Activity.current && DV.Activity.current.id; window.TR = null; const A = DV.Activity.current; const cb = DV.Activity.onDone; DV.Activity.onDone = (r) => { window.TR = r; if (cb) cb(r); }; B.finishActivity(); return [id, window.TR]; });
   T.ok(range[0] === 'range' && range[1] && range[1].score >= 0 && range[1].score <= 100, 'the range: a score out of 100 (' + (range[1] && range[1].score) + ')', range);
   const bags = await ev(() => { B.at('10:05'); B.use('bag:bag2'); const id = DV.Activity.current && DV.Activity.current.id; window.TR = null; const cb = DV.Activity.onDone; DV.Activity.onDone = (r) => { window.TR = r; if (cb) cb(r); }; B.finishActivity(); return [id, window.TR]; });

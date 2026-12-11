@@ -3,7 +3,7 @@
    The work each House hands out at its door (js/data/duties.js): ask its
    officer for work, do it out in the city, come back for your pay and your
    standing. One duty at a time per House, as a quest in the journal
-   ("Hearth Duty", with the compass on it); the officer remembers how many
+   ("Temperance Duty", with the compass on it); the officer remembers how many
    you've done and, every third, says something about what the House is for.
 
    What counts: people you ask by topic (js/game/topics.js 'topics:asked'),
@@ -80,7 +80,7 @@
         case 'ask': return 'Ask people about ' + this.topicName(t.topic) + ' (' + c.prog + '/' + t.n + ')';
         case 'feed': return 'Give bread to unsworn people in the street (' + c.prog + '/' + t.n + ')';
         case 'carry': return 'Help people carry their loads (' + c.prog + '/' + t.n + ')';
-        case 'read': return 'Read ' + t.kinds.map((k) => (k === 'report' ? 'the Lumen Report' : 'the Daily Tell') + (c.read[k] ? ' ✓' : '')).join(' and ');
+        case 'read': return 'Read ' + t.kinds.map((k) => (k === 'report' ? 'the Acumen Report' : 'the Daily Tell') + (c.read[k] ? ' ✓' : '')).join(' and ');
         case 'visit': {
           const at = this.place(t.to[Math.min(c.step, t.to.length - 1)]);
           return (t.night && !NIGHT(DV.Clock.minutes()) ? 'After dark: ' : '') + 'Go to ' + at.name + (t.to.length > 1 ? ' (' + (c.step + 1) + '/' + t.to.length + ')' : '');

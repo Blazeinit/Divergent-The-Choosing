@@ -1,12 +1,12 @@
 /* ==========================================================================
    OATHBOUND — the city's own stories
-   Side quests out on the streets, between the Lantern House and the Wall.
+   Side quests out on the streets, between the Loomhouse and the Wall.
    The stories themselves (who, what they say, what it costs) are data in
    js/data/cityquests.js and js/data/dialogue/city.js; this is what puts
    the people on the pavement and the things in the alleys, and lets you
    out of your headquarters to find them.
 
-   The people are ordinary NPCs of the Lantern House's zone (DV.NPCData,
+   The people are ordinary NPCs of the Loomhouse's zone (DV.NPCData,
    with a dialogue tree, memory and a relationship), but nobody schedules
    them: each stands where its story puts it (`at`), when its story says
    (`when`), built only when you're near enough to see them, and gone again
@@ -35,7 +35,7 @@
   const FROT = { n: Math.PI, s: 0, e: Math.PI / 2, w: -Math.PI / 2 };
   const FOOD = ['ration_bar', 'bread_roll', 'apple'];
   // the door back to each House's headquarters, from the street outside its sector's homes
-  const BACK = { dauntless: 'The Warden Compound', erudite: 'Lumen Headquarters', candor: 'The Register Hall', abnegation: 'Hearth Sector', amity: 'Tiller Truck' };
+  const BACK = { dauntless: 'The Steadfast Compound', erudite: 'Acumen Headquarters', candor: 'The Register Hall', abnegation: 'Temperance Sector', amity: 'Concord Truck' };
 
   const propMat = () => new THREE.MeshBasicMaterial({ vertexColors: true, fog: true });
 
@@ -102,7 +102,7 @@
       // (after the vote, in the endings that leave you in the city, it's yours again: js/game/epilogue.js)
       return !!(C && C.started() && (!C.st().ending || (DV.Epilogue && DV.Epilogue.roams())) && DV.State.data.player.faction);
     },
-    // your own sector's front door (the Tiller truck, for the Tillers), and which way the street is
+    // your own sector's front door (the Concord truck, for Concord), and which way the street is
     door(f) {
       const h = DV.CityMap.homes[f] || DV.CityMap.homes.abnegation;
       return { x: h.x, z: h.z, rot: h.gate ? Math.PI / 2 : FROT[h.face] !== undefined ? FROT[h.face] : 0 };
@@ -110,7 +110,7 @@
     goOut() {
       if (!this.canGoOut()) return false;
       const f = DV.State.data.player.faction, d = this.door(f);
-      const sub = { dauntless: 'WARDENS SECTOR', erudite: 'LUMEN SECTOR', candor: 'TELLERS SECTOR', abnegation: 'HEARTH SECTOR', amity: 'MADISON STREET · THE CITY\'S EDGE' }[f] || 'THE CITY';
+      const sub = { dauntless: 'STEADFAST SECTOR', erudite: 'ACUMEN SECTOR', candor: 'VERACITY SECTOR', abnegation: 'TEMPERANCE SECTOR', amity: 'MADISON STREET · THE CITY\'S EDGE' }[f] || 'THE CITY';
       DV.State.setFlag('cq_out', DV.Clock.total());
       DV.District.enter('testing_center', { spawn: [d.x, d.z, d.rot], title: 'THE CITY\n' + sub, fadeOut: 1000 });
       if (!DV.State.flag('cq_out_told')) {

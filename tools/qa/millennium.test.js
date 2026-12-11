@@ -1,7 +1,7 @@
 // The book's city (js/game/cityplaces.js, props 'bean' and 'mammoth', js/zones/testingCenter.js): Jubilee,
-// across Meridian Street from Lumen's steps — the polished bean you can walk under (and not through its
+// across Meridian Street from Acumen's steps — the polished bean you can walk under (and not through its
 // feet), the rusted mammoth with its plaque, benches, lamps, a news kiosk — on the map; and the lights
-// ordinance: at one in the morning the city's windows are dark, all but the Lumen tower's.
+// ordinance: at one in the morning the city's windows are dark, all but the Acumen tower's.
 const L = require('./lib.js');
 L.run('Jubilee, and the tower that never goes dark', async (p, T, errs) => {
   const ev = (fn, a) => p.evaluate(fn, a);
@@ -37,7 +37,7 @@ L.run('Jubilee, and the tower that never goes dark', async (p, T, errs) => {
   await L.shot(p, 'millennium_mammoth');
   const plaque = await ev(() => { const it = DV.World.current.interactables.find((i) => i.id === 'mammoth:millennium'); DV.UI.showReading(it.title, it.text); const t = document.querySelector('#reading .body').textContent; DV.UI.closeReading(); return t; });
   T.ok(/MAMMOTH/.test(plaque), 'the mammoth\'s plaque: "' + plaque.slice(0, 60).replace(/\n/g, ' ') + '…"');
-  // one in the morning: the city's windows dark, Lumen's tower lit
+  // one in the morning: the city's windows dark, Acumen's tower lit
   const night = await ev(() => {
     DV.Clock.skipTo(25 * 60); QA.shotAt(278, 262, 295, 318, 0); DV.Game.rig.pitch = -0.42; QA.step(1.5);
     const c = DV.World.current.city, t = DV.World.current.cityPlaces;
@@ -46,7 +46,7 @@ L.run('Jubilee, and the tower that never goes dark', async (p, T, errs) => {
     DV.Clock.skipTo(25 * 60); QA.step(0.3);
     return { lit1: +lit1.toFixed(2), lit10: +lit10.toFixed(2), tower: t.lit(), t: DV.Clock.str() };
   });
-  T.ok(night.tower && night.lit1 < night.lit10 * 0.3, 'one in the morning: the city\'s windows dim to ' + night.lit1 + ' (from ' + night.lit10 + ' at ten), the Lumen tower lit', night);
+  T.ok(night.tower && night.lit1 < night.lit10 * 0.3, 'one in the morning: the city\'s windows dim to ' + night.lit1 + ' (from ' + night.lit10 + ' at ten), the Acumen tower lit', night);
   await clean(); await L.shot(p, 'millennium_night_tower');
   const day = await ev(() => { DV.Clock.skipTo(12 * 60); QA.step(0.3); return DV.World.current.cityPlaces.lit(); });
   T.ok(!day, 'and at noon the tower is just glass again');

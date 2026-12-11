@@ -365,9 +365,9 @@
       const P = DV.Player;
       P.place(44, 6, Math.PI / 2);
       Ch.poor = [0, 1, 2, 3].map((i) => Ch.actor({ id: 'fl' + i, name: 'Unsworn', app: (() => { const a = DV.Character.fromFaction('factionless', i % 2 ? 'f' : 'm', 'fle' + i, { age: 24 + i * 11 }); a.height = (a.height || 1) * 1.04; return a; })(), x: 52 + (i % 2) * 1.6, z: 3 + i * 0.9, rot: -Math.PI / 2, action: i === 2 ? 'crouch' : 'idle' }));
-      Ch.elder = Ch.actor({ id: 'elder', name: 'Hearth Volunteer', app: DV.Character.fromFaction('abnegation', 'f', 'volunteer', { age: 52 }), x: 49, z: 8, rot: Math.PI / 2, action: 'idle' });
+      Ch.elder = Ch.actor({ id: 'elder', name: 'Temperance Volunteer', app: DV.Character.fromFaction('abnegation', 'f', 'volunteer', { age: 52 }), x: 49, z: 8, rot: Math.PI / 2, action: 'idle' });
       Ch.checkpoint('done');
-      Ch.after(2.5, () => Ch.say(Ch.poor[0], 'Warden black. You\'re new. Everybody\'s new once. Come on — there\'s bread at the corner if you\'re quick.', 5));
+      Ch.after(2.5, () => Ch.say(Ch.poor[0], 'Steadfast black. You\'re new. Everybody\'s new once. Come on — there\'s bread at the corner if you\'re quick.', 5));
       Ch.after(8.5, () => Ch.say(Ch.elder, 'Here. [She presses half a loaf into your hands without looking at your clothes.] Tomorrow too.', 4));
       DV.Inventory.add && DV.Items.get('bread_loaf') && DV.Inventory.add('bread_loaf', 1);
       DV.Quests.isActive('stage_one') && DV.Quests.fail('stage_one', 'Cut.');

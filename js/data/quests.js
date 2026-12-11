@@ -12,7 +12,7 @@
   Q({
     id: 'aptitude_day', title: 'Reading Day', type: 'main', giver: null,
     summary: 'Today you take the Reading. Tomorrow, at Oathday, you choose the House you will belong to for the rest of your life.',
-    startText: 'You arrived at the Sector 4 Reading Lantern House just before eight. Candidates check in at reception, show their name badge at security, and wait to be called.',
+    startText: 'You arrived at the Sector 4 Loomhouse just before eight. Candidates check in at reception, show their name badge at security, and wait to be called.',
     objectives: [
       { id: 'checkin', text: 'Check in at Reception (lobby, east desk)', target: { npc: 'martha_bell' } },
       { id: 'security', text: 'Show your name badge at the security checkpoint', target: { npc: 'dean_walsh' } },
@@ -28,7 +28,7 @@
 
   Q({
     id: 'lost_bird', title: 'The Wooden Bird', type: 'side', giver: 'lucy_barnes',
-    summary: 'Lucy Barnes, a Tiller candidate, lost a small carved bird her grandmother made. She is too embarrassed to ask the staff for help.',
+    summary: 'Lucy Barnes, a Concord candidate, lost a small carved bird her grandmother made. She is too embarrassed to ask the staff for help.',
     objectives: [
       { id: 'find', text: 'Find Lucy\'s carved wooden bird', target: { room: 'hall' } },
       { id: 'storage', text: 'Search the Lost & Found bin in the Storage Room', hidden: true, target: { x: 59.4, z: 35.1 } },
@@ -40,7 +40,7 @@
 
   Q({
     id: 'cold_feet', title: 'Cold Feet', type: 'side', giver: 'daniel_webb',
-    summary: 'A Hearth candidate, Daniel Webb, has been hiding in the washroom instead of waiting to be called. His test is scheduled for 11:30 in Room 4. If he is not ready by noon, he will be marked absent.',
+    summary: 'A Temperance candidate, Daniel Webb, has been hiding in the washroom instead of waiting to be called. His test is scheduled for 11:30 in Room 4. If he is not ready by noon, he will be marked absent.',
     objectives: [
       { id: 'find', text: 'Find out why Daniel Webb is hiding', target: { npc: 'daniel_webb' } },
       { id: 'learn', text: 'Learn what Daniel is really afraid of', hidden: true, target: { npc: 'daniel_webb' } },
@@ -64,7 +64,7 @@
 
   Q({
     id: 'initiation', title: 'Novitiate Starts Early', type: 'side', giver: 'nate_russo',
-    summary: 'Nate Russo, a Warden candidate, dared you to steal a cup of staff coffee from the Staff Break Room without getting caught.',
+    summary: 'Nate Russo, a Steadfast candidate, dared you to steal a cup of staff coffee from the Staff Break Room without getting caught.',
     objectives: [
       { id: 'coffee', text: 'Take a cup of staff coffee from the Break Room — unseen', target: { x: 69, z: 23 } },
       { id: 'return', text: 'Bring the coffee to Nate', hidden: true, target: { npc: 'nate_russo' } },
@@ -112,7 +112,7 @@
     rewards: { xp: 200 },
     completeText: 'You chose. Oath over kin.',
   });
-  /* ------------------------------ Build 3: the Wardens ------------------------------ */
+  /* ------------------------------ Build 3: the Steadfast ------------------------------ */
   const Ini = () => DV.Initiation;
   const trainText = () => {
     const I = Ini();
@@ -137,7 +137,7 @@
   };
   Q({
     id: 'stage_one', title: 'The First Watch', type: 'main', giver: null,
-    summary: 'Warden novitiate, stage one: the body. Three days of guns, knives and fists, and a ranking at the end of it. The bottom of the board doesn\'t become a Warden. It doesn\'t become anything.',
+    summary: 'Steadfast novitiate, stage one: the body. Three days of guns, knives and fists, and a ranking at the end of it. The bottom of the board doesn\'t become a Steadfast. It doesn\'t become anything.',
     startText: 'Mark Rivera: "Novitiate starts at dawn. Eat. Find a bunk. Sleep if you can."',
     objectives: [
       { id: 'bunk', text: 'Find your bunk in the dormitory (west of the Hollow) and get some sleep', target: { x: 1.75, z: -2.3 } },

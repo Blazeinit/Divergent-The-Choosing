@@ -1,7 +1,7 @@
 /* ==========================================================================
    OATHBOUND — the papers, in the street
    The newspaper boxes on the city's pavements (the street kit's loose 'news'
-   bodies) hold today's two papers: walk up to one and read the Lumen Report
+   bodies) hold today's two papers: walk up to one and read the Acumen Report
    or the Daily Tell (js/data/news.js). So do the noticeboards that say so
    (props.js 'noticeboard' with news: true). Every issue you read goes into the
    Codex, under Documents, and the city's people talk about today's (topics).
@@ -53,10 +53,10 @@
               speaker: 'Newspaper box',
               text: () => {
                 const r = this.issue('report'), d = this.issue('daily');
-                return '[Two stacks of today\'s papers behind the scratched window, the ink still smelling.]\n\nTHE LUMEN REPORT: ' + r.headline + '\nTHE TELLERS DAILY: ' + d.headline;
+                return '[Two stacks of today\'s papers behind the scratched window, the ink still smelling.]\n\nTHE ACUMEN REPORT: ' + r.headline + '\nTHE VERACITY DAILY: ' + d.headline;
               },
               choices: () => [
-                { text: 'Read the Lumen Report.', end: true, after: 'report' },
+                { text: 'Read the Acumen Report.', end: true, after: 'report' },
                 { text: 'Read the Daily Tell.', end: true, after: 'daily' },
                 { text: 'Leave them.', end: true },
               ],

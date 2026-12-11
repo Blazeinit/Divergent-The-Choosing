@@ -2,7 +2,7 @@
 // stops and talks — the news (today's headlines), rumours, the council, their House, directions (marked on
 // the map) — persuade them, and someone who likes you tells you a secret (marked too); 'Blank' only once
 // you've heard it, and asking is noticed; the newspaper boxes on the pavement and the kiosks in the Commons
-// hold today's Lumen Report and Daily Tell, and what you read is kept in the Codex.
+// hold today's Acumen Report and Daily Tell, and what you read is kept in the Codex.
 const L = require('./lib.js');
 L.run('talking to the city, and the papers', async (p, T, errs) => {
   const ev = (fn, a) => p.evaluate(fn, a);
@@ -85,14 +85,14 @@ L.run('talking to the city, and the papers', async (p, T, errs) => {
   const read = await ev(() => new Promise((res) => {
     DV.Interaction.use(DV.Game);
     const v = TP.view();
-    TP.pick(/Lumen Report/);
+    TP.pick(/Acumen Report/);
     setTimeout(() => {
       const el = document.querySelector('#reading, .reading, #readbox');
       const id = 'news_report_' + DV.State.data.world.day;
       res({ scene: v && v.text, open: DV.UI.modalOpen, codex: DV.Codex.isOpen(id), doc: !!DV.Codex.get(id), title: el ? el.textContent.slice(0, 80) : null });
     }, 200);
   }));
-  T.ok(read.open === 'reading' && read.codex && read.doc, 'read the Lumen Report off the box; it\'s kept in the Codex (Documents)', read);
+  T.ok(read.open === 'reading' && read.codex && read.doc, 'read the Acumen Report off the box; it\'s kept in the Codex (Documents)', read);
   await L.shot(p, 'news_report');
   await ev(() => DV.UI.closeReading());
   // the kiosks in the Commons

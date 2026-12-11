@@ -479,17 +479,17 @@
       const now = performance.now();
       if (npc.bark && npc.bark.until > now) return;
       const room = zone.roomAt(player.x, player.z);
-      // (the Wardens don't tell anyone to walk)
+      // (the Steadfast don't tell anyone to walk)
       const isStaff = npc.def.role === 'staff' && !zone.def.relaxed;
       // reactive: horseplay indoors near staff
       if (isStaff && this.reactCooldown <= 0 && (player.justJumped || !player.onGround) && npc.dist < 6 && room && !room.exterior) {
-        npc.say(npc.def.faction === 'dauntless' ? U.pick(['Nice hops. Now quit it.', 'Save it for the Hollow, candidate.']) : U.pick(['Feet on the floor, please.', 'No jumping in the facility!', 'This is a Lantern House, not a gymnasium.']));
+        npc.say(npc.def.faction === 'dauntless' ? U.pick(['Nice hops. Now quit it.', 'Save it for the Hollow, candidate.']) : U.pick(['Feet on the floor, please.', 'No jumping in the facility!', 'This is a Loomhouse, not a gymnasium.']));
         this.reactCooldown = 20;
         return;
       }
       // reactive: running indoors near staff
       if (isStaff && this.reactCooldown <= 0 && player.speed > 3.6 && npc.dist < 5 && room && !room.exterior) {
-        npc.say(U.pick(['No running in the facility!', 'Walk, please!', 'Slow down, candidate.', 'This isn\'t the Warden compound — walk.']));
+        npc.say(U.pick(['No running in the facility!', 'Walk, please!', 'Slow down, candidate.', 'This isn\'t the Steadfast compound — walk.']));
         this.reactCooldown = 20;
         return;
       }

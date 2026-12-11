@@ -160,7 +160,7 @@
       },
     },
   };
-  // the Lantern House's own outside: concrete panels, a ribbon of narrow windows on each floor
+  // the Loomhouse's own outside: concrete panels, a ribbon of narrow windows on each floor
   STYLES.institution = {
     bay: 3.6, floor: 3.6, lit: 0.02, win: [0.06, 0.52, 0.94, 0.7], noShops: true,
     wall(g, r, W) {
@@ -821,7 +821,7 @@
     B.part = 'the Hub';
     if (hub && !o.noHubTower) theHub(B, hub[0], hub[1]); // (not when you're standing inside it)
     B.part = 'the Old Light';
-    if (o.ferris && o.ferrisModel !== false) ferrisWheel(B, o.ferris[0], o.ferris[1], centre); // (the Lantern House's city has its own, alive: js/game/waterfront.js)
+    if (o.ferris && o.ferrisModel !== false) ferrisWheel(B, o.ferris[0], o.ferris[1], centre); // (the Loomhouse's city has its own, alive: js/game/waterfront.js)
     B.part = 'the high line';
     if (o.track) elevatedTrack(B, o.track, xs, walk ? walk.sidewalk || 3 : 0);
     B.part = 'other';
@@ -1228,7 +1228,7 @@
   /* ---------------- the House sectors ---------------- */
   const tintK = (r, k, spread) => { const a = k + (r() - 0.5) * spread; return [a, a, a]; };
   const SECTOR = {
-    // Hearth: rows of small grey houses, all alike, each in its patch of yard, facing the street
+    // Temperance: rows of small grey houses, all alike, each in its patch of yard, facing the street
     abnegation(B, x, z, w, d, ctx) {
       const r = B.r, b = ctx.block;
       const pitch = 11.5;
@@ -1257,7 +1257,7 @@
       const style = r() < 0.72 ? 'derelict' : 'brick';
       building(B, x, z, bw, bd, 7 + r() * 22, style, tintK(r, 0.8, 0.1), seed + 5000, r() < 0.72); // (5000 up: a ruin's seed, boarded and broken)
     },
-    // Lumen: glass and clean stone, taller, a little blue
+    // Acumen: glass and clean stone, taller, a little blue
     erudite(B, x, z, w, d) {
       const r = B.r;
       const seed = Math.floor(r() * 1000);
@@ -1265,7 +1265,7 @@
       const k = 0.95 + r() * 0.08;
       building(B, x, z, bw, bd, 22 + r() * 58, r() < 0.55 ? 'glass' : 'office', [k * 0.94, k * 0.98, k * 1.06], seed, false);
     },
-    // The Tellers: offices in black and white, mid-height, everything squared off
+    // Veracity: offices in black and white, mid-height, everything squared off
     candor(B, x, z, w, d) {
       const r = B.r;
       const seed = Math.floor(r() * 1000);
@@ -1273,7 +1273,7 @@
       const q = r();
       building(B, x, z, bw, bd, 16 + r() * 36, q < 0.55 ? 'office' : q < 0.8 ? 'brick' : 'glass', tintK(r, q < 0.5 ? 1.02 : 0.78, 0.06), seed, false);
     },
-    // The Wardens: the old industrial edge by the tracks: warehouses, loading docks, rust
+    // The Steadfast: the old industrial edge by the tracks: warehouses, loading docks, rust
     dauntless(B, x, z, w, d) {
       const r = B.r;
       const seed = Math.floor(r() * 1000);
@@ -1348,7 +1348,7 @@
   }
   const ORDER_BANNER = () => DV.Tex.banner('erudite'); // (one picture, so the station's banners are one mesh)
   const LANDMARKS = {
-    // The Tillers' headquarters out on the farms: a long meeting hall of warm timber, the great
+    // Concord's headquarters out on the farms: a long meeting hall of warm timber, the great
     // greenhouse, cabins round a green with an old oak in the middle, and an arch over the road in
     // with its name on (it faces the city)
     amity(B, l) {
@@ -1366,10 +1366,10 @@
       // the arch over the road in
       for (const sd of [-1, 1]) B.box(x + w / 2 + 2, z + sd * 4.2, 0.5, 0.5, 0, 5.4, 0, null, wood, 0, {});
       B.box(x + w / 2 + 2, z, 0.6, 9.4, 5.4, 6.2, 0, null, mul(wood, 0.8), 0, {});
-      sign(B, x + w / 2 + 2.32, 5.8, z, Math.PI / 2, 3.2, 0.72, () => DV.Tex.sign('TILLERS', { w: 256, h: 64, bg: '#5a3e24', color: '#f0e0b0', size: 34 }));
+      sign(B, x + w / 2 + 2.32, 5.8, z, Math.PI / 2, 3.2, 0.72, () => DV.Tex.sign('CONCORD', { w: 256, h: 64, bg: '#5a3e24', color: '#f0e0b0', size: 34 }));
       sign(B, x - 14 + 6.6, 4.4, z, Math.PI / 2, 3, 3, () => DV.Tex.emblem('amity', '#f0d890', '#4a3a24', 256));
     },
-    // Register Hall: the Tellers' headquarters, a dark block with the scales over the doors
+    // Register Hall: Veracity's headquarters, a dark block with the scales over the doors
     merciless_mart(B, l) {
       const { x, z, w, d } = l;
       const f = l.face || -1, fr = f > 0 ? 0 : Math.PI; // the front: +z (1) or −z (−1)
@@ -1388,7 +1388,7 @@
       B.box(x, z + f * (d / 2 + 3.9), 17, 0.2, 6.4, 8.6, 0, null, [0.08, 0.08, 0.09], 0, { solid: false });
       sign(B, x, 7.5, z + f * (d / 2 + 4.06), fr, 16, 1.6, () => DV.Tex.sign('REGISTER HALL', { w: 512, h: 52, bg: '#101010', color: '#f2f0ea', size: 34, border: false }));
     },
-    // Lumen Headquarters: the old library: stone, a colonnade, a pediment, blue glass behind
+    // Acumen Headquarters: the old library: stone, a colonnade, a pediment, blue glass behind
     erudite_hq(B, l) {
       const { x, z, w, d } = l;
       const f = l.face || -1, fr = f > 0 ? 0 : Math.PI;
@@ -1403,9 +1403,9 @@
       // the eye in the pediment's triangle, the name along the entablature over the columns (both on the stone:
       // the pediment's face is 0.3 in front of the column line)
       sign(B, x, 17.65, z + f * (d / 2 + 0.33), fr, 2.9, 2.9, () => DV.Tex.emblem('erudite', '#dfe8f2', '#1f3d68', 256));
-      sign(B, x, 15.3, z + f * (d / 2 + 0.33), fr, 22, 1.4, () => DV.Tex.sign('LUMEN HEADQUARTERS', { w: 512, h: 36, bg: '#cfcac0', color: '#1f3d68', size: 26, border: false }));
+      sign(B, x, 15.3, z + f * (d / 2 + 0.33), fr, 22, 1.4, () => DV.Tex.sign('ACUMEN HEADQUARTERS', { w: 512, h: 36, bg: '#cfcac0', color: '#1f3d68', size: 26, border: false }));
     },
-    // the Hearth council hall: a plain grey meeting house; nothing on it but the emblem
+    // the Temperance council hall: a plain grey meeting house; nothing on it but the emblem
     abnegation_hall(B, l) {
       const { x, z, w, d } = l;
       const grey = [0.64, 0.64, 0.62];
@@ -1416,7 +1416,7 @@
       g.quad([[x - 1.4, 0, z + d / 2 + 0.04], [x + 1.4, 0, z + d / 2 + 0.04], [x + 1.4, 3.2, z + d / 2 + 0.04], [x - 1.4, 3.2, z + d / 2 + 0.04]], null, [0.32, 0.3, 0.27], [0, 0, 1], 0);
       sign(B, x, 5.6, z + d / 2 + 0.06, 0, 2.6, 2.6, () => DV.Tex.emblem('abnegation', '#d8d4c8', '#5a5a56', 256));
     },
-    // the Warden compound: a glass building over the Hollow; a hole in a roof next door
+    // the Steadfast compound: a glass building over the Hollow; a hole in a roof next door
     dauntless_compound(B, l) {
       // the glass front of the compound, and against its west wall the old block whose roof they
       // jump from (inside the block: Steward Street runs past it, not under it)
@@ -1426,8 +1426,8 @@
       B.box(x - w / 2 + R / 2, z, R, d, 0, 18, 0, 'derelict', [0.6, 0.58, 0.56], 707);
       sign(B, gx, 8.5, z + d / 2 + 0.06, 0, 6, 6, () => DV.Tex.emblem('dauntless', '#e8502a', '#151515', 256));
     },
-    // the Order Station: Lumen's police. A four-storey concrete office block with a
-    // band of blue glass, a glass porch under a canopy with PUBLIC ORDER on it, Lumen banners, a
+    // the Order Station: Acumen's police. A four-storey concrete office block with a
+    // band of blue glass, a glass porch under a canopy with PUBLIC ORDER on it, Acumen banners, a
     // radio mast and a drone pad on the roof; the motor pool behind a fence on the east (the vans,
     // the guards and the drones are js/game/order.js's), the drone shed on the west
     order_station(B, l) {
@@ -1458,7 +1458,7 @@
       }
       sign(B, x - 1, 7.3, mz + f * (md / 2 + 0.07), fr, 3.4, 3.4, () => DV.Tex.emblem('erudite', '#dfe8f2', '#1f3d68', 256));
       sign(B, x - 1, 4.72, pz + f * 5.03, fr, 12, 0.56, () => DV.Tex.sign('PUBLIC ORDER  ·  SECTOR ONE', { w: 512, h: 28, bg: '#14181e', color: '#cfe0f8', size: 20, border: false }), true);
-      // the notice board by the door: the curfew, in the Lumen way
+      // the notice board by the door: the curfew, in the Acumen way
       sign(B, x - 1 + 4.4, 1.9, pz + f * 1.7, fr, 1.6, 1.1, () => DV.Tex.sign('CURFEW\n22:00–06:00', { w: 128, h: 88, bg: '#1f3d68', color: '#eef3fa', size: 22 }));
       // on the roof: the radio mast, the drone pad, the plant
       const ry = H + 0.7, rx0 = x - 1 + mw / 2 - 4, rz0 = mz - f * (md / 2 - 4);
@@ -1540,12 +1540,12 @@
     B.box(h.x - fx * 0.3, h.z - fz * 0.3, Math.abs(fz) * 2.6 + Math.abs(fx) * 1.1, Math.abs(fx) * 2.6 + Math.abs(fz) * 1.1, 2.6, 2.75, 0, null, [0.25, 0.25, 0.26], 0, { solid: false });
   }
 
-  // the Wall: a ring of chain-link and concrete with watchtowers, and the gate out to the Tillers
+  // the Wall: a ring of chain-link and concrete with watchtowers, and the gate out to Concord
   //   (the chain-link itself is a textured band the build makes from B.fence)
   // The Wall, the way the film shows it: not a fence at all but a wall round the whole city,
   // eighteen metres of poured concrete with buttresses up its inner face, a walkway along the top,
   // and on it a steel frame carrying the electrified mesh another sixteen metres up, razor wire
-  // along the crest, red lamps on the posts. Watchtowers stand over it; the gate to the Tillers are a
+  // along the crest, red lamps on the posts. Watchtowers stand over it; the gate to Concord are a
   // gatehouse with two towers and doors you could drive a train through. In front of it, a
   // cordon nobody crosses: a security fence (signs every so often), a strip of open ground, the
   // patrol road, floodlights. You can walk up to the cordon and look; that's all.
@@ -1642,7 +1642,7 @@
         for (let i = 0; i < 10; i++) B.box(cx3 - Math.cos(ga) * 0.66 + tx2 * (i - 4.5) * 1.0, cz3 - Math.sin(ga) * 0.66 + tz2 * (i - 4.5) * 1.0, 0.1, 1.0, 0, 0.7, -ga, null, i % 2 ? [0.62, 0.5, 0.12] : dark, 0, { noTop: true });
       }
       sign(B, ox - Math.cos(ga) * 5.06, 17, oz - Math.sin(ga) * 5.06, Math.atan2(-Math.cos(ga), -Math.sin(ga)), 16, 1.4,
-        () => DV.Tex.sign('THE WALL · GATE 4 · WARDENS AUTHORIZED PERSONNEL ONLY', { w: 1024, h: 72, bg: '#1b1b1a', color: '#d8c8a0', size: 30 }));
+        () => DV.Tex.sign('THE WALL · GATE 4 · STEADFAST AUTHORIZED PERSONNEL ONLY', { w: 1024, h: 72, bg: '#1b1b1a', color: '#d8c8a0', size: 30 }));
     }
     // the cordon: a security fence nobody crosses (signs on it every so often), a concrete strip
     // inside it and an apron at the foot of the wall, the patrol road between, floodlights
@@ -1699,7 +1699,7 @@
     B.part = 'other';
   }
 
-  // The Tillers' farmland between the city and the Wall (the layout is DV.CityMap.farms(), which the
+  // Concord's farmland between the city and the Wall (the layout is DV.CityMap.farms(), which the
   // map draws too): the dirt section roads, with the ruts worn either side of a grass crown, and
   // the tracks that carry them on across the open ground by the city. The fields are ground
   // (walkMeshes); the farms and everything else out there are DV.Farms'.
@@ -1950,7 +1950,7 @@
     mk(gk, 'concrete', { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
     // the ground past the city's edge: grass in rings (cut off cleanly at the marsh's shore), green
     // up to the Wall and dry beyond it, in patches (lusher, sparer, a dry spot); the rough ground
-    // between the last streets and the farms; and the Tillers' fields, strip by strip
+    // between the last streets and the farms; and Concord's fields, strip by strip
     const gf = new Group(), wg = wOf('grass');
     const fr = U.rng(9);
     for (const [ps, col] of yardQ) gf.quad(ps, ps.map((q) => [q[0] / wg, -q[2] / wg]), col, [0, 1, 0], 0);
@@ -2047,7 +2047,7 @@
     }
     if (gc.n) mk(gc, 'chainlink', { alphaTest: 0.5, side: THREE.DoubleSide });
     // the landmarks' signs: one mesh for each picture, the ones close together that share it merged
-    // (the Lantern House's name on its three sides, a station's banners), drawn from their middle
+    // (the Loomhouse's name on its three sides, a station's banners), drawn from their middle
     const sets = [];
     for (const sgn of B.signs) {
       const near = sets.find((q) => q.tex === sgn.tex && Math.hypot(q.at[0] - sgn.x, q.at[1] - sgn.z) < 70);

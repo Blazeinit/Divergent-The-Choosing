@@ -1,6 +1,6 @@
 // The city's people and their days (js/game/lives.js): a few hundred residents with homes in their own
 // sectors and jobs; a day fast-forwarded in the street: out of the door in the morning, at work at noon,
-// lunch, the evening, home before the curfew (the Warden excepted); a routine that goes places; the
+// lunch, the evening, home before the curfew (the Steadfast excepted); a routine that goes places; the
 // Circle Line for the long trips; nobody standing in a building or in the road, no NaN; a fight draws a
 // crowd (people out of the shops too); a siren hurries them; they talk, and remember being knocked down
 // and being helped; the draw calls stay in budget.
@@ -56,7 +56,7 @@ L.run('the city\'s people: homes, work and a day by the clock', async (p, T, err
     return { n: lv.pop.length, byF, jobs, ownSector, housed, info: lv.info() };
   });
   T.ok(pop.n >= 250 && Object.keys(pop.byF).length === 6, pop.n + ' residents, from all six Houses: ' + JSON.stringify(pop.byF));
-  T.ok(pop.ownSector === pop.housed, 'every one of the ' + pop.housed + ' city households has its front door in its own House\'s sector (the Tillers come in from the farms)');
+  T.ok(pop.ownSector === pop.housed, 'every one of the ' + pop.housed + ' city households has its front door in its own House\'s sector (Concord come in from the farms)');
   T.ok(pop.info.venues >= 20 && pop.info.seats >= 60 && pop.info.stations >= 5, 'places to be: ' + pop.info.fronts + ' doors, ' + pop.info.venues + ' stalls, bread lines, fires and corners, ' + pop.info.seats + ' bench seats, ' + pop.info.stations + ' station entrances');
   T.log('jobs', JSON.stringify(pop.jobs));
 
@@ -84,14 +84,14 @@ L.run('the city\'s people: homes, work and a day by the clock', async (p, T, err
   T.ok(day.home0 === day.n, 'at half past five, all ' + day.n + ' are at home');
   T.ok(day.left >= day.n * 0.85, 'by ten in the morning ' + day.left + ' of them have left home');
   T.ok(day.atWork >= day.workers * 0.75, 'at noon, ' + day.atWork + ' of the ' + day.workers + ' with a job are at work');
-  T.ok(day.outLate.length === 0, 'at the nine o\'clock curfew, everyone but the Wardens are home', day.outLate.slice(0, 8));
-  T.ok(day.dauntOut >= 5, 'the Wardens keep their own hours: ' + day.dauntOut + ' of ' + day.dauntAll + ' still out at half past nine');
+  T.ok(day.outLate.length === 0, 'at the nine o\'clock curfew, everyone but the Steadfast are home', day.outLate.slice(0, 8));
+  T.ok(day.dauntOut >= 5, 'the Steadfast keep their own hours: ' + day.dauntOut + ' of ' + day.dauntAll + ' still out at half past nine');
   T.ok(day.nightHome >= day.n * 0.97, 'at half past one in the morning ' + day.nightHome + ' of ' + day.n + ' are in bed');
   T.ok(day.places >= 3, day.name + ' (' + day.job + ') goes to ' + day.places + ' places in a day; ' + day.many + ' of everyone go to three or more');
   T.log(day.routine.join(' · '));
   T.ok(day.metroLegs >= 5, day.metroLegs + ' trips by the Circle Line today (the long ones)');
 
-  // ---- the day, in the street: the Lumen sector by Wick station, fast-forwarded half an hour at a time ----
+  // ---- the day, in the street: the Acumen sector by Wick station, fast-forwarded half an hour at a time ----
   // (two streets, both looked at each half hour: the offices west of Jubilee, and a street with a stall on it)
   // (and wherever a stall has its seller: the outdoor work's to be seen at one; which stalls the city has varies with its size)
   const spot = await ev(() => LV.pave(210, 290)), spot2 = await ev(() => { const lv = LV.lv(), v = lv.venues.find((q) => /stall/.test(q.kind) && lv.pop.some((p) => p.job && p.job.venue === q)); return v ? LV.pave(v.x, v.z) : LV.pave(244, 262); }), downtown = await ev(() => LV.pave(98, 352));
@@ -222,8 +222,8 @@ L.run('the city\'s people: homes, work and a day by the clock', async (p, T, err
   }, spot);
   T.ok(rain.vis && rain.walk > 0 && rain.fast >= rain.walk * 0.5 && rain.benchInRain === 0, 'rain: it\'s drawn, ' + rain.fast + ' of ' + rain.walk + ' walkers hurrying, and nobody planned onto a bench in a shower', rain);
 
-  // ---- nothing of them from inside the Lantern House (and no more draw calls in the lobby) ----
+  // ---- nothing of them from inside the Loomhouse (and no more draw calls in the lobby) ----
   const inside = await ev(() => new Promise((res) => { DV.State.data.world.time = 12 * 60; DV.Player.place(40, 57, Math.PI); DV.Game.rig.yaw = Math.PI; QA.step(1); setTimeout(() => { const lv = LV.lv(); res({ shown: lv.shown, vis: [...lv.agents.values()].filter((a) => a.model.root.visible).length, calls: DV.Game.renderer.info.render.calls }); }, 1500); }));
-  T.ok(!inside.shown && inside.vis === 0 && inside.calls < 230, 'none of them drawn from the Lantern House\'s lobby (' + inside.calls + ' draw calls there)');
+  T.ok(!inside.shown && inside.vis === 0 && inside.calls < 230, 'none of them drawn from the Loomhouse\'s lobby (' + inside.calls + ' draw calls there)');
   T.noErrors(errs);
 });

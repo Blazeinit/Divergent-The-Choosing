@@ -18,7 +18,7 @@ L.run('the shader pack: shadowed corners, light shafts, wet streets, depth of fi
     }
     return out;
   };
-  // noon on Shore Street, the Lantern House behind
+  // noon on Shore Street, the Loomhouse behind
   const noon = await pair('street', () => { DV.Weather.force(0); DV.Clock.skipTo(12 * 60); QA.shotAt(70, 81, 20, 81, 0.6); QA.step(1); });
   T.ok(noon.on.full === 1 && noon.off.full === 0, 'the pack goes on and off with the setting');
   // (standing still, the street round you built: the same draw calls with it off and on)
@@ -36,7 +36,7 @@ L.run('the shader pack: shadowed corners, light shafts, wet streets, depth of fi
   const rain = await pair('rain', () => { DV.Weather.force(1); DV.Clock.skipTo(16 * 60); QA.shotAt(98, 352, 98, 420, 0.6); DV.Game.rig.pitch = 0.18; QA.step(1); });
   T.ok(rain.on.wet > 0.9, 'in the rain the street is wet (' + rain.on.wet + ')');
   const lobby = await pair('lobby', () => { DV.Weather.force(1); QA.tp(40, 57, Math.PI); DV.Game.rig.yaw = Math.PI; DV.Game.rig.pitch = 0.1; QA.step(1); });
-  T.ok(lobby.on.wet === 0, 'and dry in the Lantern House\'s lobby');
+  T.ok(lobby.on.wet === 0, 'and dry in the Loomhouse\'s lobby');
   await ev(() => DV.Weather.force(null));
   // a conversation: the focus on whoever's talking, the background soft
   const talk = await ev(() => new Promise((res) => {

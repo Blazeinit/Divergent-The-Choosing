@@ -3,18 +3,18 @@
    The day after the first week, each mentor has one more thing to show
    you. Not a test, exactly. Each is something the films had in them,
    seen from the inside of this city:
-     LUMEN     "Gallery B": Dr. Park takes you behind the glass, where a
-                 Warden volunteer is given a simulation draught with a
+     ACUMEN     "Gallery B": Dr. Park takes you behind the glass, where a
+                 Steadfast volunteer is given a simulation draught with a
                  transmitter in it, and does what a voice tells him, wide
-                 awake. The vials on the tray are for every Warden member.
-     HEARTH  "The Bread Line": Joan's cart at the corner, a queue of the
+                 awake. The vials on the tray are for every Steadfast member.
+     TEMPERANCE  "The Bread Line": Joan's cart at the corner, a queue of the
                  unsworn, and an Order patrol coming down the grey
                  street to break it up. Hand out what you can; buy time if
                  you can talk.
-     TILLERS       "The Second Supper": a quarrel at the long tables that
+     CONCORD       "The Second Supper": a quarrel at the long tables that
                  stops mid-sentence when the bread goes round. You notice.
                  Then the basket comes to you.
-   (the Tellers' trial is the Hearing itself: js/zones/week_candor.js.)
+   (Veracity's trial is the Hearing itself: js/zones/week_candor.js.)
    Each is a chapter of its own, offered by the mentor once the week is
    over, that comes home to the week's free roam afterwards.
 
@@ -67,7 +67,7 @@
       DV.State.data.world.day = 6;
       DV.Chapter.start(TRIALS[f].id, { instant: true });
     },
-    // the Hearing, straight away (the Teller week's own step)
+    // the Hearing, straight away (the Veracity week's own step)
     devCandor() {
       const w = FW().st(); w.faction = 'candor';
       if (DV.State.data.player.outfit !== 'candor' && DV.Build2) DV.Build2.dressFor('candor');
@@ -88,9 +88,9 @@
     if (f && TRIALS[f]) setTimeout(() => { if (T.open(f)) DV.UI.notify(TRIALS[f].note, 'quest'); }, 9000);
   });
 
-  /* ============================== LUMEN: GALLERY B ============================== */
+  /* ============================== ACUMEN: GALLERY B ============================== */
   DV.Zones.define('eru_gallery', {
-    name: 'Gallery B', region: 'Lumen headquarters, below the laboratories',
+    name: 'Gallery B', region: 'Acumen headquarters, below the laboratories',
     chapter: true, noDiscover: true,
     bounds: { x0: -2, z0: -2, x1: 14, z1: 14 },
     buildingHeight: 8, roof: true,
@@ -118,7 +118,7 @@
     build() {},
   });
   DV.Chapter.define('trial_erudite', {
-    zone: 'eru_gallery', title: 'LUMEN\nGALLERY B · DAY 6', day, time: '14:00',
+    zone: 'eru_gallery', title: 'ACUMEN\nGALLERY B · DAY 6', day, time: '14:00',
     start(Ch, zone, opts) {
       DV.Audio.setMusic('serum');
       Ch.seen = {}; Ch.caught = false;
@@ -145,7 +145,7 @@
         () => { Ch.ike.action = 'idle'; Ch.ike.place(6, 8.2, Math.PI); return 1.8; },
         () => { Ch.say(Ch.techB, 'Walk to the wall. Face it.', 2.4); Ch.ike.walk([[10.8, 6.2]], 1.0, (a) => a.face(12, 6.2)); return 4.2; },
         () => { Ch.say(Ch.techB, 'Raise your right hand. Say your name.', 2.8); Ch.ike.action = 'point'; return 2.6; },
-        () => { Ch.say(Ch.ike, '[Flat, the way you\'d read a list:] Ike Moreno. The Wardens.', 3); return 3.2; },
+        () => { Ch.say(Ch.ike, '[Flat, the way you\'d read a list:] Ike Moreno. The Steadfast.', 3); return 3.2; },
         () => { Ch.say(Ch.techA, 'Response ninety-eight percent. He\'s awake. He\'ll remember a nap.', 3.4); return 3.6; },
         () => { Ch.shot([3.8, 1.75, 1.6], [4.6, 1.6, 3.2], false); Ch.park.face(DV.Player.x, DV.Player.z); Ch.say(Ch.park, '[Low:] A simulation draught with a transmitter in it. One signal, and whoever has had a dose does as they\'re told. Wide awake. I was asked to measure how long it keeps. Nobody asked me what it was for.', 6.2); return 6.4; },
         () => { Ch.cut(false); Ch.setFlag('free'); DV.UI.notify('Look round the gallery: the tray, the monitor, the delivery book. Then talk to Dr. Park.', 'info'); this.things(Ch); },
@@ -156,9 +156,9 @@
         DV.UI.showReading(title, text);
         if (!Ch.seen[id]) { Ch.seen[id] = true; if (fx) fx(); if (Object.keys(Ch.seen).length === 2) Ch.after(4, () => this.intercom(Ch)); }
       } });
-      look('sl_vials', 6.2, 1.25, 'The tray of vials', 'A Tray of Vials', 'Two dozen vials, Lumen blue, in a foam rack. Each one labelled in the same typed hand:\n\nS-9 · TRANSMITTER SUSPENSION\nALLOCATION: WARDENS (ALL MEMBERS)\nLABEL FOR DISTRIBUTION AS: "TRACKER"\n\nThe rack holds twenty-four. The delivery slip under it says 1,400.', () => { DV.State.setFlag('saw_transmitter_serum'); if (K()) K().clue('s9_tracker', 'Series Nine — a simulation draught with a transmitter in it — is being sent to Warden labelled "tracker", one for every member.', {}); });
-      look('sl_monitor', 2.4, 1.4, 'The monitor', 'The Monitor', 'Columns of subjects and responses, most of them 95, 97, 99 percent.\n\nOne line is different:\n\nSUBJECT 7 — RESPONSE: NONE (0%)\nNOTE: subject also on the Protocol D list. Non-response consistent with the anomaly. RECOMMEND: CALIBRATION.\n\n"Calibration" is underlined twice, in pencil.', () => { DV.State.setFlag('saw_divergent_nonresponse'); if (K()) K().clue('s9_divergent', 'The transmitter draught does nothing to people on the Protocol D list. Lumen\'s notes call that an anomaly to be "calibrated".', {}); });
-      look('sl_log', 9.6, 1.6, 'The delivery book', 'The Delivery Book', 'Signed out, signed for:\n\nDauntless compound, infirmary stores — 400 — signed D.C.\nDauntless compound, infirmary stores — 400 — signed D.C.\nOffice of Public Order — 600 — signed (illegible), for the Directorate.\n\nThe column for "purpose" says MEDICAL every time, in the same pen.', () => { if (K()) K().clue('s9_dc', 'The transmitter draught was signed into the Warden infirmary by "D.C.", twice.', { suspect: 'dana' }); });
+      look('sl_vials', 6.2, 1.25, 'The tray of vials', 'A Tray of Vials', 'Two dozen vials, Acumen blue, in a foam rack. Each one labelled in the same typed hand:\n\nS-9 · TRANSMITTER SUSPENSION\nALLOCATION: STEADFAST (ALL MEMBERS)\nLABEL FOR DISTRIBUTION AS: "TRACKER"\n\nThe rack holds twenty-four. The delivery slip under it says 1,400.', () => { DV.State.setFlag('saw_transmitter_serum'); if (K()) K().clue('s9_tracker', 'Series Nine — a simulation draught with a transmitter in it — is being sent to Steadfast labelled "tracker", one for every member.', {}); });
+      look('sl_monitor', 2.4, 1.4, 'The monitor', 'The Monitor', 'Columns of subjects and responses, most of them 95, 97, 99 percent.\n\nOne line is different:\n\nSUBJECT 7 — RESPONSE: NONE (0%)\nNOTE: subject also on the Protocol D list. Non-response consistent with the anomaly. RECOMMEND: CALIBRATION.\n\n"Calibration" is underlined twice, in pencil.', () => { DV.State.setFlag('saw_divergent_nonresponse'); if (K()) K().clue('s9_divergent', 'The transmitter draught does nothing to people on the Protocol D list. Acumen\'s notes call that an anomaly to be "calibrated".', {}); });
+      look('sl_log', 9.6, 1.6, 'The delivery book', 'The Delivery Book', 'Signed out, signed for:\n\nDauntless compound, infirmary stores — 400 — signed D.C.\nDauntless compound, infirmary stores — 400 — signed D.C.\nOffice of Public Order — 600 — signed (illegible), for the Directorate.\n\nThe column for "purpose" says MEDICAL every time, in the same pen.', () => { if (K()) K().clue('s9_dc', 'The transmitter draught was signed into the Steadfast infirmary by "D.C.", twice.', { suspect: 'dana' }); });
       FW().talkTo(Ch, Ch.park, 'tr_park', { id: 'talk_park', cond: () => Object.keys(Ch.seen).length >= 1 && !DV.Dialogue.isActive() });
     },
     // the intercom: someone upstairs has noticed the gallery isn't empty
@@ -189,7 +189,7 @@
           { text: '(Say nothing. Let her decide.)', end: true, effect: () => { T.st().erudite_cover = 'silent'; DV.Chapter.voice('The intercom', 'Send whoever it is up to me when you\'re finished, Helen. [A click.]', 3.5); DV.State.setFlag('dean_knows_you'); } },
         ],
       }),
-      truth: pk({ text: '[A pause from the ceiling. Then:] Curiosity. How Lumen of you. Don\'t make a habit of it. [A click.] [Dr. Park lets out a breath she seems to have been holding since Tuesday.]', endText: '...', onEnter: () => { T.st().erudite_cover = 'truth'; DV.State.setFlag('dean_knows_you'); if (K()) K().trust('park', 1, 'You didn\'t make her lie.'); } }),
+      truth: pk({ text: '[A pause from the ceiling. Then:] Curiosity. How Acumen of you. Don\'t make a habit of it. [A click.] [Dr. Park lets out a breath she seems to have been holding since Tuesday.]', endText: '...', onEnter: () => { T.st().erudite_cover = 'truth'; DV.State.setFlag('dean_knows_you'); if (K()) K().trust('park', 1, 'You didn\'t make her lie.'); } }),
       fail: pk({ text: '[Your voice comes out smaller than you meant.] [The ceiling waits. Then:] Send the novice up to me, Helen. [A click. Dr. Park closes her eyes.]', endText: '...', onEnter: () => { T.st().erudite_cover = 'silent'; DV.State.setFlag('dean_knows_you'); } }),
     },
   });
@@ -206,14 +206,14 @@
         ],
       }),
       leash: pk({ text: 'It\'s both. It\'s whatever the person holding the signal wants it to be. That\'s the trouble with a good instrument. [She closes her notebook.] Don\'t say that word upstairs.', next: 'start', nextText: 'I won\'t.', onEnter: () => DV.State.setFlag('park_leash') }),
-      why: pk({ text: 'Because I\'m a scientist, and a scientist needs a witness. And because you look at the room before you look at the target. [A thin smile.] Somebody told me Warden instructors say that too.', next: 'start', nextText: '...' }),
+      why: pk({ text: 'Because I\'m a scientist, and a scientist needs a witness. And because you look at the room before you look at the target. [A thin smile.] Somebody told me Steadfast instructors say that too.', next: 'start', nextText: '...' }),
       seven: pk({ text: 'Subject seven is on a list I\'m not supposed to know exists. Anyone on it... the draught simply doesn\'t find them. Upstairs, that makes them a problem. [Quietly:] Down here, it makes them interesting. Be one or the other carefully.', next: 'start', nextText: '...', onEnter: () => { if (K()) K().trust('park', 1, 'She told you about subject seven.'); } }),
     },
   });
 
-  /* ============================== HEARTH: THE BREAD LINE ============================== */
+  /* ============================== TEMPERANCE: THE BREAD LINE ============================== */
   DV.Chapter.define('trial_abnegation', {
-    zone: 'abn_street', title: 'HEARTH\nTHE BREAD LINE · DAY 6', day, time: '17:20',
+    zone: 'abn_street', title: 'TEMPERANCE\nTHE BREAD LINE · DAY 6', day, time: '17:20',
     start(Ch, zone, opts) {
       DV.Audio.setMusic('calm');
       Ch.fed = 0; Ch.giveT = 0; Ch.stall = 0; Ch.over = false; Ch.talked = {};
@@ -231,7 +231,7 @@
         const a = Ch.actor({ id: 'q' + i, name: DV.Names ? DV.Names.person('factionless', i % 2 ? 'f' : 'm', 'bl' + i, new Set()) : 'Unsworn', faction: 'factionless', app: adult('factionless', i % 3 ? 'm' : 'f', 'breadline' + i, 20 + i * 6, 1.0), x: 49.2 + i * 0.9, z: 9.6 + (i % 2) * 0.25, rot: -Math.PI / 2, action: i % 4 === 3 ? 'crouch' : 'idle' });
         Ch.line.push(a);
       }
-      // the patrol: two the Wardens in the Order's armbands, and their supervisor with her tablet
+      // the patrol: two the Steadfast in the Order's armbands, and their supervisor with her tablet
       Ch.patrol = [
         Ch.actor({ id: 'sup', name: 'Supervisor Ines Kemp', faction: 'erudite', app: adult('erudite', 'f', 'sup-kemp', 41), x: 2, z: 8, rot: Math.PI / 2, action: 'clipboard' }),
         Ch.actor({ id: 'pa', name: 'Order Patrol', faction: 'dauntless', app: adult('dauntless', 'm', 'order-a', 28), x: 1, z: 7, rot: Math.PI / 2, action: 'idle' }),
@@ -257,7 +257,7 @@
       const loaf = Ch.loaves[Ch.fed]; if (loaf) loaf.visible = false;
       Ch.fed++;
       DV.Audio.play('paper', { volume: 0.5 });
-      Ch.say(a, U.pick(['Thank you.', 'Bless you, Hearth.', '[A nod. No words. The bread goes inside the coat.]', 'For my sister. Thank you.', 'You\'re new. Thank you.']), 2);
+      Ch.say(a, U.pick(['Thank you.', 'Bless you, Temperance.', '[A nod. No words. The bread goes inside the coat.]', 'For my sister. Thank you.', 'You\'re new. Thank you.']), 2);
       a.walk([[a.x + 6, 13.8], [62, 13.8]], 1.3, (x) => { x.model.root.visible = false; });
       // the rest shuffle up
       Ch.line.slice(Ch.fed).forEach((b, i) => b.walk([[49.2 + i * 0.9, b.z]], 0.9));
@@ -314,7 +314,7 @@
     nodes: {
       start: {
         speaker: 'Supervisor Ines Kemp', faction: 'erudite',
-        text: '[A Lumen in a grey coat with the Order\'s blue band on the sleeve, a tablet held like a hymn book.] Hearth. You know about the notice. Assemblies of more than six, outside, after sixteen hundred.',
+        text: '[An Acumen in a grey coat with the Order\'s blue band on the sleeve, a tablet held like a hymn book.] Temperance. You know about the notice. Assemblies of more than six, outside, after sixteen hundred.',
         choices: [
           { text: '"It\'s bread. It isn\'t a meeting." [CHARISMA 6]', check: { attr: 'charisma', dc: 6 }, fail: 'no', to: 'yes', if: () => !DV.Chapter.talked.cha },
           { text: '"Section four of the notice: food distribution is exempt until twenty-one hundred." [INTELLIGENCE 7]', check: { attr: 'intelligence', dc: 7 }, fail: 'no', to: 'law', if: () => !DV.Chapter.talked.int },
@@ -324,7 +324,7 @@
       },
       yes: { speaker: 'Supervisor Ines Kemp', faction: 'erudite', text: '[She looks at the queue, the cart, the old woman handing out loaves.] ...Bread. Fine. Be quick about it.', endText: 'Thank you.', onEnter: stall('cha', 30) },
       law: { speaker: 'Supervisor Ines Kemp', faction: 'erudite', text: '[She scrolls. Her mouth tightens.] It does say that. [She makes a note of your face as well, while she\'s there.]', endText: '...', onEnter: () => { stall('int', 40)(); DV.State.setFlag('order_noted_you'); } },
-      wait: { speaker: 'Supervisor Ines Kemp', faction: 'erudite', text: '[You stand between her and the line and don\'t move. The two Warden behind her look at each other.] ...We\'ll be back down this street in five minutes.', endText: '...', onEnter: stall('res', 25) },
+      wait: { speaker: 'Supervisor Ines Kemp', faction: 'erudite', text: '[You stand between her and the line and don\'t move. The two Steadfast behind her look at each other.] ...We\'ll be back down this street in five minutes.', endText: '...', onEnter: stall('res', 25) },
       no: { speaker: 'Supervisor Ines Kemp', faction: 'erudite', text: 'I\'m sure you believe that. Step aside, please.', endText: '...', onEnter: () => { DV.Chapter.talked.fail = true; } },
     },
   });
@@ -333,19 +333,19 @@
     nodes: {
       start: {
         speaker: 'Elder Joan Hayes', faction: 'abnegation',
-        text: () => (DV.Chapter.fed >= 10 ? '[The cart\'s empty. She folds the cloth that covered the bread, corner to corner.] Every one of them. With them standing there. [She doesn\'t say well done. Hearth doesn\'t.] They will remember your face, the Order. So will the people in that line.' : '[She watches the patrol go, the tablet still lit.] They have our faces now. All of them. [Quietly:] We\'ll do it again on Thursday, from a different corner. That\'s all there is to do.'),
+        text: () => (DV.Chapter.fed >= 10 ? '[The cart\'s empty. She folds the cloth that covered the bread, corner to corner.] Every one of them. With them standing there. [She doesn\'t say well done. Temperance doesn\'t.] They will remember your face, the Order. So will the people in that line.' : '[She watches the patrol go, the tablet still lit.] They have our faces now. All of them. [Quietly:] We\'ll do it again on Thursday, from a different corner. That\'s all there is to do.'),
         choices: [
           { text: '"Why does the Order care about bread?"', to: 'why' },
           { text: '"I\'ll be here Thursday."', end: true, effect: () => DV.State.setFlag('breadline_thursday') },
         ],
       },
-      why: { speaker: 'Elder Joan Hayes', faction: 'abnegation', text: 'Because hungry people are frightened people, and frightened people do as they\'re told. Fed people ask questions. [She puts the cloth away.] Somebody in Lumen has done that sum.', endText: '...' },
+      why: { speaker: 'Elder Joan Hayes', faction: 'abnegation', text: 'Because hungry people are frightened people, and frightened people do as they\'re told. Fed people ask questions. [She puts the cloth away.] Somebody in Acumen has done that sum.', endText: '...' },
     },
   });
 
-  /* ============================== TILLERS: THE SECOND SUPPER ============================== */
+  /* ============================== CONCORD: THE SECOND SUPPER ============================== */
   DV.Chapter.define('trial_amity', {
-    zone: 'amity_day', title: 'TILLERS\nTHE SECOND SUPPER · DAY 6', day, time: '19:20',
+    zone: 'amity_day', title: 'CONCORD\nTHE SECOND SUPPER · DAY 6', day, time: '19:20',
     start(Ch, zone, opts) {
       DV.Audio.setMusic('orchard');
       Ch.ate = false; Ch.calm = 0;
@@ -364,7 +364,7 @@
       Ch.interact({ id: 'pb_tin', kind: 'action', x: 15.4, y: 0.9, z: 11.6, radius: 1.4, label: 'Look at the tin', name: 'A tin by Mary\'s elbow', onUse: () => {
         DV.UI.showReading('A Tin', 'A plain tin with a screw lid, the kind tea comes in. Inside: a white powder and a little spoon. The label is the dispensary\'s:\n\nSERIES 7 — MILD\nFOR THE BREAD\nDISPENSARY USE ONLY\n\nSomebody has drawn a small sun on it in pencil.');
         DV.State.setFlag('knows_peace_bread');
-        if (K()) K().clue('peace_tin_series7', 'The Tillers\' "peace tin" is labelled Series 7, from the dispensary. It goes into the bread.', {});
+        if (K()) K().clue('peace_tin_series7', 'Concord\'s "peace tin" is labelled Series 7, from the dispensary. It goes into the bread.', {});
       } });
       Ch.cut(true);
       Ch.shot([22, 2.6, 16.5], [30.8, 1.2, 12.3], true);
@@ -426,7 +426,7 @@
         text: '[Warm bread, still steaming, in a basket with a cloth over it. Mary is smiling at you. Everyone is smiling at you.]',
         choices: [
           { text: '(Eat it.)', end: true, effect: () => { const C = DV.Chapter; C.chose = 'ate'; C.script.eat(C); } },
-          { text: '(Take a piece, and slip it into your pocket when nobody\'s looking.) [AGILITY 5]', check: { attr: 'agility', dc: 5 }, end: true, effect: () => { DV.Chapter.chose = 'pocket'; DV.Inventory.add('peace_bread', 1); DV.State.setFlag('pocketed_peace_bread'); if (K()) K().clue('peace_bread_sample', 'You kept a piece of the peace bread from the Tiller supper, uneaten.', {}); } },
+          { text: '(Take a piece, and slip it into your pocket when nobody\'s looking.) [AGILITY 5]', check: { attr: 'agility', dc: 5 }, end: true, effect: () => { DV.Chapter.chose = 'pocket'; DV.Inventory.add('peace_bread', 1); DV.State.setFlag('pocketed_peace_bread'); if (K()) K().clue('peace_bread_sample', 'You kept a piece of the peace bread from the Concord supper, uneaten.', {}); } },
           { text: '"I\'m not hungry, thanks." (Pass the basket on.)', end: true, effect: () => { DV.Chapter.chose = 'passed'; DV.State.setFlag('refused_peace_bread'); } },
         ],
       }),
@@ -450,7 +450,7 @@
     },
   });
   Object.assign(DV.Items.defs, {
-    peace_bread: { id: 'peace_bread', name: 'A Piece of Tiller Bread', cat: 'misc', usable: false, desc: 'From the long tables in the orchard, still a little warm when you hid it. The whole table laughed after eating this. You didn\'t.', icon: { shape: 'bar', color: '#b08850' } },
+    peace_bread: { id: 'peace_bread', name: 'A Piece of Concord Bread', cat: 'misc', usable: false, desc: 'From the long tables in the orchard, still a little warm when you hid it. The whole table laughed after eating this. You didn\'t.', icon: { shape: 'bar', color: '#b08850' } },
   });
 
   const css = document.createElement('style');

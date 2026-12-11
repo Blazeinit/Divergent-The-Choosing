@@ -9,7 +9,7 @@ L.run('modes: the menu, Hunted, a run challenge, records, no saving', async (p, 
   const menu = await ev(() => [...document.querySelectorAll('#mainmenu .mm-item')].map((e) => e.textContent));
   T.ok(menu.indexOf('Modes') === 1, 'the main menu has Modes, after New Game', menu);
   const panel = await ev(() => { DV.Menus.showModes(); const b = document.querySelector('.panel.side .body'); const r = { hunted: !!b.querySelector('[data-go="hunted"]'), runs: b.querySelectorAll('[data-go^="run:"]').length, ring: b.querySelectorAll('[data-go^="ring:"]').length, raid: !!b.querySelector('[data-go="raid"]') }; DV.Menus.closeSide(); return r; });
-  T.ok(panel.hunted && panel.runs >= 3 && panel.ring >= 5 && panel.raid, 'the Modes panel: Hunted, the street runs, the Ring\'s board, the Lantern Raid', panel);
+  T.ok(panel.hunted && panel.runs >= 3 && panel.ring >= 5 && panel.raid, 'the Modes panel: Hunted, the street runs, the Ring\'s board, the Ring Raid', panel);
 
   // ---- Hunted ----
   await L.helpers(p);

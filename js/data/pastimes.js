@@ -1,6 +1,6 @@
 /* ==========================================================================
-   OATHBOUND — pastimes (data): the unsworn ring in the ruins, the Teller
-   tribunal's statement cases, and Lumen's problem board. Original to this
+   OATHBOUND — pastimes (data): the unsworn ring in the ruins, the Veracity
+   tribunal's statement cases, and Acumen's problem board. Original to this
    game: every name, case and puzzle.
    ========================================================================== */
 (function () {
@@ -24,14 +24,14 @@
       { id: 'pip', name: 'Pip Lawler', sex: 'm', age: 19, stake: 4, purse: 10, style: 'novice', stats: { strength: 4, agility: 6, resolve: 4, perception: 4, melee: 22 }, line: 'Pip. Quick feet, nothing behind them yet. Everybody starts with Pip.' },
       { id: 'dagny', name: 'Dagny Rourke', sex: 'f', age: 31, stake: 6, purse: 15, style: 'cautious', stats: { strength: 5, agility: 6, resolve: 7, perception: 6, melee: 34 }, line: 'Dagny. She waits. You\'ll want her to come to you. She won\'t.' },
       { id: 'brick', name: 'Hollis Mayhew', sex: 'm', age: 38, stake: 8, purse: 22, style: 'brawler', stats: { strength: 8, agility: 4, resolve: 7, perception: 4, melee: 40 }, line: 'Hollis. They call him Brick, and he\'s heard every joke. Don\'t stand where he can reach you.' },
-      { id: 'sela', name: 'Sela Quist', sex: 'f', age: 23, stake: 12, purse: 32, style: 'boxer', stats: { strength: 6, agility: 8, resolve: 6, perception: 7, melee: 48 }, line: 'Sela. Cut from the Wardens in her first year, and she has never forgiven a single one of them. Fights like it.' },
+      { id: 'sela', name: 'Sela Quist', sex: 'f', age: 23, stake: 12, purse: 32, style: 'boxer', stats: { strength: 6, agility: 8, resolve: 6, perception: 7, melee: 48 }, line: 'Sela. Cut from the Steadfast in her first year, and she has never forgiven a single one of them. Fights like it.' },
       { id: 'teague', name: 'Old Teague', sex: 'm', age: 57, stake: 15, purse: 45, style: 'boxer', stats: { strength: 7, agility: 6, resolve: 9, perception: 9, melee: 58 }, line: 'Teague. He\'s been on this lot longer than the lot\'s been a lot. He sees it before you\'ve thought it.' },
     ],
     // what the crowd shouts
     crowd: ['Go on!', 'Hit him!', 'Get up! GET UP!', 'Again!', 'That\'s it!', 'Ohhh!', 'Mind the line!'],
   };
 
-  /* ---------------- the Tellers: the tribunal's statement cases ---------------- */
+  /* ---------------- Veracity: the tribunal's statement cases ---------------- */
   // one a day from the clerk on the Hall's steps; three statements, the facts on file, and one of the
   // three doesn't fit them. Pick it, and say why
   const CASES = {
@@ -40,7 +40,7 @@
       personality: 'Brisk, precise, faintly amused by everyone; reads three files at once and remembers all of them.',
       at: [-122, 284],
       greet: ['The tribunal has more statements than readers. You have eyes. Want a file?', 'Another file? Good. The pile doesn\'t shrink by looking at it.'],
-      lore: 'The Tellers don\'t catch liars by being clever. We catch them by writing everything down and reading it again. A lie is a sentence that doesn\'t agree with the other sentences. That\'s all.',
+      lore: 'Veracity doesn\'t catch liars by being clever. We catch them by writing everything down and reading it again. A lie is a sentence that doesn\'t agree with the other sentences. That\'s all.',
       closed: 'The tribunal isn\'t sitting. Not under the Continuity order. Statements go to the Directorate now, and nobody reads them twice. Go home.',
       none: 'That\'s your file for today. Come back tomorrow; there will be another one, there always is.',
     },
@@ -57,7 +57,7 @@
       },
       {
         id: 'ledger', title: 'The Missing Ledger',
-        facts: 'The stores ledger is kept in a locked drawer. Two keys: the clerk\'s, and the supervisor\'s. The truck log shows the supervisor rode out to the Tillers farm on Thursday at six in the morning and back at eight at night. On Friday the drawer was locked and the ledger gone.',
+        facts: 'The stores ledger is kept in a locked drawer. Two keys: the clerk\'s, and the supervisor\'s. The truck log shows the supervisor rode out to Concord farm on Thursday at six in the morning and back at eight at night. On Friday the drawer was locked and the ledger gone.',
         says: [
           ['Hana Voss, clerk', 'I opened the drawer at noon on Thursday. The ledger was there. I locked it again after.'],
           ['Leo Brand, supervisor', 'I never lent my key. I was out on the farms all day Thursday, ask the driver.'],
@@ -108,7 +108,7 @@
     ],
   };
 
-  /* ---------------- Lumen: the problem board on the steps ---------------- */
+  /* ---------------- Acumen: the problem board on the steps ---------------- */
   const PUZZLES = {
     fellow: {
       id: 'ansel_brightwater', name: 'Ansel Brightwater', age: 24, sex: 'm', faction: 'erudite', title: 'Junior Fellow, the Problem Board',

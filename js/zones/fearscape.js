@@ -620,7 +620,7 @@
         const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 2.4, 2.6, 18, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff4d8, transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
         cone.position.set(0, 1.3, 1.2); ctx.add(cone); zone.cone = cone;
       } else {
-        // the Lantern House's corridor, white and long, and a door with your name on it
+        // the Loomhouse's corridor, white and long, and a door with your name on it
         for (const x of [-2.2, 2.2]) M.box(x, 1.6, 0, 0.2, 3.2, 36, [0.88, 0.9, 0.9]);
         M.box(0, 3.25, 0, 4.6, 0.1, 36, [0.92, 0.93, 0.94]);
         for (let z = -16; z <= 16; z += 4) M.box(0, 3.18, z, 1.2, 0.04, 0.5, [1, 1, 1], { emit: true });

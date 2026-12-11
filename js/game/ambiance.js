@@ -17,9 +17,9 @@
     'Report unusual behaviour to the Order. A quiet city is a safe city.',
     'Oath over kin. Your House is your family. Your city is your House.',
     'The Directorate reminds you: Reading is not destiny. Choice is.',
-    'Ration collection for the Hearth sector: Thursday, eight hundred hours, Tallow Street depot.',
+    'Ration collection for the Temperance sector: Thursday, eight hundred hours, Tallow Street depot.',
     'Sector scans continue tonight in Sectors three to nine. Remain indoors after curfew.',
-    'Tiller harvest tonics are available at your House dispensary. Sleep well. Work well.',
+    'Concord harvest tonics are available at your House dispensary. Sleep well. Work well.',
     'Lost or unattended packages must be reported. Do not touch them.',
   ];
   const NIGHT = [
