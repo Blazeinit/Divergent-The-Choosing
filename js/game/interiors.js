@@ -41,6 +41,7 @@
     depot: { W: 10, D: 9, H: 4.2, min: [7, 6], sign: '#2a2a22' },
     library: { W: 15, D: 11, H: 4.2, min: [14, 10], sign: '#1e2a22' },
   };
+  const WY0 = 0.9, WY1 = 2.25; // (the front windows: from the sill to the head)
   const DOOR_W = 1.3, DOOR_H = 2.35, BUILD = 34, UNBUILD = 48, PEOPLE = 24, CUTS = 16;
   // when they're open, in minutes of the day ([from, to); to past 24:00 runs on into the small hours).
   // Homes never close; the library stays open until the lights ordinance
@@ -141,12 +142,12 @@
       // a locked door: what it says on it
       const shut = () => { const P = DV.Player; for (const it of me.built) if (it.closed && Math.hypot(P.x - it.door[0] - it.F[0] * 0.6, P.z - it.door[1] - it.F[1] * 0.6) < 1.4 && !(me.current() === it)) return it; return null; };
       zone.interactables.push({
-        id: 'interior_shut', kind: 'action', y: 1.4, radius: 1.5,
+        id: 'interior_shut', kind: 'action', follows: true, y: 1.4, radius: 1.5,
         get x() { const it = shut(); return it ? it.door[0] + it.F[0] * 0.3 : 1e9; }, get z() { const it = shut(); return it ? it.door[1] + it.F[1] * 0.3 : 1e9; },
         get label() { const it = shut(); return it ? 'Closed: open ' + me.hoursText(it) : ''; }, get name() { const it = shut(); return it ? (it.kind === 'lobby' || it.kind === 'office' ? me.lobbyName(it) : it.name) : ''; },
         cond: () => !!shut(), onUse: () => { const it = shut(); if (it) { DV.UI.notify('Locked. ' + (it.kind === 'lobby' || it.kind === 'office' ? me.lobbyName(it) : it.name) + ' opens at ' + hhmm(HOURS[it.kind][0]) + '.', 'info'); if (DV.Audio) DV.Audio.play('click'); } },
       });
-      if (DV.MapMarks) DV.MapMarks.add(() => me.list.filter((x) => x.kind === 'cafe' || x.kind === 'bar' || x.kind === 'library').map((x) => ({ x: x.door[0], z: x.door[1], icon: x.kind === 'cafe' ? '☕' : x.kind === 'bar' ? '🍺' : '📚', label: x.name, color: '#d8b070' })));
+      if (DV.MapMarks) DV.MapMarks.add(() => me.list.filter((x) => x.kind === 'cafe' || x.kind === 'bar' || x.kind === 'library').map((x) => ({ x: x.door[0], z: x.door[1], icon: x.kind === 'cafe' ? '☕' : x.kind === 'bar' ? '🍺' : '📚', label: x.name, color: '#d8b070', near: x.kind === 'library' ? 160 : 40 }))); // (the cafés and bars only close by on the minimap: there are hundreds)
       return { update: (dt) => this.update(dt) };
     },
     add(zone, kind, p, f) {
@@ -154,6 +155,16 @@
       const it = { id: 'int' + n, kind, K, W: p.W, D: p.D, H: K.H, F: p.F, al: p.al, c: p.c, da: p.da, door: p.door, room: p.room, front: f, built: false, people: [], doorOpen: 0, seed: f.id, stand: [] };
       it.at = (a, o) => [p.c[0] + p.al[0] * a - p.F[0] * o, p.c[1] + p.al[1] * a - p.F[1] * o];
       if (kind === 'store') it.store = STORES[Math.floor(r() * STORES.length)];
+      // the front windows: a shopfront's band of glass the width of the room (the facade's cut there too), or
+      // at a home one sash window beside the door
+      { const W = p.W, da = p.da, l = da - DOOR_W / 2 - 0.45 - (-W / 2 + 0.5), rr = W / 2 - 0.5 - (da + DOOR_W / 2 + 0.45);
+        if (kind !== 'hall' && kind !== 'flat') it.winA = [-W / 2 + 0.55, W / 2 - 0.55];
+        else if (Math.max(l, rr) >= 0.8) it.winA = rr >= l ? [da + DOOR_W / 2 + 0.45, Math.min(W / 2 - 0.5, da + DOOR_W / 2 + 1.95)] : [Math.max(-W / 2 + 0.5, da - DOOR_W / 2 - 1.95), da - DOOR_W / 2 - 0.45];
+        else it.winA = null;
+        // (the panes: the band less the door and its piers)
+        it.segs = [];
+        if (it.winA) for (const [a0, a1] of [[it.winA[0], Math.min(it.winA[1], da - DOOR_W / 2 - 0.3)], [Math.max(it.winA[0], da + DOOR_W / 2 + 0.3), it.winA[1]]]) if (a1 - a0 >= 0.6) it.segs.push([a0, a1]);
+      }
       if (kind === 'library') f.purpose = { name: 'The Odile Marsh Free Library', use: 'free to anyone, until the lights ordinance' };
       it.name = kind === 'cafe' ? CAFE(r) : kind === 'bar' ? BAR(r) : kind === 'library' ? 'The Odile Marsh Free Library'
         : kind === 'store' ? pick(r, SURNAME) + '\'s ' + pick(r, it.store.name) : kind === 'depot' ? pick(r, ['Carters\' Depot', 'Wall Supply Depot', 'Salvage Store', 'Works Depot', 'Coal & Coke']) + ', ' + pick(r, ['Bay ', 'Gate ', 'Store ']) + (1 + Math.floor(r() * 9))
@@ -223,7 +234,30 @@
       box(0, H, D / 2, W, 0.08, D, [0.86, 0.84, 0.78]);
       box(0, H / 2, D - 0.05, W, H, 0.1, wallC);
       for (const s of [-1, 1]) box(s * (W / 2 - 0.05), H / 2, D / 2, 0.1, H, D, wallC);
-      for (const [a0, a1] of [[-W / 2, da - DOOR_W / 2], [da + DOOR_W / 2, W / 2]]) if (a1 - a0 > 0.01) box((a0 + a1) / 2, H / 2, 0.2, a1 - a0, H, 0.1, wallC);
+      // the front wall round the windows: under the sills and over the heads all the way; between, the glass,
+      // and where there's no glass, wall (or, inside the shopfront's band, its painted framing)
+      const home = it.kind === 'hall' || it.kind === 'flat';
+      const frame = home ? [0.82, 0.8, 0.74] : [[0.12, 0.15, 0.13], [0.32, 0.09, 0.07], [0.1, 0.13, 0.22], [0.24, 0.17, 0.1], [0.08, 0.08, 0.08]][Math.floor(r() * 5)];
+      const band = it.winA || [0, 0], segs = it.segs;
+      for (const [a0, a1] of [[-W / 2, da - DOOR_W / 2], [da + DOOR_W / 2, W / 2]]) {
+        if (a1 - a0 < 0.01) continue;
+        box((a0 + a1) / 2, WY0 / 2, 0.2, a1 - a0, WY0, 0.1, wallC);
+        box((a0 + a1) / 2, (WY1 + H) / 2, 0.2, a1 - a0, H - WY1, 0.1, wallC);
+        const cutsA = [a0, a1, band[0], band[1]].concat(...segs).filter((v) => v >= a0 && v <= a1).sort((x, y) => x - y);
+        for (let k = 0; k + 1 < cutsA.length; k++) {
+          const p0 = cutsA[k], p1 = cutsA[k + 1], m = (p0 + p1) / 2;
+          if (p1 - p0 < 0.005 || segs.some(([g0, g1]) => m > g0 && m < g1)) continue;
+          box(m, (WY0 + WY1) / 2, 0.2, p1 - p0, WY1 - WY0, 0.1, m > band[0] && m < band[1] ? frame : wallC);
+        }
+      }
+      for (const [g0, g1] of segs) {
+        const m = (g0 + g1) / 2, w = g1 - g0, n = Math.max(1, Math.round(w / (home ? 0.6 : 1.4)));
+        box(m, WY0 - 0.03, 0.13, w + 0.1, 0.06, 0.32, frame); // (the sill, out over the street a little)
+        box(m, WY1 + 0.03, 0.2, w + 0.1, 0.06, 0.14, frame);
+        for (const e of [g0, g1]) box(e, (WY0 + WY1) / 2, 0.2, 0.06, WY1 - WY0, 0.12, frame);
+        for (let k = 1; k < n; k++) box(g0 + (k * w) / n, (WY0 + WY1) / 2, 0.2, 0.05, WY1 - WY0, 0.1, frame);
+        box(m, home ? (WY0 + WY1) / 2 : WY1 - 0.4, 0.2, w, 0.05, 0.1, frame); // (the transom bar; a home's meeting rail)
+      }
       box(da, (DOOR_H + H) / 2, 0.2, DOOR_W, H - DOOR_H, 0.1, wallC);
       box(0, 0.08, D - 0.11, W, 0.14, 0.02, PAL[2]); for (const s of [-1, 1]) box(s * (W / 2 - 0.11), 0.08, D / 2, 0.02, 0.14, D, PAL[2]);
       box(0, H - 0.35, D - 0.11, W, 0.05, 0.02, PAL[2]);
@@ -242,14 +276,18 @@
       // (pulled forward like the pavement is, and harder: the pavement runs on under the floor, an inch or two down)
       const mesh = new THREE.Mesh(MB.geometry(), new THREE.MeshBasicMaterial({ vertexColors: true, fog: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -6 }));
       mesh.name = 'interior';
-      // the windows in the front wall, from inside: panes of the street's light, a mesh of their own so they follow the hour
-      const WM = new DV.Vehicles.MB();
-      WM.push(it.c[0], 0, it.c[1], ry);
-      for (let a = -W / 2 + 1.1; a < W / 2 - 1.0; a += 1.9) if (Math.abs(a - da) > DOOR_W / 2 + 0.9) WM.box(a, 1.65, 0.26, 1.2, 1.5, 0.02, [1, 1, 1], { emit: true });
-      WM.pop();
+      // the glass: see-through, tinted, a little more of a mirror by day (the street's light on it) than by night
       const parts = [mesh];
       let win = null;
-      if (WM.count) { win = new THREE.Mesh(WM.geometry(), new THREE.MeshBasicMaterial({ vertexColors: true, fog: true })); win.name = 'interior_windows'; parts.push(win); }
+      if (it.segs.length) {
+        const GM = new DV.Vehicles.MB();
+        GM.push(it.c[0], 0, it.c[1], ry);
+        for (const [g0, g1] of it.segs) GM.box((g0 + g1) / 2, (WY0 + WY1) / 2, 0.2, g1 - g0, WY1 - WY0, 0.015, [1, 1, 1], { emit: true });
+        GM.pop();
+        win = new THREE.Mesh(GM.geometry(), new THREE.MeshBasicMaterial({ color: 0x86a0a8, transparent: true, opacity: 0.3, depthWrite: false, fog: true }));
+        win.name = 'interior_windows'; win.renderOrder = 2;
+        parts.push(win);
+      }
       // the door: a leaf with a glass panel (or panels, at a home), hinged on one side, flush with the facade, swinging in
       const door = new THREE.Group(), leaf = new THREE.Group(), DM = new DV.Vehicles.MB();
       const dc = it.kind === 'lobby' || it.kind === 'office' ? [0.2, 0.22, 0.24] : it.kind === 'depot' ? [0.32, 0.36, 0.3] : [[0.34, 0.2, 0.12], [0.2, 0.28, 0.24], [0.42, 0.16, 0.12], [0.18, 0.2, 0.3], [0.3, 0.28, 0.26]][Math.floor(r() * 5)];
@@ -274,6 +312,11 @@
         sign.rotation.y = Math.atan2(it.F[0], it.F[1]);
         sign.name = 'interior_sign';
         parts.push(sign);
+        // (on a board of its own, a little proud of the wall, with an edge to it)
+        const bw = Math.min(W - 1, 4.2) + 0.16, board = new THREE.Mesh(new THREE.BoxGeometry(bw, 0.66, 0.05), new THREE.MeshBasicMaterial({ color: 0x1a1410, fog: true }));
+        const [bx, bz] = it.at(da, -0.035);
+        board.position.set(bx, DOOR_H + 0.4, bz); board.rotation.y = sign.rotation.y; board.name = 'interior_sign';
+        parts.push(board);
       } else if (DV.Tex.sign) {
         if (it.kind === 'office') this.lobbyName(it);
         const t = DV.Tex.sign(String(1 + (Math.abs(Math.round(it.door[0] * 7 + it.door[1] * 3)) % 180)), { w: 64, h: 64, bg: '#e8e2d0', color: '#202020', size: 34, border: false });
@@ -635,7 +678,7 @@
           it.mesh.material.color.setScalar(closed ? 0.28 : 1);
         }
         it.lock.enabled = closed && cur !== it;
-        if (it.win) it.win.material.color.setRGB(0.22 + 0.58 * k, 0.26 + 0.58 * k, 0.36 + 0.52 * k);
+        if (it.win) it.win.material.opacity = 0.14 + 0.2 * k;
         // the door: open for anyone near it, on either side
         let want = Math.hypot(P.x - it.door[0], P.z - it.door[1]) < 2.3 && (!closed || cur === it) ? 1 : 0;
         if (!want && !closed && ag && it.d < 30) for (const a of ag.values()) { if (Math.abs(a.x - it.door[0]) + Math.abs(a.z - it.door[1]) < 1.8) { want = 1; break; } }
@@ -659,10 +702,15 @@
       const l = this.built;
       sh.cuts.value.forEach((v, i) => {
         const it = l[i];
-        if (!it) { v.set(1e9, 1e9, 1e9, 1e9); return; }
+        const wv = sh.wins.value[i];
+        if (!it) { v.set(1e9, 1e9, 1e9, 1e9); wv.set(1e9, 1e9, 1e9, 1e9); return; }
         const [ax, az] = it.at(it.da - DOOR_W / 2, -0.08), [bx, bz] = it.at(it.da + DOOR_W / 2, 0.6);
         v.set(Math.min(ax, bx), Math.min(az, bz), Math.max(ax, bx), Math.max(az, bz));
+        if (!it.winA) { wv.set(1e9, 1e9, 1e9, 1e9); return; }
+        const [cx0, cz0] = it.at(it.winA[0], -0.08), [cx1, cz1] = it.at(it.winA[1], 0.6);
+        wv.set(Math.min(cx0, cx1), Math.min(cz0, cz1), Math.max(cx0, cx1), Math.max(cz0, cz1));
       });
+      sh.winY.value.set(WY0, WY1);
       sh.cutTop.value = DOOR_H + 0.01;
     },
   };

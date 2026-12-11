@@ -370,7 +370,7 @@
     'uniform vec3 hazeColor; uniform float hazeK; uniform float time; uniform vec2 wind; uniform float cloudScale; uniform float shadowAmt;',
     'uniform vec4 winRect; uniform float litChance; uniform float litAmt; uniform float useMap; uniform vec3 ambient;',
     'uniform float street; uniform float shabby; uniform vec3 blankCol; uniform vec2 blankGrid; uniform float venetian; uniform float rooms;',
-    'uniform vec4 cuts[16]; uniform float cutTop;',
+    'uniform vec4 cuts[16]; uniform float cutTop; uniform vec4 wins[16]; uniform vec2 winY;',
     'varying vec2 vUv; varying vec3 vCol; varying vec3 vWP; varying float vSeed;',
     'float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
     // a room behind the window (interior mapping): the view ray, in the wall's own frame, cast into a box
@@ -414,7 +414,9 @@
     '}',
     'void main() {',
     // (a doorway into a room built inside: js/game/interiors.js)
-    '  if (vWP.y < cutTop) for (int i = 0; i < 16; i++) { vec4 q = cuts[i]; if (vWP.x > q.x && vWP.x < q.z && vWP.z > q.y && vWP.z < q.w) discard; }',
+    // (and round it the painted shop name and painted door left off: the room's own sign and door are there)
+    '  float nearCut = 0.0;',
+    '  if (vWP.y < cutTop + 2.5) for (int i = 0; i < 16; i++) { vec4 q = cuts[i]; if (vWP.y < cutTop && vWP.x > q.x && vWP.x < q.z && vWP.z > q.y && vWP.z < q.w) discard; vec4 w = wins[i]; if (vWP.y > winY.x && vWP.y < winY.y && vWP.x > w.x && vWP.x < w.z && vWP.z > w.y && vWP.z < w.w) discard; if (vWP.x > q.x - 2.8 && vWP.x < q.z + 2.8 && vWP.z > q.y - 2.8 && vWP.z < q.w + 2.8) nearCut = 1.0; }',
     // (the seed is a whole number per building, but interpolating it across a face can leave it a
     // hair off, which the hash turns into a different window on every pixel: round it. Seeds of
     // 5000 and up are the ruins' buildings; 30000 and up, on the plain colours, a neon sign)
@@ -427,6 +429,11 @@
     '  vec3 fN = normalize(cross(dpx, dpy)); fN *= sign(dot(fN, cameraPosition - vWP) + 1e-6);',
     '  vec3 fT = cross(vec3(0.0, 1.0, 0.0), fN); fT = fT / max(length(fT), 1e-4);',
     '  fT *= sign(dot(dpx, fT) * dux + dot(dpy, fT) * duy + 1e-9);',
+    // (a shop whose frontage has a built room's door in it: its painted name left off whole, not cut off mid-word;
+    // its middle found along the wall from here, three bays of about 3.4 m to a shop)
+    '  float nearShop = 0.0;',
+    '  if (vWP.y < cutTop + 2.5) { vec3 shopC = vWP + fT * ((floor(vUv.x / 3.0) * 3.0 + 1.5) - vUv.x) * 3.4;',
+    '    for (int i = 0; i < 16; i++) { vec4 q = cuts[i]; if (shopC.x > q.x - 5.2 && shopC.x < q.z + 5.2 && shopC.z > q.y - 5.2 && shopC.z < q.w + 5.2) nearShop = 1.0; } }',
     '  if (useMap > 0.5) {',
     '    vec2 cell = floor(vUv); vec2 f = fract(vUv);',
     '    float lum = dot(vCol, vec3(0.333));',
@@ -442,7 +449,7 @@
     '      vec3 fascia = mix(vec3(0.22, 0.2, 0.18), vec3(0.42, 0.16, 0.12), step(0.7, hs)) * mix(1.0, 0.6, step(0.4, hs) * step(hs, 0.55));',
     '      fascia = mix(fascia, vec3(0.15, 0.24, 0.3), step(0.85, hs));',
     '      float glassA = step(0.14, p.y) * step(p.y, 0.74) * step(0.07, p.x) * step(p.x, 0.93);',
-    '      float doorA = step(hb, 0.22) * step(0.32, p.x) * step(p.x, 0.68) * step(p.y, 0.74);',
+    '      float doorA = step(hb, 0.22) * step(0.32, p.x) * step(p.x, 0.68) * step(p.y, 0.74) * (1.0 - nearCut);',
     '      float boarded = step(1.0 - max(shabby, ruin * 0.85), hash(vec2(cell.x * 1.7, sd + 3.0)));',
     '      vec3 glass = mix(vec3(0.09, 0.11, 0.12), vec3(0.2, 0.24, 0.26), smoothstep(0.4, 0.74, p.y));',
     '      float col8 = floor(p.x * 8.0);',
@@ -472,7 +479,7 @@
     '      float gh = hash(vec2(li * 3.1 + shop, sd + 7.0));',
     '      float stem = step(gx, 0.5) * step(0.25, gh) + step(1.5, gx) * step(gx, 2.5) * step(0.55, fract(gh * 7.0));',
     '      float bar = step(gx, 2.5) * (step(gy, 0.5) * step(0.4, fract(gh * 13.0)) + step(1.5, gy) * step(gy, 2.5) * step(0.5, fract(gh * 17.0)) + step(3.5, gy) * step(0.35, fract(gh * 23.0)));',
-    '      letters *= min(1.0, stem + bar) * step(gx, 2.5) * step(0.14, hash(vec2(floor(li * 0.25 + hash(vec2(shop, sd)) * 2.0), shop + sd + 2.0)));',
+    '      letters *= (1.0 - max(nearCut, nearShop)) * min(1.0, stem + bar) * step(gx, 2.5) * step(0.14, hash(vec2(floor(li * 0.25 + hash(vec2(shop, sd)) * 2.0), shop + sd + 2.0)));',
     '      vec3 letterCol = mix(vec3(0.86, 0.82, 0.68), vec3(0.95, 0.76, 0.32), step(0.6, hs));',
     '      c = stone;',
     '      c = mix(c, fascia * ambient * grime * (1.0 + 0.18 * step(0.94, p.y) - 0.25 * step(p.y, 0.8)), step(0.79, p.y) * step(p.y, 0.95));',
@@ -2102,6 +2109,9 @@
         // up to cutTop high; the walls there aren't drawn
         cuts: { value: Array.from({ length: 16 }, () => new THREE.Vector4(1e9, 1e9, 1e9, 1e9)) },
         cutTop: { value: 2.6 },
+        // (and their front windows, the same way: [x0, z0, x1, z1] each, between winY's two heights)
+        wins: { value: Array.from({ length: 16 }, () => new THREE.Vector4(1e9, 1e9, 1e9, 1e9)) },
+        winY: { value: new THREE.Vector2(0.9, 2.25) },
         ambient: { value: new THREE.Color(o.ambient === undefined ? 0xffffff : o.ambient) },
       };
       // (the facades are the same in every city: painted once, the first time one is built)

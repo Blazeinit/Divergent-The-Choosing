@@ -185,7 +185,7 @@
         if (DV.Metro) for (const s of DV.Metro.STATIONS) marks.push({ x: s.x, z: s.z, kind: 'metro' });
         if (DV.Shops) for (const S of DV.Shops.STORES) marks.push({ x: S.x, z: S.z, kind: 'shop', S });
         for (const l of DV.CityMap.landmarks) marks.push({ x: l.x, z: l.z, kind: 'land' });
-        if (DV.MapMarks) for (const m of DV.MapMarks.list()) if (Math.hypot(m.x - P.x, m.z - P.z) < 160) marks.push({ x: m.x, z: m.z, kind: 'mark', m });
+        if (DV.MapMarks) for (const m of DV.MapMarks.list()) if (Math.hypot(m.x - P.x, m.z - P.z) < (m.near || 160)) marks.push({ x: m.x, z: m.z, kind: 'mark', m });
       }
       const cur = DV.Quests.current && DV.Quests.current();
       const tp = cur && DV.Settings.get('questMarkers') ? DV.UI.targetPos(DV.Quests.objTarget(cur.obj)) : null;
