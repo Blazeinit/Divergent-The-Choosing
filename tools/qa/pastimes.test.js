@@ -21,7 +21,9 @@ L.run('pastimes: the ring, the tribunal\'s files, the problem board, the map', a
     window.__bout = { a, b, w0 };
     return null;
   });
-  await p.waitForTimeout(600);
+  // (the bout starts a moment after the conversation closes, on a real-time timer: wait for it rather than a
+  // fixed time, which slow software-rendered frames can outrun)
+  await p.waitForFunction(() => DV.Activity.current && DV.Activity.current.id === 'fight', null, { timeout: 8000 }).catch(() => {});
   const bout = await ev(() => {
     const P = DV.Pastimes, { a, b, w0 } = window.__bout;
     QA.step(0.3);

@@ -106,6 +106,8 @@
         }
         if (nearClear(door[0], door[1], 2.5)) return null;
         if (zone.rooms.some((q) => q.x0 < room.x1 && q.x1 > room.x0 && q.z0 < room.z1 && q.z1 > room.z0)) return null;
+        // (nor anywhere behind a shop's or a station's own entrance: those buildings stay solid there)
+        if (clears.some((q) => q[0] - 2.5 < room.x1 && q[2] + 2.5 > room.x0 && q[1] - 2.5 < room.z1 && q[3] + 2.5 > room.z0)) return null;
         return { host, F, al, c, door, da, W, D, room };
       };
       // the library first: the biggest kind of building, nearest the Hub, with an office front
