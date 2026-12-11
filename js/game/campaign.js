@@ -1,6 +1,6 @@
 /* ==========================================================================
    OATHBOUND — the campaign (Build 5): "The Chalk Year"
-   What happens after the first week (or Stage One and Two): the murders the
+   What happens after the first week (or the First and Second Watches): the murders the
    city blames on a man with chalk, the Quiet, the red folder, and a vote at
    the Hub. The full story is in docs/CAMPAIGN.md.
 
@@ -9,7 +9,7 @@
    ends. The episodes themselves (js/zones/camp_*.js) are Chapters that call
    DV.Campaign.give / clue / trust / complete.
 
-     DV.Campaign.begin(f)           the first week (or Stage Two) is over: Act II opens
+     DV.Campaign.begin(f)           the first week (or the Second Watch) is over: Act II opens
      DV.Campaign.available()        is there a case or a chapter to take?
      DV.Campaign.takeNext()         the card: "your next assignment" → start it
      DV.Campaign.start(id) / complete(id, outcome) / home()
@@ -100,7 +100,7 @@
     flag(n) { return !!DV.State.flag(n); },
 
     /* ---- opening ---- */
-    // the first week (or Stage Two) is over: the Act opens. Safe to call more than once.
+    // the first week (or the Second Watch) is over: the Act opens. Safe to call more than once.
     begin(f) {
       const st = this.st();
       if (st.started) return false;
@@ -118,7 +118,7 @@
     // the first-week end banners call this once they're dismissed
     afterBanner(f) {
       if (!this.begin(f)) return;
-      DV.UI.notify(this.available() ? 'A new case: The Chalk Year. Your mentor has asked to see you.' : 'A new case: The Chalk Year. Dana Cole will send for you once Stage Two is under way.', 'quest');
+      DV.UI.notify(this.available() ? 'A new case: The Chalk Year. Your mentor has asked to see you.' : 'A new case: The Chalk Year. Dana Cole will send for you once the Second Watch is under way.', 'quest');
     },
     // how much each ally trusts you at the start: what you did in the first weeks decides
     seedTrust() {
@@ -202,7 +202,7 @@
     open(e) {
       if (this.done(e.id)) return false;
       if (e.faction && e.faction !== this.faction()) return false;
-      if (e.gate && !e.gate()) return false; // (the Wardens: Stage Two and Three come first, js/game/stagetwo.js)
+      if (e.gate && !e.gate()) return false; // (the Wardens: the Second and Third Watches come first, js/game/stagetwo.js)
       return (e.needs || []).every((n) => (n === '@case' ? this.caseDone() : this.done(n)));
     },
     // both chapters of the player's own case are done

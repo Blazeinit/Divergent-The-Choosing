@@ -1107,5 +1107,5 @@
   };
 
   DV.Sim = Sim;
-  DV.SimDog = Dog; // (the dog comes back in Stage Two, for some: js/zones/fearscape.js)
+  DV.SimDog = Dog; // (the dog comes back in the Second Watch, for some: js/zones/fearscape.js)
 })();

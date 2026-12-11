@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OATHBOUND — Build 3: Warden novitiate, Stage One
+   OATHBOUND — Build 3: Warden novitiate, the First Watch
    The rules of the week: who is in the class, what happens when (the
    training plan), how a session runs when you show up for it, how
    everything you do turns into points, the rankings board, and the cut.
@@ -10,7 +10,7 @@
    turn up and it costs you more. Everyone else in the class is training
    too, on their own schedules, and their scores are worked out from who
    they are (with a little luck). Day 6, 08:00: the final rankings, and the
-   bottom two are cut — unsworn. Then Stage Two begins.
+   bottom two are cut — unsworn. Then the Second Watch begins.
    ========================================================================== */
 (function () {
   'use strict';
@@ -77,12 +77,12 @@
     ],
     6: [
       { id: 'cut', kind: 'cut', t0: '08:00', t1: '09:30', title: 'Final rankings', where: 'the rankings board' },
-      { id: 'fear', kind: 'fear', t0: '10:00', t1: '12:00', title: 'Stage Two', where: 'the Simulation Room' },
+      { id: 'fear', kind: 'fear', t0: '10:00', t1: '12:00', title: 'The Second Watch', where: 'the Simulation Room' },
     ],
-    // Stage Two goes on (js/game/stagetwo.js): a session in the chair each morning, then the last test
-    7: [{ id: 'fear2', kind: 'fear', t0: '10:00', t1: '12:00', title: 'Stage Two', where: 'the Simulation Room', session: 2 }],
-    8: [{ id: 'fear3', kind: 'fear', t0: '10:00', t1: '12:00', title: 'Stage Two', where: 'the Simulation Room', session: 3 }],
-    9: [{ id: 'final', kind: 'final', t0: '10:00', t1: '12:30', title: 'Stage Three', where: 'the Simulation Room' }],
+    // the Second Watch goes on (js/game/stagetwo.js): a session in the chair each morning, then the last test
+    7: [{ id: 'fear2', kind: 'fear', t0: '10:00', t1: '12:00', title: 'The Second Watch', where: 'the Simulation Room', session: 2 }],
+    8: [{ id: 'fear3', kind: 'fear', t0: '10:00', t1: '12:00', title: 'The Second Watch', where: 'the Simulation Room', session: 3 }],
+    9: [{ id: 'final', kind: 'final', t0: '10:00', t1: '12:30', title: 'The Third Watch', where: 'the Simulation Room' }],
   };
   const MEALS = [['07:00', '07:45'], ['12:30', '13:15'], ['19:00', '20:00']];
   // where the class spends its free time (none of these are the members' usual places)
@@ -173,7 +173,7 @@
       const z = DV.World.current;
       if (!z || !z.rankBoard) return;
       const p = this.st().posted;
-      if (!p) { z.rankBoard.draw('STAGE ONE', [], null); return; }
+      if (!p) { z.rankBoard.draw('THE FIRST WATCH', [], null); return; }
       const rows = p.rows.map((r) => ({ name: this.nameOf(r.id), pts: r.pts, you: r.id === 'player' }));
       z.rankBoard.draw(p.title, rows, p.cutAt);
     },
@@ -385,8 +385,8 @@
         knives: 'Knife wall in ten minutes, novices. Count your fingers now so you can count them again after.',
         fight: 'Training Room! The ring, ten minutes. The pairings are on the board. These count.',
         cut: 'All novices to the Training Room. Final rankings.',
-        fear: 'Novices: the Simulation Room. Stage Two.',
-        final: 'Novices: the Simulation Room. Stage Three. The leaders are watching today.',
+        fear: 'Novices: the Simulation Room. The Second Watch.',
+        final: 'Novices: the Simulation Room. The Third Watch. The leaders are watching today.',
       };
       DV.Audio.play('chime');
       setTimeout(() => DV.UI.subtitle('PA', lines[b.kind] || ('Novices — ' + b.title + '.'), 6), 1200);
@@ -491,7 +491,7 @@
       return L;
     },
 
-    /* ---------------- the end of Stage One ---------------- */
+    /* ---------------- the end of the First Watch ---------------- */
     // the bottom of the board is cut (you might be)
     makeCut() {
       const s = this.st();
@@ -542,7 +542,7 @@
       const rows = I.rankings();
       if (!p) return { read: { title: 'Rankings Board', text: 'Chalk dust and nothing else yet. The first rankings go up after the first fights.\n\nRight now, counting everything you\'ve done, you\'d be ' + ordinal(I.rankOf('player')) + ' of ' + rows.length + '.' } };
       const lines = p.rows.map((r, i) => (i === p.cutAt ? '— — — — — — — — the cut — — — — — — — —\n' : '') + String(i + 1).padStart(2, ' ') + '.  ' + I.nameOf(r.id) + (r.id === 'player' ? '   ◄ you' : '') + '   ' + r.pts);
-      return { read: { title: p.title, text: lines.join('\n') + '\n\n' + (p.cutAt !== null && p.cutAt !== undefined ? 'Below the line is unsworn.' : 'Stage One ends with a ranking. The ranking ends with a cut.') } };
+      return { read: { title: p.title, text: lines.join('\n') + '\n\n' + (p.cutAt !== null && p.cutAt !== undefined ? 'Below the line is unsworn.' : 'The First Watch ends with a ranking. The ranking ends with a cut.') } };
     },
   });
   function ordinal(n) { return n + (n % 10 === 1 && n % 100 !== 11 ? 'st' : n % 10 === 2 && n % 100 !== 12 ? 'nd' : n % 10 === 3 && n % 100 !== 13 ? 'rd' : 'th'); }

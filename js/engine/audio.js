@@ -472,7 +472,7 @@
           case 'clank': this.tone(1200, 0.4, 'triangle', 0.06 * v); this.tone(1800, 0.3, 'triangle', 0.04 * v); this.burst('highpass', 3000, 1, 0.1, 0.08 * v); break;
           case 'shutter': for (let i = 0; i < 10; i++) this.burst('bandpass', 900 + i * 40, 3, 0.06, 0.12 * v, i * 0.08); this.tone(60, 0.3, 'sine', 0.3 * v, 0.85); break;
           case 'splash': this.burst('lowpass', 1200, 0.5, 0.5, 0.25 * v); break;
-          // Stage Two and the night game
+          // the Second Watch and the night game
           case 'glass': // a pane giving way: the crack, the burst, the bits coming down after it
             this.burst('highpass', 4200, 0.7, 0.05, 0.5 * v); this.burst('bandpass', 2600, 1.2, 0.35, 0.35 * v, 0.02);
             for (let i = 0; i < 9; i++) this.tone(2600 + Math.random() * 3200, 0.06, 'triangle', 0.035 * v, 0.12 + i * 0.07 + Math.random() * 0.05);
@@ -942,7 +942,7 @@
         ceremony: [[110, 164.8, 220, 261.6], [87.3, 130.8, 174.6, 220], [130.8, 196, 261.6, 329.6], [98, 146.8, 196, 246.9], [110, 164.8, 220, 261.6], [82.4, 123.5, 164.8, 207.7]],
         dauntless: [[73.4, 110, 146.8, 174.6], [65.4, 98, 130.8, 155.6], [58.3, 87.3, 116.5, 146.8], [65.4, 98, 130.8, 164.8]],
         orchard: [[146.8, 185, 220, 293.7], [123.5, 146.8, 185, 246.9], [98, 146.8, 196, 246.9], [110, 138.6, 164.8, 220]],
-        // Stage Two: a cluster that never resolves; Stage Three: the same, climbing; the night game: drums
+        // the Second Watch: a cluster that never resolves; the Third Watch: the same, climbing; the night game: drums
         fear: [[61.7, 65.4, 92.5, 130.8], [58.3, 61.7, 87.3, 123.5], [65.4, 69.3, 98, 138.6]],
         landscape: [[73.4, 77.8, 110, 155.6], [77.8, 82.4, 116.5, 164.8], [82.4, 87.3, 123.5, 174.6], [87.3, 92.5, 130.8, 185]],
         ctf: [[82.4, 123.5, 164.8, 196], [73.4, 110, 146.8, 174.6], [65.4, 98, 130.8, 164.8], [73.4, 110, 146.8, 185]],

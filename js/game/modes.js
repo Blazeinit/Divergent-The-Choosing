@@ -54,6 +54,7 @@
       st.aptitude.divergent = true;
       DV.Inventory.add('neutral_garments', 1, true);
       this.current = { kind, arg, t: 0, phase: 'starting' };
+      document.body.classList.add('mode-run');
       DV.Menus.hideAll(); DV.Game.hideMenuFigures();
       if (DV.Reel) DV.Reel.stop(true);
       DV.Game.enterWorld(false);
@@ -197,6 +198,7 @@
     ringName(rung) { const B = DV.PastimeData && DV.PastimeData.BOUTS; const n = B && B.ladder[rung || 0]; return n ? n.name : 'your opponent'; },
     // left some other way (the pause menu's quit, a new game, a load): the run is just over, no record
     drop() {
+      document.body.classList.remove('mode-run');
       const cur = this.current; if (!cur) return;
       if (cur.off) { cur.off(); cur.off = null; }
       this.hud(false);
@@ -204,6 +206,7 @@
       this.current = null;
     },
     end(c, quiet) {
+      document.body.classList.remove('mode-run');
       const cur = this.current;
       if (!cur) return;
       if (cur.off) { cur.off(); cur.off = null; }

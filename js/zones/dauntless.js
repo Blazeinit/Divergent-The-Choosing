@@ -153,7 +153,7 @@
     nodes: {
       start: {
         speaker: '',
-        text: '[The last car clatters past and away down the line. Somewhere ahead, a cheer goes up from the open doors. You are standing on the tracks alone.]\n\nThe the Wardens don\'t wait for anyone. Miss the tram, and you are unsworn.',
+        text: '[The last car clatters past and away down the line. Somewhere ahead, a cheer goes up from the open doors. You are standing on the tracks alone.]\n\nThe Wardens don\'t wait for anyone. Miss the tram, and you are unsworn.',
         choices: [
           { text: 'Run for the next one. (Try again)', end: true, effect: () => { DV.Chapter.retry = true; } },
         ],
@@ -330,7 +330,7 @@
         speaker: '',
         text: () => (DV.Chapter.failWhy === 'early'
           ? '[You jump too soon. There is no roof under you yet — only the gap between buildings, and the street, a very long way down.]\n\nThat\'s how novices die on the first day. It happens every year.'
-          : '[The roof slides past. By the time you move, it\'s gone, and the tram is carrying you away from the others, toward the end of the line.]\n\nThe the Wardens won\'t come back for you.'),
+          : '[The roof slides past. By the time you move, it\'s gone, and the tram is carrying you away from the others, toward the end of the line.]\n\nThe Wardens won\'t come back for you.'),
         choices: [{ text: 'Try again.', end: true }],
       },
     },
@@ -779,7 +779,7 @@
           DV.Quests.setObj('new_faction', 'arrive', 'done', 'You made it into the Warden compound.');
           DV.Quests.complete('new_faction', 'dauntless');
           Ch.checkpoint('done');
-          Ch.banner('WELCOME TO THE WATCH', 'NOVITIATE BEGINS AT DAWN.', 'Click or press any key to continue · Build 3: Stage One', () => {
+          Ch.banner('WELCOME TO THE WATCH', 'NOVITIATE BEGINS AT DAWN.', 'Click or press any key to continue · Build 3: The First Watch', () => {
             // the Hollow becomes the whole compound, with everyone in it (Build 3)
             const P = DV.Player;
             DV.District.enter('dauntless', { spawn: [P.x, P.z, P.rot], fadeOut: 700, fadeIn: 1000 });

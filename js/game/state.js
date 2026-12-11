@@ -227,9 +227,9 @@
         d.codex = { open: {}, init: false };
         d.version = 4;
       }
-      // v5: Stage Two runs over several days, with Stage Three after it (js/game/stagetwo.js). A save from
+      // v5: The Second Watch runs over several days, with the Third Watch after it (js/game/stagetwo.js). A save from
       // before that keeps its own story: past the cut with the Chalk Year already under way, it carries on
-      // as it was (legacy); past the cut and no further, the first fear becomes Stage Two's first session
+      // as it was (legacy); past the cut and no further, the first fear becomes the Second Watch's first session
       if (d.version < 5) {
         const story = d.story || {}, init = story.init, camp = story.campaign;
         const s1 = d.quests && d.quests.stage_one && d.quests.stage_one.state === 'complete';

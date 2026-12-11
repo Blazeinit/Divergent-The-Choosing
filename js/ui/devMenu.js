@@ -76,9 +76,9 @@
       r = row('First week');
       for (const f of ['candor', 'erudite', 'abnegation', 'amity']) btn(r, DV.Factions.name(f), () => this.jump('week', f));
       r = row('Trials: the Wardens');
-      btn(r, 'Stage Two · Day 7', () => this.jump('stage2', 2));
-      btn(r, 'Stage Two · Day 8', () => this.jump('stage2', 3));
-      btn(r, 'Stage Three', () => this.jump('stage2', 'final'));
+      btn(r, 'The Second Watch · Day 7', () => this.jump('stage2', 2));
+      btn(r, 'The Second Watch · Day 8', () => this.jump('stage2', 3));
+      btn(r, 'The Third Watch', () => this.jump('stage2', 'final'));
       btn(r, 'Capture the Flag', () => this.jump('ctf'));
       r = row('One fear');
       for (const f of ['crows', 'box', 'fire', 'family', 'own', 'tank', 'beam']) btn(r, DV.Fear.NAMES[f], () => this.jump('fear', f));

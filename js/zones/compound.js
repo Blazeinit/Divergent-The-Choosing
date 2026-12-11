@@ -4,7 +4,7 @@
      west  — the tunnel from the net, the transfer dormitory and its washroom
      north — the Training Room (the range, the knife wall, the bags, the
              ring, the rankings board), the Simulation Room (locked until
-             Stage Two), the members' quarters (members only), the Dining Hall
+             the Second Watch), the members' quarters (members only), the Dining Hall
      east  — Nina's tattoo parlour and the infirmary
      south — the railing, and the rift
    Everything a scheduled person needs is a named spot: bunks, benches,
@@ -189,8 +189,8 @@
         tex.needsUpdate = true;
       },
     };
-    board.draw(p.pit ? 'STAGE TWO' : 'STAGE ONE', [], null);
-    // (a second board in the Hollow, for Stage Two's times and the final rankings: js/game/stagetwo.js)
+    board.draw(p.pit ? 'THE SECOND WATCH' : 'THE FIRST WATCH', [], null);
+    // (a second board in the Hollow, for the Second Watch's times and the final rankings: js/game/stagetwo.js)
     ctx.zone[p.pit ? 'pitBoard' : 'rankBoard'] = board;
     const [ix, iz] = ctx.toWorld(0, 1.0);
     ctx.interact({ id: p.pit ? 'pit_board' : 'rank_board', kind: 'action', action: p.pit ? 'pitboard' : 'rankings', x: ix, y: 1.8, z: iz, radius: 1.8, label: 'Read', name: p.pit ? 'The Board in the Hollow' : 'Rankings Board' });
@@ -360,7 +360,7 @@
     { id: 'wash_door', x: -5, z: -17, dir: 'x', w: 1.2, type: 'single', label: 'Washroom' },
     { id: 'pit_training', x: 24, z: -14, dir: 'x', w: 2.4, type: 'opening' },
     { id: 'training_door', x: 24, z: -22, dir: 'x', w: 2.2, type: 'double', label: 'Training Room' },
-    { id: 'sim_door', x: 30.5, z: -14, dir: 'x', w: 1.4, type: 'single', lock: 'simroom', label: 'Simulation Room', lockMsg: 'Locked. "STAGE TWO" is stencilled on the door.' },
+    { id: 'sim_door', x: 30.5, z: -14, dir: 'x', w: 1.4, type: 'single', lock: 'simroom', label: 'Simulation Room', lockMsg: 'Locked. "THE SECOND WATCH" is stencilled on the door.' },
     { id: 'quarters_door', x: 38, z: -14, dir: 'x', w: 1.4, type: 'single', lock: 'members', label: 'Members\' Quarters', lockMsg: 'Members only. Novices who want to see the inside of it can earn it.' },
     { id: 'dining_arch', x: 53, z: -14, dir: 'x', w: 3.2, type: 'opening' },
     { id: 'tattoo_door', x: 61, z: -6, dir: 'z', w: 1.5, type: 'glass', label: 'Tattoo Parlour' },
@@ -373,7 +373,7 @@
   add('bench', 24, 15.4, { id: 'pit_bench_w', len: 2.4, rotDeg: 0 });
   add('bench', 48, 15.4, { id: 'pit_bench_e', len: 2.4, rotDeg: 0 });
   add('sign', 13.05, -7.6, { rotDeg: 90, text: 'CHALK LEAGUE · TONIGHT · THE PIER', y: 2.1, w: 1.6, h: 0.3, bg: '#1d1d1d', color: '#e8902a' });
-  add('noticeboard', 13.05, -11, { rotDeg: 90, w: 1.4, h: 1.0, id: 'pit_notice', title: 'Novices', text: 'TRANSFER NOVICES\n\nTraining Room, 0800 sharp. Every day until you are told otherwise.\nMeals: 0700 · 1230 · 1900, Dining Hall.\nLights out 2300.\n\nThe railing is not a seat.\nThe rift is not a dare.\n\nStage One ends with a ranking. The ranking ends with a cut.\n— M.R.' });
+  add('noticeboard', 13.05, -11, { rotDeg: 90, w: 1.4, h: 1.0, id: 'pit_notice', title: 'Novices', text: 'TRANSFER NOVICES\n\nTraining Room, 0800 sharp. Every day until you are told otherwise.\nMeals: 0700 · 1230 · 1900, Dining Hall.\nLights out 2300.\n\nThe railing is not a seat.\nThe rift is not a dare.\n\nThe First Watch ends with a ranking. The ranking ends with a cut.\n— M.R.' });
   add('crate', 58.5, 17, { size: 0.9, stack: true }); add('barrel', 57.2, 18.2, {});
   add('crate', 15.5, 17.5, { size: 0.9 });
   add('poster', 60.95, -12, { rotDeg: -90, kind: 'dauntless' });
@@ -424,12 +424,12 @@
   add('bench', 32.5, -23.2, { id: 'ring_bench', len: 4.8, rotDeg: 180, seatable: true });
   add('bench', 39.6, -26, { id: 'side_bench', len: 2.4, rotDeg: -90 });
   add('rank_board', 28.4, -22.12, { rotDeg: 180, w: 3.2, h: 2.0, y: 1.95 });
-  add('rank_board', 13.06, -3.6, { rotDeg: 90, w: 3.0, h: 1.9, y: 2.05, pit: true }); // (Stage Two's times, for the whole Pit)
+  add('rank_board', 13.06, -3.6, { rotDeg: 90, w: 3.0, h: 1.9, y: 2.05, pit: true }); // (the Second Watch's times, for the whole Pit)
   add('extinguisher', 14.1, -24, { rotDeg: 90 });
   add('lockers', 43.6, -24.6, { len: 2.4, rotDeg: -90 });
   add('poster', 14.05, -32.5, { rotDeg: 90, kind: 'dauntless' });
 
-  /* --- simulation room: the chair, the monitors (Stage Two) --- */
+  /* --- simulation room: the chair, the monitors (the Second Watch) --- */
   add('test_chair', 30.5, -19.2, { id: 'fear_chair', rotDeg: 0 });
   add('console', 32.8, -19.8, { rotDeg: -90, id: 'fear_console' });
 

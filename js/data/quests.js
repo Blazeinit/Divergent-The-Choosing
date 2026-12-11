@@ -136,17 +136,17 @@
     return null;
   };
   Q({
-    id: 'stage_one', title: 'Stage One', type: 'main', giver: null,
+    id: 'stage_one', title: 'The First Watch', type: 'main', giver: null,
     summary: 'Warden novitiate, stage one: the body. Three days of guns, knives and fists, and a ranking at the end of it. The bottom of the board doesn\'t become a Warden. It doesn\'t become anything.',
     startText: 'Mark Rivera: "Novitiate starts at dawn. Eat. Find a bunk. Sleep if you can."',
     objectives: [
       { id: 'bunk', text: 'Find your bunk in the dormitory (west of the Hollow) and get some sleep', target: { x: 1.75, z: -2.3 } },
       { id: 'train', text: trainText, target: trainTarget, hidden: true },
       { id: 'final', text: 'Final rankings — Training Room, Day 6, 08:00', hidden: true, target: { room: 'training' } },
-      { id: 'stage2', text: 'Stage Two: report to the Simulation Room (north side of the Hollow)', hidden: true, target: { x: 30.5, z: -15 } },
+      { id: 'stage2', text: 'The Second Watch: report to the Simulation Room (north side of the Hollow)', hidden: true, target: { x: 30.5, z: -15 } },
     ],
     rewards: { xp: 250, rep: { dauntless: 10 } },
-    completeText: 'You made it through Stage One. Stage Two is in your head.',
+    completeText: 'You made it through the First Watch. The Second Watch is in your head.',
   });
   Q({
     id: 'hands_up', title: 'Hands Up', type: 'side', giver: null,

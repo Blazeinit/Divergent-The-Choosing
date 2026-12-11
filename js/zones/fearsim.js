@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OATHBOUND — Build 3: Stage Two, the first night trial
+   OATHBOUND — Build 3: The Second Watch, the first night trial
    The draught finds the fear that's already yours:
      THE TANK — if you went under in your Reading's flood: a glass
                 box in the dark, filling, with faces outside watching.
@@ -12,7 +12,7 @@
    remembers it was never there. That is exactly what they're watching for.
    Both are fears of the engine too (DV.Fear: 'tank', 'beam'), so Stage
    Three's landscape (js/zones/fearscape.js) can chain them with the rest.
-   Also: the unsworn epilogue, for anyone cut at the end of Stage One.
+   Also: the unsworn epilogue, for anyone cut at the end of the First Watch.
    ========================================================================== */
 (function () {
   'use strict';
@@ -312,7 +312,7 @@
   });
 
   /* ============================== the first simulation ============================== */
-  // Day 6: one fear, the one the draught finds first. (Later sessions and Stage Three run as 'fear_land'.)
+  // Day 6: one fear, the one the draught finds first. (Later sessions and the Third Watch run as 'fear_land'.)
   DV.Chapter.define('fear_sim', {
     zone: () => (variant() === 'tank' ? 'fear_tank' : 'fear_beam'),
     start(Ch, zone, opts) {

@@ -36,7 +36,7 @@
     {
       id: 'faction_before_blood', cat: 'factions', title: 'Oath over kin',
       text: 'The founders\' rule, written over the door of every House headquarters and said at every Oathday: once you choose, your House comes first, before your family.\n\n' +
-        'A transfer can visit home on Visiting Day — if their new House allows it and their family can bear it. Most families come once. Some never come. ' +
+        'A transfer can visit home on Kin Day — if their new House allows it and their family can bear it. Most families come once. Some never come. ' +
         'Hearth parents are taught that missing a child is a kind of selfishness, and they miss them anyway.\n\n' +
         'In practice the rule cuts both ways. Leave the House that raised you and its people stop owing you anything: what you knew there, you have to earn back.',
       when: (S) => S.flag('transferred') || !!S.player.faction || S.quest('aptitude_day') === 'complete',
@@ -176,13 +176,13 @@
     },
     {
       id: 'fear_landscape', cat: 'initiation', title: 'Fear Simulations',
-      text: 'Warden Stage Two: the draught again, but this time it finds the fear that is already yours and puts you inside it until your heart slows down.\n\n' +
+      text: 'Warden the Second Watch: the draught again, but this time it finds the fear that is already yours and puts you inside it until your heart slows down.\n\n' +
         'Novices are ranked on how fast they calm down. The very fast are watched. The ones who simply stop the simulation, as if they knew it wasn\'t real, are watched more closely still.',
       when: (S) => S.been('fear_tank') || S.been('fear_beam') || S.flag('stage_two'),
     },
     {
       id: 'the_cut', cat: 'initiation', title: 'The Cut',
-      text: 'At the end of Stage One the board is read out. Those below the red line leave the compound that night with what they came in wearing.',
+      text: 'At the end of the First Watch the board is read out. Those below the red line leave the compound that night with what they came in wearing.',
       when: (S) => S.player.faction === 'factionless' || S.flag('cut_read'),
     },
   ];

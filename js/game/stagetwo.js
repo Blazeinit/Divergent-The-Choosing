@@ -1,22 +1,22 @@
 /* ==========================================================================
-   OATHBOUND — Warden Stage Two and Stage Three
+   OATHBOUND — Warden the Second Watch and the Third Watch
    After the cut, the class goes into the chair every morning. Day 6 was
    the first fear (js/zones/fearsim.js). Day 7: the crows and the box.
    Day 8: fire, your family, and the fear that's only yours. Each session
    is timed, the method is noted, and the times go up on the board in the
    Pit for everyone to read. Mark reads your times before anyone else does;
    what he does with them depends on whether you listened to him.
-   Day 9 is Stage Three: every fear, one after another, in front of the
+   Day 9 is the Third Watch: every fear, one after another, in front of the
    leaders (Dana Cole, Hector Alvarez, and a guest from Lumen who watches
    the heart monitor more than the screen). The final ranking decides who
    chooses a job first, and then the new members get their "tracker".
 
-     DV.StageTwo.applies()       a Warden novice past the cut, with Stage Two still to come
+     DV.StageTwo.applies()       a Warden novice past the cut, with the Second Watch still to come
      DV.StageTwo.next()          { n: 2 | 3 | 'final', day } (null when there's nothing left)
      DV.StageTwo.chairReady()    the chair will take you now
      DV.StageTwo.sit()           the needle, and the run of fears (DV.Fear.run)
      DV.StageTwo.afterRun(run)   back from the simulation: the debrief, the board
-     DV.StageTwo.devSetup(day)   (the dev menu and QA) a Warden game at the start of Stage Two
+     DV.StageTwo.devSetup(day)   (the dev menu and QA) a Warden game at the start of the Second Watch
 
    Saved in DV.State.data.story.stage2 (DV.Fear.st()).
    ========================================================================== */
@@ -70,7 +70,7 @@
     },
 
     /* ------------------------------ the start ------------------------------ */
-    // STAGE ONE COMPLETE: the rest of Stage Two is on the plan
+    // THE FIRST WATCH COMPLETE: the rest of the Second Watch is on the plan
     begin() {
       if (!this.applies()) return;
       if (!DV.Quests.started('stage_two')) { DV.Quests.start('stage_two'); DV.Quests.tracked = 'stage_two'; }
@@ -84,13 +84,13 @@
       set('first', !!s.sessions[1], 'Your first night trial.');
       set('session2', !!s.sessions[2], 'The crows, and the box.');
       set('session3', !!s.sessions[3], 'Fire, your family, and your own fear.');
-      set('final', !!s.final, 'Stage Three, in front of the leaders.');
+      set('final', !!s.final, 'The Third Watch, in front of the leaders.');
       set('job', !!s.job, 'You chose your job.');
       const nx = this.next();
       if (nx) DV.Quests.activate('stage_two', nx.n === 'final' ? 'final' : 'session' + nx.n);
       else if (s.final && !s.job) DV.Quests.activate('stage_two', 'job');
     },
-    // the first fear (Day 6) goes into Stage Two's book
+    // the first fear (Day 6) goes into the Second Watch's book
     recordFirst(res) {
       const s = st();
       if (s.sessions[1]) return;
@@ -107,15 +107,15 @@
       s.pts2 = s.pts2 || {};
       let mine = 0;
       for (const r of results) mine += r.pts;
-      I().award('player', mine, tag === 'final' ? 'Stage Three' : 'Stage Two — ' + results.map((r) => DV.Fear.describe(r)).join('; '));
+      I().award('player', mine, tag === 'final' ? 'The Third Watch' : 'The Second Watch — ' + results.map((r) => DV.Fear.describe(r)).join('; '));
       s.pts2.player = (s.pts2.player || 0) + mine;
       const others = DV.Fear.classRun(String(tag), fears || results.map((r) => r.fear));
-      for (const id in others) { I().award(id, others[id].pts, tag === 'final' ? 'Stage Three' : 'Stage Two'); s.pts2[id] = (s.pts2[id] || 0) + others[id].pts; }
+      for (const id in others) { I().award(id, others[id].pts, tag === 'final' ? 'The Third Watch' : 'The Second Watch'); s.pts2[id] = (s.pts2[id] || 0) + others[id].pts; }
       s.secs2 = s.secs2 || {};
       s.secs2.player = (s.secs2.player || 0) + results.reduce((a, r) => a + r.secs, 0);
       for (const id in others) s.secs2[id] = (s.secs2[id] || 0) + others[id].secs;
     },
-    // the Stage Two times, best first
+    // the Second Watch times, best first
     rows() {
       const s = st(), p = s.pts2 || {};
       const rows = I().roster().map((c) => ({ id: c.id, name: I().nameOf(c.id), pts: p[c.id] || 0 }));
@@ -129,8 +129,8 @@
       const s = st();
       if (z.pitBoard) {
         if (s.final) z.pitBoard.draw('FINAL RANKINGS', I().rankings().map((r) => ({ name: r.name, pts: r.pts, you: r.id === 'player' })), null);
-        else if (s.pts2) z.pitBoard.draw('STAGE TWO · FEAR', this.rows(), null);
-        else z.pitBoard.draw('STAGE TWO', [], null);
+        else if (s.pts2) z.pitBoard.draw('THE SECOND WATCH · FEAR', this.rows(), null);
+        else z.pitBoard.draw('THE SECOND WATCH', [], null);
       }
       if (s.final) I().post('FINAL RANKINGS', false);
     },
@@ -138,7 +138,7 @@
     /* ------------------------------ the chair ------------------------------ */
     sit() {
       const nx = this.next();
-      if (!nx || !this.chairReady()) { DV.UI.notify(nx ? 'Not now. Stage Two is at ten o\'clock, in the morning.' : 'There\'s nothing more for you in that chair.'); return; }
+      if (!nx || !this.chairReady()) { DV.UI.notify(nx ? 'Not now. The Second Watch is at ten o\'clock, in the morning.' : 'There\'s nothing more for you in that chair.'); return; }
       if (nx.n === 'final') { this.stageThree(); return; }
       const SO = S();
       SO.cut(true);
@@ -170,7 +170,7 @@
       const secs = run.results.reduce((a, r) => a + r.secs, 0);
       const back = U.formatTime(Math.min(T('16:30'), Math.max(DV.Clock.minutes(), T('10:00')) + 12 + Math.round(secs / 60) * 4));
       const then = run.kind === 'final' ? 's3ceremony' : 's2debrief';
-      DV.District.enter('dauntless', { spawn: run.kind === 'final' ? [37, 2, Math.PI] : [30.5, -17.6, Math.PI], time: run.kind === 'final' ? '13:00' : back, title: run.kind === 'final' ? 'STAGE THREE\nTHE RESULTS' : run.kind === 'single' ? 'A SIMULATION' : 'STAGE TWO\nSESSION ' + run.session, then, run });
+      DV.District.enter('dauntless', { spawn: run.kind === 'final' ? [37, 2, Math.PI] : [30.5, -17.6, Math.PI], time: run.kind === 'final' ? '13:00' : back, title: run.kind === 'final' ? 'THE THIRD WATCH\nTHE RESULTS' : run.kind === 'single' ? 'A SIMULATION' : 'THE SECOND WATCH\nSESSION ' + run.session, then, run });
     },
     // the district has us back (StageOne.start hands the opts on)
     onArrive(opts) {
@@ -212,16 +212,16 @@
         SO.cut(false); SO.releaseAll();
         const rows = this.rows(), r = rows.findIndex((x) => x.you) + 1;
         DV.Audio.play('chime');
-        DV.UI.notify('Stage Two times are up on the board in the Hollow. You\'re ' + I().ordinal(r) + ' of ' + rows.length + '.', 'info');
+        DV.UI.notify('The Second Watch times are up on the board in the Hollow. You\'re ' + I().ordinal(r) + ' of ' + rows.length + '.', 'info');
         this.drawBoards();
         this.objectives();
-        DV.Stats.addXP(60, run.kind === 'single' ? 'A night trial' : 'Stage Two, session ' + run.session);
+        DV.Stats.addXP(60, run.kind === 'single' ? 'A night trial' : 'The Second Watch, session ' + run.session);
         DV.Save.write('auto');
       });
       SO.seq(beats, 's2debrief');
     },
 
-    /* ------------------------------ Stage Three ------------------------------ */
+    /* ------------------------------ the Third Watch ------------------------------ */
     // the leaders: Dana and Hector from the leaders' wing, and a guest from Lumen
     guest(app, name, x, z, rot, action) {
       const m = DV.Character.create(app);
@@ -254,8 +254,8 @@
       SO.shot([28.2, 2.1, -18.6], [30.4, 1.2, -17], true);
       const say = (who, text, secs) => { DV.UI.subtitle(who, text, secs); };
       SO.seq([
-        () => { DV.UI.narrate('STAGE THREE\nTHE NIGHTSCAPE', 3.6); return 3.0; },
-        () => { SO.say('d_dana', 'Stage Three. Every fear you\'ve shown us, one after another, no breaks. We watch from here.', 4.4); return 4.6; },
+        () => { DV.UI.narrate('THE THIRD WATCH\nTHE NIGHTSCAPE', 3.6); return 3.0; },
+        () => { SO.say('d_dana', 'The Third Watch. Every fear you\'ve shown us, one after another, no breaks. We watch from here.', 4.4); return 4.6; },
         () => { SO.shot([29.6, 1.75, -18.4], [27.8, 1.6, -16.4], false); say('Dr. Alan Pierce', '[A Lumen in a grey suit, a guest of the leaders, with a tablet he doesn\'t look at.] Don\'t mind me. I only watch the heart.', 4.4); return 4.6; },
         () => { SO.say('d_mark', '[As he fastens the strap, low:] Six of them. Be afraid in every one. Get out of every one. That\'s all.', 4.4); SO.shot([31.2, 1.55, -17.8], [30.5, 1.2, -19.2], false); return 4.6; },
         () => { DV.Audio.play('drink', { volume: 0.4 }); return 1.6; },
@@ -292,7 +292,7 @@
         SO.say('d_mark', aware && !warned ? '[He finds you in the crowd, and doesn\'t smile.] Your times were the best anybody\'s seen. That\'s exactly the problem. Watch yourself.' : aware ? '[He finds you in the crowd.] A glitch on the monitor, twice. Funny. [He means: I covered for you.] Well done.' : r <= 3 ? '[He finds you in the crowd, and nods once. From Mark, that\'s a parade.]' : '[He finds you in the crowd.] Member. That\'s the only word that matters today.', 5.5);
         return 5.7;
       });
-      if (aware && !warned) beats.push(() => { DV.State.setFlag('stage3_seen'); if (DV.Campaign) DV.Campaign.clue('pierce_watched', 'Dr. Pierce came from Lumen to watch Stage Three, and took notes only on your heart.', {}); return 0; });
+      if (aware && !warned) beats.push(() => { DV.State.setFlag('stage3_seen'); if (DV.Campaign) DV.Campaign.clue('pierce_watched', 'Dr. Pierce came from Lumen to watch the Third Watch, and took notes only on your heart.', {}); return 0; });
       beats.push(() => {
         SO.say('d_dana', 'Jobs, in the order of the board. ' + I().nameOf('player') + '?', 3);
         S().onDlg = (e) => { if (e.tree === 's3_jobs') this.afterJob(); };
@@ -336,7 +336,7 @@
         () => { if (npc('d_greg')) SO.puppet('d_greg', 36.4, 2.6, Math.PI * 0.8, 'idle'); DV.Audio.play('drink', { volume: 0.4 }); DV.UI.subtitle('', div ? '[A needle in your arm. The vial is Lumen blue. Something cold goes up your arm toward your heart — and stops, and fades, as if it couldn\'t find anywhere to hold on.]' : '[A needle in your arm. The vial is Lumen blue. Something cold goes up toward your shoulder, and then you can\'t feel it at all.]', 6); return 6.2; },
         () => {
           DV.State.setFlag('stage3_tracker');
-          if (DV.Campaign) DV.Campaign.clue('tracker_serum', 'Every new member got a "tracker" after Stage Three, from vials marked in Lumen blue.' + (div ? ' On you it didn\'t seem to take.' : ''), {});
+          if (DV.Campaign) DV.Campaign.clue('tracker_serum', 'Every new member got a "tracker" after the Third Watch, from vials marked in Lumen blue.' + (div ? ' On you it didn\'t seem to take.' : ''), {});
           SO.cut(false); SO.releaseAll();
           DV.Audio.play('roar', { secs: 2.4, volume: 0.8 });
           DV.Quests.setObj('stage_two', 'job', 'done', 'Your job: ' + J.name + '.');
@@ -359,7 +359,7 @@
     },
 
     /* ------------------------------ the dev menu, and QA ------------------------------ */
-    // a Warden game at the start of Stage Two: Stage One played and passed, the first fear behind you
+    // a Warden game at the start of the Second Watch: The First Watch played and passed, the first fear behind you
     devSetup(day, o) {
       o = o || {};
       const st0 = DV.State.data;
@@ -406,13 +406,13 @@
   /* ------------------------------ the quest ------------------------------ */
   DV.QuestDB.add({
     id: 'stage_two', title: 'The Nightscape', type: 'main', giver: 'd_mark',
-    summary: 'Stage Two: the draught, the chair, and your fears, one session a morning. Stage Three: all of them at once, in front of the leaders. The final ranking decides your job.',
+    summary: 'The Second Watch: the draught, the chair, and your fears, one session a morning. The Third Watch: all of them at once, in front of the leaders. The final ranking decides your job.',
     startText: 'Mark Rivera: "Simulation Room, ten o\'clock, every morning until you\'re done. The board in the Hollow will tell you how you\'re doing."',
     objectives: [
       { id: 'first', text: 'Your first night trial' },
-      { id: 'session2', text: 'Stage Two, the second session (Simulation Room, Day 7, 10:00)', target: { x: 30.5, z: -18 } },
-      { id: 'session3', text: 'Stage Two, the third session (Simulation Room, Day 8, 10:00)', hidden: true, target: { x: 30.5, z: -18 } },
-      { id: 'final', text: 'Stage Three, in front of the leaders (Simulation Room, Day 9, 10:00)', hidden: true, target: { x: 30.5, z: -18 } },
+      { id: 'session2', text: 'The Second Watch, the second session (Simulation Room, Day 7, 10:00)', target: { x: 30.5, z: -18 } },
+      { id: 'session3', text: 'The Second Watch, the third session (Simulation Room, Day 8, 10:00)', hidden: true, target: { x: 30.5, z: -18 } },
+      { id: 'final', text: 'The Third Watch, in front of the leaders (Simulation Room, Day 9, 10:00)', hidden: true, target: { x: 30.5, z: -18 } },
       { id: 'job', text: 'Choose your job', hidden: true },
     ],
     rewards: { xp: 300, rep: { dauntless: 10 } },
@@ -423,9 +423,9 @@
   DV.Actions.pitboard = () => {
     const s = st();
     if (s.final) { const rows = I().rankings(); return { read: { title: 'Final Rankings', text: rows.map((r, i) => String(i + 1).padStart(2, ' ') + '.  ' + r.name + (r.id === 'player' ? '   ◄ you' : '') + '   ' + r.pts).join('\n') + '\n\nThe numbers that decided who does what for the rest of their lives, chalked up in the Hollow.' } }; }
-    if (!s.pts2) return { read: { title: 'Stage Two', text: 'Blank, for now. The times go up after every session in the Simulation Room, for the whole Pit to read.' } };
+    if (!s.pts2) return { read: { title: 'The Second Watch', text: 'Blank, for now. The times go up after every session in the Simulation Room, for the whole Pit to read.' } };
     const rows = S2.rows(), secs = s.secs2 || {};
-    return { read: { title: 'Stage Two · Fear', text: rows.map((r, i) => String(i + 1).padStart(2, ' ') + '.  ' + r.name + (r.you ? '   ◄ you' : '') + '   ' + r.pts + '   (' + Math.round((secs[r.id] || 0) / 60) + ' min in the chair)').join('\n') + '\n\nPoints for every fear: the faster you get out, the more. How you got out counts too.' } };
+    return { read: { title: 'The Second Watch · Fear', text: rows.map((r, i) => String(i + 1).padStart(2, ' ') + '.  ' + r.name + (r.you ? '   ◄ you' : '') + '   ' + r.pts + '   (' + Math.round((secs[r.id] || 0) / 60) + ' min in the chair)').join('\n') + '\n\nPoints for every fear: the faster you get out, the more. How you got out counts too.' } };
   };
 
   /* ------------------------------ the Chalk Year waits its turn ------------------------------ */

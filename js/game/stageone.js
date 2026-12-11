@@ -1,10 +1,10 @@
 /* ==========================================================================
-   OATHBOUND — Build 3: Stage One, the story of the week
+   OATHBOUND — Build 3: The First Watch, the story of the week
    The Warden compound as a district (DV.District), and everything that
    happens in it besides training: the morning calls, the rankings going
    up, teaching the weakest novice to fight, Nina's needle, Mark's knife
    lesson, Josh Miller deciding someone should fall into the rift, the
-   cut, and the door to Stage Two.
+   cut, and the door to the Second Watch.
    Scenes in the district are directed here: NPCs are borrowed from their
    schedules ("puppets"), the camera takes shots, and a small sequencer
    runs the beats (the same idea as DV.Chapter, without leaving the zone).
@@ -43,7 +43,7 @@
       // a load in the middle of a scene: put everyone back on their schedules
       for (const n of DV.NPCs.all) if (n.def.zone === 'd_compound') { n.scripted = false; const s = DV.State.npc(n.id); if (s.override && !s.override.keep) delete s.override; }
       if (opts && opts.then === 'debrief') this.after(2.4, () => this.debrief(opts.fearRes || {}));
-      // Stage Two and Three (js/game/stagetwo.js): the boards, and coming back from the chair
+      // the Second and Third Watches (js/game/stagetwo.js): the boards, and coming back from the chair
       if (DV.StageTwo) { DV.StageTwo.clearGuests(); DV.StageTwo.drawBoards(); if (DV.StageTwo.applies() && !DV.Quests.started('stage_two')) DV.StageTwo.begin(); if (opts && opts.then && opts.then !== 'debrief') DV.StageTwo.onArrive(opts); }
       if (DV.CTF && DV.CTF.onArrive) DV.CTF.onArrive(opts || {});
     },
@@ -105,7 +105,7 @@
         3: 'UP! Up, up. Training Room, eight o\'clock. Eat something first — I\'ll know if you didn\'t.',
         4: 'Up! Knives this morning, fights this afternoon. The fights count. Eat.',
         5: 'Up. Knives again. Then the bags. Then the ring. Then the board. Move.',
-        6: 'Up. Last day of Stage One. Training Room, eight. Rankings. [He doesn\'t say the rest.]',
+        6: 'Up. Last day of the First Watch. Training Room, eight. Rankings. [He doesn\'t say the rest.]',
       };
       if (lines[day] && info && info.slept) this.after(1.6, () => { const mk = npc('d_mark'); if (mk && mk.present) { mk.say(lines[day], 5); DV.UI.subtitle('Mark Rivera', lines[day], 5); } });
       if (day === 6) this.after(4, () => DV.UI.notify('Today the bottom two are cut. Training Room, 08:00.', 'quest'));
@@ -461,7 +461,7 @@
           () => { this.say('d_ama', 'Cracked rib, maybe. Bruised everything, definitely. You\'ll live. Somebody tell me who did this.', 4); return 4.2; },
           () => { const mk = npc('d_mark'); mk.scripted = false; mk.mode = 'acting'; DV.Game.talkTo(mk, true, { node: 'after_named' }); },
         ], 'inf');
-        this.onDlg = () => { this.after(1, () => { this.releaseAll(); P.standUp && P.standUp(); DV.Save.write('auto'); DV.UI.notify('Get some sleep. Tomorrow is the last day of Stage One.', 'info'); }); };
+        this.onDlg = () => { this.after(1, () => { this.releaseAll(); P.standUp && P.standUp(); DV.Save.write('auto'); DV.UI.notify('Get some sleep. Tomorrow is the last day of the First Watch.', 'info'); }); };
       }, 900);
     },
 
@@ -478,10 +478,10 @@
         if (I().here('d_josh')) this.puppet('d_josh', 36.0, -35.4, 2.2, 'arms_crossed');
         this.shot([35.2, 2.0, -34.8], [41, 1.3, -38], true);
         this.seq([
-          () => { this.say('d_mark', 'Today we learn what it costs to trust the person holding the knife. Somebody stands in front of the board. I throw.', 4.4); return 4.6; },
+          () => { this.say('d_mark', 'The lantern hold. One of you stands at the board with a lamp held up at arm\'s length. I put three knives through the glass. Not the hand. Trust goes both ways or it doesn\'t go.', 4.4); return 4.6; },
           () => { this.say('d_mark', I().first(u) + '. You flinched yesterday. Board.', 2.6); return 2.8; },
           () => { this.say(u, u === 'd_daniel' ? 'I — no. No. I\'m sorry. I can\'t.' : 'Ha. Yeah. No. No, I don\'t think so, Mark.', 3); return 3.2; },
-          () => { this.say('d_mark', 'Then you\'re out of the class. Board, or door. Choose.', 3); return 3.2; },
+          () => { this.say('d_mark', 'Then you\'re out of the class. Lamp, or door. Choose.', 3); return 3.2; },
           () => { this.onDlg = (e) => { if (e.tree === 'knife_lesson') this.lessonGo(); }; DV.Dialogue.startScene('knife_lesson'); DV.Game.onSceneStart(); },
         ], 'lesson');
       }, 600);
@@ -511,10 +511,10 @@
         return 1.6;
       };
       this.seq([
-        () => { this.say('d_mark', me ? 'Brave. Or stupid. Hold still and we\'ll find out which.' : 'Hands at your sides. Eyes open.', 3); return 3.2; },
+        () => { this.say('d_mark', me ? 'Brave. Or stupid. Arm up, lamp still, and we\'ll find out which.' : 'Arm up. Lamp still. Eyes open.', 3); return 3.2; },
         throwOne(0.35, 0.35), throwOne(-0.35, 0.1), throwOne(0.38, -0.3),
         () => {
-          if (me) { DV.UI.subtitle('', '[The last one is close enough that you feel the air move, and then something warm runs down your ear.]', 4.2); DV.Game.rig.shake = 0.25; DV.State.setFlag('ear_scar'); }
+          if (me) { DV.UI.subtitle('', '[The first two go through the glass with a crack you feel in your teeth. The third takes the lamp\'s cap off, close enough that you feel the air move, and then something warm runs down your ear.]', 4.2); DV.Game.rig.shake = 0.25; DV.State.setFlag('ear_scar'); }
           else { this.say(u, u === 'd_daniel' ? '...[a sound that isn\'t quite a word]' : 'Okay. Okay okay okay.', 2.5); if (I().here('d_josh')) this.after(1.2, () => this.say('d_josh', 'Ha! Look at his face!', 2.2)); }
           return throwOne(-0.05, 0.62)();
         },
@@ -566,8 +566,8 @@
       this.shot([26, 2.4, -27.8], [28.4, 1.7, -22.6], true);
       DV.Audio.setMusic('none');
       const beats = [
-        () => { this.say('d_dana', 'Stage One is over. The rankings are final. Rivera?', 3); return 3.2; },
-        () => { this.say('d_mark', 'Final rankings, Stage One.', 2.2); this.shot([28.4, 1.95, -24.8], [28.4, 1.95, -22.1], false); return 3.6; },
+        () => { this.say('d_dana', 'The First Watch is over. The rankings are final. Rivera?', 3); return 3.2; },
+        () => { this.say('d_mark', 'Final rankings, the First Watch.', 2.2); this.shot([28.4, 1.95, -24.8], [28.4, 1.95, -22.1], false); return 3.6; },
         () => { this.shot([26.5, 2.0, -24.5], [28.4, 1.3, -27], false); this.say('d_dana', 'Two of you will leave the compound today. You won\'t be a Warden. You won\'t be anything else either.', 4.2); return 4.4; },
       ];
       cut.forEach((id, k) => beats.push(() => {
@@ -581,7 +581,7 @@
         beats.push(() => { DV.UI.subtitle('', '[It takes you a moment to understand that the name was yours.]', 4); this.shot([29.6, 1.75, -26.6], [28.5, 1.6, -25.6], false); return 4.2; });
         beats.push(() => this.factionless());
       } else {
-        beats.push(() => { this.say('d_mark', 'The rest of you: Simulation Room, ten o\'clock. Stage Two. [He doesn\'t look at the two who are leaving.]', 4.4); return 4.6; });
+        beats.push(() => { this.say('d_mark', 'The rest of you: Simulation Room, ten o\'clock. The Second Watch. [He doesn\'t look at the two who are leaving.]', 4.4); return 4.6; });
         beats.push(() => { this.cut(false); this.afterCut(cut, false); });
       }
       this.seq(beats, 'cut');
@@ -596,7 +596,7 @@
       // the underdog
       if (DV.Quests.isActive('hands_up')) {
         if (cut.indexOf(u) >= 0) DV.Quests.fail('hands_up', I_.first(u) + ' was cut. He shook your hand on the way out, and kept his chin up the whole way to the door.');
-        else { DV.Quests.setObj('hands_up', 'fight', 'done', I_.first(u) + ' made it through Stage One.'); DV.Quests.complete('hands_up'); }
+        else { DV.Quests.setObj('hands_up', 'fight', 'done', I_.first(u) + ' made it through the First Watch.'); DV.Quests.complete('hands_up'); }
       }
       if (cut.indexOf(u) >= 0 && I_.here) this.after(4, () => { const n = npc(u); if (n && n.present) n.say(u === 'd_daniel' ? 'It\'s all right. Really. I was always going to be — it\'s all right.' : 'Hey. Hey, don\'t. I\'ll be fine. I\'m big, remember?', 5); });
       if (youCut) return;
@@ -614,7 +614,7 @@
         DV.State.setFlag('cut_stage_one');
         DV.Reputation.add('dauntless', -20, true);
         DV.Reputation.add('factionless', 10, true);
-        DV.Quests.fail('stage_one', 'You were cut at the end of Stage One. Unsworn.');
+        DV.Quests.fail('stage_one', 'You were cut at the end of the First Watch. Unsworn.');
         DV.UI.letterbox(false);
         G.state = 'banner';
         if (!DV.Cursor.enabled()) DV.Input.exitLock();
@@ -628,7 +628,7 @@
       });
     },
 
-    /* ============================== Stage Two: the chair ============================== */
+    /* ============================== the Second Watch: the chair ============================== */
     sitFearChair() {
       if (DV.Quests.obj('stage_one', 'stage2') !== 'active') { if (DV.StageTwo) DV.StageTwo.sit(); return; }
       this.cut(true);
@@ -646,7 +646,7 @@
       const s = st();
       s.fear = res;
       if (DV.StageTwo) DV.StageTwo.recordFirst(res);
-      DV.District.enter('dauntless', { spawn: [30.5, -17.6, Math.PI], time: U.formatTime(T('10:00') + Math.round(10 + (res.secs || 300) / 60 * 5)), title: 'STAGE TWO\nYOUR FIRST SIMULATION', then: 'debrief', fearRes: res });
+      DV.District.enter('dauntless', { spawn: [30.5, -17.6, Math.PI], time: U.formatTime(T('10:00') + Math.round(10 + (res.secs || 300) / 60 * 5)), title: 'THE SECOND WATCH\nYOUR FIRST SIMULATION', then: 'debrief', fearRes: res });
     },
     debrief(res) {
       const mark = npc('d_mark');
@@ -660,7 +660,7 @@
       if (mark && mark.present) mark.lookYaw = 0;
       DV.Quests.setObj('stage_one', 'stage2', 'done', 'Your first night trial: ' + (res.fear || 'something') + '.');
       DV.Quests.complete('stage_one', aware ? 'aware' : 'normal');
-      DV.Stats.addXP(80, 'Stage Two, first simulation');
+      DV.Stats.addXP(80, 'The Second Watch, first simulation');
       this.after(7.5, () => this.buildComplete());
     },
     buildComplete() {
@@ -668,7 +668,7 @@
       G.state = 'banner';
       if (!DV.Cursor.enabled()) DV.Input.exitLock();
       const r = I().rankOf('player'), n = I().st().posted ? I().st().posted.rows.length : I().rankings().length;
-      DV.UI.banner('STAGE ONE COMPLETE', 'RANKED ' + I().ordinal(r).toUpperCase() + ' OF ' + n + ' · FACE YOUR FEARS.', 'Click or press any key to carry on', () => {
+      DV.UI.banner('THE FIRST WATCH COMPLETE', 'RANKED ' + I().ordinal(r).toUpperCase() + ' OF ' + n + ' · FACE YOUR FEARS.', 'Click or press any key to carry on', () => {
         DV.UI.modalOpen = null;
         G.state = 'playing';
         DV.Input.requestLock();
@@ -716,9 +716,9 @@
     nodes: {
       start: {
         speaker: 'Mark Rivera', faction: 'dauntless',
-        text: () => '[' + I().first(I().underdog()) + ' isn\'t moving. Everyone is looking at him, and then — because you\'ve moved, or because you haven\'t — at you.]',
+        text: () => '[' + I().first(I().underdog()) + ' isn\'t moving. The lamp is on the floor at his feet. Everyone is looking at him, and then — because you\'ve moved, or because you haven\'t — at you.]',
         choices: [
-          { text: '"I\'ll do it. Throw at me."', end: true, effect: () => { DV.State.setFlag('took_the_board'); DV.Stats.practice('composure', 2); } },
+          { text: '"Give me the lamp. I\'ll hold it."', end: true, effect: () => { DV.State.setFlag('took_the_board'); DV.Stats.practice('composure', 2); } },
           { text: '(Stay where you are.)', end: true },
         ],
       },

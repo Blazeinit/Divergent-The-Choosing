@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OATHBOUND — Stage Two: the fear engine
+   OATHBOUND — The Second Watch: the fear engine
    Every night trial runs on the same heart. The draught finds the fear;
    the technician watches one number: your pulse. It climbs with whatever
    the simulation does to you and comes down when you slow your breathing

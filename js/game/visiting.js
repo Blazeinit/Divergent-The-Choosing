@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OATHBOUND — Visiting Day (the Warden compound, Day 4, after the fights)
+   OATHBOUND — Kin Day (the Warden compound, Day 4, after the fights)
    The families come down into the Hollow for an afternoon. Dana Cole's warning
    comes first over the speakers: don't cling — Oath over kin. Then:
      - yours (if you transferred, and they come: it depends on what you told
@@ -66,7 +66,7 @@
       const put = (o) => { const a = new A(o); a.place(o.x, o.z, o.rot); me.actors.push(a); return a; };
       const pl = DV.State.data.player;
       // the warning first
-      DV.UI.subtitle('Dana Cole (speakers)', 'Visiting Day. Your families are in the Hollow until supper. Novices — a word. Oath over kin. We\'ll be watching who clings.', 7);
+      DV.UI.subtitle('Dana Cole (speakers)', 'Kin Day. Your families are in the Hollow until supper. Novices — a word. Oath over kin. We\'ll be watching who clings.', 7);
       // yours
       const fam = this.family();
       if (fam.length) {
@@ -96,7 +96,7 @@
       if (DV.NPCs.get('d_daniel')) this.its.push({ id: 'visit:daniel', kind: 'action', y: 1.2, radius: 1.8, label: 'Stand with', name: 'Daniel', bias: -0.3, x: 51, z: 17.3, cond: () => this.active && !flag('visit_daniel'), onUse: () => this.scene('visit_daniel', 'Daniel Webb', 'dauntless', [51, 18.3]) });
       for (const it of this.its) zone.interactables.push(it);
       if (fam.length && DV.Waypoint) DV.Waypoint.set(30, 4.5);
-      DV.UI.notify(fam.length ? 'Visiting Day: your family is in the Hollow.' : 'Visiting Day: the families are in the Hollow. Nobody has come for you.', 'quest');
+      DV.UI.notify(fam.length ? 'Kin Day: your family is in the Hollow.' : 'Kin Day: the families are in the Hollow. Nobody has come for you.', 'quest');
     },
     end() {
       if (!this.active) return;

@@ -36,6 +36,16 @@ People walk the pavements and cross on the signal. Traffic keeps to its lanes, a
 
 **The Chalk Year** is the story that runs through it all: six dead, a curfew, a sky full of drones, and the Continuity Act, which would let the Lantern House hold a general Reading of the whole city "to restore calm". The case you work depends on your House. The ending depends on what you bring to the Hearing.
 
+## Modes
+
+Besides the story, **Main menu → Modes** has quick runs that never touch your saves. Their records are kept on their own.
+
+- **Hunted.** The Lantern House has your name. From twenty to ten until dawn, the Order comes in eight waves, an hour apart: first the patrols, then the drones, then every squad in the sector. Break contact between waves to score. If they take you, the run is over; reach dawn and you made it. Your best score is kept.
+- **Challenges.** Straight to one thing:
+  - any of the street runs, for bronze, silver or gold against the clock
+  - a bout against any name on the Ring's board
+  - a Lantern Raid match on the old pier
+
 Everything is built from HTML, CSS, JavaScript and Three.js. There is no build step, no npm, and no framework. All textures, characters, sounds and music are generated procedurally at runtime.
 
 ---

@@ -1,6 +1,6 @@
 /* ==========================================================================
    OATHBOUND — Build 3: the first week (the Tellers, Lumen, Hearth, the Tillers)
-   the Wardens get Stage One. The other four Houses get a first week each,
+   the Wardens get the First Watch. The other four Houses get a first week each,
    built the same way:
      - a chapter that runs over several days, one step per beat (each step
        is a checkpoint: a save drops you back at the start of it),

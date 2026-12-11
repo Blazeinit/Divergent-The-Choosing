@@ -75,7 +75,7 @@
       role: 'Novitiate is a ranking problem. Most of them treat it like a fight. I treat it like a ranking problem.',
       faction: 'Lumen to the Wardens are the second most common transfer. Did you know that? Nobody ever asks what the most common is.',
       advice: 'Don\'t be in the bottom two. That\'s all the advice there is.',
-      rumor: (c) => (D() >= 5 ? 'Josh says some people are "slipping" lately. I\'d stay in bright places, if I were someone.' : 'They keep the simulation room locked. Stage Two runs on draughts from Lumen. I\'d like to see the formulation.'),
+      rumor: (c) => (D() >= 5 ? 'Josh says some people are "slipping" lately. I\'d stay in bright places, if I were someone.' : 'They keep the simulation room locked. The Second Watch runs on draughts from Lumen. I\'d like to see the formulation.'),
       extra: [{ q: 'Why do you stick with Josh?', a: 'Because he\'s going to finish high and he\'s going to remember who stood next to him. That\'s not friendship. It\'s arithmetic.' }],
     },
     barks: ['Hm.', 'Statistically, someone falls this week.', '...'],
@@ -116,10 +116,10 @@
     barks,
   });
   more('d_ruben', 'Ruben Castillo', 'm', 'candor', 'wo_castillo', { personality: 'The Tellers to the bone: says what he sees, and what he sees is mostly your feet. Likes Josh until Josh is looking at him.', greet: ['Hey.', 'Honestly? Hi.'], role: 'I came for the honesty of a punch. Turns out it has a lot to say.', faction: 'The Tellers. We talk too much. Here nobody asks.', advice: 'Keep your chin down and your opinions up. Wait. The other way round.', rumor: 'They say Dana Cole counts every one of us at lights out. I believe it.' }, ['Honestly.', 'Ow.', 'Fair.']);
-  more('d_saskia', 'Saskia Brandt', 'f', 'erudite', 'wo_brandt', { personality: 'Lumen, careful, quick. Keeps a notebook she thinks nobody has seen.', greet: ['Hello.', 'Yes? Be brief.'], role: 'Stage One is mostly a distribution of outcomes. I intend to stay in the upper half of it.', faction: 'Lumen. We read about courage. I wanted to find out if the book was right.', advice: 'Watch who watches the board.', rumor: 'Stage Two runs on a draught. The formulation is Lumen\'s. I am not sure I want to know whose.' }, ['Hm.', 'Noted.', 'Interesting.']);
+  more('d_saskia', 'Saskia Brandt', 'f', 'erudite', 'wo_brandt', { personality: 'Lumen, careful, quick. Keeps a notebook she thinks nobody has seen.', greet: ['Hello.', 'Yes? Be brief.'], role: 'The First Watch is mostly a distribution of outcomes. I intend to stay in the upper half of it.', faction: 'Lumen. We read about courage. I wanted to find out if the book was right.', advice: 'Watch who watches the board.', rumor: 'The Second Watch runs on a draught. The formulation is Lumen\'s. I am not sure I want to know whose.' }, ['Hm.', 'Noted.', 'Interesting.']);
   more('d_tomas', 'Tomas Ibarra', 'm', 'amity', 'wo_ibarra', { personality: 'Tiller-born, laughs when he is frightened, which is often. Brought his own bread.', greet: ['Hi! Sorry. Hi.', 'Oh, hello!'], role: 'I wanted to feel something that was not calm. I regret it every morning.', faction: 'The Tillers. Everyone is kind there. It is quite a lot to be kind all day.', advice: 'Eat. Even when you are scared. Especially.', rumor: 'My mother sends bread. It tastes different from the bread here. Better. Odd.' }, ['Sorry!', 'Ha — ow.', 'I am fine, I am fine.']);
   more('d_imani', 'Imani Okafor', 'f', 'abnegation', 'wo_okafor', { personality: 'Hearth-born and tired of being told what she wants. Silent, steady, strangely hard to hit.', greet: ['Mm.', 'Yes.'], role: 'I stopped asking permission. It is harder than it looks.', faction: 'Hearth. Eighteen years of looking at other people. Now I look at the ceiling.', advice: 'Do not apologise. They hear it as a door left open.', rumor: 'There are men on the grey streets after curfew. The Wardens, with torches. I did not leave my family for that.' }, ['...', 'No.', 'Thank you.']);
-  more('d_callum', 'Callum Doyle', 'm', 'dauntless', 'wo_doyle', { personality: 'Born in the Hollow, fearless at the edge and afraid of his father. Moves like water.', greet: ['Hey, transfer.', 'Mind the rail.'], role: 'I grew up on this floor. Stage One is a formality. Do not tell Mark.', faction: 'The Wardens. Born to it. Which is the problem: nobody checks.', advice: 'Hit first or do not hit.', rumor: 'My dad says the Order wants more of us on night duty. He says it like it is an honour.' }, ['Ha.', 'Come on.', 'Too slow.']);
+  more('d_callum', 'Callum Doyle', 'm', 'dauntless', 'wo_doyle', { personality: 'Born in the Hollow, fearless at the edge and afraid of his father. Moves like water.', greet: ['Hey, transfer.', 'Mind the rail.'], role: 'I grew up on this floor. The First Watch is a formality. Do not tell Mark.', faction: 'The Wardens. Born to it. Which is the problem: nobody checks.', advice: 'Hit first or do not hit.', rumor: 'My dad says the Order wants more of us on night duty. He says it like it is an honour.' }, ['Ha.', 'Come on.', 'Too slow.']);
   more('d_priya', 'Priya Nair', 'f', 'erudite', 'wo_nair', { personality: 'Lumen, ambitious, secretly scared of heights. Tests everything twice.', greet: ['Hi.', 'Do you need something?'], role: 'I am here to be good at the thing I am worst at.', faction: 'Lumen. The Directorate wants us everywhere. I wanted somewhere they are not.', advice: 'Never be the first. Never be the last.', rumor: 'There are people on the Directorate\'s list who are not on ours. Ask the Lumen novices why.' }, ['Again.', 'Okay, okay.', 'Do not look down.']);
   more('d_wes', 'Wes Calloway', 'm', 'candor', 'wo_calloway', { personality: 'The Tellers, big and loud, soft underneath. Josh\'s friend by proximity and not proud of it.', greet: ['Yo.', 'Hey, you.'], role: 'I like the noise. I like how nobody lies in a fight.', faction: 'The Tellers. Raised to say it. Here, saying it gets you a bruise.', advice: 'Stay near Mark. Josh does not like an audience.', rumor: 'I saw Josh at the rift after lights out. I am not saying anything. Honestly.' }, ['Yo!', 'Ow, hey.', 'Honest mistake.']);
   more('d_lena', 'Lena Marlow', 'f', 'dauntless', 'wo_marlow', { personality: 'Warden-born and good at it, and tired of being asked if it is easy. Kind in a sideways way.', greet: ['Hey.', 'You are the jumper, right?'], role: 'Someone has to be good. I try not to make a thing of it.', faction: 'The Wardens. My mother runs the high line. My father runs from it.', advice: 'Look where you are going, not where you are.', rumor: 'There is a patrol rota on the board. Night duty for the best of us. It is not an honour, whatever they say.' }, ['Hey.', 'Mm.', 'Keep up.']);
@@ -171,7 +171,7 @@
       role: 'I cook. They eat. Everybody\'s the Wardens at a table, novice — the bravest thing most of them do all day is try my chili.',
       faction: 'Forty years. Born up top, came down, never went back up. What would I go up there for? The sky? Overrated.',
       advice: 'Eat breakfast. The ones who skip breakfast are the ones I see in the infirmary by Thursday.',
-      rumor: (c) => (D() >= 5 ? 'Late nights, raised voices by the rift. I don\'t hear things. But I hear things.' : 'Somebody wants cake for the end of Stage One. There\'s always cake. I\'ve never once been asked, and there\'s always cake.'),
+      rumor: (c) => (D() >= 5 ? 'Late nights, raised voices by the rift. I don\'t hear things. But I hear things.' : 'Somebody wants cake for the end of the First Watch. There\'s always cake. I\'ve never once been asked, and there\'s always cake.'),
       extra: [{ q: 'What happened to your fingers?', a: 'A train, a dare and a girl called Rosa. Or a knife, a dare and a girl called Rosa. The fingers are gone either way. The girl\'s my wife. Eat your eggs.' }],
     },
     barks: ['Plates!', 'Next!', 'You call that a portion? Here.'],
@@ -216,7 +216,7 @@
       role: 'Patrol. Up and down. You\'d be amazed how many people try to sleep on the railing.',
       faction: 'Hearth-born. Don\'t look at me like that. Somebody has to be the first one off the roof.',
       advice: 'At night, walk in twos. Nobody\'s going to tell you why. I just did.',
-      rumor: (c) => (D() >= 5 ? 'Couple of your class were down by the rift after lights-out. Big one and two little ones. Up to nothing good, I\'d bet.' : 'Wall duty after Stage Three, if you make it. Best view in the city. Worst coffee.'),
+      rumor: (c) => (D() >= 5 ? 'Couple of your class were down by the rift after lights-out. Big one and two little ones. Up to nothing good, I\'d bet.' : 'Wall duty after the Third Watch, if you make it. Best view in the city. Worst coffee.'),
     },
     barks: ['Off the railing.', 'Evening.', 'Mm.'],
   });
@@ -232,7 +232,7 @@
       role: 'Me? Wall crew, mostly. I was ranked ninth out of eleven. NINTH. And now look at me. A member.',
       faction: 'Tiller-born, if you can believe it. I hit someone on my first day here and cried for an hour after. Nobody tells you crying\'s allowed. It is.',
       advice: 'Get a tattoo. Seriously. It sounds stupid but it makes it real. Nina\'s the best, go see Nina.',
-      rumor: (c) => (D() >= 6 ? 'Stage Two today! You get a simulation. Everyone gets a different one. Mine was moths. Don\'t laugh.' : D() >= 5 ? 'People are saying an novice went over the railing a few years back and it wasn\'t an accident. People say a lot of things.' : 'Bo\'s doing a line-check run this week. Off the top of the Needle. If he asks you, say yes. If he doesn\'t, ask.'),
+      rumor: (c) => (D() >= 6 ? 'The Second Watch today! You get a simulation. Everyone gets a different one. Mine was moths. Don\'t laugh.' : D() >= 5 ? 'People are saying an novice went over the railing a few years back and it wasn\'t an accident. People say a lot of things.' : 'Bo\'s doing a line-check run this week. Off the top of the Needle. If he asks you, say yes. If he doesn\'t, ask.'),
     },
     barks: ['Hiiii.', 'Oh, I love this part.', 'Did you hear?'],
   });
@@ -243,7 +243,7 @@
     appearance: { build: 'average', face: 4, skin: '#6e4128', hair: 'braids', hairColor: '#141210', height: 1.0 },
     access: ['members'],
     schedule: [{ t: '18:00', do: 'arrive', to: 'pit_c0', with: 'd_ike' }, { t: '19:00', do: 'go', to: 'dt0_a1', act: 'sit' }, { t: '20:00', do: 'go', to: 'pit_c0', with: 'd_ike' }, { t: '23:00', do: 'leave' }],
-    convos: [[[0, 'Remember our Stage One?'], [1, 'I remember you crying at the knife wall.'], [0, 'I remember YOU crying at the knife wall.'], [1, '...That\'s fair.']], [[0, 'That one keeps looking over here.'], [1, 'They\'re new. Everything\'s worth looking at.']]],
+    convos: [[[0, 'Remember our First Watch?'], [1, 'I remember you crying at the knife wall.'], [0, 'I remember YOU crying at the knife wall.'], [1, '...That\'s fair.']], [[0, 'That one keeps looking over here.'], [1, 'They\'re new. Everything\'s worth looking at.']]],
     talk: {
       greet: ['Hey, novice.', 'Back for more wisdom?'],
       role: 'I train the little ones. Warden-born kids, eight, nine years old. They\'re braver than you. They\'re also smaller, so.',
@@ -270,7 +270,7 @@
   add({
     id: 'd_greg', name: 'Greg Lindqvist', age: 38, sex: 'm', role: 'staff', tier: 1,
     title: 'Simulation technician',
-    personality: 'Lumen on loan to the Wardens for Stage Two. Polite, pale, keeps his blue tie on under the black jacket.',
+    personality: 'Lumen on loan to the Wardens for the Second Watch. Polite, pale, keeps his blue tie on under the black jacket.',
     faction: 'erudite',
     appearance: { build: 'slim', face: 3, skin: '#f0d0b4', hair: 'short', hairColor: '#6d5a3a', height: 1.0, outfit: { top: 'shirt', topColor: '#2f5f9e', bottomColor: '#1d2f4e', acc: ['glasses', 'tie'], tieColor: '#16305a' } },
     access: ['members', 'simroom'],
@@ -279,7 +279,7 @@
     talk: {
       greet: ['Ah. An novice. Please don\'t touch anything.', 'Hello again.'],
       role: 'The draught is a transmitter. The simulation is a stimulus. You are the variable. That\'s all I\'m permitted to say.',
-      faction: 'Lumen, yes. Warden asks for our help with Stage Two every year. Some years they even say please.',
+      faction: 'Lumen, yes. Warden asks for our help with the Second Watch every year. Some years they even say please.',
       advice: 'Your heart rate is the only thing I\'m measuring. Lower is better. Lower is always better.',
       rumor: (c) => 'Some candidates respond to the draught… atypically. Very rare. We\'re asked to note it. I just note it.',
     },

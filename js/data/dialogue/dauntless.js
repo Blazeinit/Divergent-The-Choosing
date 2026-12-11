@@ -115,7 +115,7 @@
         endText: 'Goodnight, Mark.', onEnter: (c) => { c.addRel(6, true); c.setMem('told_why'); },
       },
       watched: {
-        text: '[For a moment he doesn\'t say anything at all. Then, very low:] Because you do things in an order nobody taught you. You look at the target, then the room, then the target. Most people never look at the room. [He glances at the leaders\' wing.] Stage Two is simulations. They put a draught in your neck and they watch your heart and they watch what you do.',
+        text: '[For a moment he doesn\'t say anything at all. Then, very low:] Because you do things in an order nobody taught you. You look at the target, then the room, then the target. Most people never look at the room. [He glances at the leaders\' wing.] The Second Watch is simulations. They put a draught in your neck and they watch your heart and they watch what you do.',
         choices: [
           { text: 'And what should I do?', to: 'watched2' },
           { text: 'I don\'t know what you\'re talking about.', to: 'watched_deny' },
@@ -145,7 +145,7 @@
           { text: 'Nothing. Sorry.', end: true },
         ],
       },
-      why: { text: 'A House is only as brave as the least brave person in it. Stage One finds that person. [Pleasantly.] We\'d rather it was in a training room than on the fence with a gun.', next: 'start', nextText: '...I see.' },
+      why: { text: 'A House is only as brave as the least brave person in it. The First Watch finds that person. [Pleasantly.] We\'d rather it was in a training room than on the fence with a gun.', next: 'start', nextText: '...I see.' },
       josh: { text: 'Novitiate is meant to be hard, novice. If the strong prey on the weak, perhaps the weak should consider being stronger. [She makes a small note.] Was there anything else?', next: 'start', nextText: 'No.', onEnter: (c) => c.addRel(-3, true) },
       eru: { text: 'Born. I chose otherwise, the way you did. Lumen taught me how to measure things. The Wardens gave me something worth measuring. [Smiles.] You\'ll find I\'m very good at it.', next: 'start', nextText: 'I believe you.' },
       doing: { text: (c) => { const { r, n, bottom } = rankLine(); return 'You\'re ' + I().ordinal(r) + ' of ' + n + '. ' + (bottom ? 'Below the line. I\'d find that motivating.' : r <= 2 ? 'Near the top. Interesting — for a transfer.' : 'Unremarkable. Which is not a criticism, yet.'); }, next: 'start', nextText: 'Thank you.' },
@@ -197,7 +197,7 @@
           { text: '"Just do it fast, Nina."', end: true, effect: () => DV.StageOne && DV.StageOne.joeyInk(false) },
         ],
       },
-      ravens: { text: 'Fears. Three of them. You\'ll find out about fears soon enough — Stage Two. I beat mine one at a time and every time I did, I came here and drew another bird. [She taps the third.] This one took me four years.', next: 'start', nextText: 'Four years.', onEnter: (c) => c.addRel(2, true) },
+      ravens: { text: 'Fears. Three of them. You\'ll find out about fears soon enough — The Second Watch. I beat mine one at a time and every time I did, I came here and drew another bird. [She taps the third.] This one took me four years.', next: 'start', nextText: 'Four years.', onEnter: (c) => c.addRel(2, true) },
       before: { text: 'Before this I gave Readings. Sector Two. For a while. [Her needle stops.] Then I stopped. And now I draw birds on people. It\'s better work.', next: 'start', nextText: 'Why did you stop?', onEnter: (c) => c.setMem('told_before') },
       div: {
         text: '[She puts the needle down and pushes the door shut with her boot.] Who gave you your test?',
@@ -207,7 +207,7 @@
         ],
       },
       div2: {
-        text: 'Claire. [Something like relief.] Then she told you what you are, and she told you not to say it, and you haven\'t. Good. Listen: Stage Two is a simulation. They put the draught in your neck and they watch your heart rate — and they watch what you DO. A normal novice is frightened inside a simulation. A normal novice never realises it\'s a simulation at all.',
+        text: 'Claire. [Something like relief.] Then she told you what you are, and she told you not to say it, and you haven\'t. Good. Listen: The Second Watch is a simulation. They put the draught in your neck and they watch your heart rate — and they watch what you DO. A normal novice is frightened inside a simulation. A normal novice never realises it\'s a simulation at all.',
         choices: [
           { text: 'And if I do realise?', to: 'div3' },
           { text: 'I don\'t know what you mean.', to: 'div3' },
@@ -326,7 +326,7 @@
         ]),
       },
       why: { text: (c) => (c.flag('daniel_convinced') ? 'Because of what you said, on Reading Day. That I could be afraid and do it anyway. I wanted to find out if that was true about me. [Small smile.] Jury\'s out.' : 'I don\'t know. Because I was so afraid of it. Because every day in grey I was a little bit afraid, and I wanted to be afraid of something big instead, all at once.'), next: 'start', nextText: 'That makes sense.', onEnter: (c) => c.addRel(3, true) },
-      family: { text: 'Visiting Day isn\'t until Stage Two. My father won\'t come. He\'ll want to. He won\'t, because it would be selfish. [He swallows.] That\'s Hearth. You love someone exactly enough not to visit them.', next: 'start', nextText: 'I\'m sorry, Daniel.', onEnter: (c) => c.addRel(3, true) },
+      family: { text: 'Kin Day isn\'t until the Second Watch. My father won\'t come. He\'ll want to. He won\'t, because it would be selfish. [He swallows.] That\'s Hearth. You love someone exactly enough not to visit them.', next: 'start', nextText: 'I\'m sorry, Daniel.', onEnter: (c) => c.addRel(3, true) },
       how: {
         text: (c) => {
           const t = I().st().training.d_daniel || 0;

@@ -18,7 +18,7 @@ L.run('Build 3: the Wardens, days 2–4', async (p, T, errs) => {
   });
   T.ok(await L.until(p, () => DV.World.current && DV.World.current.id === 'd_compound' && DV.Game.state === 'playing', 30000), 'Day 2: into the compound after the Hollow');
   const d2 = await ev(() => { QA.step(1); const here = DV.NPCs.all.filter((n) => n.def.zone === 'd_compound' && n.present); return { district: DV.District.currentId(), q: DV.Quests.isActive('stage_one'), n: here.length, mark: DV.NPCs.get('d_mark').present }; });
-  T.ok(d2.district === 'dauntless' && d2.q && d2.n >= 10 && d2.mark, 'the district is alive: Stage One active, ' + d2.n + ' people about, Mark among them', d2);
+  T.ok(d2.district === 'dauntless' && d2.q && d2.n >= 10 && d2.mark, 'the district is alive: The First Watch active, ' + d2.n + ' people about, Mark among them', d2);
   // Day 2 → sleep → Day 3
   await ev(() => { B.at('21:00'); DV.Actions.sleep(); });
   T.ok(await L.until(p, () => DV.Game.state === 'playing' && DV.Clock.day() === 3, 30000), 'sleep in your bunk: Day 3, 06:30');

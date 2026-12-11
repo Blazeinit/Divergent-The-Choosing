@@ -930,3 +930,5 @@ body.cutscene #hud-prompt, body.cutscene #hud-quest, body.cutscene #hud-compass,
 .mode-block h4 { margin: 12px 0 4px; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; }
 .mode-row { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 3px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
 .mode-row .btn { padding: 2px 10px; }
+/* (a mode's run: no story objective in the corner; js/game/modes.js) */
+body.mode-run #hud-quest { display: none !important; }
