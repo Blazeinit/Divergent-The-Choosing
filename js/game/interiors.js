@@ -68,6 +68,7 @@
     list: [], zone: null, grid: new Map(), built: [],
     /* ---------------- a room in every building ---------------- */
     attach(zone, city, lives) {
+      const t0 = performance.now();
       this.zone = zone; this.city = city; this.list = []; this.grid = new Map(); this.built = []; this.scanT = 0; this.byFront = new Map(); this.walking = new Set();
       const fronts = (lives && lives.fronts) || [], kit = zone.streetKit, net = DV.CityMap.roadNet();
       const clears = (DV.Shops && DV.Shops.clearRects ? DV.Shops.clearRects() : []).concat(DV.Metro && DV.Metro.clearRects ? DV.Metro.clearRects() : []);
@@ -172,6 +173,7 @@
         cond: () => !!shut(), onUse: () => { const it = shut(); if (it) { DV.UI.notify('Locked. ' + (it.kind === 'lobby' || it.kind === 'office' ? me.lobbyName(it) : it.name) + ' opens at ' + hhmm(HOURS[it.kind][0]) + '.', 'info'); if (DV.Audio) DV.Audio.play('click'); } },
       });
       if (DV.MapMarks) DV.MapMarks.add(() => me.list.filter((x) => x.kind === 'cafe' || x.kind === 'bar' || x.kind === 'library').map((x) => ({ x: x.door[0], z: x.door[1], icon: x.kind === 'cafe' ? '☕' : x.kind === 'bar' ? '🍺' : '📚', label: x.name, color: '#d8b070', near: x.kind === 'library' ? 160 : 40 }))); // (the cafés and bars only close by on the minimap: there are hundreds)
+      this.attachMs = Math.round(performance.now() - t0);
       return { update: (dt) => this.update(dt) };
     },
     add(zone, kind, p, f) {
@@ -802,7 +804,9 @@
 
     /* ---------------- every frame ---------------- */
     update(dt) {
-      if (!this.zone || DV.World.current !== this.zone) return;
+      if (!this.zone) return;
+      // (away from the city zone: no doorways cut in its walls, wherever else its buildings are seen from)
+      if (DV.World.current !== this.zone) { const sh = this.city && this.city.shared; if (sh && sh.cutN && sh.cutN.value) sh.cutN.value = 0; return; }
       const P = DV.Player, cam = DV.Game.camera;
       const cx = cam ? cam.position.x : P.x, cz = cam ? cam.position.z : P.z;
       // which rooms are near (looked over every half second: the list is long)
@@ -873,6 +877,7 @@
         wv.set(Math.min(cx0, cx1), Math.min(cz0, cz1), Math.max(cx0, cx1), Math.max(cz0, cz1));
       });
       sh.winY.value.set(WY0, WY1);
+      sh.cutN.value = Math.min(l.length, sh.cuts.value.length);
       sh.cutTop.value = DOOR_H + 0.01;
     },
   };

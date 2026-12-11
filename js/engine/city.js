@@ -370,7 +370,7 @@
     'uniform vec3 hazeColor; uniform float hazeK; uniform float time; uniform vec2 wind; uniform float cloudScale; uniform float shadowAmt;',
     'uniform vec4 winRect; uniform float litChance; uniform float litAmt; uniform float useMap; uniform vec3 ambient;',
     'uniform float street; uniform float shabby; uniform vec3 blankCol; uniform vec2 blankGrid; uniform float venetian; uniform float rooms;',
-    'uniform vec4 cuts[16]; uniform float cutTop; uniform vec4 wins[16]; uniform vec2 winY;',
+    'uniform vec4 cuts[16]; uniform float cutTop; uniform vec4 wins[16]; uniform vec2 winY; uniform float cutN;',
     'varying vec2 vUv; varying vec3 vCol; varying vec3 vWP; varying float vSeed;',
     'float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }',
     // a room behind the window (interior mapping): the view ray, in the wall's own frame, cast into a box
@@ -416,7 +416,9 @@
     // (a doorway into a room built inside: js/game/interiors.js)
     // (and round it the painted shop name and painted door left off: the room's own sign and door are there)
     '  float nearCut = 0.0;',
-    '  if (vWP.y < cutTop + 2.5) for (int i = 0; i < 16; i++) { vec4 q = cuts[i]; if (vWP.y < cutTop && vWP.x > q.x && vWP.x < q.z && vWP.z > q.y && vWP.z < q.w) discard; vec4 w = wins[i]; if (vWP.y > winY.x && vWP.y < winY.y && vWP.x > w.x && vWP.x < w.z && vWP.z > w.y && vWP.z < w.w) discard; if (vWP.x > q.x - 2.8 && vWP.x < q.z + 2.8 && vWP.z > q.y - 2.8 && vWP.z < q.w + 2.8) nearCut = 1.0; }',
+    // (only as many as are built, and only near the camera: a wall seen from afar, or with no rooms about, does no work here)
+    '  bool cutHere = cutN > 0.5 && vWP.y < cutTop + 2.5 && length(vWP.xz - cameraPosition.xz) < 90.0;',
+    '  if (cutHere) for (int i = 0; i < 16; i++) { if (float(i) >= cutN) break; vec4 q = cuts[i]; if (vWP.y < cutTop && vWP.x > q.x && vWP.x < q.z && vWP.z > q.y && vWP.z < q.w) discard; vec4 w = wins[i]; if (vWP.y > winY.x && vWP.y < winY.y && vWP.x > w.x && vWP.x < w.z && vWP.z > w.y && vWP.z < w.w) discard; if (vWP.x > q.x - 2.8 && vWP.x < q.z + 2.8 && vWP.z > q.y - 2.8 && vWP.z < q.w + 2.8) nearCut = 1.0; }',
     // (the seed is a whole number per building, but interpolating it across a face can leave it a
     // hair off, which the hash turns into a different window on every pixel: round it. Seeds of
     // 5000 and up are the ruins' buildings; 30000 and up, on the plain colours, a neon sign)
@@ -432,8 +434,8 @@
     // (a shop whose frontage has a built room's door in it: its painted name left off whole, not cut off mid-word;
     // its middle found along the wall from here, three bays of about 3.4 m to a shop)
     '  float nearShop = 0.0;',
-    '  if (vWP.y < cutTop + 2.5) { vec3 shopC = vWP + fT * ((floor(vUv.x / 3.0) * 3.0 + 1.5) - vUv.x) * 3.4;',
-    '    for (int i = 0; i < 16; i++) { vec4 q = cuts[i]; if (shopC.x > q.x - 5.2 && shopC.x < q.z + 5.2 && shopC.z > q.y - 5.2 && shopC.z < q.w + 5.2) nearShop = 1.0; } }',
+    '  if (cutHere) { vec3 shopC = vWP + fT * ((floor(vUv.x / 3.0) * 3.0 + 1.5) - vUv.x) * 3.4;',
+    '    for (int i = 0; i < 16; i++) { if (float(i) >= cutN) break; vec4 q = cuts[i]; if (shopC.x > q.x - 5.2 && shopC.x < q.z + 5.2 && shopC.z > q.y - 5.2 && shopC.z < q.w + 5.2) nearShop = 1.0; } }',
     '  if (useMap > 0.5) {',
     '    vec2 cell = floor(vUv); vec2 f = fract(vUv);',
     '    float lum = dot(vCol, vec3(0.333));',
@@ -2112,6 +2114,7 @@
         // (and their front windows, the same way: [x0, z0, x1, z1] each, between winY's two heights)
         wins: { value: Array.from({ length: 16 }, () => new THREE.Vector4(1e9, 1e9, 1e9, 1e9)) },
         winY: { value: new THREE.Vector2(0.9, 2.25) },
+        cutN: { value: 0 }, // (how many of them are in use)
         ambient: { value: new THREE.Color(o.ambient === undefined ? 0xffffff : o.ambient) },
       };
       // (the facades are the same in every city: painted once, the first time one is built)
