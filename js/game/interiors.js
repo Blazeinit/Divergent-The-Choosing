@@ -80,7 +80,10 @@
         const [lo, hi] = nx ? [host.z0, host.z1] : [host.x0, host.x1], len = hi - lo, dep = nx ? host.x1 - host.x0 : host.z1 - host.z0;
         const K = KINDS[kind], W = Math.min(K.W, len - 0.8), D = Math.min(K.D, dep - 1.0);
         if (W < K.min[0] || D < K.min[1]) return null;
-        const along = nx ? f.z : f.x, mid = U.clamp(along, lo + W / 2 + 0.4, hi - W / 2 - 0.4);
+        const at = nx ? f.z : f.x, mid = U.clamp(at, lo + W / 2 + 0.4, hi - W / 2 - 0.4);
+        // (the door a couple of metres along from the front's own spot, where the street's people stand to
+        // go in or wait at it, if the room's wide enough: they'd stand in the doorway otherwise)
+        const lim = W / 2 - DOOR_W / 2 - 0.35, side = at - mid >= 0 ? -1 : 1, along = Math.abs(at + side * 2.1 - mid) <= lim ? at + side * 2.1 : at;
         const F = [-nx, -nz], al = [-F[1], F[0]];
         // (al runs one way or the other along the street: s turns an offset along the street into one along al)
         const s = nx ? al[1] : al[0];
@@ -91,8 +94,11 @@
         const room = { x0: Math.min(...pts.map((p) => p[0])), z0: Math.min(...pts.map((p) => p[1])), x1: Math.max(...pts.map((p) => p[0])), z1: Math.max(...pts.map((p) => p[1])) };
         // nothing else of the city in it (a neighbour's box overlapping, a tower's podium), nothing in the way outside the door
         if (cityBoxes(room.x0 + 0.05, room.z0 + 0.05, room.x1 - 0.05, room.z1 - 0.05).some((b) => b !== host)) return null;
-        const ox = door[0] + F[0] * 0.7, oz = door[1] + F[1] * 0.7;
-        if (net.onRoad(ox, oz, 0.3) || zone.colliders.blocked(ox, oz, 0.4, 'player') || (kit && kit.blocked(ox, oz, 0.45)) || nearClear(door[0], door[1], 2.5)) return null;
+        for (const k of [0.6, 1.4]) {
+          const ox = door[0] + F[0] * k, oz = door[1] + F[1] * k;
+          if (net.onRoad(ox, oz, 0.3) || zone.colliders.blocked(ox, oz, 0.4, 'player') || (kit && kit.blocked(ox, oz, 0.45))) return null;
+        }
+        if (nearClear(door[0], door[1], 2.5)) return null;
         if (zone.rooms.some((q) => q.x0 < room.x1 && q.x1 > room.x0 && q.z0 < room.z1 && q.z1 > room.z0)) return null;
         return { host, F, al, c, door, da, W, D, room };
       };
@@ -147,7 +153,7 @@
       if (room.x1 < box.x1) cols.add(room.x1, box.z0, box.x1, box.z1, opt);
       if (room.z0 > box.z0) cols.add(room.x0, box.z0, room.x1, room.z0, opt);
       if (room.z1 < box.z1) cols.add(room.x0, room.z1, room.x1, box.z1, opt);
-      const wall = (a0, a1, o) => { if (a1 - a0 < 0.02) return; const [ax, az] = it.at(a0, 0), [bx, bz] = it.at(a1, 0.25); cols.add(ax, az, bx, bz, Object.assign({ y1, tag: 'interior' }, o)); };
+      const wall = (a0, a1, o) => { if (a1 - a0 < 0.02) return; const [ax, az] = it.at(a0, 0), [bx, bz] = it.at(a1, 0.25); cols.add(ax, az, bx, bz, Object.assign({ y1, tag: 'city' }, o)); }; // (the building's own wall: its facade is what's drawn there)
       wall(-it.W / 2, it.da - DOOR_W / 2); wall(it.da + DOOR_W / 2, it.W / 2);
       wall(it.da - DOOR_W / 2, it.da + DOOR_W / 2, { y0: DOOR_H }); // (over the door: the camera's)
       // indoors is indoors

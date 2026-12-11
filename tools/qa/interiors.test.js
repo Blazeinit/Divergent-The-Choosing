@@ -18,7 +18,7 @@ L.run('interiors: a way into every building', async (p, T, errs) => {
     const boxes = z.colliders.boxes.filter((b) => b.tag === 'city' && b.enabled && b.y1 > 1.5);
     for (const it of I.list.slice(0, 600)) {
       const r = it.room;
-      if (boxes.some((b) => b.x0 < r.x1 - 0.05 && b.x1 > r.x0 + 0.05 && b.z0 < r.z1 - 0.05 && b.z1 > r.z0 + 0.05)) bad++;
+      if (boxes.some((b) => b.x0 < r.x1 - 0.3 && b.x1 > r.x0 + 0.3 && b.z0 < r.z1 - 0.3 && b.z1 > r.z0 + 0.3)) bad++; // (the front wall either side of the door stands in its edge)
     }
     const sorted = I.list.map((x) => x.room).sort((a, b) => a.x0 - b.x0);
     for (let i = 0; i < sorted.length; i++) for (let j = i + 1; j < sorted.length && sorted[j].x0 < sorted[i].x1; j++) { const a = sorted[i], b = sorted[j]; if (a.z0 < b.z1 && a.z1 > b.z0 && Math.min(a.x1, b.x1) - b.x0 > 0.05) overlap++; }
