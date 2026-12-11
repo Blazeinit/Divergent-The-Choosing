@@ -42,6 +42,10 @@
     library: { W: 15, D: 11, H: 4.2, min: [14, 10], sign: '#1e2a22' },
   };
   const DOOR_W = 1.3, DOOR_H = 2.35, BUILD = 34, UNBUILD = 48, PEOPLE = 24, CUTS = 16;
+  // when they're open, in minutes of the day ([from, to); to past 24:00 runs on into the small hours).
+  // Homes never close; the library stays open until the lights ordinance
+  const HOURS = { cafe: [390, 1260], bar: [960, 1560], store: [480, 1140], lobby: [480, 1080], office: [480, 1080], depot: [360, 1080], library: [540, 1440] };
+  const hhmm = (m) => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mm = m % 60; return (h % 12 || 12) + (mm ? ':' + String(mm).padStart(2, '0') : '') + (h < 12 ? 'am' : 'pm'); };
 
   // names, original to this game: made up from a few words each, the same every time for a building
   const N1 = ['Kettle', 'Coal', 'Lark', 'Anvil', 'Thimble', 'Copper', 'Wren', 'Ladder', 'Orchard', 'Granary', 'Barrow', 'Mill', 'Juniper', 'Bell', 'Harrow', 'Fennel', 'Tallow', 'Cinder'];
@@ -63,7 +67,7 @@
     list: [], zone: null, grid: new Map(), built: [],
     /* ---------------- a room in every building ---------------- */
     attach(zone, city, lives) {
-      this.zone = zone; this.city = city; this.list = []; this.grid = new Map(); this.built = []; this.scanT = 0;
+      this.zone = zone; this.city = city; this.list = []; this.grid = new Map(); this.built = []; this.scanT = 0; this.byFront = new Map(); this.walking = new Set();
       const fronts = (lives && lives.fronts) || [], kit = zone.streetKit, net = DV.CityMap.roadNet();
       const clears = (DV.Shops && DV.Shops.clearRects ? DV.Shops.clearRects() : []).concat(DV.Metro && DV.Metro.clearRects ? DV.Metro.clearRects() : []);
       const nearClear = (x, z, m) => clears.some((q) => x > q[0] - m && x < q[2] + m && z > q[1] - m && z < q[3] + m);
@@ -134,6 +138,14 @@
         get label() { const s = spot(); return s ? s.label : ''; }, get name() { const s = spot(); return s ? s.name : ''; },
         cond: () => !!spot(), onUse: () => { const s = spot(); if (s) s.use(); },
       });
+      // a locked door: what it says on it
+      const shut = () => { const P = DV.Player; for (const it of me.built) if (it.closed && Math.hypot(P.x - it.door[0] - it.F[0] * 0.6, P.z - it.door[1] - it.F[1] * 0.6) < 1.4 && !(me.current() === it)) return it; return null; };
+      zone.interactables.push({
+        id: 'interior_shut', kind: 'action', y: 1.4, radius: 1.5,
+        get x() { const it = shut(); return it ? it.door[0] + it.F[0] * 0.3 : 1e9; }, get z() { const it = shut(); return it ? it.door[1] + it.F[1] * 0.3 : 1e9; },
+        get label() { const it = shut(); return it ? 'Closed: open ' + me.hoursText(it) : ''; }, get name() { const it = shut(); return it ? (it.kind === 'lobby' || it.kind === 'office' ? me.lobbyName(it) : it.name) : ''; },
+        cond: () => !!shut(), onUse: () => { const it = shut(); if (it) { DV.UI.notify('Locked. ' + (it.kind === 'lobby' || it.kind === 'office' ? me.lobbyName(it) : it.name) + ' opens at ' + hhmm(HOURS[it.kind][0]) + '.', 'info'); if (DV.Audio) DV.Audio.play('click'); } },
+      });
       if (DV.MapMarks) DV.MapMarks.add(() => me.list.filter((x) => x.kind === 'cafe' || x.kind === 'bar' || x.kind === 'library').map((x) => ({ x: x.door[0], z: x.door[1], icon: x.kind === 'cafe' ? '☕' : x.kind === 'bar' ? '🍺' : '📚', label: x.name, color: '#d8b070' })));
       return { update: (dt) => this.update(dt) };
     },
@@ -156,6 +168,8 @@
       const wall = (a0, a1, o) => { if (a1 - a0 < 0.02) return; const [ax, az] = it.at(a0, 0), [bx, bz] = it.at(a1, 0.25); cols.add(ax, az, bx, bz, Object.assign({ y1, tag: 'city' }, o)); }; // (the building's own wall: its facade is what's drawn there)
       wall(-it.W / 2, it.da - DOOR_W / 2); wall(it.da + DOOR_W / 2, it.W / 2);
       wall(it.da - DOOR_W / 2, it.da + DOOR_W / 2, { y0: DOOR_H }); // (over the door: the camera's)
+      // (the door itself, shut and locked out of hours: solid then, to whoever's outside)
+      { const [ax, az] = it.at(it.da - DOOR_W / 2, -0.05), [bx, bz] = it.at(it.da + DOOR_W / 2, 0.25); it.lock = cols.add(ax, az, bx, bz, { y1: DOOR_H, tag: 'city', enabled: false }); }
       // indoors is indoors
       const lights = [];
       for (let a = -it.W / 2 + 2; a <= it.W / 2 - 1.5; a += 3.2) for (let o = 1.8; o < it.D - 0.8; o += 3) { const [x, z] = it.at(a, o); lights.push({ x, y: K.H - 0.1, z, intensity: 0.55, range: 5.5, color: [1, 0.92, 0.78], fixture: 'none' }); }
@@ -166,7 +180,15 @@
         const key = gx * 4099 + gz; let l = this.grid.get(key); if (!l) this.grid.set(key, (l = [])); l.push(k);
       }
       this.list.push(it);
+      this.byFront.set(f.id, it);
     },
+    // open now? (homes always)
+    isOpen(it, m) {
+      const h = HOURS[it.kind]; if (!h) return true;
+      if (m === undefined) m = DV.Clock.minutes();
+      return (m >= h[0] && m < h[1]) || (h[1] > 1440 && m < h[1] - 1440);
+    },
+    hoursText(it) { const h = HOURS[it.kind]; return h ? hhmm(h[0]) + ' to ' + hhmm(h[1]) : ''; },
     lobbyName(it) {
       if (it.lname) return it.lname;
       const p = DV.Purposes && it.front ? DV.Purposes.of(it.front) : null;
@@ -459,7 +481,7 @@
 
     /* ---------------- the people ---------------- */
     people(it) {
-      const A = DV.ChapterActor; if (!A || it.people.length || it.noPeople) return;
+      const A = DV.ChapterActor; if (!A || it.people.length || it.closed) return;
       const dd = DV.CityMap.district(it.door[0], it.door[1]).d, base = dd && dd.faction ? dd.faction : null;
       const r = U.rng('ppl:' + it.seed);
       const fac = () => base && r() < 0.7 ? base : pick(r, ['abnegation', 'erudite', 'candor', 'amity', 'dauntless']);
@@ -487,7 +509,7 @@
       for (const p of it.parts || []) { if (p.parent) p.parent.remove(p); p.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
       this.unpeople(it);
       for (const b of it.cols || []) b.enabled = false;
-      it.parts = null; it.built = false; it.leaf = null; it.win = null; it.shown = undefined;
+      it.parts = null; it.built = false; it.leaf = null; it.win = null; it.shown = undefined; it.closed = undefined; it.lock.enabled = false;
     },
 
     /* ---------------- the things you can do in them ---------------- */
@@ -552,6 +574,30 @@
       DV.UI.subtitle('The librarian', U.pick(['Quietly, please. The Register has the loud books.', 'Odile Marsh started this library with forty books and a table. Most of the forty are still here.', 'Take anything down. Put it back where you found it. That\'s the whole of the rule.', 'We\'re open until the lights ordinance. After that you read by the streetlamps like everybody else.']), 5);
     },
 
+    /* ---------------- the street's people, going in ---------------- */
+    // js/game/lives.js hands over someone who's reached the front of a building with a room in it: the last few
+    // metres are walked here, to the door (it opens for them) and in, before they're gone
+    takeIn(lives, a, front) {
+      const it = this.byFront.get(front.id);
+      if (!it || !it.built || !it.shown || it.closed || this.walking.size > 12) return false;
+      const out = [it.door[0] + it.F[0] * 0.7, it.door[1] + it.F[1] * 0.7];
+      a.goingIn = { it, lives, pts: [out, it.door, it.at(it.da, 1.2), it.at(it.da, 2.1)], k: 0 };
+      this.walking.add(a);
+      return true;
+    },
+    // a step of it; true once they're in (then lives lets them go)
+    walkIn(a, dt) {
+      const g = a.goingIn, pt = g.pts[g.k];
+      if (!pt || !g.it.built) return true;
+      const dx = pt[0] - a.x, dz = pt[1] - a.z, d = Math.hypot(dx, dz), sp = 1.25 * dt;
+      if (d <= sp) { a.x = pt[0]; a.z = pt[1]; g.k++; } else { a.x += (dx / d) * sp; a.z += (dz / d) * sp; a.rot = U.dampAngle(a.rot, Math.atan2(dx, dz), 9, dt); }
+      a.model.root.position.set(a.x, 0.012, a.z); a.model.root.rotation.y = a.rot;
+      a.model.animate(dt, { speed: 1.25, action: 'idle' });
+      if (a.it) { a.it.x = a.x; a.it.z = a.z; }
+      if (g.k >= g.pts.length) { this.walking.delete(a); return true; }
+      return false;
+    },
+
     /* ---------------- every frame ---------------- */
     update(dt) {
       if (!this.zone || DV.World.current !== this.zone) return;
@@ -578,13 +624,21 @@
         for (const it of this.built) { if (it.d < PEOPLE && k < 4) { k++; this.people(it); } else if (it.people.length && it.d > PEOPLE + 8) this.unpeople(it); }
         this.cuts();
       }
-      const k = DV.World.todLight === undefined ? 1 : DV.World.todLight;
-      const ag = this.zone.lives && this.zone.lives.agents;
+      const k = DV.World.todLight === undefined ? 1 : DV.World.todLight, m = DV.Clock.minutes();
+      const ag = this.zone.lives && this.zone.lives.agents, cur = this.current();
       for (const it of this.built) {
+        // open or shut: out of hours the staff go home, the lights go down, the door's locked (from outside)
+        const closed = !this.isOpen(it, m);
+        if (closed !== it.closed) {
+          it.closed = closed;
+          if (closed) this.unpeople(it);
+          it.mesh.material.color.setScalar(closed ? 0.28 : 1);
+        }
+        it.lock.enabled = closed && cur !== it;
         if (it.win) it.win.material.color.setRGB(0.22 + 0.58 * k, 0.26 + 0.58 * k, 0.36 + 0.52 * k);
         // the door: open for anyone near it, on either side
-        let want = Math.hypot(P.x - it.door[0], P.z - it.door[1]) < 2.3 ? 1 : 0;
-        if (!want && ag && it.d < 30) for (const a of ag.values()) { if (Math.abs(a.x - it.door[0]) + Math.abs(a.z - it.door[1]) < 1.8) { want = 1; break; } }
+        let want = Math.hypot(P.x - it.door[0], P.z - it.door[1]) < 2.3 && (!closed || cur === it) ? 1 : 0;
+        if (!want && !closed && ag && it.d < 30) for (const a of ag.values()) { if (Math.abs(a.x - it.door[0]) + Math.abs(a.z - it.door[1]) < 1.8) { want = 1; break; } }
         it.doorOpen = U.damp(it.doorOpen, want, want ? 5 : 2.5, dt);
         it.leaf.rotation.y = -it.doorOpen * 1.6;
         for (const a of it.people) {

@@ -861,6 +861,7 @@
     }
     release(a) {
       a.released = true;
+      if (a.goingIn) { DV.Interiors.walking.delete(a); a.goingIn = null; }
       a.model.root.visible = false;
       this.hold(a, null);
       const i = this.zone.interactables.indexOf(a.it);
@@ -996,6 +997,8 @@
     }
     step(a, dt, st, now) {
       const P = DV.Player, p = a.p;
+      // (the last few metres through a real door, in js/game/interiors.js: then gone)
+      if (a.goingIn) { if (DV.Interiors.walkIn(a, dt)) { DV.Interiors.walking.delete(a); a.goingIn = null; this.release(a); } return; }
       if (!st) { this.release(a); return; }
       a.hurry = Math.max(0, a.hurry - dt);
       a.listen = Math.max(0, a.listen - dt);
@@ -1077,7 +1080,7 @@
           if (a.s >= R.L - 0.01) {
             a.arrived = true;
             // in through the door (or down the steps): gone
-            if (s.to.indoor) { if (s.to.kind === 'metro') this.stats.metro[s.to.id] = now; p.gone = s; this.release(a); return; }
+            if (s.to.indoor) { if (s.to.kind === 'metro') this.stats.metro[s.to.id] = now; p.gone = s; if (!(s.to.front && DV.Interiors && DV.Interiors.takeIn(this, a, s.to.front))) this.release(a); return; }
             speed = 0; act = s.to.act || 'idle'; a.rot = U.dampAngle(a.rot, s.to.rot || a.rot, 4, dt);
           }
           // (coming up out of the Circle Line)

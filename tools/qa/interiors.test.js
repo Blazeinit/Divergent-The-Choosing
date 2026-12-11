@@ -98,6 +98,50 @@ L.run('interiors: a way into every building', async (p, T, errs) => {
   T.ok(rest.libPeople >= 4 && rest.book === 'Take a book down' && rest.reads >= 1, 'the library: readers, the librarian, a book taken down off the shelves', rest);
   T.ok(rest.others === 0, 'from inside a room, the other rooms nearby are hidden', rest);
 
+  // ---- someone from the street goes in through the door ----
+  const goIn = await ev(() => {
+    const I = DV.Interiors, z = DV.World.current, lv = z.lives;
+    // (a shop on a busy street: the one with the most of the street's people drawn round it)
+    const hub = DV.CityMap.hub || DV.CityMap.centre;
+    const it = I.list.filter((x) => x.kind === 'store' && I.isOpen(x)).sort((p, q) => Math.hypot(p.door[0] - hub[0], p.door[1] - hub[1]) - Math.hypot(q.door[0] - hub[0], q.door[1] - hub[1]))[0];
+    DV.Player.place(it.door[0] + it.F[0] * 7, it.door[1] + it.F[1] * 7, 0);
+    for (let i = 0; i < 10; i++) QA.step(0.3);
+    const a = [...lv.agents.values()].find((q) => !q.goingIn);
+    if (!a) return { none: true };
+    a.x = it.door[0] + it.F[0] * 2 + it.al[0] * 1.5; a.z = it.door[1] + it.F[1] * 2 + it.al[1] * 1.5;
+    const took = I.takeIn(lv, a, it.front);
+    let opened = 0, inside = false, steps = 0;
+    while (lv.agents.has(a.id) && steps++ < 80) { QA.step(0.1); opened = Math.max(opened, Math.abs(it.leaf.rotation.y)); const rm = z.roomAt(a.x, a.z); if (rm === it.roomDef) inside = true; }
+    return { took, opened: +opened.toFixed(2), inside, gone: !lv.agents.has(a.id), walking: I.walking.size, steps };
+  });
+  T.ok(goIn.took && goIn.opened > 1 && goIn.inside && goIn.gone && goIn.walking === 0, 'someone from the street walks up, the door opens for them, they go in, and they\'re gone', goIn);
+
+  // ---- out of hours ----
+  const night = await ev(() => {
+    const I = DV.Interiors, z = DV.World.current;
+    DV.Clock.skipTo(22 * 60 + 30); QA.step(0.5);
+    const shop = I.list.find((x) => x.kind === 'store' && !x.built);
+    DV.Player.place(shop.door[0] + shop.F[0] * 1.0, shop.door[1] + shop.F[1] * 1.0, 0);
+    for (let i = 0; i < 8; i++) QA.step(0.15);
+    const ia = z.interactables.find((q) => q.id === 'interior_shut');
+    const [ix, iz] = shop.at(shop.da, 0.1);
+    const out = { built: shop.built, closed: shop.closed, shut: Math.abs(shop.leaf.rotation.y) < 0.05, locked: z.colliders.blocked(ix, iz, 0.3, 'player'), people: shop.people.length, label: ia.cond() ? ia.label : '' };
+    const bar = I.list.find((x) => x.kind === 'bar');
+    out.barOpen = I.isOpen(bar); out.homeOpen = I.isOpen(I.list.find((x) => x.kind === 'flat'));
+    // caught inside at closing: you can still get out
+    DV.Clock.skipTo(18 * 60 + 50); QA.step(0.5);
+    const [sx, sz] = shop.at(shop.da, 2.0); DV.Player.place(sx, sz, 0); QA.step(0.6);
+    DV.Clock.skipTo(19 * 60 + 5); QA.step(0.6);
+    out.inClosed = shop.closed; out.canLeave = !z.colliders.blocked(ix, iz, 0.3, 'player');
+    DV.Player.place(shop.door[0] + shop.F[0] * 1.2, shop.door[1] + shop.F[1] * 1.2, 0); for (let i = 0; i < 8; i++) QA.step(0.1);
+    out.relocked = z.colliders.blocked(ix, iz, 0.3, 'player');
+    return out;
+  });
+  T.ok(night.built && night.closed && night.shut && night.locked && night.people === 0 && /^Closed: open 8am to 7pm/.test(night.label), 'at half ten at night a shop is shut: the door locked, nobody in, "' + night.label + '"', night);
+  T.ok(night.barOpen && night.homeOpen, 'the bars are open late; homes never shut', night);
+  T.ok(night.inClosed && night.canLeave && night.relocked, 'caught inside at closing: you can still get out, and it locks behind you', night);
+  await ev(() => { DV.Clock.skipTo(13 * 60); QA.step(0.5); });
+
   // ---- walking away: rooms come down behind you ----
   const away = await ev(() => {
     const I = DV.Interiors, lib = I.list.find((x) => x.kind === 'library');
