@@ -24,10 +24,10 @@
   const DV = window.DV;
 
   const STORES = [
-    /* ---------------- Hearth: the ration depot on Grand Avenue ---------------- */
+    /* ---------------- Hearth: the ration depot on Granary Avenue ---------------- */
     {
       id: 'depot', name: 'Sector 9 Ration Depot', sign: 'RATION DEPOT  ·  SECTOR 9', short: 'Ration Depot', letter: 'R', colour: '#9a968c',
-      faction: 'abnegation', district: 'Hearth Sector', street: 'Grand Ave', x: -198.6, z: -149.2, face: 's',
+      faction: 'abnegation', district: 'Hearth Sector', street: 'Granary Ave', x: -198.6, z: -149.2, face: 's',
       hours: ['07:00', '18:00'], mark: 0.8,
       stock: [['ration_bar', 12], ['bread_roll', 20], ['ration_tin', 10], ['grey_soap', 8], ['mending_kit', 4], ['tallow_candle', 10], ['clothes_abnegation', 3], ['book_fifty_chairs', 4]],
       buys: { cats: ['consumable'], rate: 0.5, why: 'We take food back. Someone will need it.' },
@@ -48,10 +48,10 @@
       shoppers: { faction: 'abnegation', lines: ['After you.', 'They\'ve run out of the brown bread again.', 'I\'m only here for my neighbour.'], sets: [{ id: 'queue', when: [['07:30', '17:30']], people: [{ x: -3.2, z: 4.2, rot: -1.2, act: 'idle' }, { x: 2.6, z: 5.4, rot: Math.PI, act: 'idle' }] }] },
     },
 
-    /* ---------------- the Tellers: the print shop and newsstand on Monroe Street ---------------- */
+    /* ---------------- the Tellers: the print shop and newsstand on Moor Street ---------------- */
     {
       id: 'printshop', name: 'Hale & Daughter, Printers', sign: 'HALE & DAUGHTER  ·  PRINTERS  ·  NEWS', short: 'Print Shop', letter: 'N', colour: '#d8d8d0',
-      faction: 'candor', district: 'Teller Sector', street: 'Monroe St', x: -126.4, z: 351.7, face: 'n',
+      faction: 'candor', district: 'Teller Sector', street: 'Moor St', x: -126.4, z: 351.7, face: 'n',
       hours: ['06:00', '20:00'], mark: 1,
       stock: [['candor_paper', 30], ['evening_standard', 24], ['ruled_notebook', 10], ['pencil', 16], ['crossword_book', 4], ['book_debates', 2], ['book_trains', 2], ['book_ordinance', 2]],
       buys: { ids: ['candor_paper', 'evening_standard', 'ruled_notebook', 'pencil', 'crossword_book', 'pocket_notebook'], rate: 0.4, why: 'Paper I\'ll take back. It\'s all pulp in the end.' },
@@ -67,14 +67,14 @@
         closing: 'Eight o\'clock. Out you go — I\'ve the morning edition to set.',
         barks: ['Mind the ink.', 'That\'s yesterday\'s. Today\'s is on top.', 'Don\'t lean on the rack.'],
       },
-      job: { pay: 7, ask: 'The afternoon edition needs folding, and my daughter\'s at the Mart. Fold three hundred and I\'ll pay you seven.', done: '[Three hundred papers, folded in thirds. There\'s ink to your wrists.] Not bad. Crooked, but not bad. Seven.' },
+      job: { pay: 7, ask: 'The afternoon edition needs folding, and my daughter\'s at the Hall. Fold three hundred and I\'ll pay you seven.', done: '[Three hundred papers, folded in thirds. There\'s ink to your wrists.] Not bad. Crooked, but not bad. Seven.' },
       shoppers: { faction: 'candor', lines: ['Have you read this? It\'s outrageous. It\'s all true, but it\'s outrageous.', 'I\'m only looking at the headlines.', 'She spelled my name wrong in the letters page. On purpose.'], sets: [{ id: 'rack', when: [['06:30', '19:30']], people: [{ x: 3.4, z: 3.0, rot: Math.PI / 2, act: 'read' }] }] },
     },
 
-    /* ---------------- Lumen: the bookshop and lab supply on Washington Street ---------------- */
+    /* ---------------- Lumen: the bookshop and lab supply on Wardlow Street ---------------- */
     {
       id: 'bookshop', name: 'Lang\'s Books & Scientific', sign: 'LANG\'S  ·  BOOKS & SCIENTIFIC SUPPLY', short: 'Bookshop', letter: 'B', colour: '#2f5f9a',
-      faction: 'erudite', district: 'Lumen Sector', street: 'Washington St', x: 299, z: 224.9, face: 'n',
+      faction: 'erudite', district: 'Lumen Sector', street: 'Wardlow St', x: 299, z: 224.9, face: 'n',
       hours: ['08:00', '20:00'], mark: 1.2,
       stock: [['marsh_guide', 3], ['logic_primer', 4], ['focus_tablets', 8], ['chalk_box', 12], ['ink_bottle', 10], ['ruled_notebook', 6], ['book_history_five', 3], ['book_aptitude', 1]],
       buys: { ids: ['book_history_five', 'book_aptitude', 'book_debates', 'book_fence_notes', 'book_orchard_year', 'book_trains', 'book_ordinance', 'marsh_guide', 'logic_primer', 'crossword_book', 'pocket_notebook', 'ruled_notebook', 'ink_bottle', 'chalk_box', 'focus_tablets', 'simulation_vial'], rate: 0.45, why: 'Books, glassware and reagents. In good condition, mind.' },
@@ -94,10 +94,10 @@
       shoppers: { faction: 'erudite', lines: ['This edition has a misprint on page forty. I\'m buying it for that.', 'Shh.', 'Do you know if he has the second volume?'], sets: [{ id: 'reader', when: [['09:00', '19:30']], people: [{ x: -2.4, z: 3.6, rot: -Math.PI / 2, act: 'read' }] }] },
     },
 
-    /* ---------------- the Wardens: the tattoo parlour and gear shop on State Street, by Grand ---------------- */
+    /* ---------------- the Wardens: the tattoo parlour and gear shop on Steward Street, by Grand ---------------- */
     {
       id: 'tattoo', name: 'Ortega\'s Ink & Gear', sign: 'ORTEGA\'S  ·  INK & GEAR', short: 'Tattoo & Gear', letter: 'T', colour: '#a03024',
-      faction: 'dauntless', district: 'Warden Sector', street: 'State St', x: 311.7, z: -120.8, face: 'e',
+      faction: 'dauntless', district: 'Warden Sector', street: 'Steward St', x: 311.7, z: -120.8, face: 'e',
       hours: ['11:00', '21:00'], mark: 1.1,
       stock: [['energy_bar', 16], ['hand_wraps', 6], ['fingerless_gloves', 3]],
       services: [
@@ -122,10 +122,10 @@
       shoppers: { faction: 'dauntless', lines: ['I\'m getting the whole back done. Eventually.', 'It doesn\'t hurt. It doesn\'t. Stop looking at me.', 'Move, I\'m looking at the flash.'], sets: [{ id: 'flash', when: [['12:00', '20:30']], people: [{ x: -3.6, z: 2.6, rot: -Math.PI / 2, act: 'arms_crossed' }, { x: -2.9, z: 3.4, rot: -2.2, act: 'idle' }] }] },
     },
 
-    /* ---------------- the Tillers: the produce market on Randolph Street ---------------- */
+    /* ---------------- the Tillers: the produce market on Ransom Street ---------------- */
     {
-      id: 'market', name: 'Tiller Produce Market', sign: 'AMITY PRODUCE  ·  FRESH FROM THE FARMS', short: 'Produce Market', letter: 'M', colour: '#c0392b',
-      faction: 'amity', district: 'Testing District', street: 'Randolph St', x: 74, z: 159.2, face: 'n',
+      id: 'market', name: 'Tiller Produce Market', sign: 'TILLERS PRODUCE  ·  FRESH FROM THE FARMS', short: 'Produce Market', letter: 'M', colour: '#c0392b',
+      faction: 'amity', district: 'Testing District', street: 'Ransom St', x: 74, z: 159.2, face: 'n',
       hours: ['07:00', '17:00'], mark: 0.9,
       stock: [['apple', 30], ['amity_peach', 24], ['honey_jar', 6], ['amity_loaf', 10], ['calming_tea', 8], ['book_orchard_year', 2]],
       buys: { ids: ['apple', 'amity_peach', 'honey_jar', 'amity_loaf', 'calming_tea', 'dried_flower', 'bread_roll'], rate: 0.4, why: 'Anything that grew. It goes back to the farm fund.' },
@@ -145,10 +145,10 @@
       shoppers: { faction: 'amity', lines: ['Isn\'t it lovely in here?', 'I come every day. For the smell, mostly.', 'Peace be with you.'], sets: [{ id: 'bins', when: [['07:30', '16:30']], people: [{ x: 2.2, z: 3.2, rot: 0.6, act: 'idle' }, { x: -3.0, z: 5.0, rot: Math.PI / 2, act: 'idle' }] }] },
     },
 
-    /* ---------------- the unsworn: repairs and pawn on Western Avenue, in the ruins ---------------- */
+    /* ---------------- the unsworn: repairs and pawn on Westerly Avenue, in the ruins ---------------- */
     {
       id: 'pawn', name: 'Gaines\' Repairs', sign: 'GAINES  ·  REPAIRS  ·  BOUGHT & SOLD', short: 'Pawn & Repair', letter: 'P', colour: '#7a6a58',
-      faction: 'factionless', district: 'The Unsworn Ruins', street: 'Western Ave', x: -231.4, z: 361, face: 'w',
+      faction: 'factionless', district: 'The Unsworn Ruins', street: 'Westerly Ave', x: -231.4, z: 361, face: 'w',
       hours: ['09:00', '20:30'], mark: 1.3,
       stock: [['wind_torch', 2], ['folding_knife', 2], ['valve_radio', 1], ['tallow_candle', 6], ['mending_kit', 2], ['book_fence_notes', 1]],
       buys: { all: true, rate: 0.5, why: 'I buy anything that isn\'t stolen. I don\'t ask if it\'s stolen.' },
@@ -168,10 +168,10 @@
       shoppers: { faction: 'factionless', lines: ['Don\'t look at me.', 'He gave me two scrip for a kettle. Two.', 'You lost? You look lost.'], sets: [{ id: 'haggle', when: [['10:00', '19:30']], people: [{ x: 3.0, z: 4.4, rot: -Math.PI / 2, act: 'arms_crossed' }] }] },
     },
 
-    /* ---------------- downtown: the diner on Clinton Street ---------------- */
+    /* ---------------- downtown: the diner on Cloister Street ---------------- */
     {
-      id: 'diner', name: 'Clinton Street Diner', sign: 'CLINTON STREET DINER  ·  OPEN EARLY', short: 'Diner', letter: 'D', colour: '#c89a3a',
-      faction: null, district: 'Downtown', street: 'Clinton St', x: 160.8, z: 297, face: 'e',
+      id: 'diner', name: 'Cloister Street Diner', sign: 'CLINTON STREET DINER  ·  OPEN EARLY', short: 'Diner', letter: 'D', colour: '#c89a3a',
+      faction: null, district: 'Downtown', street: 'Cloister St', x: 160.8, z: 297, face: 'e',
       hours: ['06:00', '20:30'], mark: 1,
       stock: [['diner_coffee', 40], ['egg_sandwich', 16], ['soup_cup', 16], ['chocolate_cake', 8]],
       buys: null,
@@ -192,10 +192,10 @@
       shoppers: { faction: 'erudite', lines: ['The salt is in the wrong place. It\'s always in the wrong place.', 'Mm. Don\'t talk to me before my coffee.', 'Is it true about the cake? It is. It\'s true.'], sets: [{ id: 'booths', when: [['06:30', '20:00']], people: [{ x: 4.0, z: 1.42, rot: 0, act: 'sit', seatY: 0.45, faction: 'erudite' }, { x: 4.4, z: 5.68, rot: Math.PI, act: 'sit', seatY: 0.45, faction: 'candor' }] }] },
     },
 
-    /* ---------------- the Testing District: the clinic and pharmacy on Halsted Street ---------------- */
+    /* ---------------- the Testing District: the clinic and pharmacy on Hale Street ---------------- */
     {
-      id: 'clinic', name: 'Halsted Street Clinic', sign: 'HALSTED STREET CLINIC  ·  PHARMACY', short: 'Clinic & Pharmacy', letter: '+', colour: '#c84a3a',
-      faction: 'abnegation', district: 'Testing District', street: 'Halsted St', x: 84.8, z: -30, face: 'e',
+      id: 'clinic', name: 'Hale Street Clinic', sign: 'HALSTED STREET CLINIC  ·  PHARMACY', short: 'Clinic & Pharmacy', letter: '+', colour: '#c84a3a',
+      faction: 'abnegation', district: 'Testing District', street: 'Hale St', x: 84.8, z: -30, face: 'e',
       hours: ['08:00', '19:00'], mark: 1,
       stock: [['aspirin', 12], ['bandage_roll', 10], ['electrolyte_salts', 12], ['iron_tonic', 4]],
       buys: { ids: ['aspirin', 'bandage_roll', 'electrolyte_salts', 'iron_tonic', 'focus_tablets'], rate: 0.4, why: 'Medicine I\'ll take back, if it\'s sealed. Somebody will need it.' },
@@ -206,7 +206,7 @@
         first: '[A woman in grey with her sleeves rolled up looks you over, top to bottom, the way nurses do.] Are you hurt? No? Then it\'s the pharmacy counter you want: tablets, salts, bandages. If you are hurt, sit down over there and wait.',
         again: 'Still in one piece? Good.',
         about: 'Hearth run the clinic; Lumen send the medicines, and a doctor twice a week. We see whoever walks in. Unsworn, mostly, and Warden novices who fell off something.',
-        rumor: 'We\'ve had three novices in this month with the same burn on the back of the neck. Each said it was a training accident. The Warden don\'t usually lie about where they got hurt. They\'re usually proud of it.',
+        rumor: 'We\'ve had three novices in this month with the same burn on the back of the neck. Each said it was a training accident. The Wardens don\'t usually lie about where they got hurt. They\'re usually proud of it.',
         closed: 'The clinic\'s shut, unless it\'s an emergency. Is it? Then eight o\'clock.',
         closing: 'It\'s seven. I\'m closing up. If anything hurts in the night, there\'s a bell by the side door.',
         barks: ['Sit, please.', 'Wash your hands.', 'Next.'],

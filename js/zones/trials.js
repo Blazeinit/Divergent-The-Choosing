@@ -3,15 +3,15 @@
    The day after the first week, each mentor has one more thing to show
    you. Not a test, exactly. Each is something the films had in them,
    seen from the inside of this city:
-     ERUDITE     "Gallery B": Dr. Park takes you behind the glass, where a
+     LUMEN     "Gallery B": Dr. Park takes you behind the glass, where a
                  Warden volunteer is given a simulation draught with a
                  transmitter in it, and does what a voice tells him, wide
                  awake. The vials on the tray are for every Warden member.
-     ABNEGATION  "The Bread Line": Joan's cart at the corner, a queue of the
+     HEARTH  "The Bread Line": Joan's cart at the corner, a queue of the
                  unsworn, and an Order patrol coming down the grey
                  street to break it up. Hand out what you can; buy time if
                  you can talk.
-     AMITY       "The Second Supper": a quarrel at the long tables that
+     TILLERS       "The Second Supper": a quarrel at the long tables that
                  stops mid-sentence when the bread goes round. You notice.
                  Then the basket comes to you.
    (the Tellers' trial is the Hearing itself: js/zones/week_candor.js.)
@@ -88,7 +88,7 @@
     if (f && TRIALS[f]) setTimeout(() => { if (T.open(f)) DV.UI.notify(TRIALS[f].note, 'quest'); }, 9000);
   });
 
-  /* ============================== ERUDITE: GALLERY B ============================== */
+  /* ============================== LUMEN: GALLERY B ============================== */
   DV.Zones.define('eru_gallery', {
     name: 'Gallery B', region: 'Lumen headquarters, below the laboratories',
     chapter: true, noDiscover: true,
@@ -118,7 +118,7 @@
     build() {},
   });
   DV.Chapter.define('trial_erudite', {
-    zone: 'eru_gallery', title: 'ERUDITE\nGALLERY B · DAY 6', day, time: '14:00',
+    zone: 'eru_gallery', title: 'LUMEN\nGALLERY B · DAY 6', day, time: '14:00',
     start(Ch, zone, opts) {
       DV.Audio.setMusic('serum');
       Ch.seen = {}; Ch.caught = false;
@@ -156,7 +156,7 @@
         DV.UI.showReading(title, text);
         if (!Ch.seen[id]) { Ch.seen[id] = true; if (fx) fx(); if (Object.keys(Ch.seen).length === 2) Ch.after(4, () => this.intercom(Ch)); }
       } });
-      look('sl_vials', 6.2, 1.25, 'The tray of vials', 'A Tray of Vials', 'Two dozen vials, Lumen blue, in a foam rack. Each one labelled in the same typed hand:\n\nS-9 · TRANSMITTER SUSPENSION\nALLOCATION: DAUNTLESS (ALL MEMBERS)\nLABEL FOR DISTRIBUTION AS: "TRACKER"\n\nThe rack holds twenty-four. The delivery slip under it says 1,400.', () => { DV.State.setFlag('saw_transmitter_serum'); if (K()) K().clue('s9_tracker', 'Series Nine — a simulation draught with a transmitter in it — is being sent to Warden labelled "tracker", one for every member.', {}); });
+      look('sl_vials', 6.2, 1.25, 'The tray of vials', 'A Tray of Vials', 'Two dozen vials, Lumen blue, in a foam rack. Each one labelled in the same typed hand:\n\nS-9 · TRANSMITTER SUSPENSION\nALLOCATION: WARDENS (ALL MEMBERS)\nLABEL FOR DISTRIBUTION AS: "TRACKER"\n\nThe rack holds twenty-four. The delivery slip under it says 1,400.', () => { DV.State.setFlag('saw_transmitter_serum'); if (K()) K().clue('s9_tracker', 'Series Nine — a simulation draught with a transmitter in it — is being sent to Warden labelled "tracker", one for every member.', {}); });
       look('sl_monitor', 2.4, 1.4, 'The monitor', 'The Monitor', 'Columns of subjects and responses, most of them 95, 97, 99 percent.\n\nOne line is different:\n\nSUBJECT 7 — RESPONSE: NONE (0%)\nNOTE: subject also on the Protocol D list. Non-response consistent with the anomaly. RECOMMEND: CALIBRATION.\n\n"Calibration" is underlined twice, in pencil.', () => { DV.State.setFlag('saw_divergent_nonresponse'); if (K()) K().clue('s9_divergent', 'The transmitter draught does nothing to people on the Protocol D list. Lumen\'s notes call that an anomaly to be "calibrated".', {}); });
       look('sl_log', 9.6, 1.6, 'The delivery book', 'The Delivery Book', 'Signed out, signed for:\n\nDauntless compound, infirmary stores — 400 — signed D.C.\nDauntless compound, infirmary stores — 400 — signed D.C.\nOffice of Public Order — 600 — signed (illegible), for the Directorate.\n\nThe column for "purpose" says MEDICAL every time, in the same pen.', () => { if (K()) K().clue('s9_dc', 'The transmitter draught was signed into the Warden infirmary by "D.C.", twice.', { suspect: 'dana' }); });
       FW().talkTo(Ch, Ch.park, 'tr_park', { id: 'talk_park', cond: () => Object.keys(Ch.seen).length >= 1 && !DV.Dialogue.isActive() });
@@ -211,9 +211,9 @@
     },
   });
 
-  /* ============================== ABNEGATION: THE BREAD LINE ============================== */
+  /* ============================== HEARTH: THE BREAD LINE ============================== */
   DV.Chapter.define('trial_abnegation', {
-    zone: 'abn_street', title: 'ABNEGATION\nTHE BREAD LINE · DAY 6', day, time: '17:20',
+    zone: 'abn_street', title: 'HEARTH\nTHE BREAD LINE · DAY 6', day, time: '17:20',
     start(Ch, zone, opts) {
       DV.Audio.setMusic('calm');
       Ch.fed = 0; Ch.giveT = 0; Ch.stall = 0; Ch.over = false; Ch.talked = {};
@@ -343,9 +343,9 @@
     },
   });
 
-  /* ============================== AMITY: THE SECOND SUPPER ============================== */
+  /* ============================== TILLERS: THE SECOND SUPPER ============================== */
   DV.Chapter.define('trial_amity', {
-    zone: 'amity_day', title: 'AMITY\nTHE SECOND SUPPER · DAY 6', day, time: '19:20',
+    zone: 'amity_day', title: 'TILLERS\nTHE SECOND SUPPER · DAY 6', day, time: '19:20',
     start(Ch, zone, opts) {
       DV.Audio.setMusic('orchard');
       Ch.ate = false; Ch.calm = 0;

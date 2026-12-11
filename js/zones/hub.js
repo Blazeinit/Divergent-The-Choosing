@@ -1,12 +1,12 @@
 /* ==========================================================================
    OATHBOUND — Build 2, chapter 2: Oathday
-   The hall high up in the Hub, the city spread out below the windows. Five
-   bowls on a table: grey stones, water, glass, earth, burning coals. The
-   Houses sit in five sections around them, the candidates in front.
-   Names are called in reverse alphabetical order; each candidate cuts a
-   palm and lets the blood fall into one bowl. The people you met on
-   Reading Day choose too — and some of their choices depend on you.
-   Then it's your turn.
+   The hall high up in the Hub, the city spread out below the windows. On
+   the Oath Stair, five unlit lamps, one in each House's glass. The Houses
+   sit in five sections around them, the candidates in front. Names are
+   called in reverse alphabetical order; each candidate takes a lit taper
+   from the Council's flame, lights the lamp of the House they swear to,
+   and is written into the Register. The people you met on Reading Day
+   swear too — and some of their choices depend on you. Then it's your turn.
    ========================================================================== */
 (function () {
   'use strict';
@@ -19,7 +19,7 @@
   const P = (r, deg) => [C.x + r * Math.sin(deg * R), C.z + r * Math.cos(deg * R)];
   const faceC = (x, z) => Math.atan2(C.x - x, C.z - z);
   const SECTIONS = { abnegation: -68, amity: -34, candor: 0, dauntless: 34, erudite: 68 }; // centre angle of each House's seats
-  const ROWS = [9.0, 10.5, 12.0, 13.5]; // (four rows to a section: the hall is full, as in the film)
+  const ROWS = [9.0, 10.5, 12.0, 13.5]; // (four rows to a section: the whole city comes)
   const ROW_SEATS = [4, 5, 6, 7];
   const AISLES = [-48, -15, 15, 48];
   const BOWLS = { abnegation: 20.0, erudite: 21.5, dauntless: 23.0, candor: 24.5, amity: 26.0 }; // x along the table
@@ -164,66 +164,59 @@
         ctx.add(city.group);
         zone.city = city;
         ctx.update((dt) => city.update(dt, DV.Game && DV.Game.camera));
-        // the five bowls
+        // the five lamps on the Oath Stair (zone.bowls: the scripts' name for them)
         zone.bowls = {};
-        for (const f of Object.keys(BOWLS)) zone.bowls[f] = makeBowl(ctx, f, BOWLS[f], TABLE_Z);
-        // the ceremonial knife
-        const knife = new THREE.Group();
-        const blade = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.008, 0.03), new THREE.MeshBasicMaterial({ color: 0xc8ccd0, fog: true }));
-        const hilt = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.02, 0.025), new THREE.MeshBasicMaterial({ color: 0x2a2420, fog: true }));
-        blade.position.x = 0.15; knife.add(blade, hilt);
-        knife.position.set(C.x - 0.05, 0.875, TABLE_Z + 0.32);
-        ctx.add(knife);
-        zone.knife = knife;
+        for (const f of Object.keys(BOWLS)) zone.bowls[f] = makeLamp(ctx, f, BOWLS[f], TABLE_Z);
+        // the Council's flame, and the taper lit from it (zone.knife: the scripts' name for it)
+        const taper = new THREE.Group();
+        const wax = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.01, 0.34, 6), new THREE.MeshBasicMaterial({ color: 0xe8dcc0, fog: true }));
+        wax.rotation.z = Math.PI / 2;
+        const tip = new THREE.Mesh(new THREE.SphereGeometry(0.018, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffc060, fog: true }));
+        tip.position.x = 0.18; taper.add(wax, tip);
+        taper.position.set(C.x - 0.05, 0.89, TABLE_Z + 0.32);
+        ctx.add(taper);
+        zone.knife = taper;
+        const flame = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.16, 8), new THREE.MeshBasicMaterial({ color: 0xffb050, fog: true }));
+        flame.position.set(C.x + 0.3, 1.02, TABLE_Z + 0.2);
+        const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.07, 0.06, 10), new THREE.MeshBasicMaterial({ color: 0x6a5a40, fog: true }));
+        dish.position.set(C.x + 0.3, 0.9, TABLE_Z + 0.2);
+        ctx.add(flame); ctx.add(dish);
+        let ft = 0;
+        ctx.update((dt) => { ft += dt; flame.scale.set(1, 0.85 + 0.2 * Math.sin(ft * 9) * Math.sin(ft * 5.3), 1); });
       },
     });
   })();
 
-  // a shallow metal bowl and what's in it; the coals glow
-  function makeBowl(ctx, f, x, z) {
+  // a House lamp on the Oath Stair: an iron foot, a stem, a cage round the House's glass, a wick. Unlit, the glass
+  // is dark; lit (light(true)), it glows and its flame moves
+  function makeLamp(ctx, f, x, z) {
     const g = new THREE.Group();
     g.position.set(x, 0.86, z);
-    const metal = new THREE.MeshBasicMaterial({ color: 0x55585c, fog: true });
-    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.24, 0.16, 12, 1, true), metal);
-    bowl.position.y = 0.08;
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.02, 12), metal);
-    g.add(bowl, base);
-    const fill = new THREE.Group();
-    fill.position.y = 0.12;
-    const rnd = U.rng('bowl' + f);
-    // (the bowl's contents are lumps of one colour: each colour is merged into a single mesh, one draw call)
-    const lump = (col, s, n, flat) => {
-      const m = new THREE.MeshBasicMaterial({ color: col, fog: true });
-      const pos = [];
-      const tmp = new THREE.Object3D();
-      for (let i = 0; i < n; i++) {
-        const g = new THREE.BoxGeometry(s * (0.7 + rnd() * 0.6), s * (flat ? 0.3 : 0.6 + rnd() * 0.5), s * (0.7 + rnd() * 0.6)).toNonIndexed();
-        const a = rnd() * 6.28, r = rnd() * 0.24;
-        tmp.position.set(Math.cos(a) * r, rnd() * 0.03, Math.sin(a) * r);
-        tmp.rotation.set(rnd(), rnd() * 3, rnd());
-        tmp.updateMatrix();
-        g.applyMatrix4(tmp.matrix);
-        pos.push(...g.attributes.position.array);
-        g.dispose();
-      }
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      fill.add(new THREE.Mesh(geo, m));
-      return m;
-    };
-    let glow = null;
-    if (f === 'abnegation') lump(0x8c8c88, 0.09, 26);
-    else if (f === 'amity') { lump(0x4e3622, 0.11, 18); lump(0x3a5a2a, 0.03, 6); }
-    else if (f === 'candor') lump(0xdfe6ea, 0.05, 40, true);
-    else if (f === 'erudite') { const w = new THREE.Mesh(new THREE.CircleGeometry(0.31, 14), new THREE.MeshBasicMaterial({ color: 0x3e6f9e, transparent: true, opacity: 0.85, fog: true })); w.rotation.x = -Math.PI / 2; w.position.y = 0.02; fill.add(w); }
-    else if (f === 'dauntless') { lump(0x1d1714, 0.08, 22); glow = lump(0xd25a1e, 0.05, 14); }
-    g.add(fill);
+    const iron = new THREE.MeshBasicMaterial({ color: 0x3a3632, fog: true });
+    const col = new THREE.Color(DV.Build2.BOWL[f].color);
+    const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.05, 10), iron);
+    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.26, 6), iron); stem.position.y = 0.15;
+    const glassMat = new THREE.MeshBasicMaterial({ color: col.clone().multiplyScalar(0.28), transparent: true, opacity: 0.85, fog: true });
+    const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.13, 0.3, 10), glassMat); glass.position.y = 0.44;
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.1, 10), iron); cap.position.y = 0.64;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.012, 4, 10), iron); ring.position.y = 0.72;
+    g.add(foot, stem, glass, cap, ring);
+    for (let k = 0; k < 4; k++) { const bar = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.32, 0.014), iron); const a = k * Math.PI / 2 + Math.PI / 4; bar.position.set(Math.cos(a) * 0.135, 0.44, Math.sin(a) * 0.135); g.add(bar); }
+    const flame = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.12, 8), new THREE.MeshBasicMaterial({ color: 0xffc070, fog: true }));
+    flame.position.y = 0.42; flame.visible = false;
+    g.add(flame);
     ctx.add(g);
-    if (glow) {
-      let t = Math.random() * 6;
-      ctx.update((dt) => { t += dt; const k = 0.75 + 0.25 * Math.sin(t * 3.1) * Math.sin(t * 1.7 + 1); glow.color.setRGB(0.82 * k + 0.1, 0.35 * k, 0.12 * k); });
-    }
-    return { group: g, x, z, fill };
+    let t = Math.random() * 6, lit = false;
+    ctx.update((dt) => {
+      if (!lit) return;
+      t += dt;
+      const k = 0.85 + 0.15 * Math.sin(t * 7.1) * Math.sin(t * 3.3 + 1);
+      flame.scale.set(1, k, 1);
+      glassMat.color.copy(col).multiplyScalar(0.75 + 0.25 * k);
+    });
+    const out = { group: g, x, z, fill: flame, lit: () => lit };
+    out.light = (on) => { lit = on; flame.visible = on; if (!on) glassMat.color.copy(col).multiplyScalar(0.28); };
+    return out;
   }
 
   // a lectern for the speaker
@@ -245,13 +238,13 @@
       id: 'daniel_webb', last: 'Webb', from: 'abnegation',
       to: (fl) => (fl.daniel_tested ? 'dauntless' : 'abnegation'),
       react: (fl, f) => (fl.daniel_tested
-        ? { line: 'He walks past the stones without looking at them. The coals hiss. Somewhere in the Hearth section, a council member stands up — and sits back down.', nod: true, say: 'Thank you.' }
-        : { line: 'His hand shakes so badly the blood barely finds the stones. He doesn\'t look up.', say: null }),
+        ? { line: 'He walks past the plain lamp without looking at it and holds his taper to the red glass. Somewhere in the Hearth section, a council member stands up — and sits back down.', nod: true, say: 'Thank you.' }
+        : { line: 'His taper shakes so badly it takes him three tries to find the wick of the plain lamp. He doesn\'t look up.', say: null }),
     },
     { id: 'samuel_ward', last: 'Ward', from: 'abnegation', to: 'abnegation' },
     {
       id: 'nate_russo', last: 'Russo', from: 'dauntless', to: 'dauntless',
-      react: (fl) => (fl.nate_heist ? { say: 'See you on the train, {name}!', nod: true } : fl.nate_asked ? { say: 'Still think you can hack it?' } : { say: 'DAUNTLESS!' }),
+      react: (fl) => (fl.nate_heist ? { say: 'See you on the Wall, {name}!', nod: true } : fl.nate_asked ? { say: 'Still think you can hack it?' } : { say: 'WARDENS!' }),
     },
     { id: 'quinn_tyler', name: 'Tyler Quinn', last: 'Quinn', from: 'candor', to: 'candor', sex: 'm' },
     { id: 'patel_arjun', name: 'Arjun Patel', last: 'Patel', from: 'amity', to: 'candor', sex: 'm' },
@@ -260,7 +253,7 @@
     {
       id: 'jenna_morales', last: 'Morales', from: 'candor',
       to: (fl) => (fl.pd_shared ? 'erudite' : 'candor'),
-      react: (fl) => (fl.pd_shared ? { line: 'A Teller girl choosing water. The Teller section boos, cheerfully. Jenna finds you in the crowd and mouths two words: "Protocol D."', nod: true } : { say: 'Truth.' }),
+      react: (fl) => (fl.pd_shared ? { line: 'A Teller girl lighting the blue lamp. The Teller section boos, cheerfully. Jenna finds you in the crowd and mouths two words: "Protocol D."', nod: true } : { say: 'Truth.' }),
     },
     { id: 'josh_miller', last: 'Miller', from: 'candor', to: 'dauntless' },
     { id: 'kat_malone', last: 'Malone', from: 'dauntless', to: 'dauntless' },
@@ -272,10 +265,10 @@
     { id: 'joey_brennan', last: 'Brennan', from: 'dauntless', to: 'dauntless' },
     {
       id: 'lucy_barnes', last: 'Barnes', from: 'amity', to: 'amity',
-      react: (fl) => (fl.bird_returned ? { line: 'Lucy lets her blood fall on the earth — and then holds up a little carved bird, and finds you, and grins.', nod: true, say: 'Thank you!' } : { line: 'Lucy chooses the earth. Her free hand keeps closing on nothing, as if she\'s holding something that isn\'t there.' }),
+      react: (fl) => (fl.bird_returned ? { line: 'Lucy lights the green lamp — and then holds up a little carved bird, and finds you, and grins.', nod: true, say: 'Thank you!' } : { line: 'Lucy lights the green lamp. Her free hand keeps closing on nothing, as if she\'s holding something that isn\'t there.' }),
     },
   ];
-  // the rest of the hall's candidates: sixteen more people from the same Reading Day, who go where their blood takes them
+  // the rest of the hall's candidates: sixteen more people from the same Reading Day, swearing where their nerve takes them
   const WALKONS = [
     ['castillo', 'Ruben Castillo', 'candor', 'dauntless', 'm'], ['brandt', 'Saskia Brandt', 'erudite', 'dauntless', 'f'], ['ibarra', 'Tomas Ibarra', 'amity', 'dauntless', 'm'],
     ['okafor', 'Imani Okafor', 'abnegation', 'dauntless', 'f'], ['doyle', 'Callum Doyle', 'dauntless', 'dauntless', 'm'], ['nair', 'Priya Nair', 'erudite', 'dauntless', 'f'],
@@ -311,21 +304,22 @@
 
   /* ------------------------------ the speech ------------------------------ */
   const SPEECH = [
-    'Good morning. Welcome to Oathday.',
-    'Generations ago, this city nearly destroyed itself — not from outside the fence, but from within.',
-    'Some said the cause was greed. They gave up wanting things for themselves, and became Hearth.',
-    'Some said it was ignorance. They gave themselves to learning, and became Lumen.',
-    'Some said it was the lie. They swore off it for good, and became a Teller.',
-    'Some said it was violence. They laid it down, and became a Tiller.',
-    'And some said it was fear. They walked straight into it, and became a Warden.',
-    'Today, each of you will choose where you belong. Your blood marks the choice — and the choice is final.',
+    'Good morning, Halcyon. Welcome to Oathday.',
+    'A hundred years ago the Quieting came, and the old city went dark — the power, the radios, the trains, the people who knew how anything worked.',
+    'The ones who stayed made promises to each other in the dark. Those promises are the Houses.',
+    'Some promised that no one would go cold while they had a coal to share. They are Hearth.',
+    'Some promised to keep the lights on, and to learn why they had gone out. They are Lumen.',
+    'Some promised to write everything down, so no one could lie about what was done. They are the Tellers.',
+    'Some promised to make the dead fields grow. They are the Tillers.',
+    'And some climbed the Wall and promised to stand on it until morning. They are the Wardens.',
+    'Today you make a promise too. Light the lamp of the House you swear to. Your name goes in the Register, and the Register does not forget.',
     'Oath over kin.',
   ];
 
   /* ------------------------------ the ceremony ------------------------------ */
   DV.Chapter.define('ceremony', {
     zone: 'hub_hall',
-    title: 'THE CHOOSING CEREMONY\nTHE HUB · DAY 2 · 10:00',
+    title: 'OATHDAY\nTHE HUB · DAY 2 · 10:00',
     day: 2,
     time: '10:00',
     canPass(Ch, lock) { return lock === 'hub_exit' ? Ch.flag('exitOpen') : true; },
@@ -447,7 +441,7 @@
       let done = false;
       a.walk(routeToTable(c.seat, C.x), 1.5, () => {
         a.rot = Math.PI; a.action = 'cut';
-        DV.Audio.play('knife', { x: a.x, z: a.z, range: 30 });
+        DV.Audio.play('click', { x: a.x, z: a.z, range: 30 });
         Ch.after(1.4, () => {
           a.walk([[bx, STAND_Z]], 1.2, () => {
             a.rot = Math.PI; a.action = 'bowl';
@@ -471,15 +465,14 @@
       return () => done;
     },
 
-    // blood into the bowl
+    // the taper to the wick: the House's lamp catches (it stays lit: one more for every novice it takes)
     drip(Ch, zone, f, bx, who) {
-      const drop = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.035, 0.02), new THREE.MeshBasicMaterial({ color: 0x8a0e0e }));
-      drop.position.set(bx, 1.32, STAND_Z - 0.75);
-      const o = { mesh: drop, vy: 0, t: 0, update(dt) { this.t += dt; this.vy -= 9 * dt; drop.position.y += this.vy * dt; drop.position.z = U.lerp(STAND_Z - 0.75, TABLE_Z, Math.min(1, this.t * 3)); if (drop.position.y < 0.98) { drop.visible = false; } } };
-      zone.group.add(drop);
-      Ch.addObject(o);
-      o.dispose = () => { if (drop.parent) drop.parent.remove(drop); };
-      Ch.after(0.35, () => DV.Audio.play('drip', { into: f, x: bx, z: TABLE_Z, range: 30 }));
+      void who;
+      const L = zone.bowls && zone.bowls[f];
+      Ch.after(0.3, () => {
+        if (L && L.light) L.light(true);
+        DV.Audio.play('click', { x: bx, z: TABLE_Z, range: 30 });
+      });
     },
 
     // the hall reacts: the new House welcomes them; a transfer's old House goes quiet
@@ -513,19 +506,19 @@
         DV.Player.pinned = false;
         DV.Player.standUp();
         DV.Quests.setObj('the_choosing', 'ceremony', 'done', 'They called your name.');
-        DV.Quests.activate('the_choosing', 'choose', 'Walk to the bowls. Take the knife. Choose.');
+        DV.Quests.activate('the_choosing', 'choose', 'Go up to the Oath Stair. Take the taper. Swear.');
         // everyone watches you
         for (const x of Ch.actors) if (x !== sp) x.lookAt([C.x, STAND_Z]);
       });
       Ch.interact({
-        id: 'cer_knife', kind: 'action', x: C.x, y: 0.95, z: STAND_Z - 0.35, radius: 1.3, label: 'Take the knife', name: 'Ceremonial Knife',
+        id: 'cer_knife', kind: 'action', x: C.x, y: 0.95, z: STAND_Z - 0.35, radius: 1.3, label: 'Take the taper', name: 'The Council\'s Flame',
         cond: () => Ch.myTurn && !Ch.flag('cut'),
         onUse: () => this.cutPalm(Ch, zone),
       });
       for (const f of Object.keys(BOWLS)) {
         Ch.interact({
           id: 'cer_bowl_' + f, kind: 'action', x: BOWLS[f], y: 1.0, z: STAND_Z - 0.3, radius: 0.75,
-          label: () => 'Hold your hand over the ' + DV.Build2.BOWL[f].what, name: DV.Factions.name(f),
+          label: () => 'Light ' + DV.Build2.BOWL[f].what, name: DV.Factions.name(f),
           cond: () => Ch.myTurn && Ch.flag('cut') && !Ch.flag('chose'),
           onUse: () => { Ch.pendingBowl = f; DV.Player.rot = Math.PI; DV.Player.syncModel(); Ch.scene('ceremony_bowl'); },
         });
@@ -541,11 +534,11 @@
       Ch.cut(true);
       DV.Player.cineAction = 'cut';
       Ch.shot([C.x + 1.3, 1.65, STAND_Z + 1.2], [C.x, 1.1, STAND_Z - 0.2]);
-      DV.Audio.play('knife');
+      DV.Audio.play('click');
       Ch.seq([
         () => 0.8,
-        () => { DV.UI.subtitle('', DV.State.data.aptitude.divergent ? '[The blade stings. A bright line of blood. Somewhere behind you, your parents are watching — and nobody in this hall knows what you are.]' : '[The blade stings. A bright line of blood wells up across your palm.]', 4); return 2.2; },
-        () => { DV.Player.cineAction = null; Ch.cut(false); DV.Player.pinned = false; DV.UI.notify('Stand at a bowl and hold out your hand.', 'info'); },
+        () => { DV.UI.subtitle('', DV.State.data.aptitude.divergent ? '[The taper takes the Council\'s flame. Somewhere behind you, your parents are watching — and nobody in this hall knows the Reading came back empty.]' : '[You hold the taper to the Council\'s flame until it catches. It\'s warmer than you expected.]', 4); return 2.4; },
+        () => { DV.Player.cineAction = null; Ch.cut(false); DV.Player.pinned = false; DV.UI.notify('Stand at a House\'s lamp and light it.', 'info'); },
       ], 'cut');
     },
     choose(Ch, zone, f) {
@@ -564,7 +557,7 @@
         () => {
           DV.Build2.setFaction(f);
           this.react(Ch, from, f, null, true);
-          DV.Quests.setObj('the_choosing', 'choose', 'done', 'You let your blood fall ' + DV.Build2.BOWL[f].verb + '. You are ' + DV.Factions.name(f) + '.');
+          DV.Quests.setObj('the_choosing', 'choose', 'done', 'You lit ' + DV.Build2.BOWL[f].verb + '. You are sworn to ' + DV.Factions.name(f) + '.');
           Ch.shot([C.x, 6, STAND_Z + 9], [C.x, 1.4, STAND_Z]);
           return 1.6;
         },
@@ -710,13 +703,13 @@
   const spot2rot = (s) => s.rot;
   const f2delay = () => 6;
 
-  // the moment at the bowl
+  // the moment at the lamp
   const BOWL_LINES = {
-    abnegation: 'The stones are plain and grey and cool.',
-    erudite: 'The water is perfectly still. You can see your hand in it.',
-    candor: 'The glass catches every light in the hall.',
-    amity: 'The earth smells like rain on the orchard.',
-    dauntless: 'The coals hiss and spit. Behind you, the Wardens are already on their feet.',
+    abnegation: 'The iron is worn smooth where a hundred years of hands have steadied it.',
+    erudite: 'Through the blue glass the hall looks like it\'s under water. Every wire in it is theirs.',
+    candor: 'Someone has polished it until you can see the whole hall in its side, and yourself.',
+    amity: 'There\'s soil in the cracks of its copper cap. Somebody carried it in from the fields this morning.',
+    dauntless: 'The red glass is warm already. Behind you, the Wardens are already on their feet.',
   };
   DV.DialogueDB.add('ceremony_bowl', {
     entry: 'start',
@@ -727,8 +720,8 @@
         text: () => {
           const f = DV.Chapter.pendingBowl;
           const st = DV.State.data, apt = st.aptitude, pl = st.player;
-          const lines = ['[Blood beads along the cut. Below your hand: ' + DV.Build2.BOWL[f].what + '. ' + BOWL_LINES[f] + ']'];
-          if (apt.divergent) lines.push('Blank. Claire\'s word. ' + (apt.results && apt.results.indexOf(f) >= 0 ? 'This was one of the ones the test kept finding in you.' : 'The test couldn\'t make up its mind about you. Neither can you.'));
+          const lines = ['[The taper burns down toward your fingers. In front of you: ' + DV.Build2.BOWL[f].what + '. ' + BOWL_LINES[f] + ']'];
+          if (apt.divergent) lines.push('Blank. Claire\'s word. ' + (apt.results && apt.results.indexOf(f) >= 0 ? 'Even an empty Reading flickers somewhere. It flickered here.' : 'The Reading couldn\'t write a word on you. Nobody can tell you which lamp is yours.'));
           else if (apt.result === f) lines.push('Your test said ' + DV.Factions.name(f) + '. It would be the easy thing.');
           else if (apt.result) lines.push('Your test said ' + DV.Factions.name(apt.result) + '. Not this.');
           if (f === pl.upbringing) lines.push('Your parents are watching from the ' + DV.Factions.name(f) + ' section. You could stay. You could go home tonight.');
@@ -737,7 +730,7 @@
           return lines.join('\n\n');
         },
         choices: [
-          { text: () => 'Let your blood fall ' + DV.Build2.BOWL[DV.Chapter.pendingBowl].verb + '.', end: true, effect: () => { const Ch = DV.Chapter; Ch.after(0.05, () => Ch.script.choose(Ch, DV.World.current, Ch.pendingBowl)); } },
+          { text: () => 'Light ' + DV.Build2.BOWL[DV.Chapter.pendingBowl].verb + '.', end: true, effect: () => { const Ch = DV.Chapter; Ch.after(0.05, () => Ch.script.choose(Ch, DV.World.current, Ch.pendingBowl)); } },
           { text: 'Not this one.', end: true },
         ],
       },

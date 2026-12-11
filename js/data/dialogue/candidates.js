@@ -499,7 +499,7 @@
         ],
       },
       where: { text: 'East passage, past the infirmary, into the staff corridor — door on the right that says STAFF ROOM. Machine\'s on the counter. Wait till nobody\'s looking. Or till Frank goes back to his monitors.', next: 'hub', nextText: 'Okay.' },
-      dauntless: { text: 'Loud. Fast. Honest about being scared — just loudly. You jump off the train because you\'re scared, not because you aren\'t. Nobody outside gets that.', next: 'hub', nextText: 'Huh.' },
+      dauntless: { text: 'Loud. Fast. Honest about being scared — just loudly. You stand the Long Night on the Wall because you\'re scared, not because you aren\'t. Nobody outside gets that.', next: 'hub', nextText: 'Huh.' },
       take: { text: 'Ha! [He sizes you up.] ...Maybe. Ask me after novitiate. If you\'re in black, we\'ll find out.', onEnter: (c) => { c.addRel(6); c.rep('dauntless', 2); }, next: 'hub', nextText: 'Deal.' },
       nervous: { text: 'Nervous? Nah. Okay, my hands are doing a thing. Ignore my hands.', next: 'hub', nextText: 'Ignored.' },
       coffee: {

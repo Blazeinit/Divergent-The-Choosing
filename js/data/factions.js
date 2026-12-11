@@ -14,74 +14,68 @@
       abnegation: {
         id: 'abnegation',
         name: 'Hearth',
-        virtue: 'The Selfless',
-        motto: 'Service before self.',
+        virtue: 'The Keepers',
+        motto: 'Keep the fire for others.',
         color: '#8d8d86',
         accent: '#b9b8ae',
         description:
-          'Hearth believes that selfishness is the root of all conflict. Its members dress plainly in grey, govern the city, ' +
-          'and dedicate their lives to the service of others. Mirrors are covered. Vanity is discouraged.',
-        future: 'Community, government, service, resources, responsibility.',
+          'Hearth swore, after the Quieting, that no one in Halcyon would go cold or hungry while one of them had a coal to share. They run the ration halls, the housing lists and the Council\'s kitchens, wear undyed wool and patched elbows, and take the last seat at every table. The Council sits in their meeting house because nobody else would agree to sit anywhere.',
+        future: 'Community, the Council, rations and housing, care, quiet authority.',
       },
       dauntless: {
         id: 'dauntless',
         name: 'Wardens',
-        virtue: 'The Brave',
-        motto: 'Fear is a choice.',
+        virtue: 'The Watch',
+        motto: 'Hold the line.',
         color: '#2a2a2a',
         accent: '#c4432c',
         description:
-          'The Wardens believe cowardice is the root of all conflict. They guard the fence, keep order in the city, ride the trains and ' +
-          'train relentlessly. Black clothing, tattoos and piercings are common. They are loud, physical and unafraid.',
-        future: 'Combat, parkour, physical novitiate, night trial, security, trains.',
+          'The Wardens keep the Wall, the lake lamps and the night. They were the ones who climbed the Wall the year it was finished and stayed up there, and every Warden since has earned their brass ring by standing a Long Night alone on it. Rust-red coats, slate and leather; drills on the Wall stairs at dawn; loud in the Hollow, silent on watch.',
+        future: 'The Wall, combat, climbing, the Long Night, the Watch\'s night patrols.',
       },
       erudite: {
         id: 'erudite',
         name: 'Lumen',
-        virtue: 'The Intelligent',
-        motto: 'Knowledge is order.',
+        virtue: 'The Lamplighters',
+        motto: 'Light is owed to everyone.',
         color: '#2f5f9e',
         accent: '#8fb6e3',
         description:
-          'Lumen believes ignorance is the root of all conflict. They run the city\'s research, medicine, technology and education ' +
-          '— including the Reading simulations. They dress in blue, which is said to calm the mind.',
-        future: 'Research, technology, puzzles, information, simulation manipulation.',
+          'Lumen keep Halcyon\'s power, its wires and pumps, its archive and its schools, and the Lantern House, where every seventeen-year-old sits the Reading. They dress in grey-blue with brass instruments at the belt, speak carefully, and measure everything twice. The drones that hum over the streets at night are theirs.',
+        future: 'The Lantern House, engineering, the archive, the drones, the Reading itself.',
       },
       candor: {
         id: 'candor',
         name: 'Tellers',
-        virtue: 'The Honest',
-        motto: 'The truth sets order.',
+        virtue: 'The Record',
+        motto: 'Say it plain, and sign it.',
         color: '#e8e6e0',
         accent: '#1b1b1b',
         description:
-          'The Tellers believe duplicity is the root of all conflict. Black and white, like the truth. They run the courts and value ' +
-          'blunt honesty — even when it hurts. Their members can be startlingly direct.',
-        future: 'Investigation, interrogation, lie detection, legal disputes, truthwater.',
+          'The Tellers keep the Register: every oath, every sale of land, every hearing and every quarrel that went to the Hall, written down and read aloud. They print the Daily Tell, sit as judges, and will say to your face what anyone else would say behind your back. Ink-black coats, white collars, a pen on a cord.',
+        future: 'The Register, hearings, the Daily Tell, the art of the sworn statement.',
       },
       amity: {
         id: 'amity',
         name: 'Tillers',
-        virtue: 'The Peaceful',
-        motto: 'Peace is a harvest.',
+        virtue: 'The Growers',
+        motto: 'Plant what you\'ll never eat.',
         color: '#c9762a',
         accent: '#e2b23f',
         description:
-          'The Tillers believe aggression is the root of all conflict. They farm the land outside the city, settle disputes by consensus, ' +
-          'and dress in warm reds and yellows. Kindness is their law.',
-        future: 'Agriculture, community, mediation, peace, production.',
+          'The Tillers took the poisoned fields outside the inner wall and made them grow again; Halcyon eats because of them. They farm, mend, sing at the harvest and settle their quarrels in a circle under the orchard trees until everyone can live with the answer. Ochre and green work clothes, hats against the sun, dirt under the nails.',
+        future: 'The fields, the orchards, mending and making, the harvest circles, peace.',
       },
       factionless: {
         id: 'factionless',
         name: 'Unsworn',
-        virtue: 'The Forgotten',
+        virtue: 'The Oathless',
         motto: '—',
         color: '#6b5a48',
         accent: '#9a8873',
         description:
-          'Those who failed novitiate or left their House. They live in the ruins between sectors, do the work no one else will, ' +
-          'and are mostly ignored. They wear whatever they can find.',
-        future: 'Survival, scavenging, underground networks, black markets.',
+          'Those who never swore, broke their oath, or were sent away from their House. They live in the ruined wards past the old rail yards, do the work the Houses won\'t put their names to, and trade at night under one lamp somebody wired off the old mains. No colours. Whatever keeps the rain off.',
+        future: 'Survival, salvage, the night markets, knowing who\'s owed what.',
       },
       neutral: {
         id: 'neutral',
@@ -90,7 +84,7 @@
         motto: '',
         color: '#bdb6a6',
         accent: '#e0d9c6',
-        description: 'Not yet chosen.',
+        description: 'Not yet sworn.',
       },
     },
     get(id) {
@@ -233,7 +227,7 @@
       abnegation: ['Selfish', 'Self-Regarding', 'Stranger', 'Neighbour', 'Helper', 'Servant', 'Pillar of Service'],
       dauntless: ['Coward', 'Deadweight', 'Outsider', 'Hopeful', 'Daredevil', 'Brave', 'Legend of the Hollow'],
       erudite: ['Agitator', 'Ignorant', 'Layman', 'Pupil', 'Scholar', 'Fellow', 'Luminary'],
-      candor: ['Liar', 'Equivocator', 'Unknown Quantity', 'Witness', 'Plain Speaker', 'Truth-Teller', 'Voice of the Mart'],
+      candor: ['Liar', 'Equivocator', 'Unknown Quantity', 'Witness', 'Plain Speaker', 'Truth-Teller', 'Voice of the Hall'],
       amity: ['Troublemaker', 'Discordant', 'Stranger at the Gate', 'Guest', 'Friend of the Orchard', 'Peacekeeper', 'Heart of the Grove'],
       factionless: ['Mark', 'Mouth to Feed', 'Passer-by', 'Known Face', 'Ally', 'Trusted', 'One of Us'],
     },
@@ -259,7 +253,7 @@
     'Service before self. Not because the self is nothing — because it is never the only one in the room.';
   DV.Factions.list.dauntless.manifesto =
     'Bravery is not the absence of fear. It is what you do with your hands while the fear is talking.\n\n' +
-    'Fear does not go away. You learn to stand next to it. You jump off the train because the train will not stop for you; you climb because the ledge is there; ' +
+    'Fear does not go away. You learn to stand next to it. You stand your Long Night on the Wall because somebody has to; you climb because the stair is there; ' +
     'you walk the beam in the simulation because one day there will be a real one and nobody to tell you it isn\'t real.\n\n' +
     'We guard the Wall so the rest of the city can sleep. We are loud because silence is where cowardice hides. ' +
     'We fight each other in the Hollow so that we never have to wonder what we would do.\n\n' +

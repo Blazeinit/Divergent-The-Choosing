@@ -3,7 +3,7 @@
    The whole city on one page, drawn from the city map (DV.CityMap): the
    Wall and its gate, the farmland outside, the marsh where the lake was,
    every block (tinted by the sector it's in), the main streets by name, the
-   L along Lake Street, the landmarks, your family's home, and you.
+   L along Shore Street, the landmarks, your family's home, and you.
 
    Out in the city you're an arrow where you stand. Anywhere else (the Hub,
    a compound, your home) the map marks the place you're in. Scroll or use
@@ -15,7 +15,7 @@
   const DV = window.DV;
   const U = DV.U;
 
-  const MAIN_STREETS = { 'Lake St': 1, 'Madison St': 1, 'North Ave': 1, 'Halcyon Ave': 1, 'Van Buren St': 1, 'Halsted St': 1, 'State St': 1, 'Ashland Ave': 1, 'Western Ave': 1, 'Michigan Ave': 1, 'Kedzie Ave': 1 };
+  const MAIN_STREETS = { 'Shore St': 1, 'Meridian St': 1, 'Norther Ave': 1, 'Halcyon Ave': 1, 'Vane St': 1, 'Hale St': 1, 'Steward St': 1, 'Larch Ave': 1, 'Westerly Ave': 1, 'Lantern Ave': 1, 'Harrow Ave': 1 };
   const FACTIONS = ['abnegation', 'amity', 'candor', 'dauntless', 'erudite'];
   const ICON = { seal: '◎', hub: '▲', candor: '⚖', erudite: '◉', abnegation: '✋', dauntless: '✦', wheel: '❂', tower: '▮', gate: '⛩', amity: '❀', order: '⛨', park: '♣' };
 
@@ -272,7 +272,7 @@
         label(d.name.toUpperCase(), X(at[0]), Y(at[1]), Math.max(11, Math.min(18, 13 * Math.sqrt(this.zoom))), true, visited[d.id] ? 'rgba(240,226,190,0.92)' : 'rgba(200,190,170,0.5)', 2);
       }
       label('THE MARSH', X(CM.marshX + 110), Y(C[1] + 40), 13, true, 'rgba(160,190,185,0.6)', 3);
-      label('AMITY FARMLAND', X(C[0] - F - 40), Y(C[1] + F * 0.7 + 60), 13, true, 'rgba(170,190,120,0.55)', 2);
+      label('TILLERS FARMLAND', X(C[0] - F - 40), Y(C[1] + F * 0.7 + 60), 13, true, 'rgba(170,190,120,0.55)', 2);
       // street names (the main ones until you zoom in)
       const all = this.zoom >= 1.8, sp = Math.max(9, Math.min(12, 9 * s * 3));
       for (const st of CM.streets) {

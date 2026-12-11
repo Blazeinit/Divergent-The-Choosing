@@ -66,7 +66,7 @@
       if (d === 6 && m >= T('09:30') && !flag('cut_done')) this.cutScene(true);
       // the rift at night
       if (this.ambushReady() && roomId() === 'the_pit') this.ambush();
-      // the zip line: Bo's waiting
+      // the line-check: Bo's waiting
       if (DV.Quests.obj('zip_line', 'meet') === 'active' && m >= T('21:20') && m < T('22:40') && Math.hypot(DV.Player.x - 24.5, DV.Player.z + 12.5) < 3.2 && !this.seqs.length) this.zipLine();
       // Joey, waiting for courage outside the parlour
       if (DV.State.flag('joey_ink') && !DV.State.flag('joey_inked') && roomId() === 'tattoo' && !flag('joey_called')) {
@@ -131,7 +131,7 @@
       return undefined;
     },
     /* ---------------- waiting (T) ---------------- */
-    // a wait stops for the calls to training, and for Bo at the zip line
+    // a wait stops for the calls to training, and for Bo at the line-check
     waitStops(now) {
       const I_ = I(), out = [];
       if (!I_.active()) return out;
@@ -140,7 +140,7 @@
         if (T(b.t0) - 10 > now) out.push({ t: T(b.t0) - 10, why: b.title + ' in ten minutes, at ' + b.where + '.' });
         else if (T(b.t0) > now) out.push({ t: T(b.t0), why: b.title + ' is starting, at ' + b.where + '.' });
       }
-      if (DV.Quests.obj('zip_line', 'meet') === 'active') out.push({ t: T('21:20'), why: 'Bo will be at the zip line by now.' });
+      if (DV.Quests.obj('zip_line', 'meet') === 'active') out.push({ t: T('21:20'), why: 'Bo will be at the line-check by now.' });
       if (DV.CTF && DV.CTF.waitStop) { const w = DV.CTF.waitStop(now); if (w) out.push(w); }
       return out;
     },
@@ -534,7 +534,7 @@
       ], 'lesson2');
     },
 
-    /* ============================== the zip line ============================== */
+    /* ============================== the line-check ============================== */
     zipLine() {
       DV.Quests.setObj('zip_line', 'meet', 'done', 'You met Bo at the Training Passage.');
       DV.Quests.activate('zip_line', 'ride');
@@ -618,7 +618,7 @@
         DV.UI.letterbox(false);
         G.state = 'banner';
         if (!DV.Cursor.enabled()) DV.Input.exitLock();
-        DV.UI.banner('FACTIONLESS', 'THE CUT IS FINAL.', 'You walk out through the members\' quarters in the clothes you\'re wearing. Click or press any key · Build 3 ending (load an earlier save to try again)', () => {
+        DV.UI.banner('UNSWORN', 'THE CUT IS FINAL.', 'You walk out through the members\' quarters in the clothes you\'re wearing. Click or press any key · Build 3 ending (load an earlier save to try again)', () => {
           DV.UI.modalOpen = null;
           G.state = 'playing';
           DV.UI.fade(0, 1200);

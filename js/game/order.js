@@ -1,7 +1,7 @@
 /* ==========================================================================
    OATHBOUND — public order
    Lumen's police. The Office of Public Order keeps the Order Station on
-   Armitage Avenue (the building is js/engine/city.js's); Lumen runs it and
+   Arbor Avenue (the building is js/engine/city.js's); Lumen runs it and
    the Warden walk it. Guards in black with the Office's blue armband walk
    the pavements in twos, a Lumen supervisor with a tablet behind some of
    them; Lumen's drones go over the streets on their rounds, and now and
@@ -30,7 +30,7 @@
   const BLUE = '#3a78d8';
 
   // what they say on their rounds
-  const BEAT = ['Keep it moving.', 'Papers ready, citizens.', 'Curfew\'s at ten. Don\'t make us remind you.', 'Unit four. Armitage and Clinton. All quiet.', 'Stay on the pavement.', 'Oath over kin.', 'Nothing to see. Go on.'];
+  const BEAT = ['Keep it moving.', 'Papers ready, citizens.', 'Curfew\'s at ten. Don\'t make us remind you.', 'Unit four. Arbor and Clinton. All quiet.', 'Stay on the pavement.', 'Oath over kin.', 'Nothing to see. Go on.'];
   const NIGHT = ['It\'s after ten. Where are you going?', 'Curfew. Home. Now.', 'Unit four. One out after curfew, checking.'];
   const SUP = ['Note the time.', 'That\'s the third today on this street.', 'Keep up, please.', 'The figures don\'t lie. People do.'];
   const DRONE = { scan: 'CITIZEN, REMAIN STILL. SCANNING.', ok: 'IDENTITY CONFIRMED. THANK YOU FOR YOUR COOPERATION.', hold: 'IDENTITY... CONFIRMED.', curfew: 'CURFEW IS IN EFFECT. RETURN TO YOUR SECTOR.' };
@@ -642,7 +642,7 @@
         G.rig.yaw = DV.Player.rot; G.rig.follow(true);
       }
       DV.Reputation.add('erudite', -3); DV.Reputation.add('dauntless', -1);
-      DV.State.note('Held at the Order Station on Armitage for two hours. The same questions, over and over: name, House, where were you going.');
+      DV.State.note('Held at the Order Station on Arbor for two hours. The same questions, over and over: name, House, where were you going.');
       this.life.first = true; // (the street round you, afresh)
       for (const sq of this.squads) for (const m of sq.members) this.release(m);
       this.squads = [];
@@ -785,7 +785,7 @@
       drones: { text: 'Lumen\'s. They see more than we do and they never get tired. [Dry.] Smile for them. They like that.', next: 'start', nextText: 'Noted.' },
       doubt: { text: '[He looks at the drone over the junction before he answers.] ...Oath over kin. That\'s all I\'ll say about it. [Quieter.] Watch what you say under those things.', onEnter: (c) => { c.setFlag('order_doubter'); c.rep('dauntless', 1); }, next: 'start', nextText: 'I will.' },
       doubt_no: { text: 'I like my job fine. Move along.', next: 'start', nextText: 'Sorry.' },
-      report: { text: 'The Order Station. Armitage Avenue, up past Clinton Street, at the north end. They\'ll take it down. They take everything down.', next: 'start', nextText: 'Thanks.' },
+      report: { text: 'The Order Station. Arbor Avenue, up past Cloister Street, at the north end. They\'ll take it down. They take everything down.', next: 'start', nextText: 'Thanks.' },
       wary: { text: 'You again. [He doesn\'t smile.] Your name\'s come up today. Keep walking, and keep it to your own sector.', end: true },
       night: { text: 'It\'s after curfew. Whatever you need, it\'ll keep till six. Home.', onEnter: notice(4), end: true },
     },

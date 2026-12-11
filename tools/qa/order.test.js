@@ -1,4 +1,4 @@
-// Lumen's police (js/game/order.js): the Order Station on Armitage with its guards and vans, patrols
+// Lumen's police (js/game/order.js): the Order Station on Arbor with its guards and vans, patrols
 // on the pavements, drones over the streets; a word with an officer, a stop (name and House), a
 // drone's scan, and what happens when the Office has noticed you too much (two hours at the station).
 const L = require('./lib.js');

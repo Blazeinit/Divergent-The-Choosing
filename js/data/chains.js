@@ -50,7 +50,7 @@
         {
           who: { id: 'ch_abel', name: 'Abel Kostic', sex: 'm', age: 61, faction: 'factionless', title: 'Counts the Drones', at: [-600, -110], hours: [6, 23] },
           goal: 'Find Abel Kostic in the West Yards',
-          text: '[He opens a tin and shows you a strip of cardboard covered in marks.] Every night for a year. They don\'t stop over everyone. They stop over people who\'ve been to the Mart for a hearing, and people who came out of the testing with a long face, and the families on the grey street with a door that sticks. They\'re not looking. They\'re checking.',
+          text: '[He opens a tin and shows you a strip of cardboard covered in marks.] Every night for a year. They don\'t stop over everyone. They stop over people who\'ve been to the Hall for a hearing, and people who came out of the testing with a long face, and the families on the grey street with a door that sticks. They\'re not looking. They\'re checking.',
           choices: [
             { text: 'I\'ll take your tally to her, exactly as it is.', next: 2, set: 'ch_eru_true', rep: { factionless: 2 }, say: 'Then give her this too: they never stop over Lumen. Not once in a year.' },
             { text: 'I\'ll tell her you counted nothing worth writing down.', next: 2, set: 'ch_eru_hide', rep: { factionless: 3 }, say: '[He nods slowly.] Better for her. Better for me. Go on, then.' },
@@ -71,7 +71,7 @@
         {
           who: { id: 'ch_odell', name: 'Odell Marsh', sex: 'm', age: 34, faction: 'candor', title: 'Writes for the Daily Tell', at: [-118, 280], hours: [9, 20] },
           goal: 'Talk to Odell Marsh by the Register Hall',
-          text: 'A boy was stopped on Monroe last week and held three hours. The Report says he "obstructed an officer." His mother says he stood still and gave his name. I have one side. Teller prints both or prints nothing. The Order won\'t talk to the Daily. They might talk to you.',
+          text: 'A boy was stopped on Moor last week and held three hours. The Report says he "obstructed an officer." His mother says he stood still and gave his name. I have one side. Teller prints both or prints nothing. The Order won\'t talk to the Daily. They might talk to you.',
           choices: [{ text: 'Who do I ask?', next: 1, say: 'Sergeant Ilse Varga. She takes her coffee at the stall by the Order Station before the night shift. Off duty, she\'s almost human.' }],
         },
         {
@@ -93,17 +93,17 @@
       ],
     },
     {
-      id: 'dauntless', faction: 'dauntless', title: 'The Flag on Addison',
+      id: 'dauntless', faction: 'dauntless', title: 'The Flag on Alder',
       steps: [
         {
           who: { id: 'ch_kip', name: 'Kip Arroyo', sex: 'm', age: 20, faction: 'dauntless', title: 'Bored, and Proud of It', at: [320, -96], hours: [10, 23] },
           goal: 'Talk to Kip Arroyo by the Warden compound',
-          text: 'There\'s a red flag on top of the water tower on Addison, out in the North Wards. Somebody put it up in my first year and nobody\'s brought it down since, because the old woman who lives under the tower throws things. Bring it back and you\'re a legend by supper. Don\'t, and you\'re not.',
-          choices: [{ text: 'Consider it brought.', next: 1, say: 'Ha! The North Wards, the tower on Addison. Mind Nan. She has a good arm.' }],
+          text: 'There\'s a red flag on top of the water tower on Alder, out in the North Wards. Somebody put it up in my first year and nobody\'s brought it down since, because the old woman who lives under the tower throws things. Bring it back and you\'re a legend by supper. Don\'t, and you\'re not.',
+          choices: [{ text: 'Consider it brought.', next: 1, say: 'Ha! The North Wards, the tower on Alder. Mind Nan. She has a good arm.' }],
         },
         {
           who: { id: 'ch_nan', name: 'Old Nan Pryce', sex: 'f', age: 74, faction: 'factionless', title: 'Lives Under the Tower', at: [-40, -680], hours: [6, 23] },
-          goal: 'Find the water tower on Addison, in the North Wards',
+          goal: 'Find the water tower on Alder, in the North Wards',
           text: '[A small, fierce woman sits on a crate under the tower, sorting nails.] You\'re after the flag. They always are. [She doesn\'t look up.] My grandson put that flag up. He went the Wardens and didn\'t come back to see it. Every fool who climbs for it, I throw a nail at. Well? Do you climb?',
           choices: [
             { text: 'No. Tell me about your grandson instead.', next: 2, set: 'ch_dau_listen', rep: { factionless: 4 }, say: '[She talks for a long while. When you leave, she presses a single bent nail into your hand.] Give that to whoever sent you. Tell him the flag stays.' },
@@ -130,7 +130,7 @@
         },
         {
           who: { id: 'ch_benedek', name: 'Benedek Szabo', sex: 'm', age: 47, faction: 'abnegation', title: 'Signs for the Depot\'s Deliveries', at: [-198, -140], hours: [7, 18] },
-          goal: 'Find Benedek Szabo at the ration depot on Grand Ave',
+          goal: 'Find Benedek Szabo at the ration depot on Granary Ave',
           text: '[He looks up from a ledger with the look of a man who has been waiting for this question.] The crates are apples. And under the apples, in every fourth crate, a box from the Lumen dispensary, addressed to the depot\'s cellar, which I don\'t have a key to. I sign. I don\'t open. I\'ve been told not to open.',
           choices: [
             { text: 'Show me the manifest.', next: 2, set: 'ch_ami_manifest', rep: { abnegation: -1 }, say: '[He turns the ledger round. "Supplementary: 12 units. Code 33." That\'s all it says. He turns it back.] I didn\'t show you that.' },
@@ -277,7 +277,7 @@
         {
           who: { id: 'fr_fennel', name: 'Fennel Brooks', sex: 'm', age: 17, faction: 'amity', title: 'Rides the Farm Truck', at: [-680, 290], hours: [8, 18] },
           goal: 'Meet Fennel Brooks by the Tiller truck',
-          text: '[He is staring down Madison Street at the towers.] Everyone at home is so... nice. All the time. Here people shout and argue and run for trains. I love it. Is that terrible? I think I\'m supposed to find it frightening.',
+          text: '[He is staring down Meridian Street at the towers.] Everyone at home is so... nice. All the time. Here people shout and argue and run for trains. I love it. Is that terrible? I think I\'m supposed to find it frightening.',
           choices: [
             { text: 'It\'s not terrible. The city\'s worth loving.', next: 1, rel: 8, say: '[His face lights up.] Next time I\'m in, show me something? Anything. A street I\'ve never seen.' },
             { text: 'Be careful. It\'s not as kind as it looks.', next: 1, rel: 5, say: 'Nothing is. [He smiles anyway.] Next time, then.' },

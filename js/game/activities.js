@@ -77,7 +77,7 @@
         '\n\nRELICS OF THE OLD CITY — ' + found + ' of ' + total + ' found' + (found ? ': ' + D().RELICS.filter((r) => S.relics[r.id]).map((r) => r.name).join(', ') : '') + '. Ned Calder buys them, by Gaines\' Repairs in the ruins.' +
         '\n\nTHE STREET — thieves caught: ' + s.caught + ', bags returned: ' + s.returned + ', let go: ' + s.let + '.';
       text += this.act3()
-        ? '\n\nTHE NIGHT WORK — Hester Quaile on California Avenue, after nine: doors done ' + S.night.n + '. The Office\'s drone masts: feed cut ' + Object.keys(S.masts).length + ' time(s).'
+        ? '\n\nTHE NIGHT WORK — Hester Quaile on Marigold Avenue, after nine: doors done ' + S.night.n + '. The Office\'s drone masts: feed cut ' + Object.keys(S.masts).length + ' time(s).'
         : '\n\nTHE NIGHT WORK — nothing yet. The city still sleeps at nine and wakes at six, and nobody needs carrying for.';
       if (DV.Pastimes) text += DV.Pastimes.lines();
       out.push({ id: 'acts_journal', cat: 'city', title: 'Things to Do in the City', text });

@@ -90,7 +90,7 @@
     /* ---------------- the city ---------------- */
     {
       id: 'testing_center', cat: 'city', title: 'The Lantern House',
-      text: 'A House-neutral building on Lake Street: grey stone outside, white corridors inside, a waiting hall full of benches and sixteen-year-olds trying not to look at each other.\n\n' +
+      text: 'A House-neutral building on Shore Street: grey stone outside, white corridors inside, a waiting hall full of benches and sixteen-year-olds trying not to look at each other.\n\n' +
         'Hearth run the front desk, Warden the checkpoint, Lumen everything behind the locked doors. It is the only building in the city where all five Houses work under one roof, one day a year.',
       when: (S) => S.been('testing_center'),
     },

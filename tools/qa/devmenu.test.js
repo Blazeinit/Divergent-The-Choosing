@@ -50,7 +50,7 @@ L.run('the developer menu', async (p, T, errs) => {
   await ev(() => hit('.devmenu .btn', '×4'));
   await ev(() => { DV.Menus.closeSide(); DV.Game.resume(); });
   const wall = await ev(() => {
-    // the Lantern House's outside wall, from the pavement on Lake Street: walk north into it
+    // the Lantern House's outside wall, from the pavement on Shore Street: walk north into it
     DV.Dev.go(30, 77.5, Math.PI); QA.step(0.1);
     const z0 = DV.Player.z;
     DV.Game.rig.yaw = Math.PI; DV.Input.keys.KeyW = true; QA.step(2); DV.Input.keys.KeyW = false;

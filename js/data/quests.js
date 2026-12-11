@@ -170,11 +170,11 @@
     completeText: 'Your first tattoo. It stings for days and you keep looking at it.',
   });
   Q({
-    id: 'zip_line', title: 'The Zip Line', type: 'side', giver: 'd_bo',
-    summary: 'Bo Kaminski runs the zip line off the top of the Needle building, after dark, for members — and for novices he likes the look of.',
+    id: 'zip_line', title: 'The Line-check', type: 'side', giver: 'd_bo',
+    summary: 'Bo Kaminski runs the line-check off the top of the Needle, after dark, for members — and for novices he likes the look of.',
     objectives: [
       { id: 'meet', text: 'Meet Bo by the Training Passage at 21:30', target: { x: 24, z: -12.5 } },
-      { id: 'ride', text: 'Ride the zip line', hidden: true },
+      { id: 'ride', text: 'Ride the line-check', hidden: true },
     ],
     rewards: { xp: 80, rep: { dauntless: 8 } },
     completeText: 'You flew over the city in the dark, screaming, and it was the best thing that has ever happened to you.',

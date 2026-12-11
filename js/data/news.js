@@ -1,8 +1,8 @@
 /* ==========================================================================
    OATHBOUND — the papers (pure data)
-   Two papers come out every morning. THE ERUDITE REPORT is the Directorate's:
+   Two papers come out every morning. THE LUMEN REPORT is the Directorate's:
    measured, reasonable, and every day a little further against the Hearth
-   council. THE CANDOR DAILY prints what the Report leaves out, and argues
+   council. THE TELLERS DAILY prints what the Report leaves out, and argues
    with everyone. One issue of each per story day (Day 1 is Reading Day,
    Day 2 Oathday, 3–6 the first week, 7–13 the Chalk Year); after that
    the late editions come round again.
@@ -15,8 +15,8 @@
   'use strict';
   const DV = window.DV;
 
-  const REPORT_HEAD = 'THE ERUDITE REPORT\nPublished by the Directorate of Public Information · What is measured can be mended\n\n';
-  const DAILY_HEAD = 'THE CANDOR DAILY\nPrinted at Register Hall · If it isn\'t true, it isn\'t news\n\n';
+  const REPORT_HEAD = 'THE LUMEN REPORT\nPublished by the Directorate of Public Information · What is measured can be mended\n\n';
+  const DAILY_HEAD = 'THE TELLERS DAILY\nPrinted at Register Hall · If it isn\'t true, it isn\'t news\n\n';
 
   // the Lumen Report: [headline, body]
   const report = {
@@ -48,14 +48,14 @@
       'A sixth body was found at dawn, again with the chalk drawn round it, again in a street no Order drone had been permitted to fly over after dark.\n\n' +
       'The Office of Public Order has asked the council four times for full night authority. Four times the council has declined, on the grounds that the people of the city "are not to be watched". The people of the city are being killed.\n\n' +
       'Stay indoors after nine. Report anything unusual. Trust the Order: it is the only office in the city that is trying to count the dead.'],
-    8: ['WHAT ABNEGATION WILL NOT TELL YOU',
+    8: ['WHAT HEARTH WILL NOT TELL YOU',
       'The Hearth sector is the only part of the city where the Order may not patrol after curfew. Its streets are walked instead by volunteers in grey with lamps.\n\n' +
       'Three of the six dead lived within a mile of those streets. We ask a simple question, and we will keep asking it: what is a House protecting, when it will not let the city protect itself?'],
     9: ['FOR CONTINUITY',
-      'Today the Directorate lays before the council a short act of three clauses. The Continuity Act would (1) give the Office of Public Order emergency authority after curfew in every sector, Hearth\'s included; (2) put the city\'s rations on a single standard — one loaf, one parcel, the same for everyone; and (3) suspend the council\'s rule of unanimity while the emergency lasts.\n\n' +
+      'Today the Directorate lays before the council a short act of three clauses. The Continuity Act would (1) give the Office of Public Order emergency authority after curfew in every sector, Hearth\'s included; (2) put the city\'s rations on a single standard — one loaf, one parcel, the same for everyone; (3) suspend the council\'s rule of unanimity while the emergency lasts; and (4) authorise the Lantern House to hold a general Reading of the whole city, by lamp and by drone, "to restore calm".\n\n' +
       'None of this is new. It is what a city does when it is frightened and wants to stop being frightened. Read it. Then ask your representative why they would vote against being safe.'],
-    10: ['TO OUR FRIENDS IN DAUNTLESS',
-      'You guard the Wall. You run the night trains. You ride the Order\'s patrols when you are asked, and you are asked more every week. And still the council treats you as a pack of children to be fed and not consulted.\n\n' +
+    10: ['TO OUR FRIENDS AMONG THE WARDENS',
+      'You guard the Wall. You keep the lake lamps lit. You ride the Order\'s patrols when you are asked, and you are asked more every week. And still the council treats you as a pack of children to be fed and not consulted.\n\n' +
       'Lumen has never thought so. Courage that is not respected is wasted; courage that is organised keeps a city alive. Under the Continuity Act, the Wardens would have a voice — and a vote — on the city\'s security for the first time in its history.\n\n' +
       'Think about who has ever offered you a seat.'],
     11: ['WHEN FEAR IS REASONABLE',
@@ -77,15 +77,15 @@
 
   // the Daily Tell: [headlines (title: body, ...), a letter]
   const daily = {
-    1: [['APTITUDE DAY', 'Every sixteen-year-old in the city is tested today; results are private, and anyone who asks you yours is a fool or worse. Oathday is tomorrow at the Hub.'],
+    1: [['READING DAY', 'Every sixteen-year-old in the city is tested today; results are private, and anyone who asks you yours is a fool or worse. Oathday is tomorrow at the Hub.'],
       ['ORDER EXTENDS NIGHT PATROLS', 'Drones over the streets after nine "until further notice". Asked why, the Office of Public Order said only that citizens should stay in. Asked about the body found by the river last week, it said it does not comment on rumours. We do. It was a body.'],
-      ['AMITY AT THE GATE', 'The apple trucks come through the Wall gate at seven most mornings. Warden count them in. Tiller sing while they wait; Warden pretend not to listen.'],
+      ['TILLERS AT THE GATE', 'The apple trucks come through the Wall gate at seven most mornings. Warden count them in. Tiller sing while they wait; Warden pretend not to listen.'],
       'LETTERS: "My neighbour waters his plants at four in the morning. I have told him to his face. He says I am too honest. There is no such thing." — R., Sector 2'],
-    2: [['THE CHOOSING', 'The ceremony is at the Hub, twentieth floor, at ten. Five bowls: stones, water, earth, coals, glass. The hosting comes round the Houses in turn; this year it is Hearth\'s, which means the speech will be short and nobody will be thanked. Families sit in five sections. Transfers will be called traitors by somebody; they are not.'],
-      ['DAUNTLESS TRAFFIC WARNING', 'After the ceremony the Wardens will leave by the stairs, all of them, at a run, and then onto a moving train. Keep off the stairs. Keep off the tracks. Do not try to follow them; people have.'],
+    2: [['OATHDAY', 'The ceremony is at the Hub, twentieth floor, at ten. Five bowls: stones, water, earth, coals, glass. The hosting comes round the Houses in turn; this year it is Hearth\'s, which means the speech will be short and nobody will be thanked. Families sit in five sections. Transfers will be called traitors by somebody; they are not.'],
+      ['WARDENS TRAFFIC WARNING', 'After the ceremony the Wardens will leave by the stairs, all of them, at a run, and then onto a moving train. Keep off the stairs. Keep off the tracks. Do not try to follow them; people have.'],
       'LETTERS: "My son chose Lumen last year and wrote to me twice. The second letter was mostly footnotes. I have never been prouder or more confused." — A., Hearth sector'],
     3: [['THE APPLE LEDGER EXISTS', 'Yesterday\'s Report asked where the apples go. We asked the council. A clerk in grey handed us the stores ledger without a word: every crate, every kitchen, every signature, kept since before any of us were born. It has been in a cupboard at the Council Hall the whole time. Nobody from Lumen has ever asked to read it.'],
-      ['FENCE WATCH', 'New Warden members begin fence rotation this week. The gate locks from the outside. Nobody we asked could tell us why.'],
+      ['WALL WATCH', 'New Warden members begin fence rotation this week. The gate locks from the outside. Nobody we asked could tell us why.'],
       'LETTERS: "Lumen say the queue is forty-one minutes. I have stood in it. It is forty, and the Hearth lady at the front remembers your name." — M., Sector 4'],
     4: [['WE ASKED FOR THE SOURCE', 'The Report printed claims about Councillor Hayes\'s household this morning. Teller wrote to the Directorate asking who the neighbours were. The Directorate declined to say. A claim with no name behind it is a rumour wearing a tie.'],
       ['VISITING DAY SET', 'House compounds will open to families on the first Sunday after novitiate begins. Lumen has said Hearth visitors will not be admitted to its compound this year. It did not say why. We will ask again.'],
@@ -100,13 +100,13 @@
       ['CURFEW', 'Nine o\'clock, every sector. Warden exempt on duty. Hearth volunteers walk their own streets with lamps; the Order would like them not to.'],
       'LETTERS: "Six. Six people. Will somebody in authority please say a single true sentence about it." — the whole office, Register Hall'],
     8: [['THE ORDER HAS NO WARRANT', 'A Teller tribunal heard yesterday from three families whose homes were searched after curfew. No warrants were shown. The Order says the emergency is its warrant. The tribunal said there is no emergency in law until the council declares one. The council has not.'],
-      ['ABNEGATION LAMPS', 'The grey volunteers who walk the Hearth sector at night are not a patrol. They carry lamps and bread and walk people home. Nobody has been hurt in their streets this year.'],
+      ['HEARTH LAMPS', 'The grey volunteers who walk the Hearth sector at night are not a patrol. They carry lamps and bread and walk people home. Nobody has been hurt in their streets this year.'],
       'LETTERS: "Lumen say they want to count the dead. Then count them out loud, with names." — R.M., Teller tribunal'],
     9: [['THE CONTINUITY ACT, IN PLAIN WORDS', 'Clause one: the Order may enter any house after curfew. Clause two: everybody eats the same bread, from the same ovens, which the Directorate will supervise. Clause three: the council stops needing to agree. That is the whole Act. We printed it in full on page two so you do not have to take anyone\'s word for it, including ours.'],
       ['A QUESTION ABOUT BREAD', 'Why does an act about a murderer say anything about bread?'],
       'LETTERS: "I have read clause two four times and it gets worse every time." — Tiller farmer, name withheld at her request'],
-    10: [['DAUNTLESS WILL NOT SAY', 'Asked whether the Warden leadership supports the Continuity Act, a Warden leader told this paper: "Warden doesn\'t do speeches." Asked whether that was a yes, she said, "It\'s a door," and closed it.'],
-      ['FENCE', 'Two Tiller trucks were held at the gate for six hours yesterday while their crates were opened "for inspection". The apples were fine. The Tillers were not, by the end.'],
+    10: [['WARDENS WILL NOT SAY', 'Asked whether the Warden leadership supports the Continuity Act, a Warden leader told this paper: "The Wardens don\'t do speeches." Asked whether that was a yes, she said, "It\'s a door," and closed it.'],
+      ['WALL', 'Two Tiller trucks were held at the gate for six hours yesterday while their crates were opened "for inspection". The apples were fine. The Tillers were not, by the end.'],
       'LETTERS: "My daughter is a Warden now. She used to tell me everything. Now she tells me she can\'t say." — B., the Tellers'],
     11: [['NOT SEEN SINCE', 'We have been keeping a list. People between sixteen and thirty, from every House, reported by their families as not seen for more than three days since the spring. It is longer than six. It is longer than six by a great deal. We are printing the names on page three and we will keep printing them.'],
       ['THE HEARING', 'The council hears the Continuity Act tomorrow. The chamber is open to the public. The Tellers will be there with pencils.'],

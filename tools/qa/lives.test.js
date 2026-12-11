@@ -91,7 +91,7 @@ L.run('the city\'s people: homes, work and a day by the clock', async (p, T, err
   T.log(day.routine.join(' · '));
   T.ok(day.metroLegs >= 5, day.metroLegs + ' trips by the Circle Line today (the long ones)');
 
-  // ---- the day, in the street: the Lumen sector by Wells station, fast-forwarded half an hour at a time ----
+  // ---- the day, in the street: the Lumen sector by Wick station, fast-forwarded half an hour at a time ----
   // (two streets, both looked at each half hour: the offices west of Jubilee, and a street with a stall on it)
   // (and wherever a stall has its seller: the outdoor work's to be seen at one; which stalls the city has varies with its size)
   const spot = await ev(() => LV.pave(210, 290)), spot2 = await ev(() => { const lv = LV.lv(), v = lv.venues.find((q) => /stall/.test(q.kind) && lv.pop.some((p) => p.job && p.job.venue === q)); return v ? LV.pave(v.x, v.z) : LV.pave(244, 262); }), downtown = await ev(() => LV.pave(98, 352));
@@ -116,7 +116,7 @@ L.run('the city\'s people: homes, work and a day by the clock', async (p, T, err
     if (r.tags.social) sawSocial++;
     if (r.tags.homeward) sawHomeward++;
   }
-  T.ok(maxDrawn >= 8 && maxDrawn <= 22, 'by Wells through the day: up to ' + maxDrawn + ' of them drawn near you at once');
+  T.ok(maxDrawn >= 8 && maxDrawn <= 22, 'by Wick through the day: up to ' + maxDrawn + ' of them drawn near you at once');
   T.ok(sawCommute >= 3 && sawWork >= 1 && sawSocial >= 2 && sawHomeward >= 2, 'seen in the street on their way to work (' + sawCommute + '), at work (' + sawWork + '), out in the evening (' + sawSocial + '), going home (' + sawHomeward + ') — ' + outOfDoor + ' just out of a door');
   T.ok(!bad.length, 'nobody stands in a building or in the road, nobody NaN, all day', bad.slice(0, 8));
   // across the city, by day and evening

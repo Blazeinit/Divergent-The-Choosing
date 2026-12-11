@@ -2,7 +2,7 @@
    OATHBOUND — the score out in the city: it follows where you are and what's
    happening. Each sector its own bed (js/engine/audio.js progressions c_*):
    plain and open in Hearth's streets, bright among Lumen's glass, wide
-   by the Mart, drums in the Warden sector, low in the ruins and the outer
+   by the Hall, drums in the Warden sector, low in the ruins and the outer
    wards; slower after dark; lower in a storm; and the drums the moment the
    Order is after you. Only in the city, only while you're free to walk about
    (a chapter, an activity or a scene keeps its own music). Settings → Adaptive

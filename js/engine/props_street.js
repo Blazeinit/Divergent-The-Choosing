@@ -119,7 +119,7 @@
       const m = ctx.M(k % 2 ? 'metal_painted' : 'plastic');
       B.box(m, x, 0.3, 0, 0.5, 0.75, 0.45);
       B.box(ctx.M('metal_dark'), x, 0, 0, 0.42, 0.3, 0.38);
-      B.panel(signMat('news|' + k, k % 2 ? 'THE TRUTH\nCANDOR DAILY' : 'FACTION\nBULLETIN', { w: 96, h: 64, bg: k % 2 ? '#111111' : '#e0dcd0', color: k % 2 ? '#f0f0f0' : '#202020', size: 12 }), x, 0.78, 0.23, 0.4, 0.25);
+      B.panel(signMat('news|' + k, k % 2 ? 'THE TRUTH\nCANDOR DAILY' : 'HOUSE\nBULLETIN', { w: 96, h: 64, bg: k % 2 ? '#111111' : '#e0dcd0', color: k % 2 ? '#f0f0f0' : '#202020', size: 12 }), x, 0.78, 0.23, 0.4, 0.25);
     }
     ctx.collide(-n * 0.28, -0.24, n * 0.28, 0.24, { y1: 1.05, camera: false });
   });

@@ -1,22 +1,22 @@
 /* ==========================================================================
-   OATHBOUND — Capture the Flag: the night game at the old pier
+   OATHBOUND — the Lantern Raid: the night game at the old pier
    The night of Day 3, the class rides the train out to the dead fairground
-   at the end of Lake Street, where the old Ferris wheel stands on its pier
-   out in the marsh. Two teams: Mark Rivera's and Shay Morrow's. Paint
+   at the end of Shore Street, where the Old Light stands on its pier
+   out in the marsh. Two teams: Mark Rivera's and Shay Morrow's. Chalk
    markers that sting like a bee and numb the arm for an hour. Shay's team
-   hides its flag somewhere in the fairground; Mark's keeps its own on the
-   pier, under the wheel. Somebody has to get high enough to see.
+   hides its lantern somewhere in the fairground; Mark's keeps its own on the
+   pier, under the Old Light. Somebody has to get high enough to see.
 
    The place is the real one (the same coordinates as the city's: the jetty,
-   the pier and the wheel are built by the same code, js/game/waterfront.js,
+   the pier and the Old Light are built by the same code, js/game/waterfront.js,
    and the climb is its climb), with the fairground on the shore around it
    the way it is at night: a carousel with no horses left, the bumper-car
    pavilion, a coaster that ends in mid-air, containers, ticket booths.
 
-   Teams have roles: guards stay on their flag, raiders go for the other
+   Teams have roles: guards stay on their lantern, raiders go for the other
    one by the jetty or the old causeway through the reeds, Mark goes where
    you go. Anyone hit is out: they walk back to their own end with their
-   hands up and come back in a while. Take their flag and it's over; let
+   hands up and come back in a while. Take their lantern and it's over; let
    them reach yours and it's over the other way.
 
      DV.CTF.district(dt)   the compound's side: Mark's call at dinner, the train at 21:00 (Day 3)
@@ -36,7 +36,7 @@
   // the shore (the fairground) and the ways out over the water
   const SHORE = [348, 36, 417, 132];
   const LINK = [409, 104.5, 417.5, 109.5]; // (shore to the landing)
-  const OURS = 0x46d8ff, THEIRS = 0xff8a2a; // the paint
+  const OURS = 0x46d8ff, THEIRS = 0xff8a2a; // the chalk
   const SPOTS = { pavilion: [365, 112], coaster: [357, 58], carousel: [380, 84] };
   const SPOT_NAMES = { pavilion: 'in the bumper-car pavilion', coaster: 'under the end of the coaster', carousel: 'on the carousel' };
 
@@ -49,7 +49,7 @@
       P.inR(x, z, [P.STEPS[0] - 1, P.STEPS[1], P.STEPS[2] + 1.5, P.STEPS[3]], 0.3) || P.onPier(x, z, 0.6) || P.inR(x, z, P.LAND, 0.25) || (causeway && P.inR(x, z, causeway, 0.15));
   }
   DV.Zones.define('ctf_pier', {
-    name: 'The Old Pier', region: 'The fairground at the end of Lake Street · night',
+    name: 'The Old Pier', region: 'The fairground at the end of Shore Street · night',
     chapter: true, noDiscover: true,
     bounds: { x0: 340, z0: 24, x1: 480, z1: 150 },
     buildingHeight: 1,
@@ -100,20 +100,20 @@
       // where you can stand: the shore, the jetty, the pier (its deck 1.15 m up), the steps between
       zone.walkable = walkable;
       zone.groundAt = (x, z) => (P.inR(x, z, P.STEPS, -0.05) ? P.stepY(x) : P.onPier(x, z, -0.2) ? P.PIER.top : 0);
-      // the flags, glowing in the dark the way the paint does
+      // the lanterns, glowing in the dark the way the chalk does
       zone.flags = {};
       for (const [team, col] of [['ours', OURS], ['theirs', THEIRS]]) {
         const g = new THREE.Group();
         const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.6, 6), new THREE.MeshBasicMaterial({ color: 0x9a9a9a, fog: true })); pole.position.y = 1.3; g.add(pole);
         const cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.55, 6, 2), new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide, fog: false })); cloth.position.set(0.47, 2.25, 0); g.add(cloth);
         const glow = new THREE.Mesh(new THREE.SphereGeometry(1.4, 10, 8), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); glow.position.y = 2.1; g.add(glow);
-        // and a column of light over it, the way the paint glows: you can see it from the top of the wheel
+        // and a column of light over it, the way the chalk glows: you can see it from the top of the Old Light
         const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.6, 16, 8, 1, true), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
         beam.position.y = 8; g.add(beam);
         ctx.add(g);
         zone.flags[team] = { g, cloth, glow, beam };
       }
-      // the paint: every ball in flight in one mesh, every splat on the ground in another
+      // the chalk: every ball in flight in one mesh, every splat on the ground in another
       const ballGeo = new THREE.SphereGeometry(0.05, 6, 4);
       const balls = new THREE.InstancedMesh(ballGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false }), 48);
       balls.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(48 * 3), 3);
@@ -183,7 +183,7 @@
   const nearestNode = (N, x, z) => { let best = null, bd = 1e9; for (const k in N) { const d = Math.hypot(N[k][0] - x, N[k][1] - z); if (d < bd) { bd = d; best = k; } } return best; };
 
   /* ------------------------------ the game ------------------------------ */
-  // the paint league's regulars (original to this game): eight names, two squads a night
+  // the chalk league's regulars (original to this game): eight names, two squads a night
   const LEAGUE_NAMES = ['Tess Kane', 'Rook Adeyemi', 'Mags Delano', 'Hollis Grieve', 'Juno Strand', 'Cass Morrow', 'Dex Varela', 'Ines Calder', 'Theo Marsh', 'Pip Ortega'];
   const LEAGUE_I = {
     nameOf(id) { if (id === 'player') return (DV.State.data.story && DV.State.data.story.dauntlessName) || DV.State.data.player.name; const k = +String(id).replace('lg_', ''); return (CTF.lg && CTF.lg.names[k]) || 'A member'; },
@@ -215,7 +215,7 @@
       }
       if (s.called && !s.missed && m >= T('21:25')) {
         s.missed = true;
-        DV.Quests.fail('capture_flag', 'The train left at nine without you. The class came back after midnight, soaked in paint and loud about it.');
+        DV.Quests.fail('capture_flag', 'The train left at nine without you. The class came back after midnight, white with chalk-shot and loud about it.');
       }
     },
     waitStop(now) {
@@ -227,7 +227,7 @@
       if (opts.then !== 'ctf_back') return;
       const s = this.st();
       DV.StageOne.after(2.0, () => {
-        DV.UI.subtitle('', s.won ? '[The whole class comes down the passage soaked in blue paint, still shouting. Somebody has the orange flag round their neck like a scarf.]' : '[The class comes down the passage in twos and threes, orange paint on everybody, nobody talking much.]', 6);
+        DV.UI.subtitle('', s.won ? '[The whole class comes down the passage white with blue chalk-shot, still shouting. Somebody has the orange lantern round their neck like a scarf.]' : '[The class comes down the passage in twos and threes, orange chalk on everybody, nobody talking much.]', 6);
         DV.Save.write('auto');
       });
     },
@@ -247,7 +247,7 @@
       if (!DV.Quests.started('capture_flag')) DV.Quests.start('capture_flag');
       DV.Chapter.start('ctf', { instant: true, step: o.play ? 'play' : undefined });
     },
-    /* ---- the paint league: after novitiate, in the evenings, on the same pier (Act II, before the sweeps) ---- */
+    /* ---- the chalk league: after novitiate, in the evenings, on the same pier (Act II, before the sweeps) ---- */
     lg: null,
     // who's who: the novitiate's class, or, in a league game, the league's members
     I() { return this.lg ? LEAGUE_I : DV.Initiation; },
@@ -274,7 +274,7 @@
     },
   };
 
-  /* ------------------------------ the paint ------------------------------ */
+  /* ------------------------------ the chalk ------------------------------ */
   function fire(Ch, from, dir, team, by) {
     Ch.balls.push({ x: from.x, y: from.y, z: from.z, vx: dir.x * 30, vy: dir.y * 30 + 0.4, vz: dir.z * 30, team, by, t: 0 });
     DV.Audio.play('paint', { x: from.x, z: from.z, volume: by === 'player' ? 0.9 : 0.6 });
@@ -297,7 +297,7 @@
       b.vy -= 3.5 * dt;
       b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
       let hit = false;
-      // people in the way (yours count: friendly paint is still paint, but the referee doesn't count it)
+      // people in the way (yours count: friendly chalk is still chalk, but the referee doesn't count it)
       const test = (x, z, y0) => { const dx = b.x - x, dz = b.z - z; return dx * dx + dz * dz < 0.16 && b.y > y0 + 0.15 && b.y < y0 + 1.9; };
       for (const a of Ch.players) {
         if (a.out || a.team === b.team) continue;
@@ -399,13 +399,13 @@
         break;
       }
       case 'raid': {
-        // over the jetty or the causeway (each raider has his way), to the flag under the wheel
+        // over the jetty or the causeway (each raider has his way), to the lantern under the Old Light
         if (Math.hypot(a.x - N.flagO[0], a.z - N.flagO[1]) < 1.6) { Ch.lose(a); return; }
         go('flagO', 2.8);
         break;
       }
       case 'push': {
-        // ours: across to the fairground, then (once somebody has seen it) at their flag
+        // ours: across to the fairground, then (once somebody has seen it) at their lantern
         const target = Ch.spotted ? Ch.flagNode : 'g';
         if (Math.hypot(a.x - N[target][0], a.z - N[target][1]) > 3) go(target, 2.6); else a.action = 'guard';
         break;
@@ -423,7 +423,7 @@
   /* ------------------------------ the chapter ------------------------------ */
   DV.Chapter.define('ctf', {
     zone: 'ctf_pier',
-    title: 'CAPTURE THE FLAG\nDAY 3 · NIGHT',
+    title: 'THE LANTERN RAID\nDAY 3 · NIGHT',
     day: 3, time: '21:40',
     start(Ch, zone, opts) {
       Ch.zone = zone; Ch.N = nodes(); Ch.balls = []; Ch.players = [];
@@ -439,9 +439,9 @@
       zone.wheelLights.visible = true;
       DV.Audio.setMusic('ctf');
       if (DV.Quests.started('capture_flag')) DV.Quests.tracked = 'capture_flag';
-      // a little HUD of our own: the flags, the tags, the clock
+      // a little HUD of our own: the lanterns, the tags, the clock
       Ch.A = { announce: (t, secs, kind) => DV.Activity.announce.call({ hud: Ch.hud, _annT: null }, t, secs, kind) };
-      Ch.hud = U.el('div', 'ctf-hud', '<div class="ctf-box"><div class="ctf-t">CAPTURE THE FLAG</div><div class="ctf-l"></div></div><div class="ctf-cross hidden"><i></i></div>', DV.UI.root);
+      Ch.hud = U.el('div', 'ctf-hud', '<div class="ctf-box"><div class="ctf-t">THE LANTERN RAID</div><div class="ctf-l"></div></div><div class="ctf-cross hidden"><i></i></div>', DV.UI.root);
       Ch.addObject({ dispose: () => { if (Ch.hud) Ch.hud.remove(); Ch.hud = null; DV.Player.pinned = false; DV.Player.moveScale = 1; DV.Game.camera.fov = DV.Config.CAMERA.fov; DV.Game.camera.updateProjectionMatrix(); } });
       Ch.gun = DV.Arms.marker(); DV.Arms.tint(Ch.gun, [0.5, 0.55, 0.7]); DV.Game.scene.add(Ch.gun);
       // first person: your own arms round the marker (your skin, your sleeves), drawn in front of the camera
@@ -468,7 +468,7 @@
       for (const a of [mark, shay]) a.model.root.visible = false;
       const kids = T2.ours.concat(T2.theirs).map((id, i) => { const n = DV.NPCs.get(id); const a = Ch.actor({ id, name: I.nameOf(id), app: n ? n.appearance() : DV.DauntlessCast.member(i), x: 366 + i * 1.5, z: 40.5 + (i % 2) * 0.8, rot: Math.PI, action: 'idle' }); a.model.root.visible = false; return a; });
       Ch.seq([
-        () => { DV.UI.narrate('CAPTURE THE FLAG\nDAY 3 · 21:40', 3.6); return 2.6; },
+        () => { DV.UI.narrate('THE LANTERN RAID\nDAY 3 · 21:40', 3.6); return 2.6; },
         () => Ch.train.position.x > 330,
         () => { Ch.shot([382, 2.2, 45], [376, 1.4, 34], false); return 0; },
         () => Ch.train.position.x > 368,
@@ -486,7 +486,7 @@
         () => { Ch.say(mark, 'Small is hard to hit. [Then the rest, fast:] ' + T2.ours.map((id) => I.first(id)).join(', ') + '.', 3.6); return 3.8; },
         () => { Ch.shot([384, 3.2, 41], [370, 1.2, 66], false); Ch.say(shay, 'We go first. Count to two hundred, then come and lose.', 3.2); for (const [i, a] of [shay].concat(kids.slice(T2.ours.length)).entries()) a.run([[376 + i * 1.2, 52], [370 + i * 2, 70]]); return 3.4; },
         () => { Ch.say(mark, 'Markers. They sting. Don\'t shoot each other on purpose.', 3); DV.Audio.play('reload', { volume: 0.8 }); return 3.2; },
-        () => { Ch.say(mark, 'Our flag goes on the pier, under the wheel. Out along the jetty. Move.', 3.2); return 3.0; },
+        () => { Ch.say(mark, 'Our lantern goes on the pier, under the Old Light. Out along the jetty. Move.', 3.2); return 3.0; },
         () => { DV.UI.fade(1, 900).then(() => { Ch.cut(false); this.play(Ch, zone); DV.UI.fade(0, 1200); }); },
       ], 'train');
     },
@@ -509,13 +509,13 @@
       T2.theirs.forEach((id, i) => mk(id, I.nameOf(id), app(id, i + 4), 'theirs', i === 1 ? 'guard' : 'raid', i === 1 ? [fs[0] - 2, fs[1] - 1.5] : [N.west[0] + i, N.west[1] + i], i === 1 ? { post: Ch.flagNode, watch: N.g } : { avoid: i === 2 ? 'j1' : 'l1' }));
       Ch.t0 = Ch.t; Ch.limit = 9 * 60;
       if (ended) { Ch.over = true; return; }
-      // the wheel's ladder: up, to see the whole fairground
+      // the Old Light's ladder: up, to see the whole fairground
       const L = zone.ladder;
       Ch.wheel = { ladder: L, topMin: 3, lookAt: [fs[0], 2.0, fs[1]], lookFrom: 3.0, onTop: () => this.top(Ch), onDown: () => { Ch.climbing = false; Ch.mark.model.root.visible = true; } };
-      Ch.interact({ id: 'ctf_climb', kind: 'action', x: L.foot[0] - L.out[0] * 0.6, y: W().PIER.top + 1.2, z: L.foot[2] - L.out[1] * 0.6, radius: 1.9, label: 'Climb the wheel', name: 'The Ferris wheel (ladder)', cond: () => !Ch.over && !Ch.wheel.climb && !Ch.youOut, onUse: () => this.climb(Ch) });
-      Ch.interact({ id: 'ctf_take', kind: 'action', x: fs[0], y: 1.2, z: fs[1], radius: 1.8, label: 'Take the flag', name: 'Their flag', cond: () => !Ch.over && !Ch.youOut, onUse: () => this.take(Ch) });
-      Ch.after(1.2, () => Ch.say(Ch.mark, 'Two on the flag. The rest of you, with me. And somebody — we need eyes. Somebody high up.', 4.2));
-      Ch.after(6, () => { Ch.say(Ch.mark, '[He looks up at the wheel, and then at you.] Can you climb?', 2.6); qObj('capture_flag', 'meet', 'done', 'You rode the train out to the old pier.'); DV.Quests.activate('capture_flag', 'climb'); });
+      Ch.interact({ id: 'ctf_climb', kind: 'action', x: L.foot[0] - L.out[0] * 0.6, y: W().PIER.top + 1.2, z: L.foot[2] - L.out[1] * 0.6, radius: 1.9, label: 'Climb the Old Light', name: 'The lighthouse (ladder)', cond: () => !Ch.over && !Ch.wheel.climb && !Ch.youOut, onUse: () => this.climb(Ch) });
+      Ch.interact({ id: 'ctf_take', kind: 'action', x: fs[0], y: 1.2, z: fs[1], radius: 1.8, label: 'Take the lantern', name: 'Their lantern', cond: () => !Ch.over && !Ch.youOut, onUse: () => this.take(Ch) });
+      Ch.after(1.2, () => Ch.say(Ch.mark, 'Two on the lantern. The rest of you, with me. And somebody — we need eyes. Somebody high up.', 4.2));
+      Ch.after(6, () => { Ch.say(Ch.mark, '[He looks up at the Old Light, and then at you.] Can you climb?', 2.6); qObj('capture_flag', 'meet', 'done', 'You rode the train out to the old pier.'); DV.Quests.activate('capture_flag', 'climb'); });
     },
     climb(Ch) {
       Ch.climbing = true;
@@ -526,13 +526,13 @@
     top(Ch) {
       if (!Ch.spotted) {
         Ch.spotted = true;
-        qObj('capture_flag', 'climb', 'done', 'From the top of the wheel you saw their flag, ' + SPOT_NAMES[CTF.st().flag] + '.');
+        qObj('capture_flag', 'climb', 'done', 'From the top of the Old Light you saw their lantern, ' + SPOT_NAMES[CTF.st().flag] + '.');
         DV.Quests.activate('capture_flag', 'flag');
         CTF.st().climbed = true;
-        DV.Stats.addXP(40, 'Climbed the wheel in the dark');
+        DV.Stats.addXP(40, 'Climbed the Old Light in the dark');
       }
-      setTimeout(() => DV.UI.subtitle('', '[The whole city, dark inside the Wall. And down in the fairground, a smear of orange light: their flag, ' + SPOT_NAMES[CTF.st().flag] + '. Two of them guarding it.]', 6), 1400);
-      setTimeout(() => DV.UI.subtitle('Mark Rivera', '[From the rung below, quiet, nearly smiling:] See it? Good. Now get down before I have to explain to Dana how I lost you off a Ferris wheel.', 5.5), 7600);
+      setTimeout(() => DV.UI.subtitle('', '[The whole city, dark inside the Wall. And down in the fairground, a smear of orange light: their lantern, ' + SPOT_NAMES[CTF.st().flag] + '. Two of them guarding it.]', 6), 1400);
+      setTimeout(() => DV.UI.subtitle('Mark Rivera', '[From the rung below, quiet, nearly smiling:] See it? Good. Now get down before I have to explain to Dana how I lost you off a lighthouse.', 5.5), 7600);
     },
     take(Ch) {
       if (Ch.over) return;
@@ -558,7 +558,7 @@
       for (const a of Ch.players) if (a.team === 'theirs') { a.queue = []; a.engaged = null; a.action = 'arms_crossed'; }
       if (how !== 'you') { Ch.giver.place(fs[0] + 0.6, fs[1] + 0.6); Ch.giver.action = 'cheer'; }
       Ch.zone.flags.theirs.g.visible = false;
-      DV.UI.narrate('FLAG TAKEN\n' + who.toUpperCase(), 3);
+      DV.UI.narrate('LANTERN TAKEN\n' + who.toUpperCase(), 3);
       Ch.seq([
         () => 3.2,
         () => { Ch.say(Ch.mark, how === 'you' ? '[He reaches you, takes one look, and laughs out loud — the first time anyone has heard it.] Who told you to climb that fast?' : '[He watches you hand it over. Later, he\'ll mention it: you were closest, and you didn\'t take it.] Good game.', 4.6); return 4.8; },
@@ -578,7 +578,7 @@
       DV.Audio.play('whistle', { volume: 1 });
       if (a) { a.action = 'cheer'; Ch.say(a, a.id === 'd_josh' ? 'HA! Under your nose, Rivera!' : 'Got it! It\'s ours!', 3); }
       Ch.zone.flags.ours.g.visible = false;
-      DV.UI.narrate('YOUR FLAG IS GONE', 3);
+      DV.UI.narrate('YOUR LANTERN IS GONE', 3);
       Ch.seq([
         () => 3.2,
         () => { Ch.say(Ch.mark, 'That\'s the game. [He doesn\'t say whose fault. He doesn\'t have to.] Train. Everyone.', 3.6); return 3.8; },
@@ -590,12 +590,12 @@
       L.played++; if (won) { L.won++; L.streak++; L.best = Math.max(L.best, L.streak); } else { L.lost++; L.streak = 0; }
       if (won && mine) L.flags++;
       const pay = won ? 20 + (mine ? 10 : 0) : 5;
-      DV.Wallet.add(pay, 'the paint league');
-      DV.Stats.addXP(won ? 60 : 25, 'The paint league');
+      DV.Wallet.add(pay, 'the chalk league');
+      DV.Stats.addXP(won ? 60 : 25, 'The chalk league');
       DV.Stats.practice('athletics', 1);
       if (won) DV.Reputation.add('dauntless', 1);
       DV.Events.emit('ctf:league', { won, mine, played: L.played });
-      Ch.banner(won ? 'THE PAINT LEAGUE · WON' : 'THE PAINT LEAGUE · LOST', (won ? (mine ? 'YOU TOOK THEIR FLAG' : 'A WIN FOR THE SQUAD') : 'BETTER LUCK NEXT TIME') + ' · ' + L.won + '–' + L.lost + (L.streak > 1 ? ' · ' + L.streak + ' IN A ROW' : ''), 'Click or press any key to catch the train back', () => {
+      Ch.banner(won ? 'THE CHALK LEAGUE · WON' : 'THE CHALK LEAGUE · LOST', (won ? (mine ? 'YOU TOOK THEIR LANTERN' : 'A WIN FOR THE SQUAD') : 'BETTER LUCK NEXT TIME') + ' · ' + L.won + '–' + L.lost + (L.streak > 1 ? ' · ' + L.streak + ' IN A ROW' : ''), 'Click or press any key to catch the train back', () => {
         CTF.lg = null;
         DV.District.enter('dauntless', { spawn: [24.5, -11.5, Math.PI], fadeOut: 1400 });
       });
@@ -608,15 +608,15 @@
       // the board: the winning side does well out of it, you a little more
       const T2 = CTF.teams();
       if (I && I.award) {
-        for (const id of (won ? T2.ours : T2.theirs)) I.award(id, 60, 'Capture the flag');
-        I.award('player', (won ? 60 : 15) + (s.flagBy === 'you' ? 40 : 0) + (s.climbed ? 20 : 0) + Math.min(5, Ch.score.mine) * 6, 'Capture the flag' + (won ? ', won' : ', lost'));
+        for (const id of (won ? T2.ours : T2.theirs)) I.award(id, 60, 'Capture the lantern');
+        I.award('player', (won ? 60 : 15) + (s.flagBy === 'you' ? 40 : 0) + (s.climbed ? 20 : 0) + Math.min(5, Ch.score.mine) * 6, 'Capture the lantern' + (won ? ', won' : ', lost'));
       }
-      qObj('capture_flag', 'flag', won ? 'done' : 'failed', won ? (s.flagBy === 'you' ? 'You took their flag yourself.' : 'You let a teammate take their flag.') : 'They got to your flag first.');
+      qObj('capture_flag', 'flag', won ? 'done' : 'failed', won ? (s.flagBy === 'you' ? 'You took their lantern yourself.' : 'You let a teammate take their lantern.') : 'They got to your lantern first.');
       DV.Quests.complete('capture_flag', won ? 'won' : 'lost');
       if (s.flagBy === 'gave' && Ch.giver) DV.Reputation.addRel(Ch.giver.id, 10);
       DV.Reputation.addRel('d_mark', won ? 6 : 2, true);
-      DV.Stats.addXP(won ? 90 : 40, 'Capture the flag');
-      Ch.banner(won ? 'CAPTURE THE FLAG · WON' : 'CAPTURE THE FLAG · LOST', (won ? (s.flagBy === 'you' ? 'YOU TOOK THEIR FLAG' : 'YOU LET ' + Ch.giver.name.toUpperCase() + ' TAKE IT') : 'THEY REACHED YOURS') + ' · ' + Ch.score.mine + ' TAGGED · OUT ' + Ch.score.timesOut + '×', 'Click or press any key · the train home', () => {
+      DV.Stats.addXP(won ? 90 : 40, 'Capture the lantern');
+      Ch.banner(won ? 'THE LANTERN RAID · WON' : 'THE LANTERN RAID · LOST', (won ? (s.flagBy === 'you' ? 'YOU TOOK THEIR LANTERN' : 'YOU LET ' + Ch.giver.name.toUpperCase() + ' TAKE IT') : 'THEY REACHED YOURS') + ' · ' + Ch.score.mine + ' TAGGED · OUT ' + Ch.score.timesOut + '×', 'Click or press any key · the train home', () => {
         DV.District.enter('dauntless', { day: 3, time: '23:40', spawn: [24.5, -11.5, Math.PI], fadeOut: 1400, then: 'ctf_back' });
       });
     },
@@ -629,7 +629,7 @@
         Ch.train.position.x += Ch.trainV * dt;
         if (Ch.train.position.x > 560) Ch.train.visible = false;
       }
-      // the flags wave
+      // the lanterns wave
       const t = Ch.t;
       for (const k in zone.flags) { const f = zone.flags[k]; f.cloth.rotation.y = Math.sin(t * 2 + (k === 'ours' ? 1 : 0)) * 0.25; f.glow.material.opacity = 0.1 + Math.sin(t * 3) * 0.03; f.beam.material.opacity = (Ch.climbing ? 0.3 : 0.08) + Math.sin(t * 2.2) * 0.03; }
       if (Ch.wheel && Ch.wheel.climb) DV.Waterfront.climbStep(Ch.wheel, dt);
@@ -638,13 +638,13 @@
       for (const a of Ch.players) {
         if (!Ch.over) think(Ch, a, dt);
         else { a.y = zone.groundAt(a.x, a.z); a.sync(); }
-        // paint shows: the tagged are lit up in the other side's colour
+        // chalk shows: the tagged are lit up in the other side's colour
         if (a.out) { const c = new THREE.Color(a.team === 'ours' ? THEIRS : OURS); a.model.setTint(0.5 + c.r * 0.9, 0.5 + c.g * 0.9, 0.5 + c.b * 0.9); }
       }
       if (Ch.over) { this.hud(Ch); return; }
       // you, out: the arm comes back, and you walk back to the pier
       if (Ch.youOut) {
-        // (out: the camera comes back over your shoulder, so you can see the paint on you)
+        // (out: the camera comes back over your shoulder, so you can see the chalk on you)
         if (G.rig.mode === 'fps') { G.rig.follow(true); this.fov(null); }
         if (Ch.vm) { Ch.vm.visible = false; Ch.gun.visible = true; }
         Ch.outT += dt;
@@ -726,8 +726,8 @@
         flash.opacity = 0.6;
         Ch.kick = 1;
       }
-      // spotted the flag without the wheel: walk close enough and you see it anyway
-      if (!Ch.spotted && Math.hypot(P.x - Ch.flagSpot[0], P.z - Ch.flagSpot[1]) < 14) { Ch.spotted = true; qObj('capture_flag', 'climb', 'done', 'You found their flag on foot.'); DV.Quests.activate('capture_flag', 'flag'); Ch.say(Ch.mark, 'There. Orange. Go!', 2); }
+      // spotted the lantern without the Old Light: walk close enough and you see it anyway
+      if (!Ch.spotted && Math.hypot(P.x - Ch.flagSpot[0], P.z - Ch.flagSpot[1]) < 14) { Ch.spotted = true; qObj('capture_flag', 'climb', 'done', 'You found their lantern on foot.'); DV.Quests.activate('capture_flag', 'flag'); Ch.say(Ch.mark, 'There. Orange. Go!', 2); }
       // out of time
       if (Ch.t - Ch.t0 > Ch.limit) { this.lose(Ch, null); }
       this.hud(Ch);
@@ -743,20 +743,20 @@
       if (!Ch.hud) return;
       const left = Math.max(0, Math.round(Ch.limit - (Ch.t - (Ch.t0 || Ch.t))));
       const out = (team) => Ch.players.filter((a) => a.team === team && a.out).length;
-      const html = 'Their flag: <b>' + (Ch.spotted ? SPOT_NAMES[CTF.st().flag] : 'somewhere in the fairground') + '</b><br>Tagged by you: <b>' + Ch.score.mine + '</b> · Out: ours ' + out('ours') + ', theirs ' + out('theirs') + '<br>' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') + (Ch.youOut ? ' · <span class="bad">YOU\'RE OUT</span>' : '') + (Ch.fps ? '<div class="k"><b>LMB</b> fire · <b>RMB</b> zoom · <b>V</b> over the shoulder</div>' : '<div class="k">hold <b>RMB</b> aim · <b>LMB</b> fire · <b>V</b> first person</div>');
+      const html = 'Their lantern: <b>' + (Ch.spotted ? SPOT_NAMES[CTF.st().flag] : 'somewhere in the fairground') + '</b><br>Tagged by you: <b>' + Ch.score.mine + '</b> · Out: ours ' + out('ours') + ', theirs ' + out('theirs') + '<br>' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') + (Ch.youOut ? ' · <span class="bad">YOU\'RE OUT</span>' : '') + (Ch.fps ? '<div class="k"><b>LMB</b> fire · <b>RMB</b> zoom · <b>V</b> over the shoulder</div>' : '<div class="k">hold <b>RMB</b> aim · <b>LMB</b> fire · <b>V</b> first person</div>');
       const l = Ch.hud.querySelector('.ctf-l');
       if (l._h !== html) { l._h = html; l.innerHTML = html; }
     },
   });
 
-  /* ------------------------------ the flag: yours, or theirs ------------------------------ */
+  /* ------------------------------ the lantern: yours, or theirs ------------------------------ */
   DV.DialogueDB.add('ctf_flag', {
     entry: 'start',
     nodes: {
       start: {
-        text: () => '[The flag is right there, glowing. ' + DV.Chapter.giver.name + ' is a step behind you, breathing hard, staring at it.]',
+        text: () => '[The lantern is right there, glowing. ' + DV.Chapter.giver.name + ' is a step behind you, breathing hard, staring at it.]',
         choices: [
-          { text: '(Take it. You climbed the wheel for this.)', end: true, effect: () => setTimeout(() => DV.Chapter.script.win(DV.Chapter, 'you'), 50) },
+          { text: '(Take it. You climbed the Old Light for this.)', end: true, effect: () => setTimeout(() => DV.Chapter.script.win(DV.Chapter, 'you'), 50) },
           { text: () => '"Go on. You take it, ' + CTF.I().first(DV.Chapter.giver.id) + '."', end: true, effect: () => setTimeout(() => DV.Chapter.script.win(DV.Chapter, 'gave'), 50) },
         ],
       },
@@ -765,16 +765,16 @@
 
   /* ------------------------------ the quest ------------------------------ */
   DV.QuestDB.add({
-    id: 'capture_flag', title: 'Capture the Flag', type: 'side', giver: 'd_mark',
-    summary: 'A Warden tradition: two teams, paint markers, the old fairground at the end of Lake Street at night. Find their flag before they find yours.',
+    id: 'capture_flag', title: 'the Lantern Raid', type: 'side', giver: 'd_mark',
+    summary: 'A Warden tradition: two teams, chalk markers, the old fairground at the end of Shore Street at night. Find their lantern before they find yours.',
     startText: 'Mark Rivera: "Training Passage, nine o\'clock. Wear black."',
     objectives: [
       { id: 'meet', text: 'Be by the Training Passage at nine for the train (Day 3)', target: { x: 24.5, z: -12.5 } },
-      { id: 'climb', text: 'Find their flag (the wheel is high)', hidden: true },
-      { id: 'flag', text: 'Take their flag', hidden: true },
+      { id: 'climb', text: 'Find their lantern (the Old Light is high)', hidden: true },
+      { id: 'flag', text: 'Take their lantern', hidden: true },
     ],
     rewards: { xp: 60, rep: { dauntless: 4 } },
-    completeText: 'The night game is over. The paint will take a week to come out.',
+    completeText: 'The night game is over. The chalk will take a week to come out.',
   });
 
   const css = document.createElement('style');
@@ -794,7 +794,7 @@
   DV.DialogueDB.add('ctf_league', {
     nodes: {
       start: {
-        text: () => { const L = CTF.league(); return 'THE PAINT LEAGUE — the pier, tonight. Two squads, two flags, one rule: no shooting your own on purpose. [Chalked underneath: ' + (L.played ? 'you — ' + L.won + ' won, ' + L.lost + ' lost' + (L.best > 1 ? ', best run ' + L.best : '') : 'room for one more name') + '.]'; },
+        text: () => { const L = CTF.league(); return 'THE CHALK LEAGUE — the pier, tonight. Two squads, two lanterns, one rule: no shooting your own on purpose. [Chalked underneath: ' + (L.played ? 'you — ' + L.won + ' won, ' + L.lost + ' lost' + (L.best > 1 ? ', best run ' + L.best : '') : 'room for one more name') + '.]'; },
         choices: () => [
           { text: 'Put my name down. [Catch the train to the pier]', end: true, effect: () => setTimeout(() => CTF.startLeague(), 200) },
           { text: 'Not tonight.', end: true },

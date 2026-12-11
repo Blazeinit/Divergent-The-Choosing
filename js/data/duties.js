@@ -44,7 +44,7 @@
         { type: 'feed', n: 3, brief: 'The kitchens are short and the line\'s long. Take these rolls — three — and give them to unsworn people in the street. Don\'t make a show of it. Hand them over the way you\'d pass the salt.' },
         { type: 'carry', n: 2, brief: 'People carrying things on their own, all over the city. Help two of them. That\'s the whole task. It\'s never the whole task, but it\'s the task.' },
         { type: 'deliver', what: 'a ration parcel', to: 'commons_camp', brief: 'A parcel for the unsworn camp in the Commons, by the drum fires. Leave it with whoever\'s there. Don\'t wait to be thanked.' },
-        { type: 'deliver', what: 'the stores ledger, copied out', to: 'merciless_mart', brief: 'Teller asked to see the stores ledger. Every crate, every kitchen. Take them this copy at the Mart. If the Lumen want to read it too, they can walk to the Mart like anyone else.' },
+        { type: 'deliver', what: 'the stores ledger, copied out', to: 'merciless_mart', brief: 'Teller asked to see the stores ledger. Every crate, every kitchen. Take them this copy at the Hall. If the Lumen want to read it too, they can walk to the Hall like anyone else.' },
       ],
     },
     erudite: {

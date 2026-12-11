@@ -132,7 +132,7 @@
       DV.Game.refreshPlayerAppearance();
       DV.Stats.addXP(15, 'A tattoo');
       DV.Reputation.add('dauntless', 2);
-      DV.State.note('Got a tattoo at Ortega\'s on State Street: ' + v.name.replace(/^Tattoo: /, '') + '.');
+      DV.State.note('Got a tattoo at Ortega\'s on Steward Street: ' + v.name.replace(/^Tattoo: /, '') + '.');
       DV.Events.emit('shop:service', { shop: S.id, id: v.id });
       return { ok: true, message: 'Forty minutes in the chair. ' + v.name.replace(/^Tattoo: /, '').replace(/^./, (c) => c.toUpperCase()) + ', black and raw. (' + DV.Wallet.str(v.price) + ')' };
     },

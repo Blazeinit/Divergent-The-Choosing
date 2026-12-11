@@ -47,9 +47,9 @@
       all: [
         'Lumen headquarters keeps its lights on past midnight. The ordinance says lights out at twelve. Every other tower in the city goes dark. Theirs doesn\'t. Nobody says why.',
         'The Tiller trucks come in through the Wall gate at seven. They say the gate locks from the outside. Think about that for a minute.',
-        'The Warden jump off the trains. The trains never stop — not for anyone. If you want to get somewhere fast, learn to run beside one.',
-        'There\'s a cable off the top of the Needle building, down over the lake shore. The Warden ride it at night, a sling and a pulley. Hundred floors up.',
-        'The old pier\'s Ferris wheel still turns. There\'s a generator at the bottom of it, if you can find it in the dark.',
+        'The Wardens ride the Wall tram, and it never stops — not for anyone. They run beside it and jump on. Then they jump off at a watchtower and drop into the Cistern. That\'s how you get into the Hollow.',
+        'There\'s a cable off the top of the Needle, down over the lake shore. The Warden ride it at night, a sling and a pulley. Hundred floors up.',
+        'The old pier\'s lighthouse still turns. There\'s a generator at the bottom of it, if you can find it in the dark.',
         'Order drones go quiet over the Hearth sector after curfew. The grey ones walk their own streets with lamps.',
         'Somebody\'s scratched a sixth name into the Unity statue in the Commons. Somebody else keeps scrubbing it out.',
       ],

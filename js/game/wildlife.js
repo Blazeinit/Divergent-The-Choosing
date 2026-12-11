@@ -3,7 +3,7 @@
    Things that make the outside feel alive:
    - pigeons on the plaza: they peck and hop about in little flocks, scatter
      with a clatter of wings when you run at them (or walk right through),
-     sit it out on a lamp post, the shelter roof or the L, then drift back down;
+     sit it out on a lamp post, the shelter roof or the high line, then drift back down;
    - crows and gulls wheeling high over the city, calling from where they are;
    - scraps of paper skittering across the plaza in the gusts;
    - flags that actually fly (see DV.Wildlife.flag, used by the flagpole prop).
@@ -25,7 +25,7 @@
       this.t += dt;
       const t = this.t;
       // (the day's wind, js/game/weather.js, with its gusts on top)
-      const base = DV.Weather && DV.Weather.windNow ? DV.Weather.windNow() : 0.45, g = 0.6 + 0.6 * base;
+      const base = DV.Weather && DV.Weather.windNow ? 0.3 + 0.62 * DV.Weather.windNow() : 0.45, g = 0.6 + 0.6 * base; // (an ordinary day, about the old breeze; a windy one, a gale)
       this.strength = U.clamp(base + g * (0.25 * Math.sin(t * 0.13) + 0.2 * Math.sin(t * 0.47 + 1.3) * Math.max(0, Math.sin(t * 0.09))), 0.05, 1);
     },
   };

@@ -340,7 +340,7 @@
     ctx.add(scr);
     const cv = tex.userData.canvas, c2 = cv.getContext('2d');
     let t = 0, frame = 0;
-    const lines = ['FACTION NEWS', 'CHOOSING CEREMONY', 'TOMORROW 09:00', 'THE HUB — FLOOR 20', 'AMITY HARVEST', 'REPORT: FENCE PATROL', 'WEATHER: OVERCAST'];
+    const lines = ['HOUSE NEWS', 'OATHDAY', 'TOMORROW 09:00', 'THE HUB — FLOOR 20', 'TILLERS HARVEST', 'REPORT: WALL PATROL', 'WEATHER: OVERCAST'];
     ctx.update((dt) => {
       t += dt;
       if (t < 0.12) return;
@@ -897,7 +897,7 @@
       acc = 0;
       c.fillStyle = '#0b0c0d'; c.fillRect(0, 0, 256, 96);
       c.fillStyle = '#d8a24a'; c.font = 'bold 11px "Courier New", monospace';
-      c.fillText('APTITUDE TESTING — STATUS', 6, 13);
+      c.fillText('READING TESTING — STATUS', 6, 13);
       const t = DV.Clock ? DV.Clock.minutes() : 480;
       c.fillText(DV.U.formatTime(t), 212, 13);
       c.fillStyle = '#333'; c.fillRect(4, 17, 248, 1);
@@ -1060,7 +1060,7 @@
   });
   def('monolith', (ctx, p, B) => {
     B.box(ctx.M('concrete_panel'), 0, 0, 0, 3.2, 2.2, 0.6, { sub: 1 });
-    const t = DV.Tex.sign(p.text || 'APTITUDE TESTING CENTER', { w: 512, h: 128, bg: '#2c2c2a', color: '#e0d8c0', size: 34 });
+    const t = DV.Tex.sign(p.text || 'READING TESTING CENTER', { w: 512, h: 128, bg: '#2c2c2a', color: '#e0d8c0', size: 34 });
     B.panel(DV.Mat.fromTexture('mono|' + p.text, t, {}), 0, 1.3, 0.31, 2.9, 0.7);
     B.push(0, 0, 0, Math.PI); B.panel(DV.Mat.fromTexture('mono|' + p.text, t, {}), 0, 1.3, 0.31, 2.9, 0.7); B.pop();
     ctx.collide(-1.6, -0.3, 1.6, 0.3, { y1: 2.2 });

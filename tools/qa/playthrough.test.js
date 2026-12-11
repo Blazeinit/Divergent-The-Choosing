@@ -59,7 +59,7 @@ L.run('playthrough: walked and read like a player', async (p, T, errs) => {
     if (!more) break;
     await p.waitForTimeout(1300); // reading
   }
-  T.ok(await L.until(p, () => !!document.getElementById('banner'), 8000), 'APTITUDE TEST COMPLETE appears — after the conversation, not over it');
+  T.ok(await L.until(p, () => !!document.getElementById('banner'), 8000), 'READING COMPLETE appears — after the conversation, not over it');
   await p.waitForTimeout(1700); await p.keyboard.press('Space'); await p.waitForTimeout(700);
   const cam = await ev(() => { const r = DV.Game.rig; const y0 = r.yaw; DV.Input.mouseDX += 240; QA.step(0.1); return { st: DV.Game.state, mode: r.mode, turned: Math.abs(r.yaw - y0) > 0.05 }; });
   T.ok(cam.st === 'playing' && cam.mode === 'follow' && cam.turned, 'the camera is yours again: behind you, turning with the mouse', cam);

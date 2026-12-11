@@ -110,7 +110,7 @@
     goOut() {
       if (!this.canGoOut()) return false;
       const f = DV.State.data.player.faction, d = this.door(f);
-      const sub = { dauntless: 'DAUNTLESS SECTOR', erudite: 'ERUDITE SECTOR', candor: 'CANDOR SECTOR', abnegation: 'ABNEGATION SECTOR', amity: 'MADISON STREET · THE CITY\'S EDGE' }[f] || 'THE CITY';
+      const sub = { dauntless: 'WARDENS SECTOR', erudite: 'LUMEN SECTOR', candor: 'TELLERS SECTOR', abnegation: 'HEARTH SECTOR', amity: 'MADISON STREET · THE CITY\'S EDGE' }[f] || 'THE CITY';
       DV.State.setFlag('cq_out', DV.Clock.total());
       DV.District.enter('testing_center', { spawn: [d.x, d.z, d.rot], title: 'THE CITY\n' + sub, fadeOut: 1000 });
       if (!DV.State.flag('cq_out_told')) {

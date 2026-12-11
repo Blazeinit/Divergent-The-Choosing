@@ -38,7 +38,7 @@ L.run('main menu: the front end and the highlights reel', async (p, T, errs) => 
       leftovers: m.querySelectorAll('.orb, .reel-dots, .ticker, .scan, .y2k, .band').length,
     };
   });
-  T.ok(ui.title === 'OATHBOUND' && /faction before blood/i.test(ui.motto) && ui.items.join('|') === 'New Game|Continue|Load Game|Settings|Credits', 'the menu: the logo, the oath and its five buttons', ui);
+  T.ok(ui.title === 'OATHBOUND' && /oath over kin/i.test(ui.motto) && ui.items.join('|') === 'New Game|Continue|Load Game|Settings|Credits', 'the menu: the logo, the oath and its five buttons', ui);
   T.ok(ui.framed && ui.serif && !ui.leftovers, 'in the game\'s own style: serif capitals on a bronze-framed plate, nothing left of the Y2K skin', ui);
   T.ok(ui.bowls === 'city dauntless abnegation erudite candor amity' && ui.drawn && ui.keys === 3 && /Build 4/.test(ui.foot), 'the bowls of Oathday (the city\'s mark and each House\'s, drawn), the keys and the version line', ui);
   T.ok(ui.cap === 'The City' && ui.capOn, 'the reel opens on the city: "' + ui.cap + '"');

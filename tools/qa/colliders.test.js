@@ -3,7 +3,7 @@
 // collider was its bounding box. Every collider the city puts up is checked against the footprint
 // of what it actually built, and the Lantern House's own colliders against the triangles drawn
 // where they stand. Then the player walks it: up to that rubble from every side, out of the front
-// plaza through the gate onto Lake Street and along it into the city, and into the plaza's fence,
+// plaza through the gate onto Shore Street and along it into the city, and into the plaza's fence,
 // which stops you where it stands.
 const L = require('./lib.js');
 L.run('invisible walls', async (p, T, errs) => {
@@ -154,10 +154,10 @@ L.run('invisible walls', async (p, T, errs) => {
   const gaps = lot ? lot.walks.map((w) => w.gap) : [];
   T.ok(lot && gaps.every((g) => g < 0.3 && g > -0.2), 'walking up to it from ' + gaps.length + ' sides, you stop against it, not short of it (gaps ' + gaps.join(', ') + ' m)', lot && lot.walks);
 
-  /* ---------------- walking it: out of the front plaza onto Lake Street ---------------- */
+  /* ---------------- walking it: out of the front plaza onto Shore Street ---------------- */
   const plaza = await ev(() => {
     const r = {};
-    // out through the open gate, onto the pavement, and along Lake Street past the end of the
+    // out through the open gate, onto the pavement, and along Shore Street past the end of the
     // Lantern House's map, both ways
     QA.tp(40, 70, 0); r.gate = walkLine(40, 78.2, 12);
     r.west = walkLine(4, 78.2, 20); r.westPlace = DV.World.current.roomAt(DV.Player.x, DV.Player.z) ? 'room' : 'city';
@@ -168,7 +168,7 @@ L.run('invisible walls', async (p, T, errs) => {
     QA.tp(26, 68, 0); r.fenceW = walkLine(18, 68, 6);
     return r;
   });
-  T.ok(plaza.gate.d < 0.6 && plaza.west.d < 0.6 && plaza.east.d < 0.6 && plaza.westPlace === 'city', 'out of the front plaza through the gate, and along Lake Street both ways past the end of the Lantern House\'s map', plaza);
+  T.ok(plaza.gate.d < 0.6 && plaza.west.d < 0.6 && plaza.east.d < 0.6 && plaza.westPlace === 'city', 'out of the front plaza through the gate, and along Shore Street both ways past the end of the Lantern House\'s map', plaza);
   const fz = 76, R = await ev(() => DV.Config.PLAYER.radius);
   T.ok(Math.abs(plaza.fenceIn.at[1] - (fz - 0.08 - R)) < 0.12 && Math.abs(plaza.fenceOut.at[1] - (fz + 0.08 + R)) < 0.12 && Math.abs(plaza.fenceW.at[0] - (22 + 0.08 + R)) < 0.12,
     'the plaza\'s fence stops you right where it stands (inside at z ' + plaza.fenceIn.at[1] + ', outside at ' + plaza.fenceOut.at[1] + ', the west side at x ' + plaza.fenceW.at[0] + ')', plaza);

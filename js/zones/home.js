@@ -70,7 +70,7 @@
     if (f === 'erudite') { add('shelf', 0.3, 10.8, { rotDeg: 90, len: 1.8, d: 0.4 }); add('shelf', 7.7, 6.8, { rotDeg: -90, len: 1.0, d: 0.4 }); add('crt_tv', 6.4, 6.5, {}); }
     else if (f === 'amity') { add('plant', 0.6, 11.3, { size: 1.0 }); add('plant', 7.3, 6.6, { size: 0.9 }); add('barrel', 7.4, 5.2, {}); }
     else if (f === 'dauntless') { add('pipes', 4, 11.75, { len: 8, y: 2.4, n: 2 }); add('crate', 0.6, 11.3, { size: 0.8, stack: true }); add('poster', 7.95, 7.0, { rotDeg: -90, kind: 'dauntless' }); }
-    else if (f === 'candor') { add('noticeboard', 0.12, 10.6, { rotDeg: 90, title: 'Clippings', text: 'CANDOR STANDARD — "COUNCIL VOTE WAS RIGGED," SAYS COUNCILWOMAN (SHE WAS RIGHT)\n\nA crossword, finished in pen.\n\nA note in your mother\'s hand: "Say it to their face or don\'t say it."' }); }
+    else if (f === 'candor') { add('noticeboard', 0.12, 10.6, { rotDeg: 90, title: 'Clippings', text: 'TELLERS STANDARD — "COUNCIL VOTE WAS RIGGED," SAYS COUNCILWOMAN (SHE WAS RIGHT)\n\nA crossword, finished in pen.\n\nA note in your mother\'s hand: "Say it to their face or don\'t say it."' }); }
     else { add('shelf', 0.3, 11.0, { rotDeg: 90, len: 1.2, d: 0.35, levels: 2 }); }
     // hall
     add('rug', 9.75, 6, { w: 1.8, d: 7, mat: S.rug });
@@ -149,7 +149,7 @@
         const look = (id, x, z, name, text) => ctx.interact({ id, kind: 'examine', x, y: 1.2, z, radius: 1.3, label: 'Examine', name, title: name, text });
         look('h_window_view', 15.6, 7.4, 'Window', 'Your street, at night. ' + S.street + '\n\nFar off, over the rooftops, the Hub is still lit all the way to the top. Tomorrow you will be up there.');
         if (f === 'abnegation') look('h_mirror', 8.2, 7.0, 'Sliding Panel', 'The only mirror in the house is behind this panel. You are allowed one look, on the second day of each month, while your mother cuts your hair.\n\nTonight you slide it open anyway, and your own face looks back — older than you expected.');
-        if (f === 'erudite') look('h_books', 0.7, 10.8, 'Bookshelf', 'APPLIED LOGIC, VOL. III. A HISTORY OF THE FENCE. A field guide to bird calls, which nobody in your family has ever needed.\n\nYour father writes in the margins. One note, underlined twice: "Curiosity is not a flaw."');
+        if (f === 'erudite') look('h_books', 0.7, 10.8, 'Bookshelf', 'APPLIED LOGIC, VOL. III. A HISTORY OF THE WALL. A field guide to bird calls, which nobody in your family has ever needed.\n\nYour father writes in the margins. One note, underlined twice: "Curiosity is not a flaw."');
         if (f === 'candor') look('h_sign', 4.6, 11.6, 'Framed Saying', 'Hand-lettered, in your grandmother\'s writing: "THE TRUTH IS WORTH THE TROUBLE."\n\nUnderneath, much smaller, in your father\'s: "Usually."');
         if (f === 'amity') look('h_guitar', 0.8, 10.2, 'Guitar', 'Your mother\'s old guitar, missing its high string since spring. Everyone keeps meaning to fix it. Nobody minds that nobody has.');
         if (f === 'dauntless') look('h_flash', 7.6, 7.0, 'Tattoo Flash', 'Your father\'s sketches for the parlor, pinned to the wall: a flame, a hawk, a set of scales — "for the Teller transfers, they love that one" — and, in a corner, the five House symbols together in a circle.\n\nHe told you never to get that one done.');
@@ -180,7 +180,7 @@
     erudite: { who: 'Mom', from: 'amity', story: 'I was born the Tillers. I left because I wanted to know why things were the way they were — not just how to feel about them. Your grandparents still send me jam. I still don\'t know what to say about that.' },
     candor: { who: 'Dad', from: 'dauntless', story: 'I was born the Wardens. Turned out I was braver with words than with heights. Your grandfather didn\'t speak to me for a year. Then he did, and he never stopped.' },
     amity: { who: 'Mom', from: 'candor', story: 'I was born the Tellers. I got tired of being right all the time, and I wanted to be kind for a while. I\'m still working on it.' },
-    dauntless: { who: 'Mom', from: 'abnegation', story: 'I was born Hearth. Grey clothes, no mirrors. I jumped off a train the day after my Oathday and never once looked back.' },
+    dauntless: { who: 'Mom', from: 'abnegation', story: 'I was born Hearth. Undyed wool, the last seat at the table. I climbed the Wall stair the day after my Oathday and never once looked back.' },
   };
   const OPEN = {
     abnegation: [['Dad', 'Sit, sit. Your mother made the chicken last — she said you\'d need it more than we would.'], ['Mom', 'We won\'t ask you about the test. It isn\'t ours to know.']],
@@ -288,7 +288,7 @@
           { text: 'The water. Questions that have answers.', to: 'end', effect: () => lean('erudite') },
           { text: 'The glass. Saying the true thing out loud.', to: 'end', effect: () => lean('candor') },
           { text: 'The earth. Somewhere quiet, where nobody fights.', to: 'end', effect: () => lean('amity') },
-          { text: 'The coals. The train, the jump, the fear.', to: 'end', effect: () => lean('dauntless') },
+          { text: 'The red lamp. The Wall, the drop, the night.', to: 'end', effect: () => lean('dauntless') },
           { text: 'None of them. All of them. That\'s the problem.', to: 'end', effect: () => lean('none') },
         ],
       },
@@ -394,7 +394,7 @@
       DV.Quests.setObj('the_choosing', 'sleep', 'done', 'The night before Oathday.');
       C.cut(true);
       DV.UI.fade(1, 1800).then(() => {
-        DV.UI.narrate('DAY 2\nTHE CHOOSING', 4);
+        DV.UI.narrate('DAY 2\nTHE OATHDAY', 4);
         C.after(3.8, () => DV.Chapter.goto('ceremony', { fadeOut: 10 }));
       });
     },

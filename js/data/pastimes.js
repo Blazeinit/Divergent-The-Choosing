@@ -32,7 +32,7 @@
   };
 
   /* ---------------- the Tellers: the tribunal's statement cases ---------------- */
-  // one a day from the clerk on the Mart's steps; three statements, the facts on file, and one of the
+  // one a day from the clerk on the Hall's steps; three statements, the facts on file, and one of the
   // three doesn't fit them. Pick it, and say why
   const CASES = {
     clerk: {
@@ -40,7 +40,7 @@
       personality: 'Brisk, precise, faintly amused by everyone; reads three files at once and remembers all of them.',
       at: [-122, 284],
       greet: ['The tribunal has more statements than readers. You have eyes. Want a file?', 'Another file? Good. The pile doesn\'t shrink by looking at it.'],
-      lore: 'Teller doesn\'t catch liars by being clever. We catch them by writing everything down and reading it again. A lie is a sentence that doesn\'t agree with the other sentences. That\'s all.',
+      lore: 'The Tellers don\'t catch liars by being clever. We catch them by writing everything down and reading it again. A lie is a sentence that doesn\'t agree with the other sentences. That\'s all.',
       closed: 'The tribunal isn\'t sitting. Not under the Continuity order. Statements go to the Directorate now, and nobody reads them twice. Go home.',
       none: 'That\'s your file for today. Come back tomorrow; there will be another one, there always is.',
     },
@@ -87,7 +87,7 @@
       },
       {
         id: 'bar', title: 'The Fight at the Bar',
-        facts: 'There was a fight in the bar on Wabash at ten past eleven. The power company\'s record shows the whole block cut off from eleven until dawn for the Order\'s works. The bar has no lamps of its own.',
+        facts: 'There was a fight in the bar on Kiln Street at ten past eleven. The power company\'s record shows the whole block cut off from eleven until dawn for the Order\'s works. The bar has no lamps of its own.',
         says: [
           ['Rory Fitch, barman', 'When the lights went out at eleven everyone started shouting. Then someone swung. I couldn\'t see who.'],
           ['Tamsin Lowe, drinker', 'I saw it clear as day by the sign over the bar. Cole threw the first punch, no question.'],

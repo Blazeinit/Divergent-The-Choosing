@@ -1,5 +1,5 @@
 // The book's city (js/game/cityplaces.js, props 'bean' and 'mammoth', js/zones/testingCenter.js): Jubilee,
-// across Madison Street from Lumen's steps — the polished bean you can walk under (and not through its
+// across Meridian Street from Lumen's steps — the polished bean you can walk under (and not through its
 // feet), the rusted mammoth with its plaque, benches, lamps, a news kiosk — on the map; and the lights
 // ordinance: at one in the morning the city's windows are dark, all but the Lumen tower's.
 const L = require('./lib.js');

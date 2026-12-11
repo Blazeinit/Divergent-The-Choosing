@@ -40,7 +40,7 @@
     'Tip: The Ring in the ruins fights in the evenings. Your stake buys the lot\'s bread.',
     'Tip: Settings → Graphics quality picks how much the picture does. Auto finds a level for your machine.',
     'Tip: Your name with a House changes its shop prices — and whether they\'ll serve you at all.',
-    'Tip: Iris Achterberg on the Mart\'s steps has a tribunal file a day for anyone who can read.',
+    'Tip: Iris Achterberg on the Hall\'s steps has a tribunal file a day for anyone who can read.',
   ];
 
   const H = {

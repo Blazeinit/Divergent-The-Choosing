@@ -18,7 +18,7 @@ L.run('the shader pack: shadowed corners, light shafts, wet streets, depth of fi
     }
     return out;
   };
-  // noon on Lake Street, the Lantern House behind
+  // noon on Shore Street, the Lantern House behind
   const noon = await pair('street', () => { DV.Weather.force(0); DV.Clock.skipTo(12 * 60); QA.shotAt(70, 81, 20, 81, 0.6); QA.step(1); });
   T.ok(noon.on.full === 1 && noon.off.full === 0, 'the pack goes on and off with the setting');
   // (standing still, the street round you built: the same draw calls with it off and on)

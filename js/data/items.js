@@ -96,7 +96,7 @@
     candor_paper: {
       name: 'The Daily Tell', cat: 'misc', stack: true, usable: true,
       desc: 'Today\'s paper. Every word of it, they swear, true.',
-      use: { type: 'read', title: 'The Daily Tell', text: 'COUNCIL MEETS ON CHOOSING DAY ARRANGEMENTS\n\nThe Hearth-led council confirmed today that Oathday will be held at the Hub as in every year. Lumen representatives asked, again, that the ceremony be "reviewed for efficiency". The request was noted.\n\nORDER OFFICE EXTENDS NIGHT PATROLS\n\nThe Office of Public Order will keep drones over the streets after nine each night "until further notice". Asked why, a spokesman said only that citizens should stay indoors after dark and report anything unusual. Asked whether this had anything to do with the body found by the river last week, he said he would not comment on rumours.\n\nLETTERS: "My neighbour waters his plants at four in the morning. I have told him to his face. He says I am too honest. There is no such thing." \u2014 R., Sector 2' },
+      use: { type: 'read', title: 'The Daily Tell', text: 'COUNCIL MEETS ON OATHDAY ARRANGEMENTS\n\nThe Hearth-led council confirmed today that Oathday will be held at the Hub as in every year. Lumen representatives asked, again, that the ceremony be "reviewed for efficiency". The request was noted.\n\nORDER OFFICE EXTENDS NIGHT PATROLS\n\nThe Office of Public Order will keep drones over the streets after nine each night "until further notice". Asked why, a spokesman said only that citizens should stay indoors after dark and report anything unusual. Asked whether this had anything to do with the body found by the river last week, he said he would not comment on rumours.\n\nLETTERS: "My neighbour waters his plants at four in the morning. I have told him to his face. He says I am too honest. There is no such thing." \u2014 R., Sector 2' },
       icon: { shape: 'paper', color: '#e8e6de' },
     },
     peppermint: {
@@ -110,7 +110,7 @@
       name: 'Name Badge 4-17', cat: 'quest', quest: true, usable: true,
       desc: 'A laminated clip-on badge, still warm from the reception press. Your name, your group, your room. Show it at the security arch; keep it on all day.',
       use: { type: 'action', action: 'showBadge' },
-      badgeText: 'APTITUDE TESTING CENTER — SECTOR 4\n\nCANDIDATE 4-17: {name}\nGROUP: 4\nROOM: 4\nTECHNICIAN: C. DAWSON\n\nWear this badge where it can be seen at all times. Present it at security. Do not discuss your results with other candidates.',
+      badgeText: 'READING TESTING CENTER — SECTOR 4\n\nCANDIDATE 4-17: {name}\nGROUP: 4\nROOM: 4\nTECHNICIAN: C. DAWSON\n\nWear this badge where it can be seen at all times. Present it at security. Do not discuss your results with other candidates.',
       icon: { shape: 'card', color: '#e8e0c8' },
     },
     wooden_bird: {
@@ -145,8 +145,8 @@
     },
     protocol_file: {
       name: 'File: PROTOCOL D', cat: 'quest', quest: true, usable: true,
-      desc: 'A thin grey folder stamped RESTRICTED — ERUDITE OVERSIGHT.',
-      use: { type: 'read', title: 'PROTOCOL D (excerpt)', text: 'PROTOCOL D — HANDLING OF IRREGULAR APTITUDE RESULTS\n\n1. Any result showing equal Reading for more than one House is to be reported to Lumen Oversight within one hour.\n2. The administering technician must NOT inform the candidate of the irregularity.\n3. Candidates flagged under Protocol D will be "monitored through novitiate" by the receiving House\'s liaison.\n4. Technicians who fail to report are subject to review.\n\nAuthorized: J. M. — Lumen Oversight\n\n(Someone has underlined "monitored" twice in pencil.)' },
+      desc: 'A thin grey folder stamped RESTRICTED — LUMEN OVERSIGHT.',
+      use: { type: 'read', title: 'PROTOCOL D (excerpt)', text: 'PROTOCOL D — HANDLING OF IRREGULAR READING RESULTS\n\n1. Any result showing equal Reading for more than one House is to be reported to Lumen Oversight within one hour.\n2. The administering technician must NOT inform the candidate of the irregularity.\n3. Candidates flagged under Protocol D will be "monitored through novitiate" by the receiving House\'s liaison.\n4. Technicians who fail to report are subject to review.\n\nAuthorized: J. M. — Lumen Oversight\n\n(Someone has underlined "monitored" twice in pencil.)' },
       icon: { shape: 'paper', color: '#8d8d86' },
     },
     result_slip: {
@@ -189,7 +189,7 @@
     testing_pamphlet: {
       name: 'Reading Testing Pamphlet', cat: 'misc', usable: true,
       desc: 'A folded grey pamphlet from the lobby kiosk.',
-      use: { type: 'read', title: 'Your Reading — A Guide for Candidates', text: 'WHAT IS THE APTITUDE TEST?\nA simulation administered by a trained technician. It measures your tendencies — not your worth.\n\nWHAT HAPPENS AFTERWARD?\nYou will be told your result. You are NOT bound by it. Tomorrow, at Oathday, you alone decide your House.\n\nIMPORTANT\n• Do not discuss results with other candidates.\n• Follow all staff instructions.\n• The simulation cannot harm you.\n\nOath over kin.' },
+      use: { type: 'read', title: 'Your Reading — A Guide for Candidates', text: 'WHAT IS THE READING?\nA simulation administered by a trained technician. It measures your tendencies — not your worth.\n\nWHAT HAPPENS AFTERWARD?\nYou will be told your result. You are NOT bound by it. Tomorrow, at Oathday, you alone decide your House.\n\nIMPORTANT\n• Do not discuss results with other candidates.\n• Follow all staff instructions.\n• The simulation cannot harm you.\n\nOath over kin.' },
       icon: { shape: 'paper', color: '#a8a79f' },
     },
     gus_note: {
@@ -229,7 +229,7 @@
     evening_standard: {
       name: 'The Evening Standard', cat: 'misc', stack: true, usable: true,
       desc: 'The late edition, still smelling of ink. Teller print the corrections on the front page.',
-      use: { type: 'read', title: 'The Evening Standard', text: 'CORRECTION\n\nYesterday this paper reported that the Lumen water report was "late". It was not late. It was eleven days late. We regret the error.\n\nBREAD QUEUES LONGER IN SECTOR 9\n\nThe Hearth depot on Grand Avenue served four hundred and twelve people on Tuesday, a clerk told this paper, "and turned nobody away, though we were down to the heels of the loaves by four". Asked where the shortfall comes from, he said: "Ask the people who count the lorries."\n\nTHE DAUNTLESS ARE LOUD, SAY NEIGHBOURS\n\nResidents near State Street complain of shouting, running on rooftops and a train horn sounded "for no reason at all" at two in the morning. A Warden spokesman said the reason was that it was funny.' },
+      use: { type: 'read', title: 'The Evening Standard', text: 'CORRECTION\n\nYesterday this paper reported that the Lumen water report was "late". It was not late. It was eleven days late. We regret the error.\n\nBREAD QUEUES LONGER IN SECTOR 9\n\nThe Hearth depot on Granary Avenue served four hundred and twelve people on Tuesday, a clerk told this paper, "and turned nobody away, though we were down to the heels of the loaves by four". Asked where the shortfall comes from, he said: "Ask the people who count the lorries."\n\nTHE WARDENS ARE LOUD, SAY NEIGHBOURS\n\nResidents near Steward Street complain of shouting, running on rooftops and a train horn sounded "for no reason at all" at two in the morning. A Warden spokesman said the reason was that it was funny.' },
       icon: { shape: 'paper', color: '#dcd8cc' },
     },
     ruled_notebook: {
@@ -245,7 +245,7 @@
     crossword_book: {
       name: 'Book of Crosswords', cat: 'misc', usable: true,
       desc: 'Sixty puzzles from the Daily Tell, bound with a staple. A few are already filled in, in pen, wrongly.',
-      use: { type: 'read', title: 'Book of Crosswords', text: 'PUZZLE 14\n\n1 across. House that cannot tell a lie, or will not (6)\n4 across. What the Wardens call a fall from a train (2 words, 1 and 5)\n7 down. Lumen colour (4)\n9 down. What the unsworn are, the council says, "for now" (8)\n\nIn the margin, in pen: "CANDOR. A SHORT. BLUE. FORGOTTEN." The last one has been crossed out and written again, harder.' },
+      use: { type: 'read', title: 'Book of Crosswords', text: 'PUZZLE 14\n\n1 across. House that cannot tell a lie, or will not (6)\n4 across. What the Wardens call a fall from a train (2 words, 1 and 5)\n7 down. Lumen colour (4)\n9 down. What the unsworn are, the council says, "for now" (8)\n\nIn the margin, in pen: "TELLERS. A SHORT. BLUE. FORGOTTEN." The last one has been crossed out and written again, harder.' },
       icon: { shape: 'book', color: '#d8d4c8' },
     },
     // the bookshop and lab supply (Lumen)

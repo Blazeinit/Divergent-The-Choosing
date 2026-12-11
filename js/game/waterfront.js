@@ -11,8 +11,8 @@
    - boats: a Warden patrol launch on its rounds (its searchlight sweeping
      after dark), a Tiller supply barge, an unsworn fishing skiff, a patched
      sailboat, rowboats tied at the jetty, and a trawler half sunk in the mud;
-   - the jetty: Lake Street runs out over the water on a boardwalk to the old
-     Ferris wheel. Walt and Iris fish off the end of it, gulls wheel overhead;
+   - the jetty: Shore Street runs out over the water on a boardwalk to the old
+     lighthouse. Walt and Iris fish off the end of it, gulls wheel overhead;
    - fishing: borrow Walt's spare rod and cast a line (a carp, an eel, a boot,
      once in a long while a sealed bottle with a note in it).
 
@@ -23,9 +23,9 @@
   const DV = window.DV;
   const U = DV.U;
 
-  // the jetty: out from the end of Lake Street, a platform at the end under the wheel
+  // the jetty: out from the end of Shore Street, a platform at the end under the Old Light
   const WALK = [410, 82, 434, 86], PLAT = [434, 76.5, 442, 91.5], STEPS = [442, 81, 447.4, 87], DECK = 0.06;
-  // the wheel's own deck, out on the water: an old concrete pier 60 m by 22, turned to face the city,
+  // the Old Light's own deck, out on the water: an old concrete pier 60 m by 22, turned to face the city,
   // its top 1.15 m up (built by js/engine/city.js). Up the steps from the jetty and you're on it
   const PIER = { x: 458, z: 84, hl: 30, hw: 11, top: 1.15 };
   PIER.face = Math.atan2(40 - PIER.x, 35 - PIER.z);
@@ -251,7 +251,7 @@
     railRun(PLAT[0], PLAT[3], PLAT[2], PLAT[3]);
     railRun(PLAT[2], PLAT[1], PLAT[2], STEPS[1]);
     railRun(PLAT[2], STEPS[3], PLAT[2], PLAT[3]);
-    // the steps up onto the wheel's pier, with a rail each side
+    // the steps up onto the Old Light's pier, with a rail each side
     const nS = 6;
     for (let k = 0; k < nS; k++) { const x0 = STEPS[0] + k * (STEPS[2] - STEPS[0]) / nS, x1 = x0 + (STEPS[2] - STEPS[0]) / nS, y = (k + 1) / nS * PIER.top; M.box((x0 + x1) / 2, y / 2 - 0.05, (STEPS[1] + STEPS[3]) / 2, x1 - x0, y + 0.1, STEPS[3] - STEPS[1], mixC(plank, [0, 0, 0], k % 2 ? 0.1 : 0)); }
     for (const z of [STEPS[1], STEPS[3]]) {
@@ -303,11 +303,11 @@
   }
 
 
-  /* ---------------- the wheel ---------------- */
-  // The Ferris wheel on the old pier, stopped since before the Wall: twin rims trussed together,
-  // spokes to a hub on two A-frames, the gondolas still hanging (most of them), paint gone to rust,
-  // a maintenance ladder up one leg and along a spoke to the top (the climb: see Waterfront.climb).
-  const WH = { R: 38, cy: 47.2, n: 48, gap: 1.6 };
+  /* ---------------- the Old Light ---------------- */
+  // The lighthouse on the end of the old pier, dark since the Quieting: four iron legs tapering to a lamp room,
+  // braced at every landing, paint gone to rust; a service ladder up the near leg to the middle landing and on
+  // up to the gallery round the lamp (the climb: see Waterfront.climb). (buildWheel: the name the scripts use.)
+  const WH = { H: 46, base: 8, top: 2.6, step: 9.2 };
   function beam(M, p, q, t, col) {
     const d = new THREE.Vector3(q[0] - p[0], q[1] - p[1], q[2] - p[2]), len = d.length();
     if (len < 1e-3) return;
@@ -318,73 +318,65 @@
   }
   function buildWheel(M, L) {
     const face = PIER.face, ax = Math.cos(face), az = -Math.sin(face), nx = Math.sin(face), nz = Math.cos(face);
-    const x0 = PIER.x, z0 = PIER.z, cy = WH.cy, R = WH.R;
-    // a point on the wheel: angle a round the rim, radius r, off the wheel's plane by o
-    const P = (a, r, o) => [x0 + ax * Math.cos(a) * r + nx * o, cy + Math.sin(a) * r, z0 + az * Math.cos(a) * r + nz * o];
-    const rust = [0.44, 0.27, 0.17], paint = [0.68, 0.64, 0.57], dark = [0.24, 0.17, 0.12];
-    const tone = (k) => mixC(paint, rust, 0.35 + 0.5 * (((k * 7.31) % 1 + 1) % 1)); // (flaking: no two members the same)
-    const n = WH.n;
-    for (const o of [-WH.gap, WH.gap]) {
-      for (let k = 0; k < n; k++) {
-        const a0 = (k / n) * Math.PI * 2, a1 = ((k + 1) / n) * Math.PI * 2;
-        beam(M, P(a0, R, o), P(a1, R, o), 0.42, tone(k));
-        beam(M, P(a0, R - 2.4, o), P(a1, R - 2.4, o), 0.3, tone(k + 3));
-        beam(M, P(a0, R, o), P(a1, R - 2.4, o), 0.16, tone(k + 5)); // (the truss between the rims)
-      }
-      for (let k = 0; k < 24; k++) { const a = (k / 24) * Math.PI * 2; beam(M, P(a, 1.4, o * 1.6), P(a, R - 2.4, o), 0.2, tone(k + 11)); }
+    const x0 = PIER.x, z0 = PIER.z, y0 = PIER.top, H = WH.H;
+    const rust = [0.44, 0.27, 0.17], paint = [0.7, 0.66, 0.6], dark = [0.22, 0.17, 0.13], red = [0.58, 0.2, 0.15];
+    const tone = (k) => mixC(paint, rust, 0.35 + 0.5 * (((k * 7.31) % 1 + 1) % 1));
+    // a point on the tower: corner (sa, sn = ±1) at height h; the legs taper from base to top
+    const half = (h) => U.lerp(WH.base, WH.top, h / H);
+    const C = (sa, sn, h) => { const w = half(h); return [x0 + ax * sa * w + nx * sn * w, y0 + h, z0 + az * sa * w + nz * sn * w]; };
+    const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+    // the legs, on footings
+    for (const [sa, sn] of corners) {
+      beam(M, C(sa, sn, 0), C(sa, sn, H), 0.62, mixC(rust, dark, 0.15));
+      const f = C(sa, sn, 0); M.box(f[0], y0 + 0.3, f[2], 2.2, 0.6, 2.2, [0.36, 0.35, 0.33]);
     }
-    for (let k = 0; k < n; k += 2) { const a = (k / n) * Math.PI * 2; beam(M, P(a, R, -WH.gap), P(a, R, WH.gap), 0.2, tone(k + 17)); }
-    // the hub and its axle
-    { const g = new THREE.CylinderGeometry(1.7, 1.7, 7.2, 16); g.rotateX(Math.PI / 2); g.rotateY(face); g.translate(x0, cy, z0); M.add(g, dark); }
-    { const g = new THREE.CylinderGeometry(0.7, 0.7, 11, 12); g.rotateX(Math.PI / 2); g.rotateY(face); g.translate(x0, cy, z0); M.add(g, [0.2, 0.2, 0.2]); }
-    // the A-frames: two legs a side, braced, on footings on the pier
-    const feet = [];
-    for (const o of [-5, 5]) {
-      for (const s of [-1, 1]) {
-        const foot = [x0 + ax * s * 21 + nx * o, PIER.top, z0 + az * s * 21 + nz * o];
-        feet.push(foot);
-        beam(M, foot, P(0, 0, o * 0.9), 0.9, mixC(rust, dark, 0.2));
-        M.box(foot[0], PIER.top + 0.3, foot[2], 2.4, 0.6, 2.4, [0.36, 0.35, 0.33]);
+    // the landings: a ring of girders at each, and an X of bracing up each face between them
+    let k = 0;
+    for (let h = WH.step; h <= H + 0.01; h += WH.step) {
+      for (let c = 0; c < 4; c++) {
+        const [a1, n1] = corners[c], [a2, n2] = corners[(c + 1) % 4];
+        beam(M, C(a1, n1, h), C(a2, n2, h), 0.36, tone(k++));
+        beam(M, C(a1, n1, h - WH.step), C(a2, n2, h), 0.16, tone(k++));
+        beam(M, C(a2, n2, h - WH.step), C(a1, n1, h), 0.16, tone(k++));
       }
-      for (let h = 8; h < cy - 4; h += 8) {
-        const k = h / cy, a = [x0 + ax * -21 * (1 - k) + nx * o, PIER.top + h, z0 + az * -21 * (1 - k) + nz * o], b = [x0 + ax * 21 * (1 - k) + nx * o, PIER.top + h, z0 + az * 21 * (1 - k) + nz * o];
-        beam(M, a, b, 0.35, mixC(rust, dark, 0.3));
-      }
+      const w = half(h) * 1.9; // (the landing's deck plates)
+      const g = new THREE.BoxGeometry(w, 0.12, w); g.rotateY(face); g.translate(x0, y0 + h, z0); M.add(g, mixC(dark, rust, 0.4));
     }
-    // the ladder: up the near leg (the one on the city side, west) to the hub, then a spoke to the top
-    const legFoot = feet[0], hub = P(0, 0, -5 * 0.9 + 0.6);
+    // the lamp room on top: a gallery with its rail, the lantern's glass (dark), the cap and the vane
+    const T = y0 + H;
+    { const g = new THREE.CylinderGeometry(4.2, 4.2, 0.3, 16); g.translate(x0, T + 0.15, z0); M.add(g, dark); }
+    for (let a = 0; a < 16; a++) { const t = (a / 16) * Math.PI * 2; const p = [x0 + Math.cos(t) * 4.0, T + 0.3, z0 + Math.sin(t) * 4.0]; beam(M, p, [p[0], p[1] + 1.1, p[2]], 0.08, rust); }
+    { const g = new THREE.TorusGeometry(4.0, 0.06, 4, 20); g.rotateX(Math.PI / 2); g.translate(x0, T + 1.4, z0); M.add(g, rust); }
+    { const g = new THREE.CylinderGeometry(2.3, 2.3, 3.4, 10, 1, true); g.translate(x0, T + 2.0, z0); M.add(g, [0.1, 0.13, 0.14]); }
+    for (let a = 0; a < 10; a++) { const t = (a / 10) * Math.PI * 2; const p = [x0 + Math.cos(t) * 2.34, T + 0.3, z0 + Math.sin(t) * 2.34]; beam(M, p, [p[0], p[1] + 3.4, p[2]], 0.1, dark); }
+    { const g = new THREE.ConeGeometry(2.8, 2.0, 10); g.translate(x0, T + 4.7, z0); M.add(g, red); }
+    beam(M, [x0, T + 5.7, z0], [x0, T + 7.4, z0], 0.1, dark);
+    beam(M, [x0 - 0.9, T + 7.0, z0], [x0 + 0.9, T + 7.0, z0], 0.06, dark);
+    // the ladder: up the near leg (the city side) to the middle landing, then on up the leg to the gallery
     const lad = (p, q, step) => {
       const d = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], len = Math.hypot(...d), m = Math.floor(len / step);
       for (const side of [-0.3, 0.3]) beam(M, [p[0] + ax * side, p[1], p[2] + az * side], [q[0] + ax * side, q[1], q[2] + az * side], 0.06, [0.5, 0.48, 0.42]);
       for (let i = 1; i < m; i++) { const t = i / m, c = [p[0] + d[0] * t, p[1] + d[1] * t, p[2] + d[2] * t]; beam(M, [c[0] - ax * 0.3, c[1], c[2] - az * 0.3], [c[0] + ax * 0.3, c[1], c[2] + az * 0.3], 0.05, [0.5, 0.48, 0.42]); }
     };
-    const lf = [legFoot[0] - nx * 0.7, legFoot[1] + 0.2, legFoot[2] - nz * 0.7], top = P(Math.PI / 2, R + 0.5, -WH.gap - 0.6);
-    lad(lf, [hub[0] - nx * 0.7, hub[1], hub[2] - nz * 0.7], 0.42);
-    lad([hub[0] - nx * 0.7, hub[1], hub[2] - nz * 0.7], top, 0.42);
-    // the gondolas: closed cabins hanging under the rim between the two rims (three gone, one askew)
-    const cabCols = [[0.62, 0.22, 0.16], [0.24, 0.42, 0.44], [0.74, 0.7, 0.6], [0.5, 0.36, 0.2]];
-    const lights = [];
-    for (let k = 0; k < 24; k++) {
-      const a = (k / 24) * Math.PI * 2 + 0.06, pv = P(a, R + 0.6, 0);
-      lights.push(P(a + 0.13, R + 0.2, WH.gap + 0.3), P(a + 0.13, R + 0.2, -WH.gap - 0.3));
-      if (k === 5 || k === 13 || k === 19) { beam(M, P(a, R + 0.6, -0.6), [pv[0], pv[1] - 1.4, pv[2]], 0.08, rust); continue; } // (only the hanger left)
-      const tilt = k === 9 ? 0.45 : 0, c = mixC(cabCols[k % 4], rust, 0.35);
-      const cx = pv[0] + ax * Math.sin(tilt) * 1.8, cyy = pv[1] - 1.9 * Math.cos(tilt) - 0.4, cz = pv[2] + az * Math.sin(tilt) * 1.8;
-      beam(M, pv, [cx, cyy + 1.3, cz], 0.1, dark);
-      const g = new THREE.BoxGeometry(2.3, 2.1, 2.0); g.rotateZ(tilt); g.rotateY(face); g.translate(cx, cyy, cz); M.add(g, c);
-      const w = new THREE.BoxGeometry(2.34, 0.7, 2.04); w.rotateZ(tilt); w.rotateY(face); w.translate(cx, cyy + 0.3, cz); M.add(w, [0.09, 0.1, 0.11]);
-      const r2 = new THREE.CylinderGeometry(0.5, 1.4, 0.5, 6); r2.rotateZ(tilt); r2.rotateY(face); r2.translate(cx, cyy + 1.3, cz); M.add(r2, mixC(c, dark, 0.3));
-    }
-    // the ticket booth at the foot, boarded up, and the pier's old sign
+    const off = (p) => [p[0] - nx * 0.7, p[1], p[2] - nz * 0.7];
+    const lf = off(C(-1, -1, 0)), mid = off(C(-1, -1, H / 2)), top = off([x0 - ax * 3.2 - nx * 3.2, T + 0.4, z0 - az * 3.2 - nz * 3.2]);
+    lf[1] += 0.2;
+    lad(lf, mid, 0.42);
+    lad(mid, top, 0.42);
+    // the old keeper's hut at the foot, boarded up
     const tb = pierXZ(-20, 3);
     M.box(tb[0], PIER.top + 1.3, tb[1], 2.4, 2.6, 2.4, [0.5, 0.2, 0.16]);
     M.box(tb[0], PIER.top + 2.75, tb[1], 2.9, 0.3, 2.9, [0.3, 0.28, 0.25]);
     M.box(tb[0], PIER.top + 1.5, tb[1], 2.44, 0.8, 2.44, [0.4, 0.33, 0.24]);
-    // the rim lights: a separate mesh, lit after dark (a few have died)
+    // the lights: a separate mesh, lit after dark: work lamps up the legs and a ring round the gallery (the great
+    // lamp itself stays dark: it hasn't turned since the Quieting); a few have died
+    const lights = [];
+    for (let h = WH.step; h <= H; h += WH.step) for (const [sa, sn] of corners) { const p = C(sa, sn, h); lights.push([p[0], p[1] + 0.5, p[2]]); }
+    for (let a = 0; a < 20; a++) { const t = (a / 20) * Math.PI * 2; lights.push([x0 + Math.cos(t) * 4.0, T + 1.5, z0 + Math.sin(t) * 4.0]); }
     const LM = new DV.Vehicles.MB();
     lights.forEach((q, i) => { if ((i * 37) % 11 !== 3) LM.box(q[0], q[1], q[2], 0.28, 0.28, 0.28, i % 5 === 0 ? [1, 0.5, 0.3] : [1, 0.86, 0.55], { emit: true }); });
     L.lights = LM;
-    L.ladder = { foot: lf, hub: [hub[0] - nx * 0.7, hub[1], hub[2] - nz * 0.7], top, face, out: [-nx, -nz] };
+    L.ladder = { foot: lf, hub: mid, top, face, out: [-nx, -nz] };
     return L;
   }
 
@@ -514,7 +506,7 @@
       still.name = 'jetty';
       group.add(still);
       if (city.walk && city.walk.mats) city.walk.mats.push(still.material);
-      // you can walk out on it (and off the end of Lake Street onto it)
+      // you can walk out on it (and off the end of Shore Street onto it)
       const walk0 = city.walkable.bind(city);
       city.walkable = (x, z) => walk0(x, z) || inR(x, z, LAND, 0.25) || inR(x, z, [WALK[0], WALK[1], WALK[2] + 1, WALK[3]], 0.25) || inR(x, z, PLAT, 0.25) || inR(x, z, [STEPS[0] - 1, STEPS[1], STEPS[2] + 1.5, STEPS[3]], 0.3) || onPier(x, z, 0.6);
       // and up the steps and onto the pier: the ground there is the boards
@@ -569,9 +561,9 @@
       // Walt and Iris, fishing off the end of the jetty
       this.anglers(zone, out, dyn);
       this.fishSpot(zone, out);
-      // the climb: the ladder up the wheel
+      // the climb: the ladder up the Old Light
       const lf = out.ladder.foot;
-      zone.interactables.push({ id: 'wf:climb', kind: 'action', x: lf[0] - out.ladder.out[0] * 0.6, y: PIER.top + 1.2, z: lf[2] - out.ladder.out[1] * 0.6, radius: 1.8, label: 'Climb', name: 'The Ferris wheel (ladder)', cond: () => !out.climb, onUse: () => this.climb(out) });
+      zone.interactables.push({ id: 'wf:climb', kind: 'action', x: lf[0] - out.ladder.out[0] * 0.6, y: PIER.top + 1.2, z: lf[2] - out.ladder.out[1] * 0.6, radius: 1.8, label: 'Climb', name: 'The lighthouse (ladder)', cond: () => !out.climb, onUse: () => this.climb(out) });
       out.update = (dt) => this.update(zone, out, mat, W, boatsU, dt);
       out.sleep = () => {};
       zone.waterfront = out;
@@ -656,7 +648,7 @@
       G.rig.setTrack(new THREE.Vector3(f.x - hx * 16 * Math.cos(a) + hz * 16 * Math.sin(a), 6.5, f.z - hz * 16 * Math.cos(a) - hx * 16 * Math.sin(a)), new THREE.Vector3(f.x + hx * 8, 1.5, f.z + hz * 8), 2.5);
       if (f.phase === 'docked' && inp.consume('KeyE')) this.board(out);
     },
-    // up the ladder to the top of the wheel, the way they climbed it in the dark: a puppet on a path
+    // up the ladder to the top of the Old Light, the way they climbed it in the dark: a puppet on a path
     climb(out) {
       const G = DV.Game, P = DV.Player, L = out.ladder;
       const path = [[L.foot[0] + L.out[0] * 0.45, L.foot[1], L.foot[2] + L.out[1] * 0.45], [L.hub[0] + L.out[0] * 0.45, L.hub[1] - 1.6, L.hub[2] + L.out[1] * 0.45], [L.top[0] + L.out[0] * 0.45, L.top[1] - 1.6, L.top[2] + L.out[1] * 0.45]];
@@ -676,16 +668,16 @@
         const a = c.path[i], b = c.path[i + 1], k = Math.min(1, d / c.segs[i]);
         P.x = a[0] + (b[0] - a[0]) * k; P.y = a[1] + (b[1] - a[1]) * k; P.z = a[2] + (b[2] - a[2]) * k;
         P.syncModel();
-        // the camera: back off the wheel and a little below, looking up the climb
+        // the camera: back off the Old Light and a little below, looking up the climb
         G.rig.setTrack(new THREE.Vector3(P.x + L.out[0] * 6, P.y - 1.5, P.z + L.out[1] * 6), new THREE.Vector3(P.x, P.y + 1.4, P.z), 4);
         if (c.d >= c.total) {
           c.at = 'top'; c.t = 0;
           DV.Audio.play('windgust', { volume: 0.8 });
-          DV.UI.narrate('THE TOP OF THE WHEEL', 3);
+          DV.UI.narrate('THE TOP OF THE OLD LIGHT', 3);
           if (out.onTop) out.onTop(c); // (the night game wants to know: js/zones/ctf.js)
           else setTimeout(() => DV.UI.subtitle('', 'The whole city, inside the Wall. The Hub\'s towers. The marsh, grey to the wall. And past the wall, nothing you were ever told about.', 7), 1800);
           const st = DV.State.data;
-          if (!DV.State.flag('wheel_climbed')) { DV.State.setFlag('wheel_climbed'); if (DV.Stats) { DV.Stats.addXP(60, 'Climbed the Ferris wheel'); DV.Stats.practice('composure', 2); DV.Stats.practice('athletics', 2); } }
+          if (!DV.State.flag('wheel_climbed')) { DV.State.setFlag('wheel_climbed'); if (DV.Stats) { DV.Stats.addXP(60, 'Climbed the Old Light'); DV.Stats.practice('composure', 2); DV.Stats.practice('athletics', 2); } }
           void st;
         }
       } else {
@@ -693,7 +685,7 @@
         c.t += dt;
         // (the view swings slowly across the city; or, when something down there matters, it looks there)
         if (out.lookAt) {
-          // (out past the truss toward it, so the wheel's own beams aren't in the way)
+          // (out past the truss toward it, so the Old Light's own beams aren't in the way)
           const L2 = out.lookAt, dx = L2[0] - P.x, dz = L2[2] - P.z, d = Math.hypot(dx, dz) || 1, k = out.lookFrom || 0;
           G.rig.setTrack(new THREE.Vector3(P.x + dx / d * k, P.y + 1.2, P.z + dz / d * k), new THREE.Vector3(L2[0], L2[1], L2[2]), 1.2);
         }
@@ -743,7 +735,7 @@
           if (wf.given === 3) { DV.Inventory.add('ration_bar', 2); DV.UI.notify('Walt gives you two ration bars from his coat. "Fair trade."', 'quest'); }
           return;
         }
-        say(U.pick(['Patience is the whole trick. That and a worm.', 'The launch goes round every few minutes. The Wardens. They wave, sometimes. Sometimes they don\'t.', 'That wreck out there was the Margaret K. Ran aground the winter they drained it. Nobody came for her.', 'Bring me what you catch, if you\'ve no use for it. There\'s families on Wacker eat on less.']));
+        say(U.pick(['Patience is the whole trick. That and a worm.', 'The launch goes round every few minutes. The Wardens. They wave, sometimes. Sometimes they don\'t.', 'That wreck out there was the Margaret K. Ran aground the winter they drained it. Nobody came for her.', 'Bring me what you catch, if you\'ve no use for it. There\'s families on Tallow eat on less.']));
       } else {
         say(U.pick(['The Tillers send the barge in twice a week. Produce in, nothing out. Funny sort of trade.', 'I come out here to be quiet. Don\'t take it personally.', 'There\'s eels under the jetty. Fat ones. Fish the shadow.', 'They say there\'s more water past the wall. I\'ve never been. Nobody has.']));
       }
@@ -760,7 +752,7 @@
     },
     fishUse(out) {
       const P = DV.Player;
-      if (!DV.Inventory.has('fishing_rod')) { DV.UI.subtitle('', 'Grey water out to the wall. A launch on its rounds; the wheel overhead, stopped for good.', 4); return; }
+      if (!DV.Inventory.has('fishing_rod')) { DV.UI.subtitle('', 'Grey water out to the wall. A launch on its rounds; the Old Light overhead, stopped for good.', 4); return; }
       const f = out.fishing;
       if (!f) {
         out.fishing = { t: 4 + out.r() * 8, bite: false, window: 0 };

@@ -7,10 +7,10 @@
 
      Last Seen at Hub Central   Toby Kerr (unsworn)   the Hub → Register Hall → the ruins
      The Night Sheets           Gordon Lyle (Lumen)     Lumen HQ → California station
-     Scan Lines                 Iris Dunn (Teller)        Register Hall → a drone on Randolph St
-     The Ration Card            Ellen Pruitt (Hearth) California Ave → the Council Hall → Kedzie
-     The Gap                    Sid Garrett (Warden)   State & Grand → a fire escape, six floors up
-     Apples After Dark          Hank Barlow (Tiller)       the city's edge → the Needle → Pulaski
+     Scan Lines                 Iris Dunn (Teller)        Register Hall → a drone on Ransom St
+     The Ration Card            Ellen Pruitt (Hearth) Marigold Ave → the Council Hall → Harrow
+     The Gap                    Sid Garrett (Warden)   Steward & Granary → a fire escape, six floors up
+     Apples After Dark          Hank Barlow (Tiller)       the city's edge → the Needle → Pell
 
    The people here are NPCs of the Lantern House's zone that nobody
    schedules (`lazy`, `when: false`): js/game/cityquests.js stands them where
@@ -53,28 +53,28 @@
   person({ id: 'iris_dunn', name: 'Iris Dunn', age: 33, sex: 'f', faction: 'candor', title: 'Reporter, the Daily Tell', dialogue: 'cq_iris',
     personality: 'Writes the stories the Daily Tell is afraid to print, then argues until it prints them. Believes the truth is owed to everyone, including people who would rather not have it.',
     appearance: { hair: 'short', hairColor: '#1c1612' } });
-  person({ id: 'ellen_pruitt', name: 'Ellen Pruitt', age: 71, sex: 'f', faction: 'abnegation', title: 'California Avenue', dialogue: 'cq_ellen',
+  person({ id: 'ellen_pruitt', name: 'Ellen Pruitt', age: 71, sex: 'f', faction: 'abnegation', title: 'Marigold Avenue', dialogue: 'cq_ellen',
     personality: 'A widow who would sooner go hungry than be a bother, and has. Raising a grandson on one ration card.',
     appearance: { hair: 'bun', hairColor: '#d8d4cc', height: 0.94 } });
   person({ id: 'lydia_crane', name: 'Lydia Crane', age: 38, sex: 'f', faction: 'abnegation', title: 'Volunteer, Hearth Council Hall', dialogue: 'cq_lydia',
     personality: 'Hands out bread at the Council Hall three mornings a week. Notices everyone and accuses no one.',
     appearance: { hair: 'bun', hairColor: '#5a4030' } });
-  person({ id: 'danny_ruiz', name: 'Danny Ruiz', age: 14, sex: 'm', faction: 'factionless', title: 'Unsworn, Kedzie Avenue', dialogue: 'cq_danny',
+  person({ id: 'danny_ruiz', name: 'Danny Ruiz', age: 14, sex: 'm', faction: 'factionless', title: 'Unsworn, Harrow Avenue', dialogue: 'cq_danny',
     personality: 'Fourteen and the man of the house. His mother was Hearth once. He has a six-year-old brother and no ration card.',
     appearance: { hair: 'messy', hairColor: '#1a1410', height: 0.92, build: 'slim' } });
-  person({ id: 'sid_garrett', name: 'Sid Garrett', age: 17, sex: 'm', faction: 'dauntless', title: 'Warden novice, State & Grand', dialogue: 'cq_sid',
+  person({ id: 'sid_garrett', name: 'Sid Garrett', age: 17, sex: 'm', faction: 'dauntless', title: 'Warden novice, Steward & Granary', dialogue: 'cq_sid',
     personality: 'Loud about everything except the one thing he didn\'t manage. Bandaged hand. Watches the roofs.',
     appearance: { hair: 'buzzed', hairColor: '#2a1d14', build: 'athletic' } });
   person({ id: 'mikey_garrett', name: 'Mikey Garrett', age: 13, sex: 'm', faction: 'dauntless', title: 'Sid\'s brother', dialogue: 'cq_mikey',
     personality: 'Thirteen, born the Wardens, and desperate to be as brave as his brother thinks he is.',
     appearanceFn: child('dauntless', 'm', 'mikey_garrett', 13, { hair: 'buzzed', hairColor: '#2a1d14' }) });
-  person({ id: 'hank_barlow', name: 'Hank Barlow', age: 56, sex: 'm', faction: 'amity', title: 'Tiller driver, Madison Street', dialogue: 'cq_hank',
+  person({ id: 'hank_barlow', name: 'Hank Barlow', age: 56, sex: 'm', faction: 'amity', title: 'Tiller driver, Meridian Street', dialogue: 'cq_hank',
     personality: 'Drives apples in and empty crates out, every day for thirty years. Never raises his voice and never asks anyone why they need a ride.',
     appearance: { hair: 'short', hairColor: '#8a6a4a', build: 'heavy', height: 1.04 } });
-  person({ id: 'lena_ross', name: 'Lena Ross', age: 29, sex: 'f', faction: 'erudite', title: 'Under the Needle building', dialogue: 'cq_lena',
+  person({ id: 'lena_ross', name: 'Lena Ross', age: 29, sex: 'f', faction: 'erudite', title: 'Under the Needle', dialogue: 'cq_lena',
     personality: 'A laboratory technician from the fourth floor of Lumen headquarters who refused to sign something. Has not slept properly in a week.',
     appearance: { hair: 'long', hairColor: '#2a1c14', build: 'slim' } });
-  person({ id: 'officer_kemp', name: 'Officer Kemp', age: 31, sex: 'm', faction: 'dauntless', title: 'Order checkpoint, Madison & Pulaski', dialogue: 'cq_kemp',
+  person({ id: 'officer_kemp', name: 'Officer Kemp', age: 31, sex: 'm', faction: 'dauntless', title: 'Order checkpoint, Meridian & Pell', dialogue: 'cq_kemp',
     personality: 'The Wardens on Order duty. Would rather be anywhere else, and lets you know it.',
     appearanceFn: orderGuard('officer_kemp') });
 
@@ -110,12 +110,12 @@
   CQ.person('officer_kemp', { at: [-463.5, 287, -Math.PI / 2], act: 'guard', when: () => live('cq_apples') && !F('cq_checkpoint_gone') });
 
   /* ------------------------------ things ------------------------------ */
-  // the drone that came down on Randolph Street: on its back in the gutter, one rotor bent
+  // the drone that came down on Ransom Street: on its back in the gutter, one rotor bent
   CQ.object('drone', {
     x: 111, z: 142, y: 0.3, radius: 2.0, kind: 'action', label: 'Look at', name: 'Downed Drone',
     show: () => !F('cq_drone_taken'),
     cond: () => !F('cq_drone_taken'),
-    onUse: () => DV.Dialogue.startScene('cq_drone', { speaker: 'Randolph Street', faction: 'erudite' }),
+    onUse: () => DV.Dialogue.startScene('cq_drone', { speaker: 'Ransom Street', faction: 'erudite' }),
     rot: 0.5, mx: 111.3, mz: 142.6,
     mesh(M) {
       const body = [0.16, 0.17, 0.19], arm = [0.25, 0.26, 0.28], blue = [0.23, 0.47, 0.85];
@@ -133,7 +133,7 @@
       M.box(0.9, 0.01, -0.3, 0.9, 0.01, 0.06, [0.85, 0.8, 0.2]); // (a strip of Order tape)
     },
   });
-  // the fire escape up the side of the warehouse on State Street: six floors of it to the roof
+  // the fire escape up the side of the warehouse on Steward Street: six floors of it to the roof
   CQ.object('fire_escape', {
     x: 313, z: -184.5, y: 1.2, radius: 1.8, kind: 'action', label: 'Climb', name: 'Fire Escape',
     cond: () => act('cq_gap', 'climb'),
@@ -154,7 +154,7 @@
       }
     },
   });
-  // the Office of Public Order's front desk, through the door on Armitage Avenue
+  // the Office of Public Order's front desk, through the door on Arbor Avenue
   CQ.object('order_desk', {
     x: 207, z: -404.5, y: 1.2, radius: 2.0, kind: 'action', label: 'Report', name: 'Order Station — Front Desk',
     cond: () => DV.CityQuests.reportable(),
@@ -164,7 +164,7 @@
   CQ.reportable = () => act('cq_sister', 'desk') || Q.isActive('cq_sheets') || (Q.isActive('cq_scan') && DV.Inventory.has('drone_log_card'));
 
   /* ------------------------------ clues for the Casebook ------------------------------ */
-  CQ.clueText('scan', 'A drone\'s log card from Randolph Street: most scans take two seconds, but some are held for ten and filed "APTITUDE ANOMALY — FORWARD: DIRECTORATE". The drones are looking for the Blank.');
+  CQ.clueText('scan', 'A drone\'s log card from Ransom Street: most scans take two seconds, but some are held for ten and filed "READING ANOMALY — FORWARD: DIRECTORATE". The drones are looking for the Blank.');
   CQ.clueText('lena', 'Lena Ross, a technician from the fourth floor of Lumen headquarters, refused to sign a batch release for something called Series 7. She was told it was "for calm". For food.');
   CQ.clueText('gordon', 'The Order feeds false patrol rotas to the people who move families out of the city, to catch them on the night the streets look empty. A lieutenant in a plain coat gave Gordon Lyle the page to sell.');
 
@@ -188,7 +188,7 @@
     },
     drone_log_card: {
       name: 'Drone Log Card', cat: 'quest', quest: true, usable: true,
-      desc: 'A grey card the size of a stamp, from the belly of an Order drone. Its last night on Randolph Street, in rows of numbers.',
+      desc: 'A grey card the size of a stamp, from the belly of an Order drone. Its last night on Ransom Street, in rows of numbers.',
       use: { type: 'action', action: 'cqReadCard' }, icon: { shape: 'card', color: '#5a6068', color2: '#3a78d8' },
     },
     candor_special: {
@@ -198,7 +198,7 @@
     },
     ellen_card: {
       name: 'Ellen Pruitt\'s Ration Card', cat: 'quest', quest: true,
-      desc: 'A grey card stamped ABNEGATION — HOUSEHOLD OF TWO, with a week of squares still to be punched.',
+      desc: 'A grey card stamped HEARTH — HOUSEHOLD OF TWO, with a week of squares still to be punched.',
       icon: { shape: 'card', color: '#9a968c' },
     },
     grey_scarf: {
@@ -209,7 +209,7 @@
     },
     red_cloth: {
       name: 'Strip of Red Cloth', cat: 'misc', usable: true,
-      desc: 'Torn from the bundle tied to a water tank six floors over State Street.',
+      desc: 'Torn from the bundle tied to a water tank six floors over Steward Street.',
       use: { type: 'read', title: 'Strip of Red Cloth', text: 'Somebody has written on it in marker, very small, the way novices write things they don\'t want laughed at: "I DID IT ANYWAY."' },
       icon: { shape: 'token', color: '#b82a1c' },
     },
@@ -234,8 +234,8 @@
     summary: 'Toby Kerr, an unsworn boy of eleven, has been waiting on the steps of Hub Central since yesterday. His sister Nell went down to the Circle Line to sell something at Register Hall and never came back up.',
     objectives: [
       { id: 'mart', text: 'Ask the ticket clerk at Register Hall station (one stop west of Hub Central on the Circle Line)', target: { npc: 'walt_simms' } },
-      { id: 'ruins', text: 'Look for Nell in the unsworn ruins west of the Mart', hidden: true, target: { npc: 'nell_kerr' } },
-      { id: 'desk', text: 'Tell the Order where the copper thief is hiding (Order Station, Armitage Avenue)', hidden: true, target: { x: 207, z: -404.5 } },
+      { id: 'ruins', text: 'Look for Nell in the unsworn ruins west of the Hall', hidden: true, target: { npc: 'nell_kerr' } },
+      { id: 'desk', text: 'Tell the Order where the copper thief is hiding (Order Station, Arbor Avenue)', hidden: true, target: { x: 207, z: -404.5 } },
       { id: 'toby', text: 'Go back to Toby at Hub Central', hidden: true, target: { npc: 'toby_kerr' } },
     ],
     rewards: { xp: 120 },
@@ -255,7 +255,7 @@
     id: 'cq_scan', title: 'Scan Lines', giver: 'iris_dunn',
     summary: 'Iris Dunn writes for the Daily Tell. The Office says a drone scan reads your face and nothing else. She has eleven people who say otherwise, and no proof.',
     objectives: [
-      { id: 'drone', text: 'Find the drone that came down on Randolph Street, by Halsted (Testing District)', target: { x: 111, z: 142 } },
+      { id: 'drone', text: 'Find the drone that came down on Ransom Street, by Hale (Testing District)', target: { x: 111, z: 142 } },
       { id: 'iris', text: 'Bring what you found to Iris outside the Register Hall', hidden: true, target: { npc: 'iris_dunn' } },
     ],
     rewards: { xp: 130 },
@@ -266,8 +266,8 @@
     summary: 'Ellen Pruitt lost her ration card at the bread line by the Council Hall. She will not report it, because Hearth do not complain. Without it there is no bread for her and her grandson this week.',
     objectives: [
       { id: 'lydia', text: 'Ask Lydia, the volunteer at the Hearth Council Hall, about the bread line', target: { npc: 'lydia_crane' } },
-      { id: 'danny', text: 'Find the boy who ran west along Grand Avenue toward Kedzie', hidden: true, target: { npc: 'danny_ruiz' } },
-      { id: 'ellen', text: 'Go back to Ellen Pruitt on California Avenue', hidden: true, target: { npc: 'ellen_pruitt' } },
+      { id: 'danny', text: 'Find the boy who ran west along Granary Avenue toward Harrow', hidden: true, target: { npc: 'danny_ruiz' } },
+      { id: 'ellen', text: 'Go back to Ellen Pruitt on Marigold Avenue', hidden: true, target: { npc: 'ellen_pruitt' } },
       { id: 'return', text: 'Take the card back to Danny, and say you found it in the street', hidden: true, target: { npc: 'danny_ruiz' } },
     ],
     rewards: { xp: 110 },
@@ -275,21 +275,21 @@
   });
   QD({
     id: 'cq_gap', title: 'The Gap', giver: 'sid_garrett',
-    summary: 'Six floors over State Street there is a four-metre gap between two warehouse roofs. Every novice who crosses it ties a strip of red cloth to the water tank on the far side. Sid Garrett didn\'t make it. He has dared you to.',
+    summary: 'Six floors over Steward Street there is a four-metre gap between two warehouse roofs. Every novice who crosses it ties a strip of red cloth to the water tank on the far side. Sid Garrett didn\'t make it. He has dared you to.',
     objectives: [
-      { id: 'climb', text: 'Climb the fire escape on State Street, south of the station, and cross the gap', target: { x: 313, z: -184.5 } },
-      { id: 'sid', text: 'Go back to Sid at State & Grand', hidden: true, target: { npc: 'sid_garrett' } },
+      { id: 'climb', text: 'Climb the fire escape on Steward Street, south of the station, and cross the gap', target: { x: 313, z: -184.5 } },
+      { id: 'sid', text: 'Go back to Sid at Steward & Granary', hidden: true, target: { npc: 'sid_garrett' } },
     ],
     rewards: { xp: 100 },
     completeText: 'You came down off the roof.',
   });
   QD({
     id: 'cq_apples', title: 'Apples After Dark', giver: 'hank_barlow',
-    summary: 'Hank Barlow drives a Tiller truck out to the farms every night after curfew. Tonight there is a woman to go out under the apple crates, and a new Order checkpoint at Pulaski that has started opening them.',
+    summary: 'Hank Barlow drives a Tiller truck out to the farms every night after curfew. Tonight there is a woman to go out under the apple crates, and a new Order checkpoint at Pell that has started opening them.',
     objectives: [
-      { id: 'lena', text: 'Tell the woman waiting under the Needle building that the truck leaves at ten', target: { npc: 'lena_ross' } },
-      { id: 'checkpoint', text: 'Find out about the Order checkpoint at Madison & Pulaski', parallel: true, target: { npc: 'officer_kemp' } },
-      { id: 'hank', text: 'Go back to Hank at his truck on Madison Street', hidden: true, target: { npc: 'hank_barlow' } },
+      { id: 'lena', text: 'Tell the woman waiting under the Needle that the truck leaves at ten', target: { npc: 'lena_ross' } },
+      { id: 'checkpoint', text: 'Find out about the Order checkpoint at Meridian & Pell', parallel: true, target: { npc: 'officer_kemp' } },
+      { id: 'hank', text: 'Go back to Hank at his truck on Meridian Street', hidden: true, target: { npc: 'hank_barlow' } },
     ],
     rewards: { xp: 130 },
     completeText: 'The truck went out to the farms at ten.',
@@ -305,18 +305,18 @@
   // the rota: anyone who reads it can see what's missing
   A.cqReadSheets = () => {
     DV.State.setFlag('cq_sheets_read');
-    return { read: { title: 'Office of Public Order — Night Rota (copy)', text: 'NIGHT DUTY · 21:00–06:00 · SECTORS 1–7\n\nMON  Hearth: units 4, 9 (Western–Kedzie)   the Tellers: 2   Testing: 6\nTUE  Hearth: units 4, 9   the Tellers: 2, 11   Testing: 6\nWED  Hearth: units 4, 9   the Tellers: 2   Testing: 6, 12\nTHU  Hearth: — NO UNIT ASSIGNED —   The Tellers: 2, 11   Testing: 6\nFRI  Hearth: units 4, 9   the Tellers: 2   Testing: 6\n\nDrones: rounds as standing order 7. Scans as standing order 7(b).\n\n(Every night of the week the grey streets have two units walking them. On Thursday night, none at all.)' } };
+    return { read: { title: 'Office of Public Order — Night Rota (copy)', text: 'NIGHT DUTY · 21:00–06:00 · SECTORS 1–7\n\nMON  Hearth: units 4, 9 (Western–Harrow)   the Tellers: 2   Testing: 6\nTUE  Hearth: units 4, 9   the Tellers: 2, 11   Testing: 6\nWED  Hearth: units 4, 9   the Tellers: 2   Testing: 6, 12\nTHU  Hearth: — NO UNIT ASSIGNED —   The Tellers: 2, 11   Testing: 6\nFRI  Hearth: units 4, 9   the Tellers: 2   Testing: 6\n\nDrones: rounds as standing order 7. Scans as standing order 7(b).\n\n(Every night of the week the grey streets have two units walking them. On Thursday night, none at all.)' } };
   };
   // the card from the drone: the rows of a night, and the line that matters
   A.cqReadCard = () => {
     DV.State.setFlag('cq_card_read');
     const p = DV.State.data.player, div = !!DV.State.data.aptitude.divergent, me = (p.name || 'CANDIDATE').toUpperCase();
     const rows = [
-      '21:02  SCAN  WARD, S.         ABNEGATION   2.0s  STANDARD',
-      '21:09  SCAN  MORALES, J.      ' + (DV.State.flag('pd_shared') ? 'ERUDITE      ' : 'CANDOR       ') + '9.6s  APTITUDE ANOMALY  > FWD DIRECTORATE',
-      '21:14  SCAN  ' + (me + '              ').slice(0, 17) + (p.faction ? (p.faction.toUpperCase() + '          ').slice(0, 13) : 'UNDECIDED    ') + (div ? '10.2s APTITUDE ANOMALY  > FWD DIRECTORATE' : '2.1s  STANDARD'),
-      '21:31  SCAN  OKAFOR, M.       CANDOR       1.9s  STANDARD',
-      '21:40  SCAN  WEBB, D.         ABNEGATION   9.9s  APTITUDE ANOMALY  > FWD DIRECTORATE',
+      '21:02  SCAN  WARD, S.         HEARTH   2.0s  STANDARD',
+      '21:09  SCAN  MORALES, J.      ' + (DV.State.flag('pd_shared') ? 'LUMEN      ' : 'TELLERS       ') + '9.6s  READING ANOMALY  > FWD DIRECTORATE',
+      '21:14  SCAN  ' + (me + '              ').slice(0, 17) + (p.faction ? (p.faction.toUpperCase() + '          ').slice(0, 13) : 'UNDECIDED    ') + (div ? '10.2s READING ANOMALY  > FWD DIRECTORATE' : '2.1s  STANDARD'),
+      '21:31  SCAN  OKAFOR, M.       TELLERS       1.9s  STANDARD',
+      '21:40  SCAN  WEBB, D.         HEARTH   9.9s  READING ANOMALY  > FWD DIRECTORATE',
       '21:52  FAULT ROTOR 3 · ALT LOSS · GROUND CONTACT',
     ];
     if (Q.isActive('cq_scan')) CQ.clue('scan');
@@ -325,6 +325,6 @@
   // Iris's front page, as she ran it
   A.cqReadSpecial = () => {
     const red = DV.State.flag('cq_scan_redacted');
-    return { read: { title: 'The Daily Tell — Late Edition', text: 'DRONES KEEP MORE THAN YOUR FACE\nBy Iris Dunn\n\nThe Office of Public Order says a drone scan reads a citizen\'s face, name and House, and nothing else. A log card recovered from a drone that came down on Randolph Street this week shows otherwise. Most scans last two seconds. Some last ten, and each of those is filed with the citizen\'s Reading record and marked for the Lumen Directorate.\n\n' + (red ? 'This paper has seen the names on the card. It has not printed them, at the request of the person who brought it to us. That is the first time this paper has agreed to such a request. It may not be the last.' : 'The names on the card are printed in full on page two. If yours is among them, this paper believes you have a right to know why.') + '\n\nThe Office declined to comment.' } };
+    return { read: { title: 'The Daily Tell — Late Edition', text: 'DRONES KEEP MORE THAN YOUR FACE\nBy Iris Dunn\n\nThe Office of Public Order says a drone scan reads a citizen\'s face, name and House, and nothing else. A log card recovered from a drone that came down on Ransom Street this week shows otherwise. Most scans last two seconds. Some last ten, and each of those is filed with the citizen\'s Reading record and marked for the Lumen Directorate.\n\n' + (red ? 'This paper has seen the names on the card. It has not printed them, at the request of the person who brought it to us. That is the first time this paper has agreed to such a request. It may not be the last.' : 'The names on the card are printed in full on page two. If yours is among them, this paper believes you have a right to know why.') + '\n\nThe Office declined to comment.' } };
   };
 })();

@@ -43,9 +43,9 @@ L.run('House storylines: five stories, choices that matter', async (p, T, errs) 
   // the Warden story, the other way: listen instead of climbing
   const dau = await ev(() => {
     const talk = (id) => DV.Dialogue.startScene('chain:' + id, { speaker: id, faction: 'dauntless' });
-    const marks0 = DV.MapMarks.list().filter((m) => /Flag on Addison/.test(m.label)).length;
+    const marks0 = DV.MapMarks.list().filter((m) => /Flag on Alder/.test(m.label)).length;
     talk('ch_kip'); QA.pick('brought'); DV.Dialogue.end();
-    const mark = DV.MapMarks.list().find((m) => /Flag on Addison/.test(m.label));
+    const mark = DV.MapMarks.list().find((m) => /Flag on Alder/.test(m.label));
     talk('ch_nan'); QA.pick('grandson'); DV.Dialogue.end();
     talk('ch_kip'); const last = DV.Dialogue.active.view.text; DV.Dialogue.end();
     return { marks0, mark: mark && mark.label, last, listened: !!DV.State.flag('ch_dau_listen') };

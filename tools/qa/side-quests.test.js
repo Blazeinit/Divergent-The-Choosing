@@ -15,7 +15,7 @@ L.run('side quests, menus, save/load', async (p, T, errs) => {
   await ev(() => QA.skip('08:20'));
   const pip = await ev(() => { QA.talk('lucy_barnes'); const a = QA.seq(['what kind', 'help you look', 'fine', 'where did you last']); a.push(QA.pick('')); a.push(QA.pick('swept it up')); QA.end(); return a; });
   T.ok(pip.every((x) => /^ok/.test(x)), 'Lucy asks for help; [PERCEPTION 5] works out who swept it up', pip);
-  const gus = await ev(() => { QA.talk('gus_novak'); const a = QA.seq(['clean floor', 'wooden bird', 'amity kid']); QA.end(); return [a, DV.Inventory.has('storage_key')]; });
+  const gus = await ev(() => { QA.talk('gus_novak'); const a = QA.seq(['clean floor', 'wooden bird', 'tiller kid']); QA.end(); return [a, DV.Inventory.has('storage_key')]; });
   T.ok(gus[1], 'Gus lends the storage key [CHARISMA 5]', gus[0]);
   await ev(() => { QA.door('storage_door'); QA.tp(59.4, 35.4); QA.act('lostfound', 'lostfound'); });
   T.ok(await ev(() => DV.Inventory.has('wooden_bird') && DV.Inventory.has('staff_keycard')), 'Lost & Found: the bird (and a proctor\'s keycard)');
@@ -35,7 +35,7 @@ L.run('side quests, menus, save/load', async (p, T, errs) => {
   await p.waitForTimeout(400);
   await ev(() => { QA.act('protocolBox', 'protocol_box'); QA.talk('jenna_morales'); QA.pick('read it yourself'); QA.end(); });
   T.eq(await ev(() => QA.q('protocol_d')), 'complete', 'Protocol D complete');
-  // INITIATION STARTS EARLY (Nate's coffee dare)
+  // NOVITIATE STARTS EARLY (Nate's coffee dare)
   await ev(() => { QA.talk('nate_russo'); QA.seq(['brave', 'how', "you're on"]); QA.end(); });
   const coffee = await ev(() => { QA.tp(69, 23.0); return [QA.act('coffee', 'coffee:brk_coffee'), DV.State.flag('coffee_stolen')]; });
   T.ok(coffee[1], 'coffee stolen unseen', coffee[0]);

@@ -73,7 +73,7 @@ L.run('city side quests', async (p, T, errs) => {
   T.eq(s1, s0, 'loaded back: the quests, the envelope and who you\'ve met');
   T.ok(await ev(() => { QA.step(0.3); return !!DV.CityQuests.where('gordon_lyle') && !!DV.CityQuests.where('walt_simms'); }), 'and everyone is back out on the streets after the load');
 
-  // Walt at the Mart, Nell in the ruins (she gives you the wire), Walt takes it back, Toby
+  // Walt at the Hall, Nell in the ruins (she gives you the wire), Walt takes it back, Toby
   r = await ev(() => CQT.seq('walt_simms', ['little brother']));
   T.ok(ok(r) && await ev(() => DV.Quests.obj('cq_sister', 'ruins') === 'active'), 'Walt tells you she ran west to the ruins (and about the Order\'s reward)', r);
   r = await ev(() => CQT.seq('nell_kerr', ['toby', 'give me the wire']));
@@ -96,7 +96,7 @@ L.run('city side quests', async (p, T, errs) => {
   r = await ev(() => CQT.seq('iris_dunn', ['why do you want', 'what would proof', 'stealing', '', 'you don\'t have to say']));
   T.ok(ok(r) && await ev(() => DV.Quests.obj('cq_scan', 'drone') === 'active'), 'Iris Dunn wants the drone\'s log card: Scan Lines', r);
   r = await ev(() => CQT.use('drone', ['release under the blue band']));
-  T.ok(await ev(() => DV.Inventory.has('drone_log_card') && DV.Quests.obj('cq_scan', 'iris') === 'active'), 'the downed drone on Randolph Street gives up its card [INTELLIGENCE 6]', r);
+  T.ok(await ev(() => DV.Inventory.has('drone_log_card') && DV.Quests.obj('cq_scan', 'iris') === 'active'), 'the downed drone on Ransom Street gives up its card [INTELLIGENCE 6]', r);
   await ev(() => { const res = DV.Inventory.use('drone_log_card'); window._read = res && res.read && res.read.text; });
   T.ok(await ev(() => /DIRECTORATE/.test(window._read) && /TESTER/.test(window._read)), 'the card reads: your own name on it, and the Directorate');
   const desk0 = await ev(() => DV.Order.notice());
@@ -146,7 +146,7 @@ L.run('city side quests', async (p, T, errs) => {
   });
   const camp = await ev(() => ({ ezra: DV.Campaign.trustOf('ezra'), joan: DV.Campaign.trustOf('joan'), mary: DV.Campaign.trustOf('mary'), clues: ['cq_gordon', 'cq_lena', 'cq_scan'].filter((c) => DV.Campaign.hasClue(c)), out: DV.CityQuests.canGoOut() }));
   T.ok(camp.ezra >= 2 && camp.joan >= 3 && camp.mary >= 2 && camp.clues.length >= 2 && camp.out, 'the Chalk Year reads the streets: trust from what you did (Ezra ' + camp.ezra + ', Joan ' + camp.joan + ', Mary ' + camp.mary + '), clues in the Casebook (' + camp.clues.join(', ') + ')', camp);
-  // home to headquarters through the door on Damen Avenue, then the mentor lets you back out
+  // home to headquarters through the door on Danforth Avenue, then the mentor lets you back out
   await ev(() => { const it = DV.World.current.interactables.find((i) => i.id === 'cq_back_candor'); window._backOk = !!(it && it.cond()); it.onUse(); });
   T.ok(await ev(() => window._backOk), 'between cases, your sector\'s door takes you back to headquarters');
   T.ok(await L.until(p, () => DV.Chapter.active && DV.Chapter.id === 'week_candor' && DV.Game.state === 'playing', 150000), 'back at the Register Hall, where Rosa is');
@@ -155,6 +155,6 @@ L.run('city side quests', async (p, T, errs) => {
   // (the whole city is put back up round you: give it time in software GL)
   const arrived = await L.until(p, () => DV.World.current && DV.World.current.id === 'testing_center' && DV.Game.state === 'playing', 150000);
   const outside = await ev(() => { QA.step(0.5); const h = DV.CityMap.homes.candor; return { zone: DV.World.current.id, chapter: !!DV.Chapter.active, d: Math.round(Math.hypot(DV.Player.x - h.x, DV.Player.z - h.z)), people: Object.keys(DV.CityQuests.active().info()).length, district: DV.District.currentId() }; });
-  T.ok(arrived && outside.zone === 'testing_center' && !outside.chapter && outside.d < 3 && outside.people >= 6, 'out on Damen Avenue, by your sector\'s door, with the city\'s people about', outside);
+  T.ok(arrived && outside.zone === 'testing_center' && !outside.chapter && outside.d < 3 && outside.people >= 6, 'out on Danforth Avenue, by your sector\'s door, with the city\'s people about', outside);
   T.noErrors(errs);
 });

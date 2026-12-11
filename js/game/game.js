@@ -36,7 +36,7 @@
       this.renderer.outputEncoding = THREE.LinearEncoding;
       this.renderer.info.autoReset = false; // (reset once a frame: the frame is drawn in two passes)
       this.scene = new THREE.Scene();
-      // far plane reaches the hazy city edge, the marsh and the Ferris wheel
+      // far plane reaches the hazy city edge, the marsh and the Old Light
       this.camera = new THREE.PerspectiveCamera(DV.Config.CAMERA.fov, 16 / 9, 0.08, 1100);
       this.rig = new DV.CameraRig(this.camera);
       DV.World.init(this.scene);
@@ -192,7 +192,7 @@
       const lines = [
         'After the war, the founders built a fence around what was left of the city.',
         'They believed that the cause of the war was human nature itself —\nand that every person must cultivate the virtue that stood against it.',
-        'ABNEGATION, the selfless.   DAUNTLESS, the brave.\nERUDITE, the intelligent.   CANDOR, the honest.   AMITY, the peaceful.',
+        'HEARTH, the selfless.   WARDENS, the brave.\nERUDITE, the intelligent.   TELLERS, the honest.   TILLERS, the peaceful.',
         'At sixteen, every citizen takes the Reading.\nThe next day, at Oathday, they choose — for life.',
         'Oath over kin.',
         name + ', you were raised ' + DV.Factions.name(DV.State.data.player.upbringing) + '.\nYou have chosen to test in neutral clothes.',
@@ -299,7 +299,7 @@
           this.updateAmbience(true);
           DV.UI.fade(1, 1);
           DV.UI.fade(0, 1200);
-          if (!fromLoad && HZ === HOME) setTimeout(() => DV.UI.narrate('APTITUDE TEST DAY\n' + DV.Clock.str(), 3.5), 900);
+          if (!fromLoad && HZ === HOME) setTimeout(() => DV.UI.narrate('READING DAY\n' + DV.Clock.str(), 3.5), 900);
         } catch (e) {
           DV.UI.loading(false);
           DV.UI.showError((e && e.stack) || String(e));
@@ -733,7 +733,7 @@
             speaker: d.label || 'Card Reader', faction: 'erudite',
             text: (d.lockMsg || 'The reader blinks red.') + ' [Under the plate: four screws, a ribbon cable, and a test header nobody bothered to seal.]',
             choices: [
-              { text: 'Short the test header and walk it through a reset.', ptag: 'ERUDITE \u00b7 Override', pfaction: 'erudite', check: { attr: 'intelligence', dc, skill: 'logic', xp: 20 }, to: 'try', fail: 'fail' },
+              { text: 'Short the test header and walk it through a reset.', ptag: 'LUMEN \u00b7 Override', pfaction: 'erudite', check: { attr: 'intelligence', dc, skill: 'logic', xp: 20 }, to: 'try', fail: 'fail' },
               { text: 'Leave it.', end: true },
             ],
           },
@@ -767,7 +767,7 @@
         else if (r.winner === 'opponent') DV.Stats.award('fight_loss', null, 'Fight lost');
         return;
       }
-      const T = { range: 'The range', knives: 'The knife wall', bags: 'The bags', dig: 'The culvert', vessels: 'The benches', relays: 'The relay board', interview: 'The interview', serum: 'The draught', zipride: 'The zip line' };
+      const T = { range: 'The range', knives: 'The knife wall', bags: 'The bags', dig: 'The culvert', vessels: 'The benches', relays: 'The relay board', interview: 'The interview', serum: 'The draught', zipride: 'The line-check' };
       if (!T[id]) return;
       const sc = typeof r.score === 'number' ? r.score : 60;
       const key = id + ':' + DV.State.data.world.day;
@@ -882,7 +882,7 @@
       this.state = 'banner';
       if (!DV.Cursor.enabled()) DV.Input.exitLock();
       DV.Audio.setMusic('calm');
-      DV.UI.banner('APTITUDE TEST COMPLETE', 'YOUR CHOOSING CEREMONY AWAITS.', 'Click or press any key to keep exploring · Build 1 complete', () => {
+      DV.UI.banner('READING COMPLETE', 'YOUR OATHDAY AWAITS.', 'Click or press any key to keep exploring · Build 1 complete', () => {
         DV.UI.modalOpen = null;
         this.state = 'playing';
         this.rig.follow();

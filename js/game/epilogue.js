@@ -30,7 +30,7 @@
     open_air: {
       abnegation: ['The vote failed. [A careful breath.] We were told not to celebrate. Some of us are celebrating quietly.', 'They\'ll try again. They always try again. But not today, and today is something.'],
       erudite: ['A procedural defeat. [Lower:] A good one. I was never comfortable with the Act. Don\'t quote me — no, actually, do.', 'The Directorate will "review its approach." That means three more years of reports. I\'ll read every one.'],
-      candor: ['Ten hands, and not one of them lied. Best day in the Mart in years.', 'Did you hear the Dean? "The Council has spoken." Funny how she never said it so quietly before.'],
+      candor: ['Ten hands, and not one of them lied. Best day in the Hall in years.', 'Did you hear the Dean? "The Council has spoken." Funny how she never said it so quietly before.'],
       amity: ['Everyone is so happy and so scared at the same time. I brought pies. Pies help with both.', 'I hope they all make up now. They won\'t, but I hope it.'],
       dauntless: ['Half of us were on the doors for the hearing. Half of us cheered when it failed. Guess which half I was.', 'Order\'s quieter this week. Funny what a vote does to a drone schedule.'],
       factionless: ['They lost. The ones with the lists lost. [A long, rare smile.] I\'ll take it.', 'Doesn\'t change the bread line. Changes the night, though. Nobody\'s been taken this week.'],
@@ -46,10 +46,10 @@
     under_the_tracks: {
       abnegation: ['[Very quietly:] They came for the family next door. Someone got them out first. Was that you? Don\'t answer.', 'Keep your hood up on this street. They have pictures.'],
       erudite: ['You shouldn\'t be up here. [Glancing at the sky.] The drones have your face. Walk faster.', 'I never saw you. I\'m very good at never seeing people.'],
-      candor: ['I could tell them I saw you. I won\'t. That\'s the first lie of omission I\'ve ever been proud of.', 'They read your name at the Mart. Wanted, for "obstruction of continuity." It sounded like a compliment.'],
+      candor: ['I could tell them I saw you. I won\'t. That\'s the first lie of omission I\'ve ever been proud of.', 'They read your name at the Hall. Wanted, for "obstruction of continuity." It sounded like a compliment.'],
       amity: ['There\'s room on the truck, under the apples, if you ever need it. Just saying. Just saying.', 'Be safe. Please. Somebody should be.'],
       dauntless: ['I\'m supposed to bring you in. [He looks at the street, not at you.] Shift ends in five minutes. Long five minutes.', 'Below the tracks, huh. Respect.'],
-      factionless: ['Ezra says you\'re one of us now. Welcome to the bottom. The company\'s better.', 'Mind the drones on Lake Street. They fly low after nine.'],
+      factionless: ['Ezra says you\'re one of us now. Welcome to the bottom. The company\'s better.', 'Mind the drones on Shore Street. They fly low after nine.'],
     },
   };
 

@@ -150,7 +150,7 @@
 
   /* ============================== the week ============================== */
   const STEPS = {
-    listen: { day: 3, time: '07:40', title: 'AMITY\nTHE FIRST WEEK · DAY 3' },
+    listen: { day: 3, time: '07:40', title: 'TILLERS\nTHE FIRST WEEK · DAY 3' },
     circle: { day: 3, time: '18:30', title: 'DAY 3 · EVENING\nTHE CIRCLE' },
     end: { day: 3, time: '21:00' },
   };
@@ -368,7 +368,7 @@
         speaker: 'Tom Asher', faction: 'amity',
         text: () => (FW().was('dug') ? 'Heard you dug out the culvert. [He rubs his neck.] I should have looked. I should have walked down there.' : 'Winter greens. [He waves at the seedbeds.] That\'s half the orchard fed in January. They need water now, while they\'re small. I opened the sluice a quarter turn, that\'s all. A quarter.'),
         choices: [
-          { text: '[PERCEPTION 6] The wheel on the sluice is turned a lot more than a quarter.', check: { attr: 'perception', dc: 6 }, to: 'half', if: () => !FW().was('dug') && !!FW().was('saw_sluice') },
+          { text: '[PERCEPTION 6] The Old Light on the sluice is turned a lot more than a quarter.', check: { attr: 'perception', dc: 6 }, to: 'half', if: () => !FW().was('dug') && !!FW().was('saw_sluice') },
           { text: 'When do the seedlings need it most?', to: 'when', if: () => !FW().was('dug') },
           { text: 'Ruth says her trees are dying.', to: 'ruth', if: () => !FW().was('dug') },
           { text: 'See you tonight.', end: true },
@@ -391,7 +391,7 @@
           { text: 'Leave it. It isn\'t yours to change.', end: true },
         ],
       },
-      wound: { speaker: '', text: '[You wind the wheel down. The branch to the seedbeds drops to a trickle. Somewhere up the slope, Tom Asher will notice.]', endText: '...' },
+      wound: { speaker: '', text: '[You wind the Old Light down. The branch to the seedbeds drops to a trickle. Somewhere up the slope, Tom Asher will notice.]', endText: '...' },
     },
   });
   DV.DialogueDB.add('am_circle', {

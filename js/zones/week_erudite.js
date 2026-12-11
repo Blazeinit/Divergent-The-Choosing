@@ -316,7 +316,7 @@
 
   /* ============================== the week ============================== */
   const STEPS = {
-    lab: { day: 3, time: '08:30', title: 'ERUDITE\nTHE FIRST WEEK · DAY 3' },
+    lab: { day: 3, time: '08:30', title: 'LUMEN\nTHE FIRST WEEK · DAY 3' },
     night: { day: 4, time: '21:25', title: 'DAY 4 · 21:25' },
     exam: { day: 5, time: '09:55', title: 'DAY 5\nTHE EXAMINATION' },
     end: { day: 5, time: '11:30' },
@@ -446,9 +446,9 @@
       DV.State.setFlag('read_red_folder');
       DV.Audio.play('paper');
       const tech = 'C. Dawson';
-      const text = 'ANOMALOUS APTITUDE RESULTS — SECTOR 4 TESTING CENTER\nFOR THE DIRECTOR. NOT FOR CIRCULATION.\n\n' +
+      const text = 'ANOMALOUS READING RESULTS — SECTOR 4 TESTING CENTER\nFOR THE DIRECTOR. NOT FOR CIRCULATION.\n\n' +
         'Results recorded manually, or overridden, by testing staff. Each to be followed up.\n\n' +
-        (div ? '  ' + PL().name.toUpperCase() + ' — recorded: ' + DV.Factions.name(APT().recordedAs || APT().result || 'erudite') + '. Technician: ' + tech + '.\n      Simulation log incomplete. Follow-up: RECOMMENDED.\n      Current House: ERUDITE (novice). Access: EASY.\n' : '') +
+        (div ? '  ' + PL().name.toUpperCase() + ' — recorded: ' + DV.Factions.name(APT().recordedAs || APT().result || 'erudite') + '. Technician: ' + tech + '.\n      Simulation log incomplete. Follow-up: RECOMMENDED.\n      Current House: LUMEN (novice). Access: EASY.\n' : '') +
         others().map((n) => '  ' + n.toUpperCase() + ' — recorded: manual. Follow-up: pending.').join('\n') +
         '\n\nThe last page is a list of dates, a column of initials, and the words "draught response: FLAT" underlined twice.';
       DV.UI.showReading('A Red Folder', text, () => { if (first) Ch.scene('eru_red'); });

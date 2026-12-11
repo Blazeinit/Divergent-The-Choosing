@@ -1,5 +1,5 @@
 // Cars and benches: a car's windows are glass you see into (a hollow cabin: seats, dash, wheel), opaque in one mesh
-// when it's parked or far off; traffic near you has a driver at the wheel; the street's benches stand in the strip by
+// when it's parked or far off; traffic near you has a driver at the Old Light; the street's benches stand in the strip by
 // the kerb, off the line people walk along.
 const L = require('./lib.js');
 L.run('cars: see-through glass, drivers; benches off the walking line', async (p, T, errs) => {
@@ -24,7 +24,7 @@ L.run('cars: see-through glass, drivers; benches off the walking line', async (p
     DV.Player.place(c.x - c.hz * 70, c.z + c.hx * 70, 0); QA.step(0.6);
     return { near, far: { driver: !!c.driver, glass: c.v.near } };
   });
-  T.ok(drv.near && drv.near.driver && drv.near.glass, 'a car in the traffic near you: a driver at the wheel, behind glass', drv);
+  T.ok(drv.near && drv.near.driver && drv.near.glass, 'a car in the traffic near you: a driver at the Old Light, behind glass', drv);
   T.ok(drv.far && !drv.far.driver && !drv.far.glass, 'and further off, neither (no cost to the picture)', drv);
   const benches = await ev(() => {
     const kit = DV.World.current.streetKit, W = DV.World.current.streetLife.walk;

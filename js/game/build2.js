@@ -11,12 +11,13 @@
 
   const FACTIONS = ['abnegation', 'amity', 'candor', 'dauntless', 'erudite'];
   // what lies in each bowl at the ceremony
+  // the five lamps on the Oath Stair: each House's glass, and what lighting it says
   const BOWL = {
-    abnegation: { what: 'grey stones', verb: 'over the grey stones', color: 0x8a8a86 },
-    erudite: { what: 'water', verb: 'over the water', color: 0x3a6fa8 },
-    candor: { what: 'glass', verb: 'over the glass', color: 0xd8dde0 },
-    amity: { what: 'earth', verb: 'over the earth', color: 0x5a4028 },
-    dauntless: { what: 'burning coals', verb: 'over the coals', color: 0xd0501c },
+    abnegation: { what: 'the iron lamp with the plain glass', verb: 'the plain iron lamp', color: 0xd8cfb8 },
+    erudite: { what: 'the brass lamp with the blue glass', verb: 'the blue lamp', color: 0x6aa8e8 },
+    candor: { what: 'the white lamp banded in black', verb: 'the banded white lamp', color: 0xf4f2ea },
+    amity: { what: 'the green lamp with the copper cap', verb: 'the green lamp', color: 0x8ac860 },
+    dauntless: { what: 'the red-glass lamp on its iron hook', verb: 'the red lamp', color: 0xe8603a },
   };
 
   const B2 = {
@@ -123,7 +124,7 @@
     nodes: {
       start: {
         speaker: 'Tiller Driver', faction: 'amity',
-        text: '[A Tiller truck idles where Madison Street gives out into the fields, its bed half full of empty apple crates. The driver waves you over with a smile.]\n\nHeading back to the farms? Climb up — there\'s room on the crates.',
+        text: '[A Tiller truck idles where Meridian Street gives out into the fields, its bed half full of empty apple crates. The driver waves you over with a smile.]\n\nHeading back to the farms? Climb up — there\'s room on the crates.',
         choices: [
           { text: 'Climb up. Take me home.', end: true, effect: () => { DV.Chapter.start('home', { walked: true }); } },
           { text: 'Not yet.', end: true },

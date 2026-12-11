@@ -649,7 +649,7 @@
       nervous: 'Hearth aren\'t supposed to be nervous for ourselves. So I\'m being nervous for everyone else. It\'s exhausting.',
       faction: 'Hearth. For now. ...Pretend I didn\'t say "for now."',
       test: 'I\'m going to try to be honest in there. Not about what I should be. About what I am.',
-      extra: [{ q: 'Would you really leave Hearth?', a: 'Have you ever watched the Warden jump off the train at the Hub? They LAUGH. On the way down. I\'ve never laughed like that in my life. ...Don\'t tell anyone. Please.' }],
+      extra: [{ q: 'Would you really leave Hearth?', a: 'Have you ever watched the Wardens come down the Wall stair at dawn? They LAUGH. All the way down. I\'ve never laughed like that in my life. ...Don\'t tell anyone. Please.' }],
       rumor: 'Some people say the test can be "irregular." That it can show more than one House. The adults stop talking when you ask about it.',
       post: 'I saw a train. I didn\'t jump. Or I did. It\'s already going blurry.',
     },

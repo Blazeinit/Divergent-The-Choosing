@@ -122,7 +122,7 @@
   more('d_callum', 'Callum Doyle', 'm', 'dauntless', 'wo_doyle', { personality: 'Born in the Hollow, fearless at the edge and afraid of his father. Moves like water.', greet: ['Hey, transfer.', 'Mind the rail.'], role: 'I grew up on this floor. Stage One is a formality. Do not tell Mark.', faction: 'The Wardens. Born to it. Which is the problem: nobody checks.', advice: 'Hit first or do not hit.', rumor: 'My dad says the Order wants more of us on night duty. He says it like it is an honour.' }, ['Ha.', 'Come on.', 'Too slow.']);
   more('d_priya', 'Priya Nair', 'f', 'erudite', 'wo_nair', { personality: 'Lumen, ambitious, secretly scared of heights. Tests everything twice.', greet: ['Hi.', 'Do you need something?'], role: 'I am here to be good at the thing I am worst at.', faction: 'Lumen. The Directorate wants us everywhere. I wanted somewhere they are not.', advice: 'Never be the first. Never be the last.', rumor: 'There are people on the Directorate\'s list who are not on ours. Ask the Lumen novices why.' }, ['Again.', 'Okay, okay.', 'Do not look down.']);
   more('d_wes', 'Wes Calloway', 'm', 'candor', 'wo_calloway', { personality: 'The Tellers, big and loud, soft underneath. Josh\'s friend by proximity and not proud of it.', greet: ['Yo.', 'Hey, you.'], role: 'I like the noise. I like how nobody lies in a fight.', faction: 'The Tellers. Raised to say it. Here, saying it gets you a bruise.', advice: 'Stay near Mark. Josh does not like an audience.', rumor: 'I saw Josh at the rift after lights out. I am not saying anything. Honestly.' }, ['Yo!', 'Ow, hey.', 'Honest mistake.']);
-  more('d_lena', 'Lena Marlow', 'f', 'dauntless', 'wo_marlow', { personality: 'Warden-born and good at it, and tired of being asked if it is easy. Kind in a sideways way.', greet: ['Hey.', 'You are the jumper, right?'], role: 'Someone has to be good. I try not to make a thing of it.', faction: 'The Wardens. My mother runs the L. My father runs from it.', advice: 'Look where you are going, not where you are.', rumor: 'There is a patrol rota on the board. Night duty for the best of us. It is not an honour, whatever they say.' }, ['Hey.', 'Mm.', 'Keep up.']);
+  more('d_lena', 'Lena Marlow', 'f', 'dauntless', 'wo_marlow', { personality: 'Warden-born and good at it, and tired of being asked if it is easy. Kind in a sideways way.', greet: ['Hey.', 'You are the jumper, right?'], role: 'Someone has to be good. I try not to make a thing of it.', faction: 'The Wardens. My mother runs the high line. My father runs from it.', advice: 'Look where you are going, not where you are.', rumor: 'There is a patrol rota on the board. Night duty for the best of us. It is not an honour, whatever they say.' }, ['Hey.', 'Mm.', 'Keep up.']);
 
   /* ============================== the people who run it ============================== */
   add({
@@ -191,7 +191,7 @@
   add({
     id: 'd_bo', name: 'Bo Kaminski', age: 23, sex: 'm', role: 'member', tier: 2,
     title: 'Patrol, fence duty',
-    personality: 'Lives for the drop. Organises the zip line runs from the top of the Needle building and won\'t tell anyone how he gets the key.',
+    personality: 'Lives for the drop. Organises the line-checks from the top of the Needle and won\'t tell anyone how he gets the key.',
     appearance: { build: 'athletic', face: 6, skin: '#e0b896', hair: 'messy', hairColor: '#c08a3a', height: 1.05, outfit: { top: 'jacket', topColor: '#161617', topColor2: '#3a3a40', bottomColor: '#1a1a1c', shoes: 'boots', piercings: ['ear', 'lip'], tattoos: ['armR'] } },
     access: ['members'],
     schedule: [{ t: '16:30', do: 'arrive', to: 'rail4', act: 'lean' }, { t: '19:05', do: 'go', to: 'dt1_a0', act: 'sit' }, { t: '20:00', do: 'go', to: 'pit_c3' }, { t: '23:40', do: 'leave' }],
@@ -232,12 +232,12 @@
       role: 'Me? Wall crew, mostly. I was ranked ninth out of eleven. NINTH. And now look at me. A member.',
       faction: 'Tiller-born, if you can believe it. I hit someone on my first day here and cried for an hour after. Nobody tells you crying\'s allowed. It is.',
       advice: 'Get a tattoo. Seriously. It sounds stupid but it makes it real. Nina\'s the best, go see Nina.',
-      rumor: (c) => (D() >= 6 ? 'Stage Two today! You get a simulation. Everyone gets a different one. Mine was moths. Don\'t laugh.' : D() >= 5 ? 'People are saying an novice went over the railing a few years back and it wasn\'t an accident. People say a lot of things.' : 'Bo\'s doing a zip line run this week. Off the top of the Needle building. If he asks you, say yes. If he doesn\'t, ask.'),
+      rumor: (c) => (D() >= 6 ? 'Stage Two today! You get a simulation. Everyone gets a different one. Mine was moths. Don\'t laugh.' : D() >= 5 ? 'People are saying an novice went over the railing a few years back and it wasn\'t an accident. People say a lot of things.' : 'Bo\'s doing a line-check run this week. Off the top of the Needle. If he asks you, say yes. If he doesn\'t, ask.'),
     },
     barks: ['Hiiii.', 'Oh, I love this part.', 'Did you hear?'],
   });
   add({
-    id: 'd_jada', name: 'Jada Wells', age: 25, sex: 'f', role: 'member', tier: 1,
+    id: 'd_jada', name: 'Jada Wick', age: 25, sex: 'f', role: 'member', tier: 1,
     title: 'Member',
     personality: 'Ike\'s partner. Sardonic, gentle with novices in a way she\'d deny.',
     appearance: { build: 'average', face: 4, skin: '#6e4128', hair: 'braids', hairColor: '#141210', height: 1.0 },

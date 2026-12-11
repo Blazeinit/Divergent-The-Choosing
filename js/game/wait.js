@@ -1,7 +1,7 @@
 /* ==========================================================================
    OATHBOUND — waiting
    T: let the time go by. Anywhere you're free to (not in a chapter or a
-   simulation, not mid-fight, mid-jump or on a zip line), pick how long, or
+   simulation, not mid-fight, mid-jump or on a line-check), pick how long, or
    pick a time ("until the call", "until lunch"), and the day goes by in a
    time-lapse: the light moves, people come and go. Every minute still
    happens on the way, so whatever was due happens, and anything you need to

@@ -56,11 +56,11 @@ L.run('Build 2: getting into your House', async (p, T, errs) => {
   /* ---------- first jumper ---------- */
   const ledge = await ev(() => { const it = DV.Interaction.extra.find((i) => i.id === 'ledge'); const label = it.label(); it.onUse(DV.Game, it); return label; });
   T.eq(ledge, 'Jump first', 'nobody moves — you step up first');
-  T.ok(await L.until(p, () => DV.Chapter.id === 'dauntless_pit' && DV.Dialogue.isActive() && DV.Dialogue.active.tree.id === 'dauntless_name'), 'down into the dark, the net, a hand: "What\'s your name?"');
-  const name = await ev(() => { QA.pick('just'); QA.step(1); return [DV.State.data.story.dauntlessName, !!DV.State.flag('first_jumper')]; });
-  T.ok(name[0] === 'T' && name[1], 'first jumper — and you go by "' + name[0] + '" now');
+  T.ok(await L.until(p, () => DV.Chapter.id === 'dauntless_pit' && DV.Dialogue.isActive() && DV.Dialogue.active.tree.id === 'dauntless_name'), 'down into the dark, the Cistern, a hand: "What does the Wall call you?"');
+  const name = await ev(() => { QA.pick('put me down'); QA.step(1); return [DV.State.data.story.dauntlessName, !!DV.State.flag('first_jumper'), !!DV.State.flag('dauntless_new_name')]; });
+  T.ok(['Ember', 'Kestrel', 'Gale', 'Flint'].includes(name[0]) && name[1] && name[2], 'first in the water — and on the roster as "' + name[0] + '", a watch-name');
   await ev(() => { DV.Player.place(30, 9, 0.3); });
-  T.ok(await L.until(p, () => !!document.getElementById('banner'), 60000), 'the Hollow, the rift, Mark\'s welcome — WELCOME TO DAUNTLESS');
+  T.ok(await L.until(p, () => !!document.getElementById('banner'), 60000), 'the Hollow, the rift, Mark\'s welcome — WELCOME TO THE WATCH');
   T.eq(await ev(() => DV.Quests.q('new_faction').state), 'complete', 'Build 2 complete (Warden)');
   T.eq(await ev(() => DV.State.data.player.outfit), 'dauntless', 'and you\'re in Warden black');
 

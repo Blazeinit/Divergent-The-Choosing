@@ -1,7 +1,7 @@
 // Build 3, the Wardens, days 2–4: the compound as a living district. Arriving on Day 2, the
 // class about the Hollow, sleeping in your bunk; Day 3's blocks (the range, the bags, sparring
 // Joey) scored and posted; the evening with Daniel at the bags; Day 4's knives, range and
-// ranked fight; the board at 17:00; the zip line off the Needle building with Bo — and a
+// ranked fight; the board at 17:00; the line-check off the Needle with Bo — and a
 // save made in the middle of a day loading back to the same place and time.
 const L = require('./lib.js');
 L.run('Build 3: the Wardens, days 2–4', async (p, T, errs) => {
@@ -66,11 +66,11 @@ L.run('Build 3: the Wardens, days 2–4', async (p, T, errs) => {
   await L.until(p, () => DV.Game.state === 'playing' && !DV.Activity.active(), 8000);
   const board = await ev(() => { B.at('17:01'); QA.step(1); const r = DV.Actions.rankings(); if (DV.UI.modalOpen === 'reading') DV.UI.closeReading(); return r && r.read && r.read.text; });
   T.ok(/Tess|Tester/.test(board || '') && (board || '').split('\n').length >= 8, 'the rankings go up on the board at 17:00');
-  // the zip line
-  const bo = await ev(() => { B.at('19:30'); QA.talk('d_bo'); return [QA.pick('zip line'), QA.pick('absolutely')]; });
-  T.ok(bo.every((x) => /^ok/.test(x)), 'Bo: "the zip line, tonight — you in?"', bo);
+  // the line-check
+  const bo = await ev(() => { B.at('19:30'); QA.talk('d_bo'); return [QA.pick('line-check'), QA.pick('absolutely')]; });
+  T.ok(bo.every((x) => /^ok/.test(x)), 'Bo: "the line-check, tonight — you in?"', bo);
   await ev(() => { QA.end(); B.at('21:25'); DV.Player.place(24.5, -12.5, 0); QA.step(4); });
-  T.ok(await L.until(p, () => DV.Chapter.id === 'zip_line' && DV.Game.state === 'playing' && DV.Chapter.flag('ready'), 40000), 'up the Needle building at night');
+  T.ok(await L.until(p, () => DV.Chapter.id === 'zip_line' && DV.Game.state === 'playing' && DV.Chapter.flag('ready'), 40000), 'up the Needle at night');
   await ev(() => { B.use('harness'); QA.step(2); });
   T.ok(await L.until(p, () => DV.Activity.current && DV.Activity.current.id === 'zipride', 8000), 'into the harness, and off the edge');
   const ride = await ev(() => { const A = DV.Activity.current; let n = 0; while (DV.Activity.current === A && n++ < 2000) { DV.Input.keys.KeyS = A.c && (A.c.len - A.s) < 22; QA.step(0.05); } DV.Input.keys.KeyS = false; return DV.Quests.q('zip_line').state; });

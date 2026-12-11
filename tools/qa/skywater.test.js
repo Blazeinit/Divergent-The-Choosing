@@ -8,7 +8,7 @@ L.run('the sky and the lake: sunsets, the moon, lightning, reflections', async (
   await L.quickStart(p);
   await L.b3(p);
   await ev(() => { DV.UI.root.style.visibility = 'hidden'; DV.Gfx.choose('high'); DV.Weather.force(0); });
-  // the lake at sunset, from the end of Lake Street looking out
+  // the lake at sunset, from the end of Shore Street looking out
   const lake = await ev(() => new Promise((res) => {
     DV.Clock.skipTo(18 * 60 + 40); QA.shotAt(470, 86, 380, 80, 0.5); DV.Game.rig.pitch = 0.12; QA.step(1);
     setTimeout(() => { const u = DV.Post.mat.uniforms; res({ on: u.waterOn.value, x: u.waterX.value }); }, 1500);

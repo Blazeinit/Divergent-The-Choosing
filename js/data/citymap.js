@@ -17,16 +17,16 @@
 
   // north–south streets (x = const), west to east
   const AVENUES = [
-    [-698, 'Austin Blvd'], [-622, 'Central Ave'], [-546, 'Cicero Ave'], [-470, 'Pulaski Rd'], [-394, 'Kedzie Ave'], [-318, 'California Ave'], [-242, 'Western Ave'],
-    [-166, 'Damen Ave'], [-90, 'Ashland Ave'], [-14, 'Racine Ave'], [94, 'Halsted St'], [170, 'Clinton St'],
-    [246, 'Wells St'], [322, 'State St'], [398, 'Michigan Ave'],
+    [-698, 'Ashgrove Blvd'], [-622, 'Cinder Ave'], [-546, 'Kestrel Ave'], [-470, 'Pell Rd'], [-394, 'Harrow Ave'], [-318, 'Marigold Ave'], [-242, 'Westerly Ave'],
+    [-166, 'Danforth Ave'], [-90, 'Larch Ave'], [-14, 'Rook Ave'], [94, 'Hale St'], [170, 'Cloister St'],
+    [246, 'Wick St'], [322, 'Steward St'], [398, 'Lantern Ave'],
   ];
-  // east–west streets (z = const), north to south; Lake Street runs past the gate
+  // east–west streets (z = const), north to south; Shore Street runs past the gate
   const STREETS = [
-    [-716, 'Addison St'], [-652, 'Roscoe St'], [-588, 'Diversey Pkwy'], [-524, 'Belmont Ave'], [-460, 'Fullerton Ave'], [-396, 'Armitage Ave'], [-332, 'North Ave'], [-268, 'Division St'],
-    [-204, 'Halcyon Ave'], [-140, 'Grand Ave'], [-76, 'Kinzie St'], [-12, 'Fulton St'], [83.5, 'Lake St', 17],
-    [150, 'Randolph St'], [214, 'Washington St'], [278, 'Madison St'], [342, 'Monroe St'], [406, 'Adams St'],
-    [470, 'Jackson Blvd'], [534, 'Van Buren St'], [598, 'Harrison St'], [662, 'Roosevelt Rd'], [726, 'Cermak Rd'], [790, 'Pershing Rd'],
+    [-716, 'Alder St'], [-652, 'Rowan St'], [-588, 'Dovecote Pkwy'], [-524, 'Belfry Ave'], [-460, 'Fallow Ave'], [-396, 'Arbor Ave'], [-332, 'Norther Ave'], [-268, 'Tithe St'],
+    [-204, 'Halcyon Ave'], [-140, 'Granary Ave'], [-76, 'Kiln St'], [-12, 'Forge St'], [83.5, 'Shore St', 17],
+    [150, 'Ransom St'], [214, 'Wardlow St'], [278, 'Meridian St'], [342, 'Moor St'], [406, 'Ember St'],
+    [470, 'Juniper Blvd'], [534, 'Vane St'], [598, 'Tallow St'], [662, 'Reeve Rd'], [726, 'Cooper Rd'], [790, 'Pilgrim Rd'],
   ];
 
   const M = {
@@ -40,18 +40,18 @@
     fence: 1400,
     wall: { inner: 1396, outer: 1404, height: 18, top: 34.5, towers: 24, cordon: 1378 },
     marshX: 420, // the dried-up lake: the marsh
-    hub: [132, 374], // (in the middle of its block, Halsted to Clinton, Monroe to Adams: not on a junction)
+    hub: [132, 374], // (in the middle of its block, Hale to Clinton, Moor to Adams: not on a junction)
     ferris: [458, 84],
     street: 12, // default street width, kerb to kerb
     sidewalk: 3.2, // pavement between the kerb and the building fronts
     // the Lantern House's own grounds (the city leaves them to the zone; round them, pavement)
     campus: [-2, 0, 82, 76],
-    // the old L along Lake Street: the line is gone from the city (the Circle Line runs underground); its route
+    // the old L along Shore Street: the line is gone from the city (the Circle Line runs underground); its route
     // is kept for the Warden ride, which builds its own city round it
     track: { x0: -720, x1: 720, z0: 86.6, z1: 91.2, y: 7.4, span: 15 },
     avenues: AVENUES.map(([x, name, w]) => ({ x, name, w: w || 12 })),
     streets: STREETS.map(([z, name, w]) => ({ z, name, w: w || 12 })),
-    // Lake Street is narrower than its right of way: the kerbs are at 78.8 and 86.4 and the L's
+    // Shore Street is narrower than its right of way: the kerbs are at 78.8 and 86.4 and the high line's
     // columns stand on the wide far pavement; one-way, westbound
     lake: { z: 83.5, road: [78.8, 86.4], oneWay: -1 },
 
@@ -90,23 +90,23 @@
       { id: 'dauntless_compound', name: 'The Warden Compound', x: 356, z: -108, w: 48, d: 30, icon: 'dauntless' }, // (with the roof they jump from on its west side)
       { id: 'ferris', name: 'The Old Pier', x: 458, z: 84, icon: 'wheel' },
       { id: 'hancock', name: 'The Needle Building', x: 208, z: 246, w: 30, d: 30, icon: 'tower' },
-      // across Madison Street from Lumen's steps: what used to be a park, bare ground and old steel (dressed by the zone)
+      // across Meridian Street from Lumen's steps: what used to be a park, bare ground and old steel (dressed by the zone)
       { id: 'millennium', name: 'Jubilee', x: 284, z: 246, icon: 'park' },
       { id: 'fence_gate', name: 'The Wall Gate', x: -1338.7, z: 278, icon: 'gate' },
       { id: 'amity', name: 'Tiller Headquarters', x: -850, z: 534, w: 84, d: 64, icon: 'amity', farm: true },
       // the Office of Public Order: Lumen's police, the Wardens guard under Lumen command (js/game/order.js);
-      // its front faces Armitage Avenue
+      // its front faces Arbor Avenue
       { id: 'order_station', name: 'Order Station', x: 208, z: -428, w: 54, d: 42, icon: 'order', face: 1 },
     ],
 
     // where each House's families live: the point on the pavement outside the front door, and
     // which way the door faces (the house stands behind it). The walk home ends there.
     homes: {
-      abnegation: { x: -309.6, z: -27.5, face: 'w', kind: 'house', row: -1, street: 'California Ave' },
-      erudite: { x: 237.6, z: 252, face: 'e', kind: 'flats', street: 'Wells St' },
-      candor: { x: -157.6, z: 256, face: 'w', kind: 'flats', street: 'Damen Ave' },
-      dauntless: { x: 254.4, z: -118, face: 'w', kind: 'flats', street: 'Wells St' },
-      amity: { x: -701, z: 278, gate: true, street: 'Madison St' }, // the Tiller truck back to the farms waits where Madison Street leaves the city
+      abnegation: { x: -309.6, z: -27.5, face: 'w', kind: 'house', row: -1, street: 'Marigold Ave' },
+      erudite: { x: 237.6, z: 252, face: 'e', kind: 'flats', street: 'Wick St' },
+      candor: { x: -157.6, z: 256, face: 'w', kind: 'flats', street: 'Danforth Ave' },
+      dauntless: { x: 254.4, z: -118, face: 'w', kind: 'flats', street: 'Wick St' },
+      amity: { x: -701, z: 278, gate: true, street: 'Meridian St' }, // the Tiller truck back to the farms waits where Meridian Street leaves the city
     },
 
     // every zone's place on the map (zones not listed have none: simulations, the menu)
@@ -208,7 +208,7 @@
         return out.filter((_, i) => i % 2 === 0);
       };
       const gx = ext(this.avenues.map((a) => a.x), 76, c[0] - O - 80, c[0] + O + 80), gz = ext(this.streets.map((q) => q.z), 64, c[1] - O - 70, c[1] + O + 70);
-      // Madison Street carries on out to the gate as the gate road: nothing's planted on it
+      // Meridian Street carries on out to the gate as the gate road: nothing's planted on it
       const G = this.gateRoad();
       const offGate = (q) => (q[1] < G.r[3] + 3 && q[3] > G.r[1] - 3 && q[0] < G.r[2] ? ((q[1] + q[3]) / 2 < G.z ? [q[0], q[1], q[2], G.r[1] - 3] : [q[0], G.r[3] + 3, q[2], q[3]]) : q);
       // the roads: each line, where it runs through the farmland (out of the city, up to the cordon)
@@ -261,11 +261,11 @@
       }
       return (this._farms = { roads, fields, orchards, steads, hedges, gate: G });
     },
-    // Madison Street on out of the city to the Wall's gate: from the last junction it reaches
-    // (Pulaski Road) to the checkpoint at the cordon
+    // Meridian Street on out of the city to the Wall's gate: from the last junction it reaches
+    // (Pell Road) to the checkpoint at the cordon
     gateRoad() {
       if (this._gate) return this._gate;
-      const c = this.centre, z = this.homes.amity.z, x1 = this.avenues.find((a) => a.name === 'Pulaski Rd').x - 6;
+      const c = this.centre, z = this.homes.amity.z, x1 = this.avenues.find((a) => a.name === 'Pell Rd').x - 6;
       // (it stops short of the checkpoint's blocks, on the cordon's apron)
       const x0 = c[0] - Math.sqrt((this.wall.cordon - 6) * (this.wall.cordon - 6) - (z - c[1]) * (z - c[1]));
       return (this._gate = { z, r: [x0, z - 5, x1, z + 5] });
@@ -275,7 +275,7 @@
     // tests share it). A stretch of street is real where a block stands on at least one side of
     // it; past the last blocks the road stops at a kerb with a pavement along it, and the ground
     // beyond is the edge of the farmland. Some roads go on out of the city: the farm roads that
-    // carry a street's line on, and Madison Street to the gate.
+    // carry a street's line on, and Meridian Street to the gate.
     //   built(i, j), cell(i, j): the block between avenues i, i+1 and streets j, j+1 (i, j from −1:
     //     the ground past the last avenue or street)
     //   junction(i, j): { i, j, x, z, box, arms: { n, s, w, e } } or null; an arm is 1 (a street),
@@ -318,12 +318,12 @@
         if (q.arms.s && q.j + 1 < nz) roads.push({ r: [q.box[0], q.box[3], q.box[2], kz[q.j + 1][0]], kind: 'street' });
       }
       // the roads out: each farm road that carries on a street's line runs in to the last junction
-      // on it (wide as the street through the pavement, then a lane), and Madison Street to the gate
+      // on it (wide as the street through the pavement, then a lane), and Meridian Street to the gate
       const out = [];
       const F = this.farms(), G = this.gateRoad();
       const outRoad = (q, dir, axis, end, w) => {
         const b = q.box, m = axis === 'z' ? (dir < 0 ? b[1] : b[3]) : dir < 0 ? b[0] : b[2], m2 = m + dir * SW;
-        const k = axis === 'z' ? kx[q.i] : kz[q.j], lo = (k[0] + k[1]) / 2; // (the middle of the street: Lake Street's is off its line)
+        const k = axis === 'z' ? kx[q.i] : kz[q.j], lo = (k[0] + k[1]) / 2; // (the middle of the street: Shore Street's is off its line)
         const span = (a, bb, h0, h1) => (axis === 'z' ? [h0, Math.min(a, bb), h1, Math.max(a, bb)] : [Math.min(a, bb), h0, Math.max(a, bb), h1]);
         const parts = [span(m, m2, k[0], k[1]), span(m2, end, lo - w / 2, lo + w / 2)];
         q.arms[axis === 'z' ? (dir < 0 ? 'n' : 's') : dir < 0 ? 'w' : 'e'] = 2;

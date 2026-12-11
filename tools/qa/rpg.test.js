@@ -155,7 +155,7 @@ L.run('RPG: experience, perks, Houses, menus, saves', async (p, T, errs) => {
     return r;
   });
   T.ok(fx.lie && fx.mark, 'Ear for Lies: Pierce\'s lie is marked in the dialogue window, with its tell', fx);
-  T.ok(/CANDOR/.test(fx.callTag || '') && fx.truth && fx.once, 'Cross-Examine calls the lie; The Whole Truth gets the truth, once', fx);
+  T.ok(/TELLERS/.test(fx.callTag || '') && fx.truth && fx.once, 'Cross-Examine calls the lie; The Whole Truth gets the truth, once', fx);
   T.ok(fx.analyze, 'Analyze shows disposition, personal and House shares, and trust');
   T.ok(fx.calm === 'absent' || (/ok/.test(fx.calm) && fx.d1 > fx.d0 && fx.d1 > -15), 'Soothing Word talks a hostile NPC down', fx);
   T.ok(fx.seam, 'See the Seams: a hidden choice appears, marked');
@@ -194,7 +194,7 @@ L.run('RPG: experience, perks, Houses, menus, saves', async (p, T, errs) => {
     const n = DV.NPCs.all.find((x) => x.present && x.def.faction === 'dauntless' && DV.Dialogue.treeFor(x.id));
     if (!n) return 'no dauntless npc here';
     QA.talk(n.id);
-    const c = DV.Dialogue.active && DV.Dialogue.active.view.choices.find((x) => x.ptag && /DAUNTLESS/.test(x.ptag));
+    const c = DV.Dialogue.active && DV.Dialogue.active.view.choices.find((x) => x.ptag && /WARDENS/.test(x.ptag));
     const r = { id: n.id, tag: c && c.ptag };
     if (c) { const r0 = DV.State.npc(n.id).rel; DV.Dialogue.choose(c.index); r.rel = DV.State.npc(n.id).rel - r0; }
     QA.end();
@@ -269,7 +269,7 @@ L.run('RPG: experience, perks, Houses, menus, saves', async (p, T, errs) => {
     DV.State.data.reputation.erudite = -6; DV.Perks.changed(); // (and back: Lumen has forgotten you again)
     return r;
   });
-  T.ok(/DAUNTLESS/.test(pg.fac) && /Veteran|Leader/.test(pg.fac) && /Manifesto/i.test(pg.fac), 'Houses: standing, title and manifesto', pg.fac.slice(0, 200));
+  T.ok(/WARDENS/.test(pg.fac) && /Veteran|Leader/.test(pg.fac) && /Manifesto/i.test(pg.fac), 'Houses: standing, title and manifesto', pg.fac.slice(0, 200));
   T.ok(/Where Experience Comes From/i.test(pg.xp) && /Discovery/.test(pg.xp) && pg.notes > 0, 'the Journal: quests, notes and the experience table', pg);
   T.ok(pg.bench === 3, 'the Workbench appears with Applied Chemistry', pg);
   await ev(() => { DV.RPGMenu.show('factions'); });

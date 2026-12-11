@@ -20,12 +20,12 @@
 
   // the notices: one row of the screens' atlas each
   const SLIDES = [
-    ['Oath over kin', 'FIVE FACTIONS · ONE CITY'],
+    ['Oath over kin', 'FIVE HOUSES · ONE CITY'],
     ['CURFEW 21:00', 'THE STREETS CLOSE AT NINE · CARRY YOUR CARD'],
     ['THE CENSUS CONTINUES', 'REPORT WHAT DOES NOT FIT'],
-    ['THE CHOOSING', 'YOUR FUTURE IS BEFORE YOU · CHOOSE WISELY'],
-    ['KNOWLEDGE IS PEACE', 'ERUDITE HEADQUARTERS · WELLS ST'],
-    ['THE FENCE PROTECTS US', 'WHAT IS OUTSIDE STAYS OUTSIDE'],
+    ['OATHDAY', 'YOUR FUTURE IS BEFORE YOU · CHOOSE WISELY'],
+    ['KNOWLEDGE IS PEACE', 'LUMEN HEADQUARTERS · WELLS ST'],
+    ['THE WALL PROTECTS US', 'WHAT IS OUTSIDE STAYS OUTSIDE'],
   ];
   function screenTexture() {
     const W = 512, H = 64 * SLIDES.length, cv = document.createElement('canvas');

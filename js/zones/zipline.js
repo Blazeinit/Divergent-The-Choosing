@@ -1,7 +1,9 @@
 /* ==========================================================================
-   OATHBOUND — Build 3: the zip line (an optional night out with Bo)
-   The train, a hundred floors in a service lift, a roof in the wind, and a
-   steel cable that drops toward the lights of the city. You're strapped in
+   OATHBOUND — Build 3: the line-check (an optional night out with Bo)
+   The Needle was the old city's broadcast mast; its guy-cable still runs
+   from the top down to an anchor by the lake, and every season the Wardens
+   check it the only way anyone's found: by riding it. A service lift, a
+   platform in the wind, and the cable dropping toward the lights. You're strapped in
    face down. Spread your arms, look around — and brake when the end comes
    up at you, or don't.
    ========================================================================== */
@@ -21,8 +23,8 @@
       { type: 'barrel', x: 13, z: 9, mat: 'rust' },
     ];
     DV.Zones.define('hancock_roof', {
-      name: 'The Needle Building',
-      region: 'A hundred floors up',
+      name: 'The Needle',
+      region: 'The old broadcast mast',
       chapter: true,
       noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 16, z1: 12 },
@@ -77,7 +79,7 @@
         const glow = new THREE.Mesh(new THREE.PlaneGeometry(26, 20), new THREE.MeshBasicMaterial({ color: 0xffb060, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false }));
         glow.rotation.x = -Math.PI / 2; glow.position.set(END.x + 12, END.y - 2.15, END.z + 4); ctx.add(glow);
         ctx.zone.cable = { a: ANCHOR, b: END, len };
-        ctx.interact({ id: 'harness', kind: 'action', x: ANCHOR.x - 1.2, y: 1, z: ANCHOR.z, radius: 1.8, label: 'Strap in', name: 'Zip Line Harness', cond: () => DV.Chapter.id === 'zip_line' && DV.Chapter.flag('ready'), onUse: () => DV.Chapter.script.ride(DV.Chapter) });
+        ctx.interact({ id: 'harness', kind: 'action', x: ANCHOR.x - 1.2, y: 1, z: ANCHOR.z, radius: 1.8, label: 'Strap in', name: 'Line-check harness', cond: () => DV.Chapter.id === 'zip_line' && DV.Chapter.flag('ready'), onUse: () => DV.Chapter.script.ride(DV.Chapter) });
       },
       onExit(zone) {
         if (zone.city && zone.city.train && zone.city.train.sound) { zone.city.train.sound.stop(); zone.city.train.sound = null; }
@@ -93,7 +95,7 @@
       const c = DV.World.current.cable;
       this.c = c;
       this.dir = c.b.clone().sub(c.a).normalize();
-      const h = U.el('div', 'tr-hud', '<div class="tr-box"><div class="tr-title">THE ZIP LINE</div><div class="tr-line"></div><div class="tr-score"></div></div><div class="zip-brake hidden">BRAKE — hold S</div>', A.hud);
+      const h = U.el('div', 'tr-hud', '<div class="tr-box"><div class="tr-title">THE LINE-CHECK</div><div class="tr-line"></div><div class="tr-score"></div></div><div class="zip-brake hidden">BRAKE — hold S</div>', A.hud);
       this.h = h;
       A.keys('<b>Mouse</b> look · hold <b>Space</b> spread your arms · hold <b>S</b> to brake at the end');
       A.announce('GO', 1.2);
@@ -154,7 +156,7 @@
 
   DV.Chapter.define('zip_line', {
     zone: 'hancock_roof',
-    title: 'THE HANCOCK BUILDING\nA HUNDRED FLOORS UP',
+    title: 'THE NEEDLE\nTHE SEASON\'S LINE-CHECK',
     start(Ch, zone, opts) {
       DV.Audio.setMusic('none');
       const P = DV.Player;
@@ -174,9 +176,9 @@
       Ch.seq([
         () => 1.0,
         () => { Ch.voice('', '[A train, a hundred floors in a groaning service lift, and a roof in the wind. The city is a field of lights in every direction, all the way to the fence.]', 5); return 5.2; },
-        () => { Ch.say(Ch.bo, 'Harness clips to the pulley, pulley rides the cable, cable goes down there. [He points at the dark.] You go face first. You scream if you want. Everybody screams.', 5); return 5.2; },
+        () => { Ch.say(Ch.bo, 'Line-check. Harness clips to the trolley, trolley rides the guy-cable, cable goes all the way to the lake anchor. [He points at the dark.] You call out every clamp you pass. Or you scream. The Wall can\'t tell the difference.', 5); return 5.2; },
         () => { const n = Ch.crew.find((a) => a.id === 'd_nate'); if (n) Ch.say(n, 'I\'m not going to scream. I\'m going to SING.', 2.6); return 2.8; },
-        () => { Ch.say(Ch.bo, 'Novice goes first. That\'s the rule. I just made it.', 3); return 3.1; },
+        () => { Ch.say(Ch.bo, 'Novice checks the first span. That\'s the rule. I just made it.', 3); return 3.1; },
         () => { Ch.cut(false); Ch.setFlag('ready'); Ch.hint = 'Walk to the harness by the cable and press E'; },
       ], 'roof');
     },

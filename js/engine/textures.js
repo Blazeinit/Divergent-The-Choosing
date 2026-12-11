@@ -1179,13 +1179,13 @@
       const c = cv.getContext('2d');
       // restrained civic notices: paper, ink, one colour, a mark, a line of type
       const posters = {
-        factions: ['#d9d5c7', '#23272a', '#5b6b78', ['FIVE FACTIONS', 'ONE CITY'], 'seal'],
+        factions: ['#d9d5c7', '#23272a', '#5b6b78', ['FIVE HOUSES', 'ONE CITY'], 'seal'],
         test: ['#c9d0d6', '#1c2a3a', '#3c5f86', ['THE TEST', 'IS A GUIDE'], 'erudite'],
         quiet: ['#cfcdc4', '#26282a', '#6f7374', ['PLEASE', 'REMAIN QUIET'], 'abnegation'],
         safety: ['#d6d2c4', '#2a2422', '#8a3a30', ['REPORT ANYTHING', 'UNUSUAL'], 'dauntless'],
-        harvest: ['#d8d0b8', '#2e2a20', '#8a6a34', ['AMITY HARVEST', 'FESTIVAL'], 'amity'],
-        choose: ['#1d1f21', '#e4e1d8', '#8a8f94', ['FACTION', 'BEFORE BLOOD'], 'seal'],
-        dauntless: ['#1d1f21', '#e4e1d8', '#8a3a30', ['DAUNTLESS', 'HOLD THE LINE'], 'dauntless'],
+        harvest: ['#d8d0b8', '#2e2a20', '#8a6a34', ['TILLERS HARVEST', 'FESTIVAL'], 'amity'],
+        choose: ['#1d1f21', '#e4e1d8', '#8a8f94', ['HOUSE', 'BEFORE BLOOD'], 'seal'],
+        dauntless: ['#1d1f21', '#e4e1d8', '#8a3a30', ['WARDENS', 'HOLD THE LINE'], 'dauntless'],
       };
       const p = posters[kind] || posters.factions;
       c.fillStyle = p[0]; c.fillRect(0, 0, w, h);

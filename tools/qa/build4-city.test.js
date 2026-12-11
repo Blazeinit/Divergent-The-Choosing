@@ -35,17 +35,17 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
   // (over the crossing to the far pavement, and along it: the road's for the traffic)
   // (the scenes on the pavements stand where they like: these walks want the pavements clear)
   await ev(() => { if (DV.World.current.cityLife) DV.World.current.cityLife.off = true; });
-  // (along the wide pavement where the L's columns used to stand)
+  // (along the wide pavement where the high line's columns used to stand)
   const out = await ev(() => { QA.tp(40, 72, 0); const a = walkLine(40, 88.9, 20); const b = walkLine(118, 88.9, 40); return { a, b, place: DV.World.current.placeName(DV.Player.x, DV.Player.z), room: !!DV.World.current.roomAt(DV.Player.x, DV.Player.z) }; });
-  T.ok(out.a.d < 0.6 && out.b.d < 0.6 && !out.room, 'out through the gate, over the road and east along Lake Street, past the end of the Lantern House\'s own map', out);
-  T.ok(/Lake St/.test(out.place.name) && out.place.sub === 'Testing District', 'the HUD names the street and the sector (' + out.place.name + ' · ' + out.place.sub + ')');
+  T.ok(out.a.d < 0.6 && out.b.d < 0.6 && !out.room, 'out through the gate, over the road and east along Shore Street, past the end of the Lantern House\'s own map', out);
+  T.ok(/Shore St/.test(out.place.name) && out.place.sub === 'Testing District', 'the HUD names the street and the sector (' + out.place.name + ' · ' + out.place.sub + ')');
   const south = await ev(() => { walkLine(101.6, 88.9, 10); return walkLine(101.6, 140, 30); });
-  T.ok(south.d < 0.6, 'and south down Halsted Street, on the pavement', south);
+  T.ok(south.d < 0.6, 'and south down Hale Street, on the pavement', south);
 
   /* ---------------- what keeps you in ---------------- */
   const walls = await ev(() => {
     const r = {};
-    // the Lantern House from outside: its wall on Fulton Street
+    // the Lantern House from outside: its wall on Forge Street
     QA.tp(40, -4, 0); r.campus = walkLine(40, 8, 6);
     // a house in the Hearth sector: from the pavement into its front wall
     const h = DV.CityMap.homes.abnegation;
@@ -55,7 +55,7 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     const C = DV.CityMap.centre, F = DV.CityMap.fence, CR = DV.CityMap.wall.cordon;
     QA.tp(C[0] - CR + 8, C[1], -Math.PI / 2); r.fence = walkLine(C[0] - F - 20, C[1], 10);
     r.fenceDist = +Math.hypot(DV.Player.x - C[0], DV.Player.z - C[1]).toFixed(1);
-    // and at the gate, along Madison Street: the checkpoint's barrier is as far as anyone gets
+    // and at the gate, along Meridian Street: the checkpoint's barrier is as far as anyone gets
     const g = DV.CityMap.fenceGate;
     QA.tp(g.x + 40, g.z, -Math.PI / 2); r.gate = walkLine(g.x - 10, g.z, 20);
     r.gateDist = +Math.hypot(DV.Player.x - C[0], DV.Player.z - C[1]).toFixed(1);
@@ -89,7 +89,7 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     const out = { roads: F.roads.length, fields: F.fields.length, orchards: F.orchards.length, steads: F.steads.length };
     // every field between the city's edge and the cordon, none in the marsh
     out.badFields = F.fields.filter((f) => [[f.r[0], f.r[1]], [f.r[2], f.r[3]]].some(([x, z]) => { const d = Math.hypot(x - C[0], z - C[1]); return d < CM.edge || d > CM.wall.cordon || x > CM.marshX; })).length;
-    // walk out past the city's edge along Madison St, onto the farms
+    // walk out past the city's edge along Meridian St, onto the farms
     const tx = CM.homes.amity.x;
     QA.tp(tx + 30, 278.5, -Math.PI / 2); const w = walkLine(tx - 160, 278.5, 120);
     out.walked = w; out.place = zone.placeName(DV.Player.x, DV.Player.z);
@@ -229,15 +229,15 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
   const cars = await ev(() => {
     const life = DV.World.current.streetLife, P = DV.Player;
     QA.tp(128, 82, 0);
-    // wait for a car coming down Lake Street (one-way, westbound) towards you, through the lights at
+    // wait for a car coming down Shore Street (one-way, westbound) towards you, through the lights at
     // Clinton (x 170) and on along the block you're in
-    const lake = life.lanes.filter((l) => l.line.name === 'Lake St');
+    const lake = life.lanes.filter((l) => l.line.name === 'Shore St');
     let car = null;
     for (let i = 0; i < 1800 && !car; i++) { // (up to three minutes: a car can sit a long while at the Clinton lights)
-      // (traffic comes and goes at random: put some on Lake Street, upstream, if there's none)
-      if (i % 50 === 0 && !life.cars.some((c) => c.lane.line.name === 'Lake St' && c.x > 128)) life.spawnCar(128, 82, (l) => l.line.name === 'Lake St');
+      // (traffic comes and goes at random: put some on Shore Street, upstream, if there's none)
+      if (i % 50 === 0 && !life.cars.some((c) => c.lane.line.name === 'Shore St' && c.x > 128)) life.spawnCar(128, 82, (l) => l.line.name === 'Shore St');
       QA.step(0.1, [128, 76.9]);
-      car = life.cars.find((c) => c.lane.line.name === 'Lake St' && !c.turn && c.x > 140 && c.x < 162 && c.speed > 2);
+      car = life.cars.find((c) => c.lane.line.name === 'Shore St' && !c.turn && c.x > 140 && c.x < 162 && c.speed > 2);
     }
     if (!car) return { none: true, cars: life.cars.length, lake: lake.length };
     // stand in its lane and wait
@@ -260,8 +260,8 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
     const inside = Math.abs(P.x - c2.x) < ex && Math.abs(P.z - c2.z) < ez;
     return { lakeDirs: lake.map((l) => l.dir), stopped, minGap: +minGap.toFixed(2), honks, droveOn: x0 - car.x, inside, kind: car.kind };
   });
-  T.ok(!cars.none, 'traffic comes down Lake Street', cars);
-  T.ok(cars.lakeDirs && cars.lakeDirs.every((d) => d === -1), 'Lake Street is one-way, westbound');
+  T.ok(!cars.none, 'traffic comes down Shore Street', cars);
+  T.ok(cars.lakeDirs && cars.lakeDirs.every((d) => d === -1), 'Shore Street is one-way, westbound');
   T.ok(cars.stopped && cars.minGap > 0.5, 'a ' + cars.kind + ' stops for you standing in the road (' + cars.minGap + ' m short)', cars);
   T.ok(cars.honks >= 1, 'and leans on the horn (' + cars.honks + ')');
   T.ok(cars.droveOn > 5, 'step aside and it drives on (' + (cars.droveOn || 0).toFixed(1) + ' m)');
@@ -368,7 +368,7 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
   // turning across a crossing with people on it: never through anyone
   const busyJ = await ev(() => {
     const zone = DV.World.current, life = zone.streetLife, R = zone.roads, W = life.walk;
-    const J = R.junctions.find((j) => j.av.name === 'Halsted St' && j.st.name === 'Randolph St');
+    const J = R.junctions.find((j) => j.av.name === 'Hale St' && j.st.name === 'Ransom St');
     const at = [J.box[2] + 2.3, J.box[3] + 2.3]; // (on the corner)
     QA.tp(at[0], at[1], 0);
     const hits = [], was = new Map();
@@ -407,8 +407,8 @@ L.run('build 4: the walkable city', async (p, T, errs) => {
   // then goes round once they're off it
   const turnWait = await ev(() => {
     const zone = DV.World.current, life = zone.streetLife, R = zone.roads, W = life.walk, P = DV.Player;
-    const J = R.junctions.find((j) => j.av.name === 'Halsted St' && j.st.name === 'Randolph St');
-    // (westbound on Randolph, right into Halsted: north, over the crossing on its north side)
+    const J = R.junctions.find((j) => j.av.name === 'Hale St' && j.st.name === 'Ransom St');
+    // (westbound on Ransom, right into Hale: north, over the crossing on its north side)
     const A = life.lanes.find((l) => l.line === J.st && l.dir === -1 && l.s1 > J.box[2] + 40), T = life.laneFrom(J, 'z', -1);
     const cr = life.crossingRect(J, 'z', -1), mid = (cr[1] + cr[3]) / 2;
     // (on its far side: the other lane, not in the turning car's own path)

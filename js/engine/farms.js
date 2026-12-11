@@ -184,10 +184,10 @@
       for (let i = 0; i < 9; i++) px(r() * w, A[0] + r() * A[1], 6 + r() * 26, 4 + r() * 12, 'rgba(150,146,136,0.85)'); // (peeled)
       for (let i = 0; i < 400; i++) px(r() * w, A[0] + r() * A[1], 1, 1, 'rgba(255,255,255,0.12)');
     };
-    ad('ad0', '#d8b44a', '#8a2a1c', 'AMITY · PEACE & PLENTY', 'FRESH FROM THE FARMS · EVERY DAY AT THE MARKET');
-    ad('ad1', '#2c4c78', '#e8ecf0', 'KNOWLEDGE IS PROGRESS', 'ERUDITE · THE LIBRARY IS OPEN TO ALL');
-    ad('ad2', '#2a2a2a', '#e0d4b4', 'Oath over kin', 'THE CHOOSING · SECTOR HALLS · ALL ARE WELCOME');
-    ad('ad3', '#e0e0d8', '#1a1a1a', 'THE TRUTH IS PLAIN', 'CANDOR · MERCILESS MART · STATE & WASHINGTON');
+    ad('ad0', '#d8b44a', '#8a2a1c', 'TILLERS · PEACE & PLENTY', 'FRESH FROM THE FARMS · EVERY DAY AT THE MARKET');
+    ad('ad1', '#2c4c78', '#e8ecf0', 'KNOWLEDGE IS PROGRESS', 'LUMEN · THE LIBRARY IS OPEN TO ALL');
+    ad('ad2', '#2a2a2a', '#e0d4b4', 'Oath over kin', 'OATHDAY · SECTOR HALLS · ALL ARE WELCOME');
+    ad('ad3', '#e0e0d8', '#1a1a1a', 'THE TRUTH IS PLAIN', 'TELLERS · REGISTER HALL · STATE & WASHINGTON');
     void h;
   }
   let atlasTex = null;

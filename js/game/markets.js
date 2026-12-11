@@ -7,7 +7,7 @@
    out, food trucks with their sides propped open and a queue at the hatch,
    plastic tables and stools with people eating, and the clutter of it all:
    crates, sacks, coolers, gas bottles, a generator and its cables, bins.
-   The Twilight Market round the Hub plaza and the Mart Steps Market open at
+   The Twilight Market round the Hub plaza and the Hall Steps Market open at
    six and pack up before the ten o'clock curfew; the Under-Lamp Market in the
    ruins starts after it (fires in barrels), and a drone passing over it
    notices whoever's there. From Act III (the sweeps) the legal ones stay shut.

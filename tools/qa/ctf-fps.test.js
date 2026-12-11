@@ -1,9 +1,9 @@
-// Capture the Flag in first person (js/zones/ctf.js, js/game/camera.js 'fps'): out on the pier the camera is at
+// the Lantern Raid in first person (js/zones/ctf.js, js/game/camera.js 'fps'): out on the pier the camera is at
 // your eyes (you're not drawn), the crosshair is up and the marker is in front of you; it fires where you look;
 // right mouse zooms; V goes back over your shoulder (you're drawn again) and back; tagged out, the camera
 // comes back over your shoulder.
 const L = require('./lib.js');
-L.run('Capture the Flag, first person', async (p, T, errs) => {
+L.run('the Lantern Raid, first person', async (p, T, errs) => {
   const ev = (fn, a) => p.evaluate(fn, a);
   await L.quickStart(p);
   await L.b3(p);
@@ -18,7 +18,7 @@ L.run('Capture the Flag, first person', async (p, T, errs) => {
     return { mode: G.rig.mode, visible: P.model.root.visible, eyeY: +(cam.position.y - (P.y || 0)).toFixed(2), dxz: +Math.hypot(cam.position.x - P.x, cam.position.z - P.z).toFixed(2), cross, fov: cam.fov, gun: +DV.Chapter.vm.position.distanceTo(cam.position).toFixed(2), vm: DV.Chapter.vm.visible, third: DV.Chapter.gun.visible };
   });
   T.ok(fp.mode === 'fps' && !fp.visible && fp.eyeY > 1.4 && fp.eyeY < 1.8 && fp.dxz < 0.3 && fp.cross && fp.gun < 0.8 && fp.vm && !fp.third, 'first person: the camera at your eyes (' + fp.eyeY + ' m up), you not drawn, the crosshair up, your hands on the marker in front of you', fp);
-  // look a little to the left and fire: the paint goes where you look
+  // look a little to the left and fire: the chalk goes where you look
   const shot = await ev(() => {
     const G = DV.Game, Ch = DV.Chapter;
     G.rig.yaw += 0.4; G.rig.pitch = -0.1; QA.step(0.1);

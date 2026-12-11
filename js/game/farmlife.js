@@ -67,7 +67,7 @@
 
   const LINES = {
     amity: ['Mind the rows, would you?', 'Lovely day for it.', 'We\'ll have this in before the weather turns.', 'Take an apple from the basket. Go on.', 'The city eats what we grow. They never ask how.', 'Peace be with you.'],
-    abnegation: ['These go to the kitchen on Fulton Street.', 'There\'s always more weeding.', 'Is there something you need?', 'Whatever\'s left over goes to the unsworn. We take only what we need.'],
+    abnegation: ['These go to the kitchen on Forge Street.', 'There\'s always more weeding.', 'Is there something you need?', 'Whatever\'s left over goes to the unsworn. We take only what we need.'],
     factionless: ['Don\'t tell anyone I\'m picking here.', 'There\'s plenty. They won\'t miss it.', '...'],
   };
 

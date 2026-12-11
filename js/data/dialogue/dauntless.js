@@ -1,7 +1,7 @@
 /* ==========================================================================
    OATHBOUND — Build 3: dialogue in the Warden compound
    Mark Rivera (instructor), Dana Cole (leader), Nina Kaur (tattoos),
-   Dr. Ama Mensah (infirmary), Bo Kaminski (the zip line), and the class:
+   Dr. Ama Mensah (infirmary), Bo Kaminski (the line-check), and the class:
    Nate, Kat, Joey, Ella, Josh and Daniel. The ones you met on Reading
    Day remember it.
    ========================================================================== */
@@ -243,14 +243,14 @@
       start: {
         text: (c) => (c.firstTime ? 'Novice! You\'ve got the look. The "I jumped off a roof yesterday and I\'d do it again" look. I\'m Bo.' : 'There they are!'),
         choices: (c) => [
-          { text: 'People say you run a zip line.', to: 'zip', if: () => !DV.Quests.started('zip_line') && c.day() >= 4 && c.day() <= 5 },
+          { text: 'People say you run a line-check.', to: 'zip', if: () => !DV.Quests.started('zip_line') && c.day() >= 4 && c.day() <= 5 },
           { text: 'When are we going?', to: 'when', if: () => DV.Quests.obj('zip_line', 'meet') === 'active' },
           { text: 'What\'s it like?', to: 'like', once: 'like' },
           { text: 'See you, Bo.', end: true },
         ],
       },
       zip: {
-        text: 'People say a lot of things. [Grins.] Tonight. Half past nine, by the Training Passage. We take the train to the Needle building, we go up a hundred floors, and then we come down a lot faster than that. Members only. And you. Interested?',
+        text: 'People say a lot of things. [Grins.] Tonight. Half past nine, by the Training Passage. We take the train to the Needle, we go up a hundred floors, and then we come down a lot faster than that. Members only. And you. Interested?',
         choices: [
           { text: 'Absolutely.', to: 'yes', effect: () => { DV.Quests.start('zip_line'); DV.Reputation.add('dauntless', 1, true); } },
           { text: 'I\'ve got training in the morning.', to: 'no' },
@@ -382,7 +382,7 @@
           { text: 'What was it like, growing up here?', to: 'grow', once: 'grow' },
           { text: 'Josh is trouble.', to: 'josh', if: () => DV.Quests.isActive('bad_blood') && !c.flag('ally_nate') },
           { text: 'Spar with me? Just practice.', to: 'spar', if: () => evening(c) && !c.mem('spar_d' + c.day()) },
-          { text: 'You going on Bo\'s zip line?', to: 'zip', if: () => DV.Quests.started('zip_line') && !DV.Quests.isDone('zip_line'), once: 'zip' },
+          { text: 'You going on Bo\'s line-check?', to: 'zip', if: () => DV.Quests.started('zip_line') && !DV.Quests.isDone('zip_line'), once: 'zip' },
           { text: 'Later, Nate.', end: true },
         ],
       },

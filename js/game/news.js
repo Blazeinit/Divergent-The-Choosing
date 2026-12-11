@@ -53,7 +53,7 @@
               speaker: 'Newspaper box',
               text: () => {
                 const r = this.issue('report'), d = this.issue('daily');
-                return '[Two stacks of today\'s papers behind the scratched window, the ink still smelling.]\n\nTHE ERUDITE REPORT: ' + r.headline + '\nTHE CANDOR DAILY: ' + d.headline;
+                return '[Two stacks of today\'s papers behind the scratched window, the ink still smelling.]\n\nTHE LUMEN REPORT: ' + r.headline + '\nTHE TELLERS DAILY: ' + d.headline;
               },
               choices: () => [
                 { text: 'Read the Lumen Report.', end: true, after: 'report' },

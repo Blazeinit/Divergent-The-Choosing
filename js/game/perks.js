@@ -201,7 +201,7 @@
       // The Tellers: call it
       if (lie && this.on('lie.call') && !(c.s.mem.liesCalled && c.s.mem.liesCalled[nodeKey])) {
         out.push({
-          text: lie.call || 'That isn\'t true.', ptag: 'CANDOR · Cross-Examine', pfaction: 'candor',
+          text: lie.call || 'That isn\'t true.', ptag: 'TELLERS · Cross-Examine', pfaction: 'candor',
           effect: (cc) => {
             (cc.s.mem.liesCalled || (cc.s.mem.liesCalled = {}))[nodeKey] = true;
             const truth = this.on('lie.truth');
@@ -221,7 +221,7 @@
       // The Tillers: talk down someone cold or hostile
       if (this.on('npc.calm') && disp <= -15 && c.s.mem.calmedDay !== DV.Clock.day()) {
         out.push({
-          text: '(Breathe, and let them see it.) I think we started badly. Can we start again?', ptag: 'AMITY · Soothing Word', pfaction: 'amity',
+          text: '(Breathe, and let them see it.) I think we started badly. Can we start again?', ptag: 'TILLERS · Soothing Word', pfaction: 'amity',
           effect: (cc) => {
             cc.s.mem.calmedDay = DV.Clock.day();
             cc.s.mem.insulted = false;

@@ -8,8 +8,8 @@
   const el = U.el;
   // the colour each House reads in on the menu (the Tellers' black would vanish: its white instead)
   const FC = { abnegation: '#c9c7bb', dauntless: '#e0553a', erudite: '#8fb6e3', candor: '#ecebe4', amity: '#e8b84a' };
-  // what's in each bowl at Oathday
-  const BOWLS = { abnegation: 'grey stones', dauntless: 'burning coals', erudite: 'water', candor: 'glass', amity: 'earth' };
+  // the House lamps of Oathday (js/game/build2.js has their glass)
+  const BOWLS = { abnegation: 'the plain lamp', dauntless: 'the red lamp', erudite: 'the blue lamp', candor: 'the banded lamp', amity: 'the green lamp' };
 
   const Menus = {
     /* ------------------------------ main menu ------------------------------ */
@@ -33,7 +33,7 @@
         '<div class="mm-foot"><span class="foot"></span><span class="keys"></span></div>';
       DV.Tex.drawEmblem(m.querySelector('.rule canvas').getContext('2d'), 'seal', 52, '#b8873e');
       DV.UI.ornate(m.querySelector('.reel-cap'));
-      // the bowls of Oathday, in the reel's order (and the city first); each cuts to its highlight
+      // the lamps of Oathday, in the reel's order (and the city first); each cuts to its highlight
       const sig = m.querySelector('.sigils');
       (DV.Reel ? DV.Reel.SEGMENTS : []).forEach((S) => {
         const f = S.faction || '';
@@ -84,7 +84,7 @@
         }
       };
       window.addEventListener('keydown', this.mainKeys);
-      m.querySelector('.foot').textContent = DV.Config.VERSION + '  \u00b7  A private, non-commercial fan prototype set in the Blank universe' + (DV.Save.available() ? '' : '  \u00b7  WARNING: browser storage unavailable \u2014 saving disabled');
+      m.querySelector('.foot').textContent = DV.Config.VERSION + '  \u00b7  An original game' + (DV.Save.available() ? '' : '  \u00b7  WARNING: browser storage unavailable \u2014 saving disabled');
       this.main = m;
     },
     // the highlighted button (the mouse and the keyboard share it; disabled ones are skipped)
@@ -107,115 +107,35 @@
     },
 
     // the bowls of Oathday, seen a little from above (f: the House, '' for the city's own mark)
-    drawBowl(g, f, W, H) {
+    drawBowl(g, f, W, H) { // (the House lamps of Oathday, as the Oath Stair has them; '' for the city's own mark)
       g.clearRect(0, 0, W, H);
       if (!f) { this.drawCity(g, W, H); return; }
-      const cx = W / 2, rx = W * 0.4, ry = W * 0.1, ty = H * 0.56, deep = H * 0.3, ix = rx - 3, iy = ry - 1.6;
-      const rnd = U.rng('bowl-' + f), TAU = Math.PI * 2;
-      // its shadow on the table
-      g.fillStyle = 'rgba(0, 0, 0, 0.55)';
-      g.beginPath(); g.ellipse(cx, ty + deep + 2, rx * 0.66, ry * 0.6, 0, 0, TAU); g.fill();
-      // the body: steel, warm in the lamplight
-      const met = g.createLinearGradient(cx - rx, 0, cx + rx, 0);
-      met.addColorStop(0, '#221f1b'); met.addColorStop(0.18, '#6f685d'); met.addColorStop(0.34, '#e2d9c6'); met.addColorStop(0.5, '#9a9284');
-      met.addColorStop(0.8, '#3d3934'); met.addColorStop(1, '#1a1815');
-      g.fillStyle = met; g.strokeStyle = '#000'; g.lineWidth = 1.5;
-      g.beginPath(); g.ellipse(cx, ty, rx, deep, 0, 0, Math.PI); g.closePath(); g.fill(); g.stroke();
-      // the rim, all round, and the dark inside
-      const rim = g.createLinearGradient(cx - rx, 0, cx + rx, 0);
-      rim.addColorStop(0, '#5d574e'); rim.addColorStop(0.3, '#f4ecda'); rim.addColorStop(0.7, '#a8a090'); rim.addColorStop(1, '#4a453e');
-      g.fillStyle = rim;
-      g.beginPath(); g.ellipse(cx, ty, rx, ry, 0, 0, TAU); g.fill();
-      g.fillStyle = '#15120e';
-      g.beginPath(); g.ellipse(cx, ty, ix, iy, 0, 0, TAU); g.fill();
-      // what's in it (clipped to the bowl's mouth, and the heap above it)
-      g.save();
-      g.beginPath(); g.ellipse(cx, ty, ix, iy, 0, 0, Math.PI); g.lineTo(cx - ix, 0); g.lineTo(cx + ix, 0); g.closePath(); g.clip();
-      const heap = (n, lift, each) => {
-        const P = [];
-        for (let i = 0; i < n; i++) {
-          const h = Math.pow(rnd(), 1.5);
-          P.push([cx + (rnd() * 2 - 1) * (ix - 6) * (1 - h * 0.7), ty + iy * 0.5 * (rnd() * 2 - 1) - h * lift, h]);
-        }
-        P.sort((a, b) => a[1] - b[1]).forEach((p) => each(p[0], p[1], p[2]));
-      };
-      if (f === 'abnegation') {
-        // grey stones
-        g.fillStyle = '#3c3a36'; g.beginPath(); g.ellipse(cx, ty, ix, iy, 0, 0, TAU); g.fill();
-        heap(30, ry * 2.4, (x, y) => {
-          const r = W * (0.035 + rnd() * 0.025), v = 92 + Math.floor(rnd() * 70), a = rnd() - 0.5;
-          g.fillStyle = 'rgb(' + v + ',' + (v - 3) + ',' + (v - 9) + ')';
-          g.beginPath(); g.ellipse(x, y, r * 1.3, r * 0.85, a, 0, TAU); g.fill();
-          g.strokeStyle = 'rgba(0, 0, 0, 0.55)'; g.lineWidth = 1; g.stroke();
-          g.fillStyle = 'rgba(255, 255, 255, 0.2)'; g.beginPath(); g.ellipse(x - r * 0.4, y - r * 0.3, r * 0.45, r * 0.25, a, 0, TAU); g.fill();
-        });
-      } else if (f === 'erudite') {
-        // water, brimming
-        const w = g.createLinearGradient(0, ty - iy, 0, ty + iy);
-        w.addColorStop(0, '#a9d6f6'); w.addColorStop(0.4, '#4c8bcb'); w.addColorStop(1, '#14365e');
-        g.fillStyle = w; g.beginPath(); g.ellipse(cx, ty, ix, iy, 0, 0, TAU); g.fill();
-        for (let k = 1; k <= 3; k++) {
-          g.strokeStyle = 'rgba(235, 248, 255, ' + (0.42 - k * 0.1) + ')'; g.lineWidth = 1.2;
-          g.beginPath(); g.ellipse(cx + 5, ty + 1, ix * k / 3.6, iy * k / 3.6, 0, 0, TAU); g.stroke();
-        }
-        g.fillStyle = 'rgba(255, 255, 255, 0.7)'; g.beginPath(); g.ellipse(cx - ix * 0.42, ty - iy * 0.3, ix * 0.16, iy * 0.2, -0.1, 0, TAU); g.fill();
-      } else if (f === 'dauntless') {
-        // burning coals
-        const glow = g.createRadialGradient(cx, ty, 2, cx, ty, ix);
-        glow.addColorStop(0, '#ff8a2a'); glow.addColorStop(0.5, '#9a3210'); glow.addColorStop(1, '#2a0d05');
-        g.fillStyle = glow; g.beginPath(); g.ellipse(cx, ty, ix, iy, 0, 0, TAU); g.fill();
-        heap(34, ry * 1.4, (x, y) => {
-          const r = W * (0.025 + rnd() * 0.02), hot = rnd();
-          g.fillStyle = hot > 0.72 ? '#ffb347' : hot > 0.45 ? '#e2531c' : '#2c130a';
-          g.beginPath();
-          for (let k = 0; k < 5; k++) { const a = (k / 5) * TAU + rnd() * 0.6; g.lineTo(x + Math.cos(a) * r * 1.2, y + Math.sin(a) * r * 0.8); }
-          g.closePath(); g.fill();
-        });
-        g.globalCompositeOperation = 'lighter';
-        for (let k = 0; k < 4; k++) {
-          const x = cx + (k - 1.5) * ix * 0.42 + (rnd() - 0.5) * 6, b0 = ty - 1, fh = H * (0.24 + rnd() * 0.2), fw = W * (0.05 + rnd() * 0.03);
-          const fl = g.createLinearGradient(0, b0, 0, b0 - fh);
-          fl.addColorStop(0, 'rgba(255, 110, 30, 0.95)'); fl.addColorStop(0.5, 'rgba(255, 180, 70, 0.6)'); fl.addColorStop(1, 'rgba(255, 230, 150, 0)');
-          g.fillStyle = fl;
-          g.beginPath(); g.moveTo(x - fw, b0); g.quadraticCurveTo(x - fw, b0 - fh * 0.55, x + (rnd() - 0.5) * fw, b0 - fh); g.quadraticCurveTo(x + fw, b0 - fh * 0.55, x + fw, b0); g.closePath(); g.fill();
-        }
-        g.globalCompositeOperation = 'source-over';
-      } else if (f === 'candor') {
-        // glass
-        g.fillStyle = '#1d2326'; g.beginPath(); g.ellipse(cx, ty, ix, iy, 0, 0, TAU); g.fill();
-        heap(26, ry * 2.1, (x, y) => {
-          const r = W * (0.04 + rnd() * 0.03), a = rnd() * TAU;
-          const pts = [0, 1, 2].map((k) => [x + Math.cos(a + k * 2.1 + rnd() * 0.5) * r, y + Math.sin(a + k * 2.1 + rnd() * 0.5) * r * 0.6]);
-          g.fillStyle = 'rgba(' + (200 + Math.floor(rnd() * 40)) + ', 232, 240, ' + (0.45 + rnd() * 0.35) + ')';
-          g.beginPath(); pts.forEach((p) => g.lineTo(p[0], p[1])); g.closePath(); g.fill();
-          g.strokeStyle = 'rgba(255, 255, 255, 0.85)'; g.lineWidth = 1;
-          g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); g.lineTo(pts[1][0], pts[1][1]); g.stroke();
-        });
-        g.fillStyle = '#fff';
-        for (let k = 0; k < 3; k++) { const x = cx + (rnd() - 0.5) * ix * 1.2, y = ty - rnd() * ry * 1.8; g.fillRect(x - 3, y - 0.5, 6, 1); g.fillRect(x - 0.5, y - 3, 1, 6); }
-      } else if (f === 'amity') {
-        // earth, and something growing in it
-        const e = g.createLinearGradient(0, ty - ry * 2.2, 0, ty + iy);
-        e.addColorStop(0, '#8d6239'); e.addColorStop(1, '#3f2614');
-        g.fillStyle = e;
-        g.beginPath(); g.ellipse(cx, ty, ix, ry * 2.2, 0, Math.PI, TAU); g.ellipse(cx, ty, ix, iy, 0, 0, Math.PI); g.fill();
-        for (let k = 0; k < 60; k++) {
-          const x = cx + (rnd() * 2 - 1) * ix * 0.9, y = ty + iy * 0.6 - rnd() * ry * 2.4;
-          g.fillStyle = rnd() > 0.5 ? 'rgba(30, 16, 6, 0.55)' : 'rgba(190, 140, 90, 0.35)'; g.fillRect(x, y, 2, 2);
-        }
-        g.strokeStyle = '#5f9a34'; g.lineWidth = 2;
-        g.beginPath(); g.moveTo(cx + 3, ty - ry * 1.9); g.quadraticCurveTo(cx + 1, ty - ry * 3, cx + 4, ty - ry * 3.6); g.stroke();
-        g.fillStyle = '#7fc04a';
-        g.beginPath(); g.ellipse(cx - 3, ty - ry * 3.3, 6, 3, 0.5, 0, TAU); g.fill();
-        g.beginPath(); g.ellipse(cx + 10, ty - ry * 3.5, 6, 3, -0.5, 0, TAU); g.fill();
-      }
-      g.restore();
-      // the front of the rim, over what's inside
-      g.strokeStyle = rim; g.lineWidth = 3;
-      g.beginPath(); g.ellipse(cx, ty, rx - 1.5, ry - 0.8, 0, 0, Math.PI); g.stroke();
-      g.strokeStyle = '#000'; g.lineWidth = 1;
-      g.beginPath(); g.ellipse(cx, ty, rx, ry, 0, 0, TAU); g.stroke();
-      g.beginPath(); g.ellipse(cx, ty, ix, iy, 0, Math.PI, TAU); g.stroke();
+      const cx = W / 2, TAU = Math.PI * 2, base = H * 0.9, top = H * 0.14;
+      const col = '#' + DV.Build2.BOWL[f].color.toString(16).padStart(6, '0');
+      // the light it throws
+      const halo = g.createRadialGradient(cx, H * 0.5, 2, cx, H * 0.5, W * 0.5);
+      halo.addColorStop(0, col + 'aa'); halo.addColorStop(0.45, col + '33'); halo.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = halo; g.fillRect(0, 0, W, H);
+      const iron = (x0, y0, x1, y1) => { const m = g.createLinearGradient(x0, 0, x1, 0); m.addColorStop(0, '#1d1a17'); m.addColorStop(0.45, '#6b6258'); m.addColorStop(1, '#1d1a17'); g.fillStyle = m; g.fillRect(x0, y0, x1 - x0, y1 - y0); };
+      // the foot and the stem
+      g.fillStyle = 'rgba(0,0,0,0.5)'; g.beginPath(); g.ellipse(cx, base + 2, W * 0.2, H * 0.04, 0, 0, TAU); g.fill();
+      iron(cx - W * 0.16, base - H * 0.05, cx + W * 0.16, base);
+      iron(cx - W * 0.03, base - H * 0.2, cx + W * 0.03, base - H * 0.05);
+      // the glass: the House's colour, lit from inside
+      const gx0 = cx - W * 0.13, gx1 = cx + W * 0.13, gy0 = top + H * 0.16, gy1 = base - H * 0.2;
+      const gl = g.createLinearGradient(gx0, 0, gx1, 0);
+      gl.addColorStop(0, '#000'); gl.addColorStop(0.3, col); gl.addColorStop(0.55, '#fff4dc'); gl.addColorStop(0.8, col); gl.addColorStop(1, '#000');
+      g.globalAlpha = 0.9; g.fillStyle = gl; g.fillRect(gx0, gy0, gx1 - gx0, gy1 - gy0); g.globalAlpha = 1;
+      // the flame
+      const fy = (gy0 + gy1) / 2 + 4, fl = g.createRadialGradient(cx, fy, 1, cx, fy, W * 0.08);
+      fl.addColorStop(0, '#ffffff'); fl.addColorStop(0.4, '#ffd27a'); fl.addColorStop(1, 'rgba(255,140,40,0)');
+      g.fillStyle = fl; g.beginPath(); g.ellipse(cx, fy, W * 0.035, H * 0.11, 0, 0, TAU); g.fill();
+      // the cage, the cap and the ring
+      g.strokeStyle = '#26221e'; g.lineWidth = 2;
+      for (const x of [gx0, cx - W * 0.045, cx + W * 0.045, gx1]) { g.beginPath(); g.moveTo(x, gy0); g.lineTo(x, gy1); g.stroke(); }
+      iron(gx0 - 3, gy1, gx1 + 3, gy1 + 4);
+      g.fillStyle = '#2e2924'; g.beginPath(); g.moveTo(gx0 - 4, gy0); g.lineTo(cx, top + H * 0.04); g.lineTo(gx1 + 4, gy0); g.closePath(); g.fill();
+      g.strokeStyle = '#4a433b'; g.lineWidth = 2; g.beginPath(); g.ellipse(cx, top + H * 0.02, W * 0.035, H * 0.03, 0, 0, TAU); g.stroke();
     },
     // the city's mark: the skyline with the Hub in the middle, the Wall along the bottom
     drawCity(g, W, H, col) {
@@ -451,7 +371,7 @@
       const p = this.side('Credits');
       p.querySelector('.body').innerHTML = '<div class="credits">' +
         '<p><b class="accent">OATHBOUND — Build 4: The City</b></p>' +
-        '<p>A private, non-commercial fan-game prototype inspired by the <i>Blank</i> series by Veronica Roth. Not affiliated with or endorsed by the author, publishers or film studios. All characters, locations and story in this prototype are original.</p>' +
+        '<p>An original game. Halcyon, its Houses, its people and its story are its own.</p>' +
         '<div class="sep"></div>' +
         '<p><span class="accent">Design, code, writing & procedural art</span><br>Built with HTML, CSS, JavaScript and Three.js (r149, MIT License).</p>' +
         '<p><span class="accent">Inspirations</span><br>The Elder Scrolls III: Morrowind · early MMORPG world design · Dreamcast & PS2-era environments · PS1 character art.</p>' +

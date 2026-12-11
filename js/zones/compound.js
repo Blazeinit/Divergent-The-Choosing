@@ -282,7 +282,7 @@
     });
   }
 
-  // a stall against the rock: a counter, posts, a striped awning, its goods, a hand-painted sign
+  // a stall against the rock: a counter, posts, a striped awning, its goods, a hand-chalked sign
   DV.Props.define('stall', (ctx, p, B) => {
     const w = p.w || 3.2, wood = ctx.M('wood'), m = ctx.M('metal_dark');
     B.box(wood, 0, 0, 0.3, w, 1.0, 0.7, { faces: { pz: ctx.M('wood_panel') } });
@@ -372,8 +372,8 @@
   /* --- the Hollow floor: somewhere to sit by the rift, the noticeboard, stalls --- */
   add('bench', 24, 15.4, { id: 'pit_bench_w', len: 2.4, rotDeg: 0 });
   add('bench', 48, 15.4, { id: 'pit_bench_e', len: 2.4, rotDeg: 0 });
-  add('sign', 13.05, -7.6, { rotDeg: 90, text: 'PAINT LEAGUE · TONIGHT · THE PIER', y: 2.1, w: 1.6, h: 0.3, bg: '#1d1d1d', color: '#e8902a' });
-  add('noticeboard', 13.05, -11, { rotDeg: 90, w: 1.4, h: 1.0, id: 'pit_notice', title: 'Novices', text: 'TRANSFER INITIATES\n\nTraining Room, 0800 sharp. Every day until you are told otherwise.\nMeals: 0700 · 1230 · 1900, Dining Hall.\nLights out 2300.\n\nThe railing is not a seat.\nThe rift is not a dare.\n\nStage One ends with a ranking. The ranking ends with a cut.\n— M.R.' });
+  add('sign', 13.05, -7.6, { rotDeg: 90, text: 'CHALK LEAGUE · TONIGHT · THE PIER', y: 2.1, w: 1.6, h: 0.3, bg: '#1d1d1d', color: '#e8902a' });
+  add('noticeboard', 13.05, -11, { rotDeg: 90, w: 1.4, h: 1.0, id: 'pit_notice', title: 'Novices', text: 'TRANSFER NOVICES\n\nTraining Room, 0800 sharp. Every day until you are told otherwise.\nMeals: 0700 · 1230 · 1900, Dining Hall.\nLights out 2300.\n\nThe railing is not a seat.\nThe rift is not a dare.\n\nStage One ends with a ranking. The ranking ends with a cut.\n— M.R.' });
   add('crate', 58.5, 17, { size: 0.9, stack: true }); add('barrel', 57.2, 18.2, {});
   add('crate', 15.5, 17.5, { size: 0.9 });
   add('poster', 60.95, -12, { rotDeg: -90, kind: 'dauntless' });
@@ -459,7 +459,7 @@
   add('desk', 66, 3, { rotDeg: 0, id: 'inf_desk' });
 
   /* ------------------------------ the Hollow, dressed ------------------------------ */
-  // spray paint on rock: rough letters, overspray, a drip or two
+  // spray chalk on rock: rough letters, overspray, a drip or two
   function sprayTex(key, text, color, w, h, size) {
     return DV.Tex.custom('spray|' + key, w, h, (c, W, H, r) => {
       c.clearRect(0, 0, W, H);
@@ -476,7 +476,7 @@
         c.fillRect(Math.floor(x), Math.floor(y), 2, Math.floor(len));
         c.beginPath(); c.arc(x + 1, y + len, 1.6, 0, Math.PI * 2); c.fill();
       }
-      // knock some paint off the rock's bumps
+      // knock some chalk off the rock's bumps
       c.globalCompositeOperation = 'destination-out';
       for (let k = 0; k < W * H * 0.004; k++) { c.globalAlpha = r() * 0.6; c.fillRect(Math.floor(r() * W), Math.floor(r() * H), 2, 2); }
       c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
@@ -485,7 +485,7 @@
   function dressPit(ctx) {
     const decal = (tex, x, y, z, rotY, w, h, opts) => {
       const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, fog: true, color: (opts && opts.tint) || 0xd8d8d8, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-      // lit like the rock it's painted on (unlit, it glowed in the dark and seemed to hang off the wall)
+      // lit like the rock it's chalked on (unlit, it glowed in the dark and seemed to hang off the wall)
       const L = ctx.zone.lighting.sample(x + Math.sin(rotY) * 0.3, y, z + Math.cos(rotY) * 0.3, Math.sin(rotY), 0, Math.cos(rotY));
       m.color.multiply(new THREE.Color(Math.min(1, L[0] * 0.95), Math.min(1, L[1] * 0.95), Math.min(1, L[2] * 0.95)));
       const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
@@ -495,7 +495,7 @@
     };
     // the north wall: the flame, eight metres high, and the name under it
     decal(DV.Tex.emblem('dauntless', '#e8502a', null, 256), 37, 12.2, -13.97, 0, 7.5, 7.5, { tint: 0xc8c8c8 });
-    decal(sprayTex('dauntless', 'DAUNTLESS', '#e8e2d6', 1024, 160), 37, 7.35, -13.96, 0, 18, 2.8);
+    decal(sprayTex('dauntless', 'WARDENS', '#e8e2d6', 1024, 160), 37, 7.35, -13.96, 0, 18, 2.8);
     // slogans between the paths on the side walls
     decal(sprayTex('nojump', 'NO ONE JUMPS ALONE', '#d8402a', 1024, 128), 13.03, 6.7, 2.5, Math.PI / 2, 11, 1.4);
     decal(sprayTex('fear', 'FEAR IS A CHOICE', '#e8e2d6', 1024, 128), 60.97, 6.7, 3.5, -Math.PI / 2, 10, 1.25);
@@ -734,8 +734,8 @@
       ctx.interact({ id: 'fear_chair_use', kind: 'action', action: 'fear_chair', x: 30.5, y: 1.0, z: -18.3, radius: 1.6, label: 'Sit in the chair', name: 'Simulation Chair', cond: () => DV.Quests.obj('stage_one', 'stage2') === 'active' || !!(DV.StageTwo && DV.StageTwo.chairReady()) });
       // between cases in the Chalk Year, the stairs up to the street and the rest of the city (js/game/cityquests.js)
       ctx.interact({ id: 'cq_stairs_up', kind: 'action', x: 10, y: 1.2, z: -8, radius: 1.6, label: 'Go up', name: 'Stairs to the Street', cond: () => !!(DV.CityQuests && DV.CityQuests.canGoOut()), onUse: () => DV.Dialogue.startScene('cq_go_out', { speaker: 'The Stairs', faction: 'dauntless' }) });
-      // the paint league's board: after novitiate, a game on the pier most evenings (js/zones/ctf.js)
-      ctx.interact({ id: 'league_board', kind: 'action', x: 13.6, y: 1.6, z: -7.6, radius: 1.6, label: 'Sign up for tonight', name: 'The Paint League', cond: () => !!(DV.CTF && DV.CTF.canLeague()), onUse: () => DV.Dialogue.startScene('ctf_league', { speaker: 'The Paint League', faction: 'dauntless' }) });
+      // the chalk league's board: after novitiate, a game on the pier most evenings (js/zones/ctf.js)
+      ctx.interact({ id: 'league_board', kind: 'action', x: 13.6, y: 1.6, z: -7.6, radius: 1.6, label: 'Sign up for tonight', name: 'The Chalk League', cond: () => !!(DV.CTF && DV.CTF.canLeague()), onUse: () => DV.Dialogue.startScene('ctf_league', { speaker: 'The Chalk League', faction: 'dauntless' }) });
       ctx.interact({ id: 'ring_step', kind: 'action', action: 'ring', x: 32.5, y: 1.0, z: -25.2, radius: 2.0, label: 'Step into the ring', name: 'The Ring', cond: () => !!(DV.Initiation && (DV.Initiation.canStart('spar') || DV.Initiation.canStart('fight'))) });
     },
   });

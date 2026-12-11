@@ -2,7 +2,7 @@
 // the window, the gun put down, your own fear, the glass that breaks from a fingertip), a session in
 // the chair with the debrief and the board in the Hollow (and the Chalk Year waiting its turn), a save in
 // the middle of a session, Stage Three in front of the leaders with the ranking and the job, and
-// Capture the Flag at the old pier (the train, the wheel, the flag). The House trials are in
+// Capture the Flag at the old pier (the train, the Old Light, the flag). The House trials are in
 // trials-factions.test.js.
 const L = require('./lib.js');
 L.run('the trials: Stage Two, Stage Three, Capture the Flag', async (p, T, errs) => {
@@ -90,7 +90,7 @@ L.run('the trials: Stage Two, Stage Three, Capture the Flag', async (p, T, errs)
   const job = await ev(() => { const v = DV.Dialogue.active.view; const c = v.choices.find((x) => x.enabled); DV.Dialogue.choose(c.index); return DV.Fear.st().job; });
   T.ok(await L.until(p, () => !!document.getElementById('banner'), 60000, 0.5), 'the tracker, the roar, and the banner');
   const end = await ev(() => ({ b1: document.querySelector('#banner .b1').textContent, b2: document.querySelector('#banner .b2').textContent, q: DV.Quests.state('stage_two'), tracker: !!DV.State.flag('stage3_tracker'), job: DV.State.flag('job_' + DV.Fear.st().job) }));
-  T.ok(end.b1 === 'INITIATION COMPLETE' && /MEMBER/.test(end.b2) && end.q === 'complete' && end.tracker && end.job && job, 'INITIATION COMPLETE · ' + end.b2, end);
+  T.ok(end.b1 === 'NOVITIATE COMPLETE' && /MEMBER/.test(end.b2) && end.q === 'complete' && end.tracker && end.job && job, 'NOVITIATE COMPLETE · ' + end.b2, end);
   await p.waitForTimeout(1700);
   await ev(() => { document.getElementById('banner').click(); });
   await p.waitForTimeout(1800);
@@ -104,7 +104,7 @@ L.run('the trials: Stage Two, Stage Three, Capture the Flag', async (p, T, errs)
   const teams = await ev(() => ({ ours: DV.Chapter.players.filter((a) => a.team === 'ours').length, theirs: DV.Chapter.players.filter((a) => a.team === 'theirs').length, roles: [...new Set(DV.Chapter.players.map((a) => a.role))].sort().join(',') }));
   T.ok(teams.ours >= 4 && teams.theirs >= 4 && /escort/.test(teams.roles) && /guard/.test(teams.roles) && /raid/.test(teams.roles), 'two teams with roles: ' + teams.roles, teams);
   await ev(() => B.use('ctf_climb'));
-  T.ok(await L.until(p, () => DV.Chapter.spotted, 120000, 1.0), 'up the wheel\'s ladder in the dark: their flag, spotted from the top');
+  T.ok(await L.until(p, () => DV.Chapter.spotted, 120000, 1.0), 'up the Old Light\'s ladder in the dark: their flag, spotted from the top');
   await ev(() => QA.step(3)); await L.shot(p, 'trial_ctf_wheel');
   await ev(() => { DV.Input.pressed.KeyE = true; QA.step(0.3); });
   await L.until(p, () => DV.Game.state === 'playing' && !DV.Chapter.climbing, 30000, 0.3);

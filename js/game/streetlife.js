@@ -10,8 +10,8 @@
    say something; brush past and some will say something anyway. They step
    round you, and you can't walk through them.
 
-   Traffic keeps right on the two-way streets, westbound on Lake Street under
-   the L. Buses, cars, Lumen vans, Tiller trucks, Warden jeeps; they keep
+   Traffic keeps right on the two-way streets, westbound on Shore Street under
+   the high line. Buses, cars, Lumen vans, Tiller trucks, Warden jeeps; they keep
    their distance, stop for you (and lean on the horn if you stand there),
    and you can't walk through them either. Each one you're near has its own
    engine sound. They have weight: they pull away and brake progressively,
@@ -34,9 +34,9 @@
 
   // what people say when you talk to them, House by House (it's the day of the Reading)
   const LINES = {
-    abnegation: ['Is there anything you need?', 'Mind the kerb there.', 'We\'re handing out bread on Fulton Street, if anyone you know needs it.', 'The test is over now. Whatever it said — go home and rest.', 'Excuse me. I\'m expected at the council hall.', 'You\'ll be all right. Everyone is, in the end.'],
+    abnegation: ['Is there anything you need?', 'Mind the kerb there.', 'We\'re handing out bread on Forge Street, if anyone you know needs it.', 'The test is over now. Whatever it said — go home and rest.', 'Excuse me. I\'m expected at the council hall.', 'You\'ll be all right. Everyone is, in the end.'],
     erudite: ['The draught\'s only as reliable as its calibration. Remember that.', 'Pardon me, I\'m late for the lab.', 'Did you know the Circle Line\'s tunnels are older than the Wall?', 'Your results are in the system already. Fascinating, isn\'t it?', 'If you\'re lost: the streets are a grid. Even you can manage a grid.', 'Read something tonight. It helps.'],
-    candor: ['You look lost. Are you lost?', 'Tested today? How did it go — and don\'t lie to me.', 'Honestly? You look terrified.', 'The Mart\'s that way, if you\'re looking for the truth.', 'That\'s a terrible way to stand. Stand up straight.', 'You\'re staring. Just say what you\'re thinking.'],
+    candor: ['You look lost. Are you lost?', 'Tested today? How did it go — and don\'t lie to me.', 'Honestly? You look terrified.', 'The Hall\'s that way, if you\'re looking for the truth.', 'That\'s a terrible way to stand. Stand up straight.', 'You\'re staring. Just say what you\'re thinking.'],
     amity: ['Lovely afternoon for it, isn\'t it?', 'Here — have an apple. Go on.', 'Peace be with you.', 'Whatever the test said, you\'ll find your place.', 'The truck back to the farms leaves from the end of Madison at sundown.', 'You look like you need a hug. No? All right.'],
     dauntless: ['Out of the way.', 'Train\'s due any minute. Gotta run.', 'What are you looking at?', 'Tomorrow\'s Oathday. Don\'t be boring.', 'Jump on a moving train yet? You should.', 'Watch yourself out here after dark.'],
     factionless: ['Spare anything?', '…', 'Don\'t look at me like that.', 'They\'ll test you, and then they\'ll forget you.', 'Keep walking, kid.', 'Hearth brings bread on Thursdays. The rest of them don\'t bother.'],
@@ -164,7 +164,7 @@
   /* ---------------- the roads: lanes, junction to junction ---------------- */
   // Each street's lanes run the length of a stretch of it that's real (DV.CityMap.roadNet: blocks
   // along it), from a junction to a junction, and stop where something's built over the road (the
-  // Hub's podium across Halsted and Monroe). So a lane always ends at a junction: whatever drives
+  // Hub's podium across Hale and Moor). So a lane always ends at a junction: whatever drives
   // to the end of one turns there, back into the city.
   function buildLanes(city, blocked, R) {
     const CM = DV.CityMap, lanes = [];
@@ -510,7 +510,7 @@
     /* ---- traffic ---- */
     carKind(x, z, lane) {
       const dd = DV.CityMap.district(x, z), id = dd.d && dd.k > 0.2 ? (dd.d.look || dd.d.id) : 'testing', q = this.r();
-      const busRoute = lane.line.name === 'Lake St' || lane.line.name === 'Madison St' || lane.line.name === 'Halsted St';
+      const busRoute = lane.line.name === 'Shore St' || lane.line.name === 'Meridian St' || lane.line.name === 'Hale St';
       if (busRoute && q < 0.28) return { kind: 'bus', stripe: 0xb08a2a };
       if (q < 0.1) return { kind: 'pickup' }; // The Tillers, bringing produce in
       switch (id) {
@@ -709,7 +709,7 @@
       return true;
     }
     indoors() { const P = DV.Player, rm = this.zone.roomAt(P.x, P.z); return !!(rm && !rm.exterior); }
-    // a driver at the wheel of a car near you (seen through the glass), let go when it's further off
+    // a driver at the Old Light of a car near you (seen through the glass), let go when it's further off
     driver(c, on, dt) {
       if (on && !c.driver && c.v.seat && (this.nDrivers || 0) < 12) {
         const f = (DV.CityMap.district(c.x, c.z).d || {}).faction || 'neutral', seed = 'drv:' + c.id;

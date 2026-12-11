@@ -388,7 +388,7 @@
         l.push(val);
       }
     }
-    // would something with this footprint stand in a building (or a column of the L), or on the pavement
+    // would something with this footprint stand in a building (or a column of the high line), or on the pavement
     // kept clear (in front of a station entrance)?
     blocked(x, z, r) { return this.built(x, z, r) || this.inHash(this.clearHash, x, z, r); }
     // in a building (people may walk past a station's doors, where nothing is put down)

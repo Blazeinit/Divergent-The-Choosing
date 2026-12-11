@@ -18,7 +18,7 @@
   const DRESS = {
     abnegation: 'Someone presses a folded set of greys into your hands. They fit. They always fit.',
     erudite: 'A pressed blue jacket is waiting on your bunk, a pair of reading glasses in the pocket, just in case.',
-    candor: 'Black and white, crisp as a verdict. You change in a room with no mirrors to hide behind.',
+    candor: 'Black and white, crisp as a verdict. You change in a room where a clerk writes down what you were wearing.',
     amity: 'Someone hands you a soft red shirt and a yellow scarf that smells of woodsmoke and apples.',
   };
   const welcomeBanner = (Ch, f, l2) => {
@@ -66,7 +66,7 @@
     ctx.collide(-1, -1, 1, 1, { y1: 0.6 });
   });
 
-  /* ============================== ABNEGATION ============================== */
+  /* ============================== HEARTH ============================== */
   (function () {
     const props = [];
     const add = (type, x, z, o) => props.push(Object.assign({ type, x, z }, o || {}));
@@ -94,7 +94,7 @@
   })();
   DV.Chapter.define('arrival_abnegation', {
     zone: 'abn_street',
-    title: 'ABNEGATION\nTHE GREY STREETS · DAY 2',
+    title: 'HEARTH\nTHE GREY STREETS · DAY 2',
     day: 2, time: '11:30',
     start(Ch, zone, opts) {
       DV.Audio.setMusic('calm');
@@ -137,7 +137,7 @@
     },
   });
 
-  /* ============================== ERUDITE ============================== */
+  /* ============================== LUMEN ============================== */
   (function () {
     const props = [];
     const add = (type, x, z, o) => props.push(Object.assign({ type, x, z }, o || {}));
@@ -165,13 +165,13 @@
         const city = DV.City.build({ seed: 502, campus: [-20, -20, 50, 44], gridX: [-470, -394, -318, -242, -166, -90, -26, 58, 134, 210, 286, 362, 438], gridZ: [-460, -396, -332, -268, -204, -140, -76, -26, 50, 114, 178, 242, 306, 370], radius: 520, hub: [180, -240], haze: 0x9aa0a6 });
         ctx.add(city.group); ctx.zone.city = city;
         ctx.update((dt) => city.update(dt, DV.Game && DV.Game.camera));
-        ctx.interact({ id: 'eru_books', kind: 'examine', x: 7.5, y: 1.5, z: 1.0, radius: 1.4, label: 'Read', name: 'Bookshelf', title: 'A Book, Pulled at Random', text: 'A HISTORY OF THE FENCE, second edition, with corrections.\n\nThe margins are full of other people\'s notes, in five different hands, arguing with the author and with each other across forty years. Somebody has written "SOURCE?" eleven times on one page.\n\nYou realise you are smiling.' });
+        ctx.interact({ id: 'eru_books', kind: 'examine', x: 7.5, y: 1.5, z: 1.0, radius: 1.4, label: 'Read', name: 'Bookshelf', title: 'A Book, Pulled at Random', text: 'A HISTORY OF THE WALL, second edition, with corrections.\n\nThe margins are full of other people\'s notes, in five different hands, arguing with the author and with each other across forty years. Somebody has written "SOURCE?" eleven times on one page.\n\nYou realise you are smiling.' });
       },
     });
   })();
   DV.Chapter.define('arrival_erudite', {
     zone: 'eru_hall',
-    title: 'ERUDITE\nHEADQUARTERS · DAY 2',
+    title: 'LUMEN\nHEADQUARTERS · DAY 2',
     day: 2, time: '11:30',
     canPass() { return true; },
     start(Ch, zone, opts) {
@@ -215,7 +215,7 @@
     },
   });
 
-  /* ============================== CANDOR ============================== */
+  /* ============================== TELLERS ============================== */
   (function () {
     const props = [];
     const add = (type, x, z, o) => props.push(Object.assign({ type, x, z }, o || {}));
@@ -246,7 +246,7 @@
   })();
   DV.Chapter.define('arrival_candor', {
     zone: 'cand_lobby',
-    title: 'CANDOR\nTHE MERCILESS MART · DAY 2',
+    title: 'TELLERS\nTHE REGISTER HALL · DAY 2',
     day: 2, time: '11:30',
     canPass() { return true; },
     start(Ch, zone, opts) {
@@ -317,7 +317,7 @@
     },
   });
 
-  /* ============================== AMITY ============================== */
+  /* ============================== TILLERS ============================== */
   (function () {
     const props = [];
     const add = (type, x, z, o) => props.push(Object.assign({ type, x, z }, o || {}));
@@ -360,7 +360,7 @@
   })();
   DV.Chapter.define('arrival_amity', {
     zone: 'amity_farm',
-    title: 'AMITY\nTHE ORCHARDS · DAY 2 · EVENING',
+    title: 'TILLERS\nTHE ORCHARDS · DAY 2 · EVENING',
     day: 2, time: '18:40',
     start(Ch, zone, opts) {
       DV.Audio.setMusic('orchard');

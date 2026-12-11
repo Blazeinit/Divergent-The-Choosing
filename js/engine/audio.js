@@ -948,7 +948,7 @@
         ctf: [[82.4, 123.5, 164.8, 196], [73.4, 110, 146.8, 174.6], [65.4, 98, 130.8, 164.8], [73.4, 110, 146.8, 185]],
         serum: [[110, 116.5, 164.8, 233.1], [103.8, 110, 155.6, 220]],
         // the city, by sector (js/game/score.js): plain and open in the grey streets, bright among Lumen's
-        // glass, wide and level by the Mart, low in the ruins and the wards; night slower; a storm lower;
+        // glass, wide and level by the Hall, low in the ruins and the wards; night slower; a storm lower;
         // a chase on the drums
         c_abnegation: [[130.8, 196, 261.6, 329.6], [116.5, 174.6, 233.1, 293.7], [130.8, 196, 261.6, 329.6], [98, 146.8, 196, 293.7]],
         c_erudite: [[146.8, 220, 293.7, 370], [164.8, 246.9, 329.6, 415.3], [130.8, 196, 293.7, 392], [146.8, 220, 277.2, 370]],

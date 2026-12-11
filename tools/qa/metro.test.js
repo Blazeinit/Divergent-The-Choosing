@@ -34,10 +34,10 @@ L.run('the Circle Line: stations, trains, riding, commuters', async (p, T, errs)
   T.ok(net.every((s) => s.items === 0), 'nothing on the street stands in front of an entrance', net.map((s) => s.id + ':' + s.items));
 
   /* ---- down the stairs ---- */
-  T.eq(await ev(() => B.use('metro_in_halsted')), 'used metro_in_halsted', 'go down at Halsted');
+  T.eq(await ev(() => B.use('metro_in_halsted')), 'used metro_in_halsted', 'go down at Hale');
   T.ok(await L.until(p, () => DV.World.current.id === 'metro' && DV.Game.state === 'playing', 30000), 'the ticket hall at the foot of the stairs');
   const hall = await ev(() => ({ place: DV.World.current.placeName(DV.Player.x, DV.Player.z).name, here: DV.Metro.STATIONS[DV.Metro.here].id, people: DV.Metro.people.length, nA: DV.Metro.trains.A.nextAt - DV.Clock.total(), nB: DV.Metro.trains.B.nextAt - DV.Clock.total() }));
-  T.ok(hall.here === 'halsted' && /Halsted/.test(hall.place) && hall.people > 3, 'Halsted, with people waiting on the platform (' + hall.people + ')', hall);
+  T.ok(hall.here === 'halsted' && /Hale/.test(hall.place) && hall.people > 3, 'Hale, with people waiting on the platform (' + hall.people + ')', hall);
   T.ok(hall.nA >= 0 && hall.nA <= 5 && hall.nB >= 0 && hall.nB <= 8, 'the next trains each way are due within the rush-hour headway', hall);
   // you come in at the top of the stairs (street level) and walk down them to the hall
   const down = await ev(() => { const P = DV.Player, y0 = P.y; DV.Game.rig.yaw = Math.PI / 2; DV.Input.keys.KeyW = true; let mid = null; for (let i = 0; i < 60; i++) { QA.step(0.1); if (i === 15) mid = P.y; } DV.Input.keys.KeyW = false; return { y0: +y0.toFixed(2), mid: +mid.toFixed(2), y1: +P.y.toFixed(2), x: +P.x.toFixed(1) }; });
@@ -73,8 +73,8 @@ L.run('the Circle Line: stations, trains, riding, commuters', async (p, T, errs)
   });
   T.ok(sit.state === 'sitting' && sit.action === 'sit', 'sit down on a seat (E)', sit);
   const go = await ev(() => { const M = DV.Metro; let n = 0; while (M.mode !== 'ride' && n++ < 600) QA.step(0.1); return { mode: M.mode, to: M.ride && M.STATIONS[M.ride.to].id, D: M.ride && M.ride.D, stats: Object.assign({}, M.stats) }; });
-  T.ok(go.mode === 'ride' && go.to === 'state', 'the doors shut with you aboard: you ride, towards State & Grand', go);
-  T.ok(await L.until(p, () => window.__subs.some((s) => /next station is State/.test(s)), 5000), '"The next station is State & Grand."');
+  T.ok(go.mode === 'ride' && go.to === 'state', 'the doors shut with you aboard: you ride, towards Steward & Granary', go);
+  T.ok(await L.until(p, () => window.__subs.some((s) => /next station is State/.test(s)), 5000), '"The next station is Steward & Granary."');
 
   /* ---- riding ---- */
   const ride = await ev(() => {
@@ -114,9 +114,9 @@ L.run('the Circle Line: stations, trains, riding, commuters', async (p, T, errs)
     QA.step(4);
     return { phase: M.ride.phase, here: M.STATIONS[M.here].id, place: DV.World.current.placeName(-30, 9).name, moved: +moved.toFixed(2), off: M.offset, doorK: A.doorK, pos: DV.State.data.player.pos, stats: Object.assign({}, M.stats) };
   });
-  T.ok(arrive.phase === 'dwell' && arrive.here === 'state' && /State/.test(arrive.place) && arrive.off === 0, 'State & Grand: the train stops at the platform, doors open', arrive);
+  T.ok(arrive.phase === 'dwell' && arrive.here === 'state' && /State/.test(arrive.place) && arrive.off === 0, 'Steward & Granary: the train stops at the platform, doors open', arrive);
   T.ok(arrive.moved < 0.05, 'holding on, the braking doesn\'t move you', arrive);
-  T.ok(await L.until(p, () => window.__subs.some((s) => /Arriving at State/.test(s)), 5000), '"Arriving at State & Grand."');
+  T.ok(await L.until(p, () => window.__subs.some((s) => /Arriving at State/.test(s)), 5000), '"Arriving at Steward & Granary."');
   // the commuters: off first, then on
   const people = await ev(() => { const M = DV.Metro; QA.step(9); return Object.assign({}, M.stats); });
   T.ok(people.alighted > 0 && people.boarded > 0, 'people get off, then people get on (' + people.alighted + ' off, ' + people.boarded + ' on so far)', people);
@@ -143,7 +143,7 @@ L.run('the Circle Line: stations, trains, riding, commuters', async (p, T, errs)
   T.eq(await ev(() => B.use('metro_exit')), 'used metro_exit', 'up to the street');
   T.ok(await L.until(p, () => DV.World.current.id === 'testing_center' && DV.Game.state === 'playing', 30000), 'back up in the city');
   const up = await ev(() => { const S = DV.Metro.STATIONS[1], P = DV.Player; return { d: +Math.hypot(P.x - S.x, P.z - S.z).toFixed(2), street: DV.World.current.placeName(P.x, P.z).name }; });
-  T.ok(up.d < 3.5 && /State/.test(up.street), 'at the State & Grand entrance, on State St (' + up.d + ' m)', up);
+  T.ok(up.d < 3.5 && /State/.test(up.street), 'at the Steward & Granary entrance, on Steward St (' + up.d + ' m)', up);
   // people come and go from the entrance
   const city = await ev(() => { const z = DV.World.current, S = DV.Metro.STATIONS[1]; let most = 0; for (let i = 0; i < 300; i++) { QA.step(0.1, [S.x + 6, S.z + 3]); most = Math.max(most, z.metro.peds.length); } return { most }; });
   T.ok(city.most > 0, 'commuters come up out of the entrance and go down into it (' + city.most + ' at once)', city);

@@ -76,7 +76,7 @@
     { id: 'ada', name: 'Ada Moss', sex: 'f', age: 71, x: 50.5, z: 3.0, act: 'idle', need: { medicine: 1, bread: 1 }, crit: 'medicine', line: 'A cough that rattles. She waves it away before you can ask.' },
     { id: 'pell', name: 'Pell', sex: 'm', age: 22, x: 53.5, z: 4.2, act: 'arms_crossed', need: { bread: 2 }, line: 'Thin, quick-eyed. Something loaf-shaped under his coat.' },
     { id: 'marta', name: 'Marta Hale', sex: 'f', age: 33, x: 46.5, z: 13.4, act: 'idle', need: { medicine: 1, bread: 2 }, crit: 'medicine', line: 'A little boy asleep against her, flushed with fever.' },
-    { id: 'tam', name: 'Old Tam', sex: 'm', age: 78, x: 41.0, z: 2.2, act: 'crouch', need: { blanket: 1, bread: 1 }, crit: 'blanket', line: 'Sleeps under the L tracks. His coat is more hole than coat.' },
+    { id: 'tam', name: 'Old Tam', sex: 'm', age: 78, x: 41.0, z: 2.2, act: 'crouch', need: { blanket: 1, bread: 1 }, crit: 'blanket', line: 'Sleeps under the high line tracks. His coat is more hole than coat.' },
     { id: 'rena', name: 'Rena', sex: 'f', age: 26, x: 55.6, z: 11.6, act: 'idle', need: { bread: 2, blanket: 1 }, line: 'Pregnant, and trying not to look it.' },
     { id: 'ivo', name: 'Ivo Brandt', sex: 'm', age: 45, x: 49.0, z: 8.6, act: 'arms_crossed', need: { medicine: 1, bread: 1 }, crit: 'medicine', line: 'A rag wrapped round his right hand, dark at the knuckles.' },
     { id: 'price', name: 'Mrs. Price', sex: 'f', age: 64, x: 33.6, z: 1.4, act: 'idle', faction: 'abnegation', need: { bread: 1 }, line: 'Hearth grey. A neighbour. She says she\'s only watching.' },
@@ -113,7 +113,7 @@
 
   /* ============================== the week ============================== */
   const STEPS = {
-    run: { day: 3, time: '09:00', title: 'ABNEGATION\nTHE FIRST WEEK · DAY 3' },
+    run: { day: 3, time: '09:00', title: 'HEARTH\nTHE FIRST WEEK · DAY 3' },
     dinner: { day: 3, time: '18:30', title: 'DAY 3 · EVENING\nTHE HAYES HOUSE' },
     night: { day: 4, time: '22:40', title: 'DAY 4 · 22:40\nAFTER CURFEW' },
     reflect: { day: 5, time: '07:30', title: 'DAY 5' },
@@ -452,7 +452,7 @@
       { text: 'Where do you sleep?', to: 'where', if: () => !gaveOf('tam').blanket },
       { text: 'I\'ll see.', end: true },
     ] },
-    where: { text: 'Under the L, by the third pillar. The trains keep you company. They don\'t keep you warm.', endText: 'I\'ll be back.' },
+    where: { text: 'Under the High Line, by the third pillar. The trains keep you company. They don\'t keep you warm.', endText: 'I\'ll be back.' },
   });
   person('rena', {
     start: { text: 'Bread, please. [She keeps a hand on her stomach without meaning to.] And — no. Just bread.', choices: [

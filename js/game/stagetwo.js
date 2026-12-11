@@ -254,7 +254,7 @@
       SO.shot([28.2, 2.1, -18.6], [30.4, 1.2, -17], true);
       const say = (who, text, secs) => { DV.UI.subtitle(who, text, secs); };
       SO.seq([
-        () => { DV.UI.narrate('STAGE THREE\nTHE FEAR LANDSCAPE', 3.6); return 3.0; },
+        () => { DV.UI.narrate('STAGE THREE\nTHE NIGHTSCAPE', 3.6); return 3.0; },
         () => { SO.say('d_dana', 'Stage Three. Every fear you\'ve shown us, one after another, no breaks. We watch from here.', 4.4); return 4.6; },
         () => { SO.shot([29.6, 1.75, -18.4], [27.8, 1.6, -16.4], false); say('Dr. Alan Pierce', '[A Lumen in a grey suit, a guest of the leaders, with a tablet he doesn\'t look at.] Don\'t mind me. I only watch the heart.', 4.4); return 4.6; },
         () => { SO.say('d_mark', '[As he fastens the strap, low:] Six of them. Be afraid in every one. Get out of every one. That\'s all.', 4.4); SO.shot([31.2, 1.55, -17.8], [30.5, 1.2, -19.2], false); return 4.6; },
@@ -346,7 +346,7 @@
           const G = DV.Game;
           G.state = 'banner';
           if (!DV.Cursor.enabled()) DV.Input.exitLock();
-          DV.UI.banner('INITIATION COMPLETE', 'RANKED ' + I().ordinal(s.finalRank || 1).toUpperCase() + ' OF ' + I().rankings().length + ' · ' + J.name.toUpperCase() + ' · MEMBER', 'Click or press any key to carry on', () => {
+          DV.UI.banner('NOVITIATE COMPLETE', 'RANKED ' + I().ordinal(s.finalRank || 1).toUpperCase() + ' OF ' + I().rankings().length + ' · ' + J.name.toUpperCase() + ' · MEMBER', 'Click or press any key to carry on', () => {
             DV.UI.modalOpen = null;
             G.state = 'playing';
             DV.Input.requestLock();

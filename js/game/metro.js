@@ -41,9 +41,9 @@
   // in order round the loop (the inner loop goes this way, the outer loop back). Each entrance is on a
   // building front: (x, z) on the building line and the way it faces onto the street.
   const STATIONS = [
-    { id: 'halsted', name: 'Halsted', sub: 'Testing District', x: 103.2, z: 118, face: 'w', accent: 0x8a8478, mix: { abnegation: 3, erudite: 3, candor: 2, amity: 2, dauntless: 2 } },
-    { id: 'state', name: 'State & Grand', sub: 'Warden Sector', x: 312.8, z: -166, face: 'e', accent: 0xa03024, mix: { dauntless: 7, erudite: 1, candor: 1 } },
-    { id: 'wells', name: 'Wells', sub: 'Lumen Headquarters', x: 236.8, z: 252, face: 'e', accent: 0x2f5f9a, mix: { erudite: 7, candor: 1, abnegation: 1 } },
+    { id: 'halsted', name: 'Hale', sub: 'Testing District', x: 103.2, z: 118, face: 'w', accent: 0x8a8478, mix: { abnegation: 3, erudite: 3, candor: 2, amity: 2, dauntless: 2 } },
+    { id: 'state', name: 'Steward & Granary', sub: 'Warden Sector', x: 312.8, z: -166, face: 'e', accent: 0xa03024, mix: { dauntless: 7, erudite: 1, candor: 1 } },
+    { id: 'wells', name: 'Wick', sub: 'Lumen Headquarters', x: 236.8, z: 252, face: 'e', accent: 0x2f5f9a, mix: { erudite: 7, candor: 1, abnegation: 1 } },
     { id: 'hub', name: 'Hub Central', sub: 'Downtown · The Hub', x: 116, z: 332.8, face: 's', accent: 0x6a7480, mix: { erudite: 3, candor: 3, abnegation: 2, dauntless: 2, amity: 1 } },
     { id: 'mart', name: 'Register Hall', sub: 'Teller Sector', x: -122.6, z: 267.9, face: 's', accent: 0xd8d8d0, mix: { candor: 7, erudite: 1, abnegation: 1 } },
     { id: 'california', name: 'California', sub: 'Hearth Sector', x: -308.8, z: -42, face: 'w', accent: 0x9a968c, mix: { abnegation: 8, amity: 1 } },
@@ -59,10 +59,10 @@
 
   const LINES = {
     abnegation: ['Would you like my seat?', 'Two more stops. Then the walk.', 'Mind the doors — let them off first.', 'I take the outer loop. It\'s quieter.', 'Good morning. Or — is it afternoon already?'],
-    erudite: ['Eight-minute headway off-peak. Five in the rush. Nobody ever believes me.', 'The tunnels predate the Wall by a century. Remarkable engineering.', 'Do you mind? I\'m reading.', 'Wells is the stop for headquarters. Obviously.', 'They timed the doors at nineteen seconds. It is not enough.'],
+    erudite: ['Eight-minute headway off-peak. Five in the rush. Nobody ever believes me.', 'The tunnels predate the Wall by a century. Remarkable engineering.', 'Do you mind? I\'m reading.', 'Wick is the stop for headquarters. Obviously.', 'They timed the doors at nineteen seconds. It is not enough.'],
     candor: ['You\'re standing too close. Just so you know.', 'This train smells. Somebody had to say it.', 'You look like you missed your stop.', 'They check House cards at Hub Central now. Did you know?', 'I hate the outer loop. I\'m on it every day.'],
     amity: ['Isn\'t it nice, all of us in here together?', 'Here — there\'s room. Squeeze in.', 'The truck\'s quicker to the farms, but I like the train.', 'Peace be with you. Mind your bag.'],
-    dauntless: ['Real Warden ride the L. On the roof.', 'Move.', 'I could get there faster on foot. Running.', 'Doors shut in four seconds. Watch this.', 'You ever ride between the cars? Don\'t.'],
+    dauntless: ['Real Warden ride the high line. On the roof.', 'Move.', 'I could get there faster on foot. Running.', 'Doors shut in four seconds. Watch this.', 'You ever ride between the cars? Don\'t.'],
   };
   const PASSING = ['Excuse me.', 'Sorry.', 'Mind out.', 'Coming through.', 'Pardon.'];
 
@@ -174,7 +174,7 @@
     mapText() {
       const lines = ['Six stations on a loop under the city. Inner loop clockwise; outer loop the other way round.', ''];
       STATIONS.forEach((s, i) => lines.push((i === this.here ? '► ' : '   ') + s.name + ' — ' + s.sub));
-      lines.push('', 'Trains every 5 minutes in the rush hours (07:00–09:30, 16:30–19:00), every 8 minutes otherwise.', 'First trains 05:30. Last trains before the curfew at 21:00.', '', 'THIS NETWORK IS MONITORED BY THE OFFICE OF PUBLIC ORDER. CARRY YOUR FACTION IDENTIFICATION.');
+      lines.push('', 'Trains every 5 minutes in the rush hours (07:00–09:30, 16:30–19:00), every 8 minutes otherwise.', 'First trains 05:30. Last trains before the curfew at 21:00.', '', 'THIS NETWORK IS MONITORED BY THE OFFICE OF PUBLIC ORDER. CARRY YOUR HOUSE IDENTIFICATION.');
       return lines.join('\n');
     },
     drawBoard(force) {
@@ -203,7 +203,7 @@
       row(72, 'A');
       row(110, 'B');
       if (!service()) { c.textAlign = 'center'; c.fillStyle = '#c84a3a'; c.font = 'bold 15px "Courier New", monospace'; c.fillText('NO SERVICE: CURFEW 21:00 – 05:30', 256, 145); }
-      else { c.textAlign = 'center'; c.fillStyle = '#7a6a48'; c.font = '14px "Courier New", monospace'; c.fillText('CARRY YOUR FACTION CARD AT ALL TIMES', 256, 145); }
+      else { c.textAlign = 'center'; c.fillStyle = '#7a6a48'; c.font = '14px "Courier New", monospace'; c.fillText('CARRY YOUR HOUSE CARD AT ALL TIMES', 256, 145); }
       b.tex.needsUpdate = true;
     },
     drawTrainSigns(tr) {

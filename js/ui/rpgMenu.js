@@ -1,6 +1,6 @@
 /* ==========================================================================
    OATHBOUND — RPG menu (TAB)
-   CHARACTER · SKILLS & PERKS · FACTIONS · JOURNAL · INVENTORY · CODEX · MAP
+   CHARACTER · SKILLS & PERKS · HOUSES · JOURNAL · INVENTORY · CODEX · MAP
    (and the CASE, once The Chalk Year has begun)
    Character is a paper doll round the game's own render of you; Skills &
    Perks draws every tree (js/data/perks.js) to learn from; Houses shows
@@ -345,8 +345,8 @@
       kv(a, 'SEX', p.sex === 'f' ? 'Female' : 'Male');
       kv(a, 'RAISED', DV.Factions.name(p.upbringing));
       kv(a, 'CANDIDATE NO.', DV.State.flag('checked_in') ? '4-17 · Group 4 · Room 4' : 'Not checked in', DV.State.flag('checked_in') ? null : 'dim');
-      kv(a, 'CURRENT FACTION', p.faction ? DV.Factions.name(p.faction).toUpperCase() : 'UNDECIDED', p.faction ? 'accent' : 'dim');
-      kv(a, 'APTITUDE RESULT', DV.Aptitude.displayResult(), DV.State.data.aptitude.status === 'complete' ? 'accent' : 'dim');
+      kv(a, 'CURRENT HOUSE', p.faction ? DV.Factions.name(p.faction).toUpperCase() : 'UNDECIDED', p.faction ? 'accent' : 'dim');
+      kv(a, 'READING RESULT', DV.Aptitude.displayResult(), DV.State.data.aptitude.status === 'complete' ? 'accent' : 'dim');
       kv(a, 'WEARING', U.esc(this.outfitName(p.outfit)));
 
       el('div', 'h', 'Attributes' + (p.unspent > 0 ? ' — <span class="good">' + p.unspent + ' point' + (p.unspent > 1 ? 's' : '') + ' to spend</span>' : ''), b);
@@ -500,7 +500,7 @@
       return true;
     },
 
-    /* ------------------------------ FACTIONS ------------------------------ */
+    /* ------------------------------ HOUSES ------------------------------ */
     render_factions(c) {
       const p = DV.State.data.player, F = DV.Factions;
       const list = F.order;

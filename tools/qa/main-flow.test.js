@@ -60,7 +60,7 @@ L.run('main quest: Reading Day', async (p, T, errs) => {
   await p.waitForTimeout(1500);
   const fin = await ev(() => ({ q: QA.q('aptitude_day'), banner: !!document.getElementById('banner'), state: DV.Game.state, slip: DV.Inventory.has('result_slip') }));
   T.eq(fin.q, 'complete', 'Reading Day complete');
-  T.ok(fin.banner && fin.state === 'banner', '"APTITUDE TEST COMPLETE" banner shows');
+  T.ok(fin.banner && fin.state === 'banner', '"READING COMPLETE" banner shows');
   await L.shot(p, 'main_banner');
   await p.waitForTimeout(1800); // the banner ignores keys for its first 1.5s
   await p.keyboard.press('Space');

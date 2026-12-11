@@ -1,9 +1,9 @@
 /* ==========================================================================
    OATHBOUND — Build 2, chapter 3 (Warden): getting in
-   The Wardens don't walk to their compound. You run for a moving train
-   and jump into an open door; ride it across the city; jump from the train
+   The Wardens don't walk to their compound. You run for a moving tram
+   and jump into an open door; ride it across the city; jump from the tram
    onto a roof (too early or too late and you fall, or ride on to nowhere);
-   then step off a ledge into the dark — into the net — and the Hollow.
+   then step off a ledge into the dark — into the Cistern — and the Hollow.
    ========================================================================== */
 (function () {
   'use strict';
@@ -27,7 +27,7 @@
     const props = [];
     for (let x = 6; x < RUN.len; x += 12) props.push({ type: 'railing', x, z: 0.06, len: 12, h: 1.1 });
     DV.Zones.define('l_platform', {
-      name: 'The L',
+      name: 'The High Line',
       region: 'Elevated tracks · north line',
       chapter: true,
       noDiscover: true,
@@ -57,7 +57,7 @@
       },
     });
   })();
-  // the boarding train: six cars, a dark open door in the middle of each
+  // the boarding tram: six cars, a dark open door in the middle of each
   function makeBoardingTrain(cars) {
     const mesh = DV.City.trainMesh(cars);
     const L = mesh.userData.length, carL = L / cars;
@@ -77,12 +77,12 @@
 
   DV.Chapter.define('dauntless_run', {
     zone: 'l_platform',
-    title: 'THE TRAIN\nDAY 2 · 10:40',
+    title: 'THE WALL TRAM\nDAY 2 · 10:40',
     day: 2,
     time: '10:40',
     start(Ch, zone) {
       DV.Audio.setMusic('dauntless');
-      DV.Quests.activate('new_faction', 'arrive', 'Run alongside the train and jump into an open door.');
+      DV.Quests.activate('new_faction', 'arrive', 'Run alongside the tram and jump into an open door.');
       Ch.checkpoint('run');
       const train = makeBoardingTrain(RUN.cars);
       train.position.set(-85, 0, RUN.trainZ);
@@ -97,7 +97,7 @@
       people.forEach((p, i) => Ch.runners.push(Ch.actor({ id: p.id, name: p.name, app: p.app, x: 24 + i * 3.2, z: 0.7 + (i % 2) * 0.9, rot: -Math.PI / 2, action: 'idle' })));
       for (let i = 0; i < 4; i++) Ch.runners.push(Ch.actor({ id: 'm' + i, name: 'Wardens', app: member(i), x: 40 + i * 4, z: 1.2 + (i % 2) * 0.6, rot: -Math.PI / 2, action: 'idle' }));
       Ch.after(1.0, () => { DV.Audio.play('horn', { volume: 1 }); Ch.say(Ch.runners[0], 'Here it comes! Don\'t think — RUN!', 3); });
-      Ch.after(2.5, () => DV.UI.notify('Run alongside the train (hold Shift) and jump (Space) into an open door.', 'info'));
+      Ch.after(2.5, () => DV.UI.notify('Run alongside the tram (hold Shift) and jump (Space) into an open door.', 'info'));
     },
     update(Ch, dt, zone) {
       const P = DV.Player;
@@ -105,10 +105,10 @@
       Ch.trainX += RUN.speed * dt;
       Ch.train.position.x = Ch.trainX;
       const L = Ch.train.userData.length;
-      // sound rides with the train
+      // sound rides with the tram
       if (!Ch.trainSound && DV.Audio.ready) Ch.trainSound = DV.Audio.mover('train');
       if (Ch.trainSound) Ch.trainSound.update(Ch.trainX, RUN.trainZ, RUN.speed);
-      // the others start running when the train draws level, and dive in through a door
+      // the others start running when the tram draws level, and dive in through a door
       for (const a of Ch.runners) {
         if (a.ghost) continue;
         const front = Ch.trainX + L / 2;
@@ -133,7 +133,7 @@
     board(Ch) {
       Ch.boarded = true;
       DV.Stats.practice('athletics', 2);
-      DV.Stats.addXP(25, 'Caught the train');
+      DV.Stats.addXP(25, 'Caught the tram');
       DV.Reputation.add('dauntless', 3);
       if (Ch.trainSound) { Ch.trainSound.stop(); Ch.trainSound = null; }
       Ch.cut(true);
@@ -153,7 +153,7 @@
     nodes: {
       start: {
         speaker: '',
-        text: '[The last car clatters past and away down the line. Somewhere ahead, a cheer goes up from the open doors. You are standing on the tracks alone.]\n\nThe Warden don\'t wait for anyone. Miss the train, and you are unsworn.',
+        text: '[The last car clatters past and away down the line. Somewhere ahead, a cheer goes up from the open doors. You are standing on the tracks alone.]\n\nThe the Wardens don\'t wait for anyone. Miss the tram, and you are unsworn.',
         choices: [
           { text: 'Run for the next one. (Try again)', end: true, effect: () => { DV.Chapter.retry = true; } },
         ],
@@ -172,8 +172,8 @@
       { type: 'pipes', x: 7.1, z: 1.35, len: 13.4, y: 2.15, n: 1 },
     ];
     DV.Zones.define('l_car', {
-      name: 'The L',
-      region: 'Riding the train',
+      name: 'The High Line',
+      region: 'Riding the tram',
       chapter: true,
       noDiscover: true,
       bounds: { x0: -2, z0: -2, x1: 16, z1: 5 },
@@ -182,7 +182,7 @@
       fog: { color: 0x98a0a6, near: 45, far: 320 },
       sky: { top: 0x5b6773, horizon: 0x9ca3a9, ground: 0x585b5d, skyline: false },
       exterior: { sunDir: [0.45, 0.8, -0.35], sunColor: [0.85, 0.85, 0.82], ambient: [0.5, 0.52, 0.56] },
-      rooms: [{ id: 'car', name: 'Train Car', x0: 0, z0: 0, x1: 14.2, z1: 2.7, h: 2.4, floor: 'metal_plate', wall: 'metal_painted', ceiling: 'metal', light: { ambient: [0.4, 0.41, 0.43], color: [0.92, 0.96, 1], intensity: 0.7, spacing: 3.5, range: 4.5, fixture: 'tube' } }],
+      rooms: [{ id: 'car', name: 'Tram Car', x0: 0, z0: 0, x1: 14.2, z1: 2.7, h: 2.4, floor: 'metal_plate', wall: 'metal_painted', ceiling: 'metal', light: { ambient: [0.4, 0.41, 0.43], color: [0.92, 0.96, 1], intensity: 0.7, spacing: 3.5, range: 4.5, fixture: 'tube' } }],
       doors: [{ id: 'car_door', x: RIDE.doorX, z: 0, dir: 'x', w: 1.4, type: 'opening', h: 2.1 }],
       windows: [1.6, 4.0, 10.2, 12.6].flatMap((x) => [{ id: 'cw_s' + x, x, z: 0, dir: 'x', w: 1.4, sill: 1.0, top: 1.9 }, { id: 'cw_n' + x, x, z: 2.7, dir: 'x', w: 1.4, sill: 1.0, top: 1.9 }]),
       props,
@@ -212,7 +212,7 @@
         const top = new THREE.MeshBasicMaterial({ map: grav, color: 0xbab6b0, fog: true });
         const roof = new THREE.Mesh(new THREE.BoxGeometry(30, 40, 13), [side, side, top, side, side, side]);
         // (in the city's space: y so its top sits 0.9 m under the car floor, edge just off the door)
-        // the city starts 280 m ahead and slides back at the train's speed: this puts the
+        // the city starts 280 m ahead and slides back at the tram's speed: this puts the
         // roof alongside the door RIDE.roofAt seconds into the ride
         roof.position.set(RIDE.doorX - ctx.zone.cityX0 + RIDE.roofAt * RIDE.speed, -20.9 + 7.45, -1.0 - 6.5);
         city.group.add(roof);
@@ -230,7 +230,7 @@
     time: '10:44',
     start(Ch, zone) {
       DV.Audio.setMusic('dauntless');
-      DV.Quests.activate('new_faction', 'arrive', 'Ride the train. When the roof comes up — jump.');
+      DV.Quests.activate('new_faction', 'arrive', 'Ride the tram. When the roof comes up — jump.');
       Ch.checkpoint('ride');
       zone.city.group.position.x = zone.cityX0;
       Ch.rideT = 0;
@@ -250,7 +250,7 @@
         say(byId('kat_malone'), 'You made it. Barely. I watched.'),
         say(byId('joey_brennan'), transfer ? 'A transfer, on the first try? Huh. Didn\'t have you down for that.' : 'Warden-born. Bet you\'ve done this a hundred times.'),
         say(byId('josh_miller'), 'For the record — I\'m terrified. The Tellers. We say it out loud.', 3.4),
-        say(Ch.member, 'Listen up! This train doesn\'t stop for novices. We get off on the roof up ahead.', 3.6),
+        say(Ch.member, 'Listen up! This tram doesn\'t stop for novices. We get off on the roof up ahead.', 3.6),
         say(Ch.member, 'You jump when I say jump. Stay on, and you ride it to the end of the line — unsworn.', 3.8),
       ], 'banter');
       DV.UI.notify('Stand in the open door. When the roof comes alongside — jump (Space or E).', 'info');
@@ -330,7 +330,7 @@
         speaker: '',
         text: () => (DV.Chapter.failWhy === 'early'
           ? '[You jump too soon. There is no roof under you yet — only the gap between buildings, and the street, a very long way down.]\n\nThat\'s how novices die on the first day. It happens every year.'
-          : '[The roof slides past. By the time you move, it\'s gone, and the train is carrying you away from the others, toward the end of the line.]\n\nThe Warden won\'t come back for you.'),
+          : '[The roof slides past. By the time you move, it\'s gone, and the tram is carrying you away from the others, toward the end of the line.]\n\nThe the Wardens won\'t come back for you.'),
         choices: [{ text: 'Try again.', end: true }],
       },
     },
@@ -452,7 +452,7 @@
       Ch.setFlag('mejump');
       const first = !Ch.flag('someoneJumped');
       DV.State.setFlag('first_jumper', first);
-      if (first) { DV.Aptitude && DV.Stats.practice('composure', 2); DV.Reputation.add('dauntless', 5); DV.Stats.addXP(40, 'First jumper'); }
+      if (first) { DV.Aptitude && DV.Stats.practice('composure', 2); DV.Reputation.add('dauntless', 5); DV.Stats.addXP(40, 'First in the water'); }
       Ch.cut(true);
       const P = DV.Player;
       P.place(13, 17.2, 0);
@@ -471,7 +471,7 @@
     },
   });
 
-  /* ============================== 4. the net, and the Hollow ============================== */
+  /* ============================== 4. the Cistern, and the Hollow ============================== */
   // soft-edged gradients for the light shafts and the pools of daylight they make
   // (shared and kept: built once, reused each time the Hollow is built)
   const glowTex = {};
@@ -518,7 +518,7 @@
     }
     function pitRooms() {
       return [
-        { id: 'net_room', name: 'The Net', x0: 0, z0: 0, x1: 10, z1: 10, h: 7, floor: 'concrete_dark', wall: 'rock', ceiling: 'rock', light: { ambient: [0.1, 0.1, 0.12], color: [0.85, 0.9, 1], intensity: 0.6, spacing: 9, range: 6, fixture: 'bulb', extra: [{ x: 5, z: 5, y: 6.5, intensity: 1.0, range: 7, color: [0.9, 0.92, 1] }] } },
+        { id: 'net_room', name: 'The Cistern', x0: 0, z0: 0, x1: 10, z1: 10, h: 7, floor: 'concrete_dark', wall: 'rock', ceiling: 'rock', light: { ambient: [0.1, 0.1, 0.12], color: [0.85, 0.9, 1], intensity: 0.6, spacing: 9, range: 6, fixture: 'bulb', extra: [{ x: 5, z: 5, y: 6.5, intensity: 1.0, range: 7, color: [0.9, 0.92, 1] }] } },
         { id: 'pit_tunnel', name: 'Tunnel', x0: 10, z0: 3.5, x1: 13, z1: 6.5, h: 3, floor: 'concrete_dark', wall: 'rock', ceiling: 'rock', light: { ambient: [0.12, 0.13, 0.17], color: [0.55, 0.7, 1], intensity: 0.8, spacing: 3, range: 4, fixture: 'bulb' } },
         {
           // the glass roof is built in build(): daylight from above, lamps along the paths
@@ -547,9 +547,9 @@
       const zone = ctx.zone;
       const rock = DV.Tex.get('rock').clone(); rock.needsUpdate = true; rock.wrapS = rock.wrapT = THREE.RepeatWrapping;
       const rockMat = (rx, ry, col) => { const t = rock.clone(); t.needsUpdate = true; t.repeat.set(rx, ry); return new THREE.MeshBasicMaterial({ map: t, color: col || 0x8a8a92, fog: true }); };
-      // the net
-      const nt = DV.Tex.get('chainlink').clone(); nt.needsUpdate = true; nt.wrapS = nt.wrapT = THREE.RepeatWrapping; nt.repeat.set(10, 10);
-      const net = new THREE.Mesh(new THREE.PlaneGeometry(6, 6, 6, 6), new THREE.MeshBasicMaterial({ map: nt, color: 0x2a2a2a, transparent: true, alphaTest: 0.35, side: THREE.DoubleSide, fog: true }));
+      // the Cistern
+      // (the old reservoir under the Hollow: black water with the light from the hole on it; zone.net is its old name)
+      const net = new THREE.Mesh(new THREE.PlaneGeometry(6, 6, 6, 6), new THREE.MeshBasicMaterial({ color: 0x14242e, transparent: true, opacity: 0.92, side: THREE.DoubleSide, fog: true }));
       net.rotation.x = -Math.PI / 2;
       net.position.set(5, 1.3, 5.5);
       ctx.add(net);
@@ -695,7 +695,7 @@
 
   DV.Chapter.define('dauntless_pit', {
     zone: 'd_pit',
-    title: 'THE PIT\nDAUNTLESS COMPOUND',
+    title: 'THE HOLLOW\nDAUNTLESS COMPOUND',
     day: 2,
     time: '11:05',
     canPass() { return true; },
@@ -722,8 +722,8 @@
         return;
       }
       Ch.checkpoint('net');
-      DV.Quests.activate('new_faction', 'arrive', 'You\'re in. Get out of the net.');
-      // in the net
+      DV.Quests.activate('new_faction', 'arrive', 'You\'re in. Get out of the water.');
+      // in the water
       P.place(5, 5.5, 0);
       P.y = 1.3;
       P.syncModel();
@@ -747,7 +747,7 @@
       DV.Game.rig.follow();
       const first = DV.State.flag('first_jumper');
       const nm = DV.State.data.story.dauntlessName || DV.State.data.player.name;
-      Ch.say(Ch.mark, first ? 'First jumper — ' + nm + '!' : 'Next one down: ' + nm + '!', 3);
+      Ch.say(Ch.mark, first ? 'First in the water — ' + nm + '!' : 'Next one in: ' + nm + '!', 3);
       DV.Audio.play('roar', { secs: 2.2, volume: 0.9 });
       for (const a of Ch.crowdM) { a.action = 'cheer'; Ch.after(2.5, () => { a.action = 'idle'; }); }
       DV.Quests.activate('new_faction', 'arrive', 'Follow Mark into the Hollow.');
@@ -779,7 +779,7 @@
           DV.Quests.setObj('new_faction', 'arrive', 'done', 'You made it into the Warden compound.');
           DV.Quests.complete('new_faction', 'dauntless');
           Ch.checkpoint('done');
-          Ch.banner('WELCOME TO DAUNTLESS', 'INITIATION BEGINS AT DAWN.', 'Click or press any key to continue · Build 3: Stage One', () => {
+          Ch.banner('WELCOME TO THE WATCH', 'NOVITIATE BEGINS AT DAWN.', 'Click or press any key to continue · Build 3: Stage One', () => {
             // the Hollow becomes the whole compound, with everyone in it (Build 3)
             const P = DV.Player;
             DV.District.enter('dauntless', { spawn: [P.x, P.z, P.rot], fadeOut: 700, fadeIn: 1000 });
@@ -789,27 +789,26 @@
     },
   });
 
+  // out of the water: the roster. A Warden may take a watch-name, the name the Wall calls you by (the
+  // first thing you see from it at dawn, by custom); most keep their own
+  const WATCH = ['Ember', 'Kestrel', 'Gale', 'Flint'];
+  const watchName = () => WATCH[(DV.State.data.player.name.length + (DV.State.data.player.upbringing || '').length) % WATCH.length];
+  const ownName = { text: () => 'Write down ' + DV.State.data.player.name + '.', end: true, effect: () => { DV.State.data.story.dauntlessName = DV.State.data.player.name; } };
+  const takeWatch = (tag) => ({ text: () => 'Put me down as ' + watchName() + '.', end: true, effect: () => { DV.State.data.story.dauntlessName = watchName(); DV.State.setFlag('dauntless_new_name'); }, tag });
   DV.DialogueDB.add('dauntless_name', {
     entry: 'start',
     nodes: {
       start: {
         speaker: 'Mark Rivera', faction: 'dauntless',
         text: () => (DV.State.flag('first_jumper')
-          ? '[He hauls you upright and looks you over, eyebrows up.] First jumper. Huh. Didn\'t see that coming. What\'s your name?'
-          : '[He hauls you upright.] Keep moving, there\'s more coming down behind you. Name?'),
-        choices: [
-          { text: () => DV.State.data.player.name + '.', end: true, effect: () => { DV.State.data.story.dauntlessName = DV.State.data.player.name; } },
-          { text: () => 'Just "' + DV.State.data.player.name.charAt(0).toUpperCase() + '".', end: true, effect: () => { DV.State.data.story.dauntlessName = DV.State.data.player.name.charAt(0).toUpperCase(); DV.State.setFlag('dauntless_new_name'); }, tag: 'A new start' },
-          { text: 'Does it matter?', to: 'matter' },
-        ],
+          ? '[He hauls you up out of the Cistern by the collar and looks you over, dripping.] First in the water. Huh. Didn\'t see that coming. [He uncaps a grease pencil over a slate.] Roster. What does the Wall call you?'
+          : '[He hauls you up out of the Cistern.] Keep moving, there\'s more coming down behind you. [A grease pencil, a slate.] Roster. What does the Wall call you?'),
+        choices: [ownName, takeWatch('A watch-name'), { text: 'What does that mean?', to: 'matter' }],
       },
       matter: {
         speaker: 'Mark Rivera', faction: 'dauntless',
-        text: 'Here? It\'s the only thing you brought with you. Think about it on the way down — you get to pick it once.',
-        choices: [
-          { text: () => DV.State.data.player.name + '.', end: true, effect: () => { DV.State.data.story.dauntlessName = DV.State.data.player.name; } },
-          { text: () => 'Just "' + DV.State.data.player.name.charAt(0).toUpperCase() + '".', end: true, effect: () => { DV.State.data.story.dauntlessName = DV.State.data.player.name.charAt(0).toUpperCase(); DV.State.setFlag('dauntless_new_name'); } },
-        ],
+        text: () => 'You can keep the name your family gave you. Or you take a watch-name — the first thing you\'ll see from the Wall at dawn, by custom. ' + watchName() + ', say. [He shrugs, dripping.] Half of us do. It\'s written once and the Wall doesn\'t care either way.',
+        choices: [ownName, takeWatch()],
       },
     },
   });

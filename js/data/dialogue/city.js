@@ -62,7 +62,7 @@
         choices: [
           { text: 'She\'s coming home tonight. She said to wait here.', if: () => F('cq_nell_home'), to: 'home' },
           { text: 'She\'s gone to the Hearth sector. The bread line at the Council Hall will take her in. Meet her there.', if: () => F('cq_nell_shelter'), to: 'shelter' },
-          { text: 'She\'s in the ruins west of the Mart, by the fires. She\'s scared to cross the city. Go to her at dusk, and walk, don\'t run.', if: () => F('cq_nell_seen') && !F('cq_nell_home') && !F('cq_nell_shelter') && !F('cq_nell_turned_in'), to: 'found' },
+          { text: 'She\'s in the ruins west of the Hall, by the fires. She\'s scared to cross the city. Go to her at dusk, and walk, don\'t run.', if: () => F('cq_nell_seen') && !F('cq_nell_home') && !F('cq_nell_shelter') && !F('cq_nell_turned_in'), to: 'found' },
           { text: '[Lie] I never found her. I\'m sorry.', if: () => F('cq_nell_turned_in'), check: { attr: 'charisma', dc: 6 }, to: 'lie_ok', fail: 'lie_bad', skill: 'deception' },
           { text: 'It was me. I told them where she was.', if: () => F('cq_nell_turned_in'), to: 'truth' },
         ],
@@ -78,7 +78,7 @@
         endText: '...',
       },
       found: {
-        text: '[He\'s off the steps before you finish, and back again.] West of the Mart. By the fires. [He grips your sleeve.] Thank you. I\'ll get her. She listens to me. Mostly.',
+        text: '[He\'s off the steps before you finish, and back again.] West of the Hall. By the fires. [He grips your sleeve.] Thank you. I\'ll get her. She listens to me. Mostly.',
         onEnter: (c) => { c.addRel(10, true); rep('factionless', 3); c.completeQuest('cq_sister', 'found', 'You told Toby where his sister is hiding. He has gone to bring her home.'); },
         endText: 'Walk. Don\'t run.',
       },
@@ -88,7 +88,7 @@
         endText: '...',
       },
       lie_bad: {
-        text: '[He looks at you, at your hands, and back.] You\'re lying. Everybody who comes up those stairs lies to me. [He spits on the step next to your shoe and walks away down Monroe Street without running.]',
+        text: '[He looks at you, at your hands, and back.] You\'re lying. Everybody who comes up those stairs lies to me. [He spits on the step next to your shoe and walks away down Moor Street without running.]',
         onEnter: (c) => { c.setFlag('cq_lied_to_toby'); c.addRel(-40, true); rep('factionless', -10); c.completeQuest('cq_sister', 'turned_in', 'The Order has Nell Kerr. Toby knows it was you.'); },
         endText: '...',
       },
@@ -131,12 +131,12 @@
         ],
       },
       tell: {
-        text: 'Toby. Little Toby. [He sighs through his nose.] She came through yesterday with a bag of copper wire she had no business having. Signal cable, out of the junction boxes on the outer loop; I\'d bet my booth on it. A drone on the platform stopped over her and held, the way they\'ve started doing, and she ran. Up the stairs and west, toward the ruins, where they keep the fires going.\n\n[He taps the papers.] And you should know, since you\'re looking: the Order\'s put a notice up at the station on Armitage. A reward for whoever names the copper thief. Somebody will.',
+        text: 'Toby. Little Toby. [He sighs through his nose.] She came through yesterday with a bag of copper wire she had no business having. Signal cable, out of the junction boxes on the outer loop; I\'d bet my booth on it. A drone on the platform stopped over her and held, the way they\'ve started doing, and she ran. Up the stairs and west, toward the ruins, where they keep the fires going.\n\n[He taps the papers.] And you should know, since you\'re looking: the Order\'s put a notice up at the station on Arbor. A reward for whoever names the copper thief. Somebody will.',
         onEnter: (c) => { toRuins(c); c.setFlag('cq_walt_told'); c.addRel(8, true); },
         endText: 'Thank you, Walt.',
       },
       lie_ok: {
-        text: '[He looks at you for a long time over the papers.] West. The ruins. [He turns his back to straighten a timetable that doesn\'t need it.] Teller don\'t lie to the Order, officer. We just don\'t say much.',
+        text: '[He looks at you for a long time over the papers.] West. The ruins. [He turns his back to straighten a timetable that doesn\'t need it.] The Tellers don\'t lie to the Order, officer. We just don\'t say much.',
         onEnter: (c) => { toRuins(c); c.setFlag('cq_walt_lied'); rep('candor', -2); },
         endText: '...',
       },
@@ -155,7 +155,7 @@
     Q.activate('cq_sister', 'toby');
   };
   const nellChoices = [
-    { text: 'Signal cable. Walt at the Mart told me. Trains run blind without it.', to: 'wire', once: 'nell_wire', if: () => F('cq_walt_told') || F('cq_toby_wire') },
+    { text: 'Signal cable. Walt at the Hall told me. Trains run blind without it.', to: 'wire', once: 'nell_wire', if: () => F('cq_walt_told') || F('cq_toby_wire') },
     { text: 'Come home. I\'ll walk ahead of you all the way.', check: { attr: 'charisma', dc: 6 }, to: 'home', fail: 'home_no', once: 'nell_home' },
     { text: 'Give me the wire. I\'ll take it back to the station, and there\'s nothing to catch you with.', check: { attr: 'charisma', dc: 5 }, to: 'give_wire', fail: 'home_no', once: 'nell_give' },
     { text: 'There\'s a bread line at the Hearth Council Hall. They take people in and don\'t ask questions.', to: 'shelter' },
@@ -256,14 +256,14 @@
       start: {
         text: '[Through the Order Station\'s glass doors there\'s a front desk with a bell, a ledger and a Warden sergeant in a blue armband, who looks up as if he\'s been expecting you.] Office of Public Order. Either you\'ve got something to report, or you\'re lost.',
         choices: [
-          { text: 'The copper thief from the Circle Line. She\'s hiding in the ruins west of the Mart.', if: () => act('cq_sister', 'desk'), to: 'nell' },
+          { text: 'The copper thief from the Circle Line. She\'s hiding in the ruins west of the Hall.', if: () => act('cq_sister', 'desk'), to: 'nell' },
           { text: 'There\'s a clerk selling copies of your patrol rotas. Gordon Lyle.', if: () => live('cq_sheets'), to: 'gordon' },
-          { text: 'I found the drone that came down on Randolph Street.', if: () => live('cq_scan') && has('drone_log_card'), to: 'card' },
+          { text: 'I found the drone that came down on Ransom Street.', if: () => live('cq_scan') && has('drone_log_card'), to: 'card' },
           { text: 'I\'m lost.', end: true },
         ],
       },
       nell: {
-        text: '[He writes it down word for word and turns the ledger round for you to sign.] The ruins. West of the Mart. By the fires. [He presses the bell under the desk without looking at it.] The Office thanks you, citizen. There\'s a commendation for information leading to — well. You\'ll have it.',
+        text: '[He writes it down word for word and turns the ledger round for you to sign.] The ruins. West of the Hall. By the fires. [He presses the bell under the desk without looking at it.] The Office thanks you, citizen. There\'s a commendation for information leading to — well. You\'ll have it.',
         onEnter: (c) => {
           c.setFlag('cq_nell_turned_in'); chit();
           c.setObj('cq_sister', 'desk', 'done'); Q.activate('cq_sister', 'toby');
@@ -287,7 +287,7 @@
         onEnter: (c) => {
           take('drone_log_card'); c.setFlag('cq_scan_returned'); chit();
           CQ.notice(-30); rep('erudite', 4); rep('candor', -3);
-          c.completeQuest('cq_scan', 'returned', 'You handed the drone\'s log card in at the Order Station. Iris Dunn will wait outside the Mart for a story that isn\'t coming.');
+          c.completeQuest('cq_scan', 'returned', 'You handed the drone\'s log card in at the Order Station. Iris Dunn will wait outside the Hall for a story that isn\'t coming.');
         },
         endText: '...',
       },
@@ -356,7 +356,7 @@
         ],
       },
       deny: {
-        text: '[He folds the sandwich paper into a very small square.] I don\'t know what you\'re talking about. [He walks away up Wells Street without looking back. He isn\'t at the wall the next day, or the day after.]',
+        text: '[He folds the sandwich paper into a very small square.] I don\'t know what you\'re talking about. [He walks away up Wick Street without looking back. He isn\'t at the wall the next day, or the day after.]',
         onEnter: (c) => { c.setFlag('cq_gordon_gone'); c.completeQuest('cq_sheets', 'warned', 'Agnes knows the Thursday page was a trap. Gordon Lyle wouldn\'t say who gave it to him, and nobody has seen him since.'); },
         endText: '...',
       },
@@ -427,7 +427,7 @@
     entry: () => (!Q.started('cq_scan') ? 'start' : !live('cq_scan') ? 'after' : act('cq_scan', 'iris') ? 'report' : 'waiting'),
     nodes: {
       start: {
-        text: (c) => (c.firstTime ? '[A woman in a black coat with a white collar, a notebook open on her forearm, stopping people as they come out of the Mart.] You. You\'re not the Tellers, are you? Good. The Tellers all tell me the same thing. Do the drones ever stop over you?' : '[Iris turns a page.] Changed your mind about the drones?'),
+        text: (c) => (c.firstTime ? '[A woman in a black coat with a white collar, a notebook open on her forearm, stopping people as they come out of the Hall.] You. You\'re not the Tellers, are you? Good. The Tellers all tell me the same thing. Do the drones ever stop over you?' : '[Iris turns a page.] Changed your mind about the drones?'),
         choices: [
           { text: 'One scanned me. It said "identity confirmed".', if: scans, to: 'scanned', once: true },
           { text: 'Why do you want to know?', to: 'why' },
@@ -440,7 +440,7 @@
         choices: [{ text: 'What would proof look like?', to: 'proof' }, { text: 'Good luck with it.', end: true }],
       },
       proof: {
-        text: 'A drone came down two nights ago in the Testing District. Clipped a shop sign on Randolph Street, by Halsted, and dropped on the pavement. The Order taped it off and then forgot about it, because they forget everything that isn\'t moving. Inside it there\'s a log card. [She looks at you.] I\'m the Tellers. If I take it, I have to say I took it.',
+        text: 'A drone came down two nights ago in the Testing District. Clipped a shop sign on Ransom Street, by Hale, and dropped on the pavement. The Order taped it off and then forgot about it, because they forget everything that isn\'t moving. Inside it there\'s a log card. [She looks at you.] I\'m the Tellers. If I take it, I have to say I took it.',
         choices: [
           { text: 'That\'s stealing from the Office of Public Order.', to: 'theft', once: true },
           { text: 'What does a log card hold?', check: { attr: 'intelligence', dc: 5 }, to: 'card', fail: 'card_no', once: true },
@@ -452,10 +452,10 @@
       card: { text: 'Time, place, name, how long it held, and a code for why. [She\'s watching you closely now.] You know more about Lumen machines than you let on. Good.', onEnter: (c) => c.addRel(5, true), next: 'proof', nextText: '...' },
       card_no: { text: 'Numbers. Find it and I\'ll tell you what they mean.', next: 'proof', nextText: '...' },
       accept: {
-        text: 'Randolph Street, by Halsted. Don\'t let a patrol see you at it, and don\'t read it on the train. [She closes the notebook.] When you\'ve got it, bring it to me before you show anyone. Even if it scares you. Especially then.',
-        onEnter: (c) => c.startQuest('cq_scan'), endText: 'Randolph and Halsted.',
+        text: 'Ransom Street, by Hale. Don\'t let a patrol see you at it, and don\'t read it on the train. [She closes the notebook.] When you\'ve got it, bring it to me before you show anyone. Even if it scares you. Especially then.',
+        onEnter: (c) => c.startQuest('cq_scan'), endText: 'Ransom and Hale.',
       },
-      waiting: { text: '[Iris looks up from the notebook.] Randolph and Halsted. The gutter. Go on.', endText: '...' },
+      waiting: { text: '[Iris looks up from the notebook.] Ransom and Hale. The gutter. Go on.', endText: '...' },
       report: {
         text: '[She sees the card before you\'ve got it out of your pocket.] Is that it? [She holds out her hand, then stops herself.] Tell me what\'s on it first. In your own words.',
         choices: [
@@ -466,7 +466,7 @@
         ],
       },
       all: {
-        text: (c) => (c.divergent() ? '[She reads it standing up, right there on the Mart steps, and her lips move.] Ten seconds. Ten seconds and "forward: Directorate". [She looks up.] Your name\'s on here. You understand that once it\'s printed, everybody knows what they think you are? [She waits. You don\'t say anything. She nods.] Then it\'s printed. Late edition. You\'ll have the first copy.' : '[She reads it standing right there on the Mart steps, and her lips move.] Ten seconds. And "forward: Directorate", every time. [She looks up, and for once she hasn\'t got anything to say. Then she has.] Late edition. Page one. You\'ll have the first copy.'),
+        text: (c) => (c.divergent() ? '[She reads it standing up, right there on the Hall steps, and her lips move.] Ten seconds. Ten seconds and "forward: Directorate". [She looks up.] Your name\'s on here. You understand that once it\'s printed, everybody knows what they think you are? [She waits. You don\'t say anything. She nods.] Then it\'s printed. Late edition. You\'ll have the first copy.' : '[She reads it standing right there on the Hall steps, and her lips move.] Ten seconds. And "forward: Directorate", every time. [She looks up, and for once she hasn\'t got anything to say. Then she has.] Late edition. Page one. You\'ll have the first copy.'),
         onEnter: (c) => {
           take('drone_log_card'); c.setFlag('cq_scan_printed'); CQ.clue('scan'); c.give('candor_special');
           CQ.notice(20, 'The Office of Public Order reads the late edition.'); rep('candor', 8); rep('erudite', -5); c.addRel(25, true);
@@ -490,12 +490,12 @@
         endText: '...',
       },
       lie_bad: {
-        text: '[She laughs, not nicely.] You\'re a terrible liar. It\'s almost the Tellers of you. [She turns away to stop someone else coming out of the Mart.] Keep it, then. I hope it\'s worth what it costs you.',
+        text: '[She laughs, not nicely.] You\'re a terrible liar. It\'s almost the Tellers of you. [She turns away to stop someone else coming out of the Hall.] Keep it, then. I hope it\'s worth what it costs you.',
         onEnter: (c) => { c.setFlag('cq_scan_kept'); CQ.clue('scan'); rep('candor', -6); c.addRel(-20, true); c.completeQuest('cq_scan', 'kept', 'You kept the drone\'s log card. Iris Dunn knows you lied to her about it.'); },
         endText: '...',
       },
       after: {
-        text: () => (F('cq_scan_printed') || F('cq_scan_redacted') ? '[Iris is stopping people on the steps again.] Sold out by noon. The Office has asked to see me. I\'ve said yes. [She grins.] I\'m going to take notes.' : F('cq_scan_returned') ? '[Iris doesn\'t look up.] The gutter on Randolph Street was empty when I went to look. Somebody took it back to the Office. [Now she looks.] I don\'t need to ask, do I?' : '[Iris gives you the look Teller save for liars, and goes back to her notebook.]'),
+        text: () => (F('cq_scan_printed') || F('cq_scan_redacted') ? '[Iris is stopping people on the steps again.] Sold out by noon. The Office has asked to see me. I\'ve said yes. [She grins.] I\'m going to take notes.' : F('cq_scan_returned') ? '[Iris doesn\'t look up.] The gutter on Ransom Street was empty when I went to look. Somebody took it back to the Office. [Now she looks.] I don\'t need to ask, do I?' : '[Iris gives you the look Teller save for liars, and goes back to her notebook.]'),
         endText: '...',
       },
     },
@@ -521,7 +521,7 @@
       rough: { text: '[The panel comes off with a crack and a cut finger. Inside, in a little sprung slot, is a grey card the size of a stamp.]', onEnter: gotCard, endText: '[Pocket it.]' },
       kick: {
         text: '[Three kicks and the panel skids across the pavement. So does most of the drone. The card is in the wreckage, and you pocket it. Up the street a whistle goes, and a man in a shop doorway is looking straight at you.]',
-        onEnter: (c) => { gotCard(c); CQ.notice(12, 'Someone on Randolph Street saw you kicking an Order drone.'); },
+        onEnter: (c) => { gotCard(c); CQ.notice(12, 'Someone on Ransom Street saw you kicking an Order drone.'); },
         endText: '[Walk. Don\'t run.]',
       },
     },
@@ -591,7 +591,7 @@
     nodes: {
       start: { text: '[A woman in grey with her sleeves rolled up, stacking empty bread crates against the Council Hall\'s wall.] The bread\'s finished for today, I\'m afraid. Tuesday.', endText: 'Thank you.' },
       ask: {
-        text: '[She stacks another crate.] Ellen\'s card? Oh, no. [She stops.] There was a boy. Unsworn, patched coat, fourteen or so. He came through the line twice and I gave him bread both times, because you do. He stood very close to Ellen. [She hesitates. Hearth don\'t accuse.] I\'m not saying it was him. I\'m saying he went west along Grand Avenue afterwards, toward Kedzie, and he was running.',
+        text: '[She stacks another crate.] Ellen\'s card? Oh, no. [She stops.] There was a boy. Unsworn, patched coat, fourteen or so. He came through the line twice and I gave him bread both times, because you do. He stood very close to Ellen. [She hesitates. Hearth don\'t accuse.] I\'m not saying it was him. I\'m saying he went west along Granary Avenue afterwards, toward Harrow, and he was running.',
         onEnter: (c) => { c.setObj('cq_card', 'lydia', 'done'); Q.activate('cq_card', 'danny'); },
         choices: [
           { text: 'You know his name.', check: { attr: 'perception', dc: 5 }, to: 'name', fail: 'name_no' },
@@ -706,12 +706,12 @@
       },
       secret: {
         text: '[He takes the strip and turns it over, and for a second he looks about twelve.] You did it. You actually — [He shoves it back into your hand.] Keep it. It\'s yours. I\'ll paint your name up in the Hollow myself. [He doesn\'t see, over his shoulder, a smaller boy in too-big black slip out from by the fire escape and walk off very fast the other way.]',
-        onEnter: (c) => { c.setFlag('cq_gap_crossed'); rep('dauntless', 6); c.addRel(15, true); CQ.ally('bo', 1, 'You crossed the Gap over State Street.'); c.completeQuest('cq_gap', 'secret', 'You crossed the Gap and kept a thirteen-year-old\'s secret. Sid is painting your name up in the Hollow.'); },
+        onEnter: (c) => { c.setFlag('cq_gap_crossed'); rep('dauntless', 6); c.addRel(15, true); CQ.ally('bo', 1, 'You crossed the Gap over Steward Street.'); c.completeQuest('cq_gap', 'secret', 'You crossed the Gap and kept a thirteen-year-old\'s secret. Sid is painting your name up in the Hollow.'); },
         endText: '...',
       },
       tell: {
         text: '[All the colour goes out of his face.] Mikey? Mikey\'s THIRTEEN. He hasn\'t even — [He\'s already moving. Then he stops and grabs your arm.] You got him down? [You nod. He lets go.] ...I owe you. I owe you a lot. [He runs.]',
-        onEnter: (c) => { c.setFlag('cq_gap_told'); if (F('cq_gap_crossed_roof')) c.setFlag('cq_gap_crossed'); rep('dauntless', 4); c.addRel(25, true); if (F('cq_gap_crossed_roof')) CQ.ally('bo', 1, 'You crossed the Gap over State Street, and brought a boy back with you.'); c.completeQuest('cq_gap', 'told', 'You told Sid his little brother had been stuck on the roof. Sid owes you.'); },
+        onEnter: (c) => { c.setFlag('cq_gap_told'); if (F('cq_gap_crossed_roof')) c.setFlag('cq_gap_crossed'); rep('dauntless', 4); c.addRel(25, true); if (F('cq_gap_crossed_roof')) CQ.ally('bo', 1, 'You crossed the Gap over Steward Street, and brought a boy back with you.'); c.completeQuest('cq_gap', 'told', 'You told Sid his little brother had been stuck on the roof. Sid owes you.'); },
         endText: '...',
       },
       down: {
@@ -820,11 +820,11 @@
       },
       apple: { text: '[He tosses it to you underarm.] Picked yesterday. Tell me it isn\'t the best apple you\'ve had this year.', onEnter: (c) => c.give('apple'), next: 'start', nextText: 'It is.' },
       drive: {
-        text: 'Every day, and every night at ten, with the Office\'s pass in the window. [The peel breaks. He looks at it.] Only this week the Office has put a checkpoint at Pulaski, back up the road, and they\'ve started opening the crates. Thirty years, and nobody ever opened my crates.',
+        text: 'Every day, and every night at ten, with the Office\'s pass in the window. [The peel breaks. He looks at it.] Only this week the Office has put a checkpoint at Pell, back up the road, and they\'ve started opening the crates. Thirty years, and nobody ever opened my crates.',
         choices: [{ text: 'What\'s in the crates?', to: 'what' }, { text: 'Safe driving.', end: true }],
       },
       what: {
-        text: '[He lowers his voice, which for a Tiller man is like anyone else whispering.] Tonight? A woman. Lumen. She came to the orchard gate last week asking for work, with hands that had never pulled a weed, and she cried when Mary gave her bread. [He shrugs.] She\'s waiting under the Needle building for a ride she isn\'t sure is coming. I can\'t leave the truck. Somebody needs to tell her it\'s coming. And somebody needs to find out who\'s on that checkpoint, and what it would take.',
+        text: '[He lowers his voice, which for a Tiller man is like anyone else whispering.] Tonight? A woman. Lumen. She came to the orchard gate last week asking for work, with hands that had never pulled a weed, and she cried when Mary gave her bread. [He shrugs.] She\'s waiting under the Needle for a ride she isn\'t sure is coming. I can\'t leave the truck. Somebody needs to tell her it\'s coming. And somebody needs to find out who\'s on that checkpoint, and what it would take.',
         choices: [
           { text: 'Why is she running?', to: 'why', once: true },
           { text: 'If the Order finds her under your apples, you\'re both finished.', to: 'risk', once: true },
@@ -832,10 +832,10 @@
           { text: 'Not my business.', end: true },
         ],
       },
-      why: { text: 'Didn\'t ask. Tiller don\'t ask. [He picks up the broken peel.] She asked me whether the bread at the farm had anything in it. I said flour. She looked at me as if I\'d said something sad.', next: 'what', nextText: '...' },
+      why: { text: 'Didn\'t ask. The Tillers don\'t ask. [He picks up the broken peel.] She asked me whether the bread at the farm had anything in it. I said flour. She looked at me as if I\'d said something sad.', next: 'what', nextText: '...' },
       risk: { text: 'Then they\'ll find an old man who gave a girl a lift. [He smiles.] I\'ve been finished before. It\'s never as bad as people think.', next: 'what', nextText: '...' },
       accept: {
-        text: '[He beams, as if you\'ve agreed to come to supper.] Blue coat, library book she isn\'t reading, under the Needle overhang on the Wells side. Tell her the apples are early this year; she\'ll know. And the checkpoint\'s at Pulaski. Be nice to whoever it is. Everyone\'s nicer than they look.',
+        text: '[He beams, as if you\'ve agreed to come to supper.] Blue coat, library book she isn\'t reading, under the Needle overhang on the Wick side. Tell her the apples are early this year; she\'ll know. And the checkpoint\'s at Pell. Be nice to whoever it is. Everyone\'s nicer than they look.',
         onEnter: (c) => c.startQuest('cq_apples'), endText: 'The apples are early this year.',
       },
       waiting: { text: '[Hank checks the tyres again.] Ten o\'clock. Plenty of time. Plenty.', endText: '...' },
@@ -852,8 +852,8 @@
         endText: 'Safe driving.',
       },
       reported: {
-        text: 'They took her off the pavement under the Needle building an hour ago. A van, two of them, very quick. [He looks at you, and there\'s no anger in it, which is worse.] Somebody told them where she\'d be waiting. [He gets down off the tailgate.] I\'ll drive out at ten with apples. Just apples. Go on home.',
-        onEnter: (c) => { rep('amity', -6); c.addRel(-30, true); c.completeQuest('cq_apples', 'reported', 'The Order took Lena Ross off the pavement under the Needle building, because you told them where she was.'); },
+        text: 'They took her off the pavement under the Needle an hour ago. A van, two of them, very quick. [He looks at you, and there\'s no anger in it, which is worse.] Somebody told them where she\'d be waiting. [He gets down off the tailgate.] I\'ll drive out at ten with apples. Just apples. Go on home.',
+        onEnter: (c) => { rep('amity', -6); c.addRel(-30, true); c.completeQuest('cq_apples', 'reported', 'The Order took Lena Ross off the pavement under the Needle, because you told them where she was.'); },
         endText: '...',
       },
       after: { text: () => (F('cq_lena_out') ? '[Hank waves an apple at you.] She\'s planting beans. Terrible at it. Happiest I\'ve seen anybody.' : '[Hank nods to you politely, the way you\'d nod to a stranger.]'), endText: '...' },
@@ -866,7 +866,7 @@
     nodes: {
       idle: { text: () => (live('cq_apples') && Q.objDone('cq_apples', 'lena') ? '[She doesn\'t look up from the book, but she smiles.] Ten o\'clock.' : '[A woman in a thin blue coat reads under the Needle overhang.] Excuse me. I\'m waiting for someone.'), endText: '...' },
       start: {
-        text: '[A woman in a blue coat too thin for the weather sits under the Needle building\'s overhang with a library book she isn\'t reading. She closes it on her finger when you stop.] I\'m waiting for someone.',
+        text: '[A woman in a blue coat too thin for the weather sits under the Needle\'s overhang with a library book she isn\'t reading. She closes it on her finger when you stop.] I\'m waiting for someone.',
         choices: [
           { text: 'Who are you running from?', check: { attr: 'charisma', dc: 6 }, to: 'why', fail: 'why_no', once: true },
           { text: 'You\'re the woman from the fourth floor. Everybody\'s looking for you.', to: 'scare', once: true },
@@ -897,13 +897,13 @@
     nodes: {
       idle: { text: '[Officer Kemp leans on the lamppost.] Road\'s open. Move along.', endText: '...' },
       start: {
-        text: '[A Warden guard in the Office\'s blue armband leans on a lamppost at the Pulaski junction, a folding barrier at his feet and a clipboard under his arm.] Road\'s open till ten. After ten, every truck out gets opened. Orders.',
+        text: '[A Warden guard in the Office\'s blue armband leans on a lamppost at the Pell junction, a folding barrier at his feet and a clipboard under his arm.] Road\'s open till ten. After ten, every truck out gets opened. Orders.',
         choices: [
           { text: 'Whose orders?', to: 'who', once: true },
           { text: 'You don\'t want to be opening forty crates of apples at ten at night.', check: { attr: 'charisma', dc: 7 }, to: 'soft', fail: 'soft_no', once: true },
           { text: '[Hold out an apple] Hank says this is for the long night.', if: () => has('apple'), to: 'bribe' },
           { text: 'Can I see that order? ...It\'s dated tomorrow.', if: () => F('cq_kemp_who'), check: { attr: 'intelligence', dc: 6 }, to: 'paper', fail: 'paper_no', once: true },
-          { text: 'There\'s a woman going out under the apple crates tonight. Lumen. She\'s waiting under the Needle building.', to: 'betray' },
+          { text: 'There\'s a woman going out under the apple crates tonight. Lumen. She\'s waiting under the Needle.', to: 'betray' },
           { text: 'Nothing.', end: true },
         ],
       },
@@ -914,7 +914,7 @@
       paper: { text: '[He frowns at the clipboard, then at the date, then at you.] ...Tomorrow. [He swears quietly, folds the barrier and tucks it under his arm.] Then I\'m standing in the cold for nothing. [He walks off toward the city without looking back.]', onEnter: (c) => { c.setFlag('cq_checkpoint_gone'); kempDone(c, 'paper'); }, endText: '...' },
       paper_no: { text: '[He pulls the clipboard back.] It says what it says.', next: 'start', nextText: '...' },
       betray: {
-        text: '[He\'s already lifting the radio off his belt.] Is there, now. [Into the radio:] Unit nine. The Needle building, Wells side. A woman in a blue coat. [He looks at you.] The Office thanks you, citizen. There\'ll be a chit for that.',
+        text: '[He\'s already lifting the radio off his belt.] Is there, now. [Into the radio:] Unit nine. The Needle building, Wick side. A woman in a blue coat. [He looks at you.] The Office thanks you, citizen. There\'ll be a chit for that.',
         onEnter: (c) => {
           c.setFlag('cq_lena_reported'); chit();
           if (Q.obj('cq_apples', 'lena') !== 'done') Q.setObj('cq_apples', 'lena', 'failed');

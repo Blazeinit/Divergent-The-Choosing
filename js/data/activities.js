@@ -59,9 +59,9 @@
   };
 
   /* ---------------- the night work (Act III: once the Order starts sweeping) ---------------- */
-  // Hester Quaile: Hearth, a widow on California Avenue, who knows which doors have someone behind them
+  // Hester Quaile: Hearth, a widow on Marigold Avenue, who knows which doors have someone behind them
   const HESTER = {
-    id: 'hester_quaile', name: 'Hester Quaile', age: 58, sex: 'f', faction: 'abnegation', title: 'Widow, California Avenue', at: [-303, -36, Math.PI / 2],
+    id: 'hester_quaile', name: 'Hester Quaile', age: 58, sex: 'f', faction: 'abnegation', title: 'Widow, Marigold Avenue', at: [-303, -36, Math.PI / 2],
     personality: 'Quiet, exact, never in a hurry, never wastes a word or a minute; prays without moving her lips.',
     before: [
       'There\'s nothing for you to carry for me, and I pray there never will be. Go home before nine.',

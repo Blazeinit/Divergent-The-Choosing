@@ -78,16 +78,16 @@
       codex: { xp: 2, once: true, label: 'Lore', note: 'A new Codex entry.' },
       fight_win: { xp: 30, label: 'Fight won', note: 'Winning a fight in the ring or out of it.' },
       fight_loss: { xp: 10, label: 'Fight lost', note: 'Losing one. You still learn something on the mat.' },
-      trial: { xp: 25, label: 'Trial', note: 'A training drill or a House trial: the range, the knives, the bags, the benches, the culvert, the interview, the draught, the zip line.' },
+      trial: { xp: 25, label: 'Trial', note: 'A training drill or a House trial: the range, the knives, the bags, the benches, the culvert, the interview, the draught, the line-check.' },
       activity: { xp: 15, once: true, label: 'Side activity', note: 'Something off the path: a ride on the Circle Line, a stallholder\'s gift, a lock picked, a craft made.' },
       perk: { label: 'Perk', note: 'Perks never cost experience, only perk points.' },
     },
     upbringings: [
-      { id: 'abnegation', name: 'Hearth', desc: 'You grew up in grey, in a house without mirrors, taught to put others first.', item: 'grey_handkerchief' },
-      { id: 'dauntless', name: 'Wardens', desc: 'You grew up loud, above the Hollow, where fear was something to laugh at.', item: 'leather_band' },
-      { id: 'erudite', name: 'Lumen', desc: 'You grew up among libraries and laboratories, expected to know things.', item: 'pocket_notebook' },
-      { id: 'candor', name: 'Tellers', desc: 'You grew up in the Register Hall, where every lie was named out loud.', item: 'tie_pin' },
-      { id: 'amity', name: 'Tillers', desc: 'You grew up in the orchards beyond the city, where conflict was a thing to be soothed.', item: 'dried_flower' },
+      { id: 'abnegation', name: 'Hearth', desc: 'You grew up in undyed wool by the ration halls, taught to take the last seat and give away the first bowl.', item: 'grey_handkerchief' },
+      { id: 'dauntless', name: 'Wardens', desc: 'You grew up under the Wall, in the noise of the Hollow, falling asleep to the change of the watch.', item: 'leather_band' },
+      { id: 'erudite', name: 'Lumen', desc: 'You grew up among wires and archive stacks in the Lantern quarter, where every question deserved a measured answer.', item: 'pocket_notebook' },
+      { id: 'candor', name: 'Tellers', desc: 'You grew up in the Register Hall, where everything said was written down, and everything written down was read aloud.', item: 'tie_pin' },
+      { id: 'amity', name: 'Tillers', desc: 'You grew up in the fields past the inner wall, where every quarrel went to the circle under the orchard trees.', item: 'dried_flower' },
     ],
   };
 })();

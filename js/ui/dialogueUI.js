@@ -1,6 +1,6 @@
 /* ==========================================================================
    OATHBOUND — dialogue window
-   NAME / FACTION header, typewriter text, numbered responses, attribute
+   NAME / HOUSE header, typewriter text, numbered responses, attribute
    check labels (greyed when unavailable), keyboard + mouse selection.
    The mouse stays captured while talking. With the in-game cursor you
    point and click a response; without it, moving the mouse up/down or

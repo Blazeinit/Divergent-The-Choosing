@@ -184,7 +184,7 @@ L.run('the shops: doors, keepers, trading, hours', async (p, T, errs) => {
     return { n, t: DV.Clock.str(), state: DV.Game.state, notes: window.__notes.slice() };
   });
   T.ok(close.state === 'transition' && close.notes.some((x) => /That's five/.test(x)), 'at five the market\'s keeper calls time, and shows you out (' + close.t + ')', close);
-  T.ok(await settle(() => DV.World.current.id === 'testing_center' && DV.Game.state === 'playing'), '…back on Randolph Street');
+  T.ok(await settle(() => DV.World.current.id === 'testing_center' && DV.Game.state === 'playing'), '…back on Ransom Street');
 
   /* ---- the maps ---- */
   const maps = await ev(() => {
@@ -201,7 +201,7 @@ L.run('the shops: doors, keepers, trading, hours', async (p, T, errs) => {
   // (the Order's patrols stop people for their papers: not this tester, who has shopping to do)
   await ev(() => { if (DV.World.current.order) DV.World.current.order.stopCool = 1e9; DV.State.data.world.time = DV.U.parseTime('12:00'); const S = DV.Shops.get('market'); QA.tp(S.x - 6, S.z - 5, Math.PI * 0.75); QA.step(0.6); });
   const c2 = await calls();
-  T.ok(c2 < 230, 'by the market\'s front on Randolph Street: ' + c2 + ' draw calls');
+  T.ok(c2 < 230, 'by the market\'s front on Ransom Street: ' + c2 + ' draw calls');
   await ev(() => { DV.Player.place(40, 57, Math.PI); DV.Game.rig.yaw = Math.PI; DV.Game.rig.follow(true); QA.step(0.6); });
   const lc = await calls();
   const lobby = await ev((calls) => { const m = DV.World.current.group.children.find((o) => o.name === 'shopfronts'); return { calls, front: m.visible, state: DV.Game.state, room: (DV.World.current.roomAt(DV.Player.x, DV.Player.z) || {}).id }; }, lc);

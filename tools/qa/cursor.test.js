@@ -61,7 +61,7 @@ L.run('in-game cursor', async (p, T, errs) => {
     DV.Input.canvas.dispatchEvent(new WheelEvent('wheel', { deltaY: 120, bubbles: true, cancelable: true }));
     return box.scrollTop - before;
   });
-  T.ok(sc === 'none' || sc > 0, 'scrolling the wheel scrolls the list under the cursor (' + sc + ')');
+  T.ok(sc === 'none' || sc > 0, 'scrolling the Old Light scrolls the list under the cursor (' + sc + ')');
   await p.keyboard.press('Tab'); await frame();
   const b = await ev(() => { const y = DV.Game.rig.yaw; document.dispatchEvent(new MouseEvent('mousemove', { movementX: 80, movementY: 0, bubbles: true })); DV.Game.update(0.016); return { st: DV.Game.state, on: DV.Cursor.active, turned: Math.abs(DV.Game.rig.yaw - y) > 1e-4, hov: document.querySelectorAll('.vhover').length }; });
   T.ok(b.st === 'playing' && !b.on && b.turned && b.hov === 0, 'closing the menu hides the cursor and the mouse looks around again', b);

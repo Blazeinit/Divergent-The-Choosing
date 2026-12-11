@@ -365,7 +365,7 @@
       DV.Quests.setObj('protocol_d', 'archive', 'done');
       DV.Quests.setObj('protocol_d', 'file', 'done', 'You found the Protocol D file in an archive box marked with a single letter.');
       DV.Quests.activate('protocol_d', 'report');
-      return { read: { title: 'Archive Box "D"', text: 'A grey archive box, a single letter stenciled on the lid. Inside, one thin folder: PROTOCOL D — HANDLING OF IRREGULAR APTITUDE RESULTS.\n\nYou take it. (Use it from your inventory to read it.)' } };
+      return { read: { title: 'Archive Box "D"', text: 'A grey archive box, a single letter stenciled on the lid. Inside, one thin folder: PROTOCOL D — HANDLING OF IRREGULAR READING RESULTS.\n\nYou take it. (Use it from your inventory to read it.)' } };
     },
     testChair(game, it) {
       const a = DV.State.data.aptitude;
@@ -387,7 +387,7 @@
     },
     readResultSlip() {
       const a = DV.State.data.aptitude;
-      let text = 'APTITUDE TESTING CENTER — SECTOR 4\n\nCANDIDATE 4-17: ' + DV.State.data.player.name.toUpperCase() + '\nRESULT: ' + DV.Factions.name(a.recordedAs || a.result).toUpperCase() + '\nTECHNICIAN: C. DAWSON\n\nThis result is advisory. Oathday is the sole determinant of House membership.';
+      let text = 'READING TESTING CENTER — SECTOR 4\n\nCANDIDATE 4-17: ' + DV.State.data.player.name.toUpperCase() + '\nRESULT: ' + DV.Factions.name(a.recordedAs || a.result).toUpperCase() + '\nTECHNICIAN: C. DAWSON\n\nThis result is advisory. Oathday is the sole determinant of House membership.';
       if (a.divergent) text += '\n\n(On the back, in tiny pencil: "Tell no one. Burn this after the Ceremony. — J.")';
       return { read: { title: 'Reading Result Slip', text } };
     },

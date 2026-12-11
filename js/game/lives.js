@@ -109,7 +109,7 @@
     office: ['Ledgers. All day. Don\'t ask.', 'Back to my desk.'],
     shop: ['We\'re open till five. Come by.', 'Mind the step, it\'s loose.'],
     hq_erudite: ['Headquarters. Floor nine. Don\'t ask about floor ten.', 'The data won\'t analyse itself.'],
-    hq_candor: ['The Mart. Hearings all afternoon.', 'Nine hours of other people telling the truth. Exhausting.'],
+    hq_candor: ['The Hall. Hearings all afternoon.', 'Nine hours of other people telling the truth. Exhausting.'],
     papers: ['The Daily Tell. Every word of it true.', 'Paper? It won\'t lie to you.'],
     watch: ['Move along.', 'Quiet street. Let\'s keep it that way.', 'Nothing to see. Go on.'],
     compound: ['Back to the Hollow. Shift starts at eight.', 'You don\'t want to know what we do down there.'],
@@ -339,7 +339,7 @@
         const ln = this.nearestLine(S.x + f[0] * 1.6, S.z + f[1] * 1.6, 14);
         return ln ? { id: 'st:' + S.id, kind: 'metro', i, S, x: S.x + f[0] * 0.3, z: S.z + f[1] * 0.3, lx: ln.x, lz: ln.z, edge: ln.edge, t: ln.t, indoor: true, name: S.name + ' station' } : null;
       }).filter(Boolean);
-      // the Tiller truck at the end of Madison Street: in from the farms in the morning, back at sundown
+      // the Tiller truck at the end of Meridian Street: in from the farms in the morning, back at sundown
       const ta = CM.homes.amity, tl = this.nearestLine(ta.x + 2, ta.z, 12);
       this.truck = tl ? { id: 'truck', kind: 'truck', x: tl.x, z: tl.z, lx: tl.x, lz: tl.z, edge: tl.edge, t: tl.t, indoor: true, away: true, name: 'the farms' } : null;
       const am = CM.landmarks.find((l) => l.id === 'amity') || { x: -720, z: 420 }; // (the Tillers' place on the map)
@@ -657,7 +657,7 @@
         const arrive = Math.max(from, now + cost(cur.place, V.slots.vendor[0]));
         const slot = this.book(V.slots.vendor, day, arrive, to);
         if (slot) { go(slot, from, { tag: 'work', act: slot.act, hold: slot.hold }); stay(to); }
-        // (no room at the stall today: the Tiller stay out on the farms, the Tellers go in to the Mart)
+        // (no room at the stall today: the Tiller stay out on the farms, the Tellers go in to the Hall)
         else if (k === 'fruit') { cur = { place: this.farms, act: 'idle', tag: 'work' }; stay(to); }
         else if (k === 'papers' && this.hqCandor) { go(this.inside(this.hqCandor), from, { tag: 'work', act: 'work' }); stay(to); }
         if (k === 'bread' && job.place && fits(job.place, 60)) { go(job.place, now, { tag: 'work', act: 'work' }); stay(Math.max(now + 30, 1020)); }

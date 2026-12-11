@@ -81,7 +81,7 @@
         const city = DV.City.build({ seed: 503, campus: [-20, -20, 52, 50], gridX: [-470, -394, -318, -242, -166, -90, -26, 58, 134, 210, 286, 362, 438], gridZ: [-460, -396, -332, -268, -204, -140, -76, -26, 56, 120, 184, 248, 312, 376], radius: 520, hub: [-160, -260], haze: 0x9aa0a6 });
         ctx.add(city.group); ctx.zone.city = city;
         ctx.update((dt) => city.update(dt, DV.Game && DV.Game.camera));
-        ctx.interact({ id: 'cu_notice', kind: 'examine', x: 7, y: 1.5, z: 13.0, radius: 1.6, label: 'Read', name: 'Noticeboard', title: 'Noticeboard', text: 'INITIATES — WEEK ONE\n\nDAY 3   Casework. Evidence room 08:00. Interviews from 10:00.\nDAY 4   Casework (cont.). Reading: The Manifesto, chapters 1–4.\nDAY 5   THE HEARING. 10:00. Attendance is not optional. Nothing is optional.\n\nReminder: there is no such thing as a white lie. There is a lie, and there is a person too lazy to tell the truth.\n\n(Underneath, in pencil: "who keeps taking the last coffee. we will find out.")' });
+        ctx.interact({ id: 'cu_notice', kind: 'examine', x: 7, y: 1.5, z: 13.0, radius: 1.6, label: 'Read', name: 'Noticeboard', title: 'Noticeboard', text: 'NOVICES — WEEK ONE\n\nDAY 3   Casework. Evidence room 08:00. Interviews from 10:00.\nDAY 4   Casework (cont.). Reading: The Manifesto, chapters 1–4.\nDAY 5   THE HEARING. 10:00. Attendance is not optional. Nothing is optional.\n\nReminder: there is no such thing as a white lie. There is a lie, and there is a person too lazy to tell the truth.\n\n(Underneath, in pencil: "who keeps taking the last coffee. we will find out.")' });
       },
     });
   })();
@@ -365,7 +365,7 @@
 
   /* ============================== the week ============================== */
   const STEPS = {
-    case: { day: 3, time: '07:50', title: 'CANDOR\nTHE FIRST WEEK · DAY 3' },
+    case: { day: 3, time: '07:50', title: 'TELLERS\nTHE FIRST WEEK · DAY 3' },
     evening: { day: 3, time: '20:40', title: 'DAY 3 · EVENING' },
     hearing: { day: 5, time: '09:40', title: 'DAY 5\nTHE HEARING' },
     end: { day: 5, time: '12:10' },
@@ -554,7 +554,7 @@
       Ch.rosa.walk([[16.9, 22.9]], 1.0, (a) => a.face(16, 22));
       Ch.seq([
         () => { DV.Audio.play('murmur', { secs: 2.2, volume: 0.6 }); return 2.6; },
-        () => { Ch.shot([22.4, 1.9, 27.2], [16, 1.1, 22], false); Ch.say(Ch.rosa, 'Sixty people, one chair. Teller doesn\'t punish anything said in it. Only what is kept out of it.', 4.4); return 4.6; },
+        () => { Ch.shot([22.4, 1.9, 27.2], [16, 1.1, 22], false); Ch.say(Ch.rosa, 'Sixty people, one chair. The Tellers don\'t punish anything said in it. Only what is kept out of it.', 4.4); return 4.6; },
         () => { Ch.shot([14.2, 1.7, 24.6], [16, 1.0, 22], false); return 0.6; },
         FW().say(Ch, Ch.rosa, 'The draught will make you feel heavy. Don\'t fight it. Nobody can fight it.', 3.8),
         () => { Ch.shot([16.8, 1.45, 22.7], [16, 1.35, 22], false); DV.Audio.play('drink', { volume: 0.4 }); DV.UI.notify('A needle in the side of your neck. Cold, then warm, then heavy.', 'info'); DV.Fear.look(0, 'blur(0.8px) saturate(1.2)'); setTimeout(() => DV.Fear.look(0), 2600); return 2.6; },

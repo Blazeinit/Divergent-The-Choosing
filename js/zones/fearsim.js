@@ -358,7 +358,7 @@
   /* ============================== cut: the unsworn epilogue ============================== */
   DV.Chapter.define('factionless_epilogue', {
     zone: 'abn_street',
-    title: 'FACTIONLESS\nTHE GREY STREETS',
+    title: 'UNSWORN\nTHE GREY STREETS',
     day: 6, time: '11:10',
     start(Ch, zone, opts) {
       DV.Audio.setMusic('calm');

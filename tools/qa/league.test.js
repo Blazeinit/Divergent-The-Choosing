@@ -1,9 +1,9 @@
-// The paint league (js/zones/ctf.js): the board in the Hollow offers a game on the pier in the evenings once
+// The chalk league (js/zones/ctf.js): the board in the Hollow offers a game on the pier in the evenings once
 // novitiate is behind you (Act II), not before, not after hours, not once the sweeps begin (Act III); a
 // league game starts at the play (no train ride, the clock left alone), with the league's own members and
 // captain; a win goes on your record and pays, and you're back down in the Hollow after.
 const L = require('./lib.js');
-L.run('the paint league: evenings on the pier after novitiate', async (p, T, errs) => {
+L.run('the chalk league: evenings on the pier after novitiate', async (p, T, errs) => {
   const ev = (fn, a) => p.evaluate(fn, a);
   await L.quickStart(p);
   await L.b3(p);
@@ -22,7 +22,7 @@ L.run('the paint league: evenings on the pier after novitiate', async (p, T, err
   });
   T.ok(gate.board && gate.evening && gate.again && !gate.before && !gate.afternoon && !gate.act3, 'the board in the Hollow: a game in the evenings once novitiate\'s behind you — not before, not in the afternoon, not once the sweeps begin');
   // a game
-  const day0 = await ev(() => { const d = DV.Clock.day(); DV.Dialogue.startScene('ctf_league', { speaker: 'The Paint League', faction: 'dauntless' }); QA.pick('Put my name down'); return d; });
+  const day0 = await ev(() => { const d = DV.Clock.day(); DV.Dialogue.startScene('ctf_league', { speaker: 'The Chalk League', faction: 'dauntless' }); QA.pick('Put my name down'); return d; });
   await L.until(p, () => DV.Chapter.active && DV.World.current.id === 'ctf_pier' && DV.Game.state === 'playing', 30000);
   const game = await ev(() => { const Ch = DV.Chapter; QA.step(1); return { league: !!DV.CTF.lg, day: DV.Clock.day(), captain: Ch.mark && Ch.mark.name, players: Ch.players.length, train: !!(Ch.train && Ch.train.visible) }; });
   T.ok(game.league && game.day === day0 && game.players >= 6 && !game.train && /Captain/.test(game.captain || ''), 'a league game: straight to the play (no train ride), the same day, the league\'s squads and its captain (' + game.captain + ')');

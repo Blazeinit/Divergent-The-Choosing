@@ -3,7 +3,7 @@
    A procedural Halcyon-like city that fills the world outside a zone: street
    grid, brick walk-ups and concrete offices near by, glass towers downtown
    around the Hub, ruins and skeleton frames, the elevated L with a train
-   that runs past, the dried-up marsh to the east with the old Ferris wheel.
+   that runs past, the dried-up marsh to the east with the Old Light on its pier.
 
    Everything is generated from a seed into a handful of merged meshes (one
    per facade style, plus one untextured), so the whole city costs about six
@@ -757,7 +757,7 @@
     }
 
     // street grid: centre lines, each a number (default width), [centre, width], or
-    // { c, w, road: [kerb, kerb] } when the kerbs aren't where the width says (Lake Street)
+    // { c, w, road: [kerb, kerb] } when the kerbs aren't where the width says (Shore Street)
     const SW = o.street || 12;
     const lines = (a) => a.map((v) => (Array.isArray(v) ? { c: v[0], w: v[1] } : typeof v === 'number' ? { c: v, w: SW } : v));
     const xs = lines(o.gridX), zs = lines(o.gridZ);
@@ -820,9 +820,9 @@
     for (const b of o.boxes || []) B.box(b.x, b.z, b.w, b.d, b.y0 || 0, b.y1, b.rot || 0, b.style || null, b.tint || [0.5, 0.5, 0.5], b.seed || 0, b.roof ? { roof: b.roof } : {});
     B.part = 'the Hub';
     if (hub && !o.noHubTower) theHub(B, hub[0], hub[1]); // (not when you're standing inside it)
-    B.part = 'the Ferris wheel';
+    B.part = 'the Old Light';
     if (o.ferris && o.ferrisModel !== false) ferrisWheel(B, o.ferris[0], o.ferris[1], centre); // (the Lantern House's city has its own, alive: js/game/waterfront.js)
-    B.part = 'the L';
+    B.part = 'the high line';
     if (o.track) elevatedTrack(B, o.track, xs, walk ? walk.sidewalk || 3 : 0);
     B.part = 'other';
     if (walk) {
@@ -1366,7 +1366,7 @@
       // the arch over the road in
       for (const sd of [-1, 1]) B.box(x + w / 2 + 2, z + sd * 4.2, 0.5, 0.5, 0, 5.4, 0, null, wood, 0, {});
       B.box(x + w / 2 + 2, z, 0.6, 9.4, 5.4, 6.2, 0, null, mul(wood, 0.8), 0, {});
-      sign(B, x + w / 2 + 2.32, 5.8, z, Math.PI / 2, 3.2, 0.72, () => DV.Tex.sign('AMITY', { w: 256, h: 64, bg: '#5a3e24', color: '#f0e0b0', size: 34 }));
+      sign(B, x + w / 2 + 2.32, 5.8, z, Math.PI / 2, 3.2, 0.72, () => DV.Tex.sign('TILLERS', { w: 256, h: 64, bg: '#5a3e24', color: '#f0e0b0', size: 34 }));
       sign(B, x - 14 + 6.6, 4.4, z, Math.PI / 2, 3, 3, () => DV.Tex.emblem('amity', '#f0d890', '#4a3a24', 256));
     },
     // Register Hall: the Tellers' headquarters, a dark block with the scales over the doors
@@ -1386,7 +1386,7 @@
       sign(B, x, 16.4, z + f * (d / 2 + 0.82), fr, 12.4, 12.4, () => DV.Tex.emblem('candor', '#f2f0ea', '#0d0d0e', 256), true);
       // (the name on a board standing up from the front of the portico, not in the air above it)
       B.box(x, z + f * (d / 2 + 3.9), 17, 0.2, 6.4, 8.6, 0, null, [0.08, 0.08, 0.09], 0, { solid: false });
-      sign(B, x, 7.5, z + f * (d / 2 + 4.06), fr, 16, 1.6, () => DV.Tex.sign('MERCILESS MART', { w: 512, h: 52, bg: '#101010', color: '#f2f0ea', size: 34, border: false }));
+      sign(B, x, 7.5, z + f * (d / 2 + 4.06), fr, 16, 1.6, () => DV.Tex.sign('REGISTER HALL', { w: 512, h: 52, bg: '#101010', color: '#f2f0ea', size: 34, border: false }));
     },
     // Lumen Headquarters: the old library: stone, a colonnade, a pediment, blue glass behind
     erudite_hq(B, l) {
@@ -1403,7 +1403,7 @@
       // the eye in the pediment's triangle, the name along the entablature over the columns (both on the stone:
       // the pediment's face is 0.3 in front of the column line)
       sign(B, x, 17.65, z + f * (d / 2 + 0.33), fr, 2.9, 2.9, () => DV.Tex.emblem('erudite', '#dfe8f2', '#1f3d68', 256));
-      sign(B, x, 15.3, z + f * (d / 2 + 0.33), fr, 22, 1.4, () => DV.Tex.sign('ERUDITE HEADQUARTERS', { w: 512, h: 36, bg: '#cfcac0', color: '#1f3d68', size: 26, border: false }));
+      sign(B, x, 15.3, z + f * (d / 2 + 0.33), fr, 22, 1.4, () => DV.Tex.sign('LUMEN HEADQUARTERS', { w: 512, h: 36, bg: '#cfcac0', color: '#1f3d68', size: 26, border: false }));
     },
     // the Hearth council hall: a plain grey meeting house; nothing on it but the emblem
     abnegation_hall(B, l) {
@@ -1419,7 +1419,7 @@
     // the Warden compound: a glass building over the Hollow; a hole in a roof next door
     dauntless_compound(B, l) {
       // the glass front of the compound, and against its west wall the old block whose roof they
-      // jump from (inside the block: State Street runs past it, not under it)
+      // jump from (inside the block: Steward Street runs past it, not under it)
       const { x, z, w, d } = l, R = 8, gx = x + R / 2, gw = w - R;
       B.box(gx, z, gw, d, 0, 11.1, 0, 'glass', [0.55, 0.55, 0.58], 706, { roof: [0.12, 0.12, 0.13] });
       B.box(gx, z, gw + 0.6, d + 0.6, 11.1, 11.8, 0, null, [0.14, 0.14, 0.15], 0, {});
@@ -1497,7 +1497,7 @@
         B.box(lx, lz, 1.1, 0.5, 7, 7.5, 0, null, [0.2, 0.2, 0.22], 0, { solid: false });
       }
     },
-    // the Needle: a dark tapering tower with two antennas, the zip line's top
+    // the Needle: a dark tapering tower with two antennas, the line-check's top
     hancock(B, l) {
       const { x, z, w, d } = l;
       const col = [0.42, 0.42, 0.45];
@@ -1642,7 +1642,7 @@
         for (let i = 0; i < 10; i++) B.box(cx3 - Math.cos(ga) * 0.66 + tx2 * (i - 4.5) * 1.0, cz3 - Math.sin(ga) * 0.66 + tz2 * (i - 4.5) * 1.0, 0.1, 1.0, 0, 0.7, -ga, null, i % 2 ? [0.62, 0.5, 0.12] : dark, 0, { noTop: true });
       }
       sign(B, ox - Math.cos(ga) * 5.06, 17, oz - Math.sin(ga) * 5.06, Math.atan2(-Math.cos(ga), -Math.sin(ga)), 16, 1.4,
-        () => DV.Tex.sign('THE FENCE · GATE 4 · DAUNTLESS AUTHORIZED PERSONNEL ONLY', { w: 1024, h: 72, bg: '#1b1b1a', color: '#d8c8a0', size: 30 }));
+        () => DV.Tex.sign('THE WALL · GATE 4 · WARDENS AUTHORIZED PERSONNEL ONLY', { w: 1024, h: 72, bg: '#1b1b1a', color: '#d8c8a0', size: 30 }));
     }
     // the cordon: a security fence nobody crosses (signs on it every so often), a concrete strip
     // inside it and an apron at the foot of the wall, the patrol road between, floodlights
@@ -1662,7 +1662,7 @@
       B.box(wx, wz, 0.05, 10, 3.95, 4.0, -mid, null, dark, 0, { solid: false, noTop: true, noEnds: true }); // the barbed wire
       B.cordon.push([x0, z0, x1, z1]);
       if (k % 30 === 15) sign(B, ...(([sx, sz]) => [sx, 1.9, sz])(at(mid, CR - 0.12)), Math.atan2(-Math.cos(mid), -Math.sin(mid)), 1.9, 1.2,
-        () => DV.Tex.sign('RESTRICTED\nNO ENTRY BEYOND THIS FENCE\nDAUNTLESS PATROL ZONE', { w: 256, h: 160, bg: '#c8a020', color: '#141414', borderColor: '#141414', size: 22 }));
+        () => DV.Tex.sign('RESTRICTED\nNO ENTRY BEYOND THIS WALL\nDAUNTLESS PATROL ZONE', { w: 256, h: 160, bg: '#c8a020', color: '#141414', borderColor: '#141414', size: 22 }));
       // floodlights over the strip, every so often
       if (k % 8 === 4) {
         const [fx, fz] = at(mid, R - 7);
@@ -1672,7 +1672,7 @@
         lamps.push([hx, 13.7, hz, null, false]);
       }
     }
-    // the checkpoint where Madison Street meets the cordon: a guard booth, the barrier arm (down),
+    // the checkpoint where Meridian Street meets the cordon: a guard booth, the barrier arm (down),
     // concrete blocks, a sign
     if (gate) {
       const [kx, kz] = at(ga, CR), tx2 = -Math.sin(ga), tz2 = Math.cos(ga);
@@ -1687,7 +1687,7 @@
     // the shore wall along the marsh, inside the cordon
     if (marshX < 1e8) {
       const zr = Math.sqrt(Math.max(0, CR * CR - (marshX - 3 - c[0]) * (marshX - 3 - c[0])));
-      // (with a gap where Lake Street runs on out over the water: the jetty, js/game/waterfront.js)
+      // (with a gap where Shore Street runs on out over the water: the jetty, js/game/waterfront.js)
       // (and the steps down to the landing north of it, where the ferry ties up)
       const gaps = ferris ? [[ferris[1] - 2.6, ferris[1] + 2.6], [ferris[1] + 19, ferris[1] + 29]] : [];
       for (let z = c[1] - zr; z < c[1] + zr; z += 20) {
@@ -1770,49 +1770,33 @@
     B.box(x, z, 26, 26, 0, 6, 0, null, [0.3, 0.3, 0.3], 0, {}); // podium
   }
 
-  // the Ferris wheel on the old pier, stopped for decades
+  // the Old Light on the old pier, dark since the Quieting: four iron legs tapering to a lamp room
+  // (ferrisWheel: the name the zones use for it)
   function ferrisWheel(B, x, z, centre) {
-    const face = Math.atan2(centre[0] - x, centre[1] - z); // wheel plane faces the zone
-    const R = 38, cy = 46, n = 40, col = [0.62, 0.6, 0.56];
-    const ax = Math.cos(face), az = -Math.sin(face); // axis along the wheel plane (horizontal)
-    const P = (a, rr, off) => [x + ax * Math.cos(a) * rr + Math.sin(face) * off, cy + Math.sin(a) * rr, z + az * Math.cos(a) * rr + Math.cos(face) * off];
-    const beam = (p, q, t) => {
-      // thin square beam from p to q
-      const dx = q[0] - p[0], dy = q[1] - p[1], dz = q[2] - p[2];
-      const len = Math.hypot(dx, dy, dz) || 1;
-      // perpendicular offsets: one along the wheel's facing normal, one within the plane
-      const nx = Math.sin(face) * t, nz = Math.cos(face) * t;
-      const px = (-dy * ax) / len * t, py = (dx * ax + dz * az) / len * t, pz = (-dy * az) / len * t;
-      const g = B.g.plain;
-      const quadS = (o1, o2, sh) => g.quad([[p[0] + o1[0], p[1] + o1[1], p[2] + o1[2]], [q[0] + o1[0], q[1] + o1[1], q[2] + o1[2]], [q[0] + o2[0], q[1] + o2[1], q[2] + o2[2]], [p[0] + o2[0], p[1] + o2[1], p[2] + o2[2]]], null, mul(col, sh), [o1[0] + o2[0], o1[1] + o2[1], o1[2] + o2[2]], 0);
-      const a = [nx, 0, nz], b = [px, py, pz], na = [-nx, 0, -nz], nb = [-px, -py, -pz];
-      const add = (u, v) => [u[0] + v[0], u[1] + v[1], u[2] + v[2]];
-      quadS(add(a, b), add(a, nb), 1.0);
-      quadS(add(na, b), add(na, nb), 0.8);
-      quadS(add(a, b), add(na, b), 0.95);
-      quadS(add(a, nb), add(na, nb), 0.7);
-    };
-    for (const off of [-1.5, 1.5]) {
-      for (let k = 0; k < n; k++) beam(P((k / n) * Math.PI * 2, R, off), P(((k + 1) / n) * Math.PI * 2, R, off), 0.35);
-      for (let k = 0; k < 16; k++) beam(P(0, 0, off), P((k / 16) * Math.PI * 2, R, off), 0.18);
+    const face = Math.atan2(centre[0] - x, centre[1] - z), H = 46, step = 9.2, rust = [0.5, 0.33, 0.24], dark = [0.24, 0.2, 0.17];
+    const half = (h) => 8 + (2.6 - 8) * (h / H);
+    for (let h = 0; h < H - 0.01; h += step) {
+      const w0 = half(h), w1 = half(h + step), w = (w0 + w1) / 2;
+      for (const sa of [-1, 1]) for (const sn of [-1, 1]) {
+        const cx = x + (Math.cos(face) * sa + Math.sin(face) * sn) * w, cz = z + (-Math.sin(face) * sa + Math.cos(face) * sn) * w;
+        B.box(cx, cz, 0.7, 0.7, h, h + step, face, null, mul(rust, 0.9), 0, {}); // (a leg, a storey at a time)
+      }
+      // the girders round the landing
+      const hw = w1;
+      B.box(x + Math.sin(face) * hw, z + Math.cos(face) * hw, hw * 2, 0.35, h + step - 0.35, h + step, face, null, rust, 0, {});
+      B.box(x - Math.sin(face) * hw, z - Math.cos(face) * hw, hw * 2, 0.35, h + step - 0.35, h + step, face, null, rust, 0, {});
+      B.box(x + Math.cos(face) * hw, z - Math.sin(face) * hw, 0.35, hw * 2, h + step - 0.35, h + step, face, null, rust, 0, {});
+      B.box(x - Math.cos(face) * hw, z + Math.sin(face) * hw, 0.35, hw * 2, h + step - 0.35, h + step, face, null, rust, 0, {});
     }
-    for (let k = 0; k < 20; k++) {
-      const a = (k / 20) * Math.PI * 2, p = P(a, R + 0.5, 0);
-      B.box(p[0], p[2], 2.4, 2.4, p[1] - 3.2, p[1] - 0.6, face, null, k % 3 === 0 ? [0.45, 0.2, 0.16] : [0.5, 0.48, 0.44], 0, {});
-    }
-    // A-frame legs and the hub
-    for (const off of [-4, 4]) {
-      const foot = (s) => [x + ax * s * 22 + Math.sin(face) * off, 0, z + az * s * 22 + Math.cos(face) * off];
-      beam(foot(-1), P(0, 0, off), 0.6);
-      beam(foot(1), P(0, 0, off), 0.6);
-    }
-    beam(P(0, 0, -4.5), P(0, 0, 4.5), 1.0);
+    B.box(x, z, 8.4, 8.4, H, H + 0.3, face, null, dark, 0, {}); // the gallery
+    B.box(x, z, 4.6, 4.6, H + 0.3, H + 3.7, face, null, [0.12, 0.14, 0.15], 0, {}); // the lantern
+    B.box(x, z, 5.4, 5.4, H + 3.7, H + 4.6, face, null, [0.58, 0.2, 0.15], 0, {}); // the cap
     B.box(x, z, 60, 22, -0.05, 1.2, face, null, [0.32, 0.31, 0.29], 0, {}); // the pier deck
   }
 
   // the elevated L: deck on steel bents, running the length of the street. The bents stand on
   // the pavement, never in a road: where an avenue crosses under, the deck spans the junction
-  // from a bent on each corner (the way the Loop does it)
+  // from a bent on each corner (the way an old elevated line does it)
   function elevatedTrack(B, t, cross, sw) {
     const steel = [0.3, 0.29, 0.28], dark = [0.2, 0.2, 0.2];
     const cz = (t.z0 + t.z1) / 2, W = t.z1 - t.z0;
@@ -2249,7 +2233,7 @@
         group.add(scud);
       }
 
-      // the train on the L
+      // the train on the high line
       let train = null;
       if (o.track && o.train !== false) {
         const tm = trainMesh(o.trainCars || 4);
@@ -2405,7 +2389,7 @@
     }
   }
   City.STYLES = STYLES;
-  // the L train on its own (boarding it, riding in it)
+  // the high line train on its own (boarding it, riding in it)
   City.trainMesh = (cars) => {
     const tm = trainMesh(cars || 4);
     const mesh = new THREE.Mesh(tm.geo, new THREE.MeshBasicMaterial({ map: trainTexture(), vertexColors: true, fog: true }));
