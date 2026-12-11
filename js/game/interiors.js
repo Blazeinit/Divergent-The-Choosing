@@ -518,6 +518,12 @@
       it.spots.push({ a: wa - Math.sign(wa) * 0.8, o: 2.4, label: 'Read the manifest', name: it.name, use: () => this.manifest(it) });
       it.stand.push([wa - Math.sign(wa) * 0.75, 1.6]);
     },
+    // a book's spine: one upright face at o, between a0 and a1 along, facing out of the shelf (side: which way)
+    spine(it, mb, a0, a1, y0, y1, o, side, c) {
+      const p0 = it.at(a0, o), p1 = it.at(a1, o), P = mb.pos, Cc = mb.col, k = 0.92;
+      const q = side > 0 ? [[p0, y0], [p1, y0], [p1, y1], [p0, y0], [p1, y1], [p0, y1]] : [[p0, y0], [p1, y1], [p1, y0], [p0, y0], [p0, y1], [p1, y1]];
+      for (const [pt, y] of q) { P.push(pt[0], y, pt[1]); Cc.push(c[0] * k, c[1] * k, c[2] * k); }
+    },
     dress_library(it, C) {
       const { box, solid, r, W, D } = C, wood = [0.36, 0.24, 0.15];
       for (let row = 0; row < 4; row++) {
@@ -528,8 +534,9 @@
           for (let lv = 0; lv < 5; lv++) {
             let a = a0 - 2.7;
             while (a < a0 + 2.7) {
-              const w = 0.05 + r() * 0.06, h = 0.26 + r() * 0.14;
-              for (const side of [-1, 1]) box(a + w / 2, 0.22 + lv * 0.46 + h / 2, o + side * 0.2, w - 0.005, h, 0.06, [0.25 + r() * 0.5, 0.18 + r() * 0.35, 0.12 + r() * 0.35]);
+              const w = 0.05 + r() * 0.06, h = 0.26 + r() * 0.14, y0 = 0.22 + lv * 0.46;
+              // (a spine is all you see of a book on the shelf: one face each, straight into the mesh)
+              for (const side of [-1, 1]) this.spine(it, C.mb, a + 0.0025, a + w - 0.0025, y0, y0 + h, o + side * 0.235, side, [0.25 + r() * 0.5, 0.18 + r() * 0.35, 0.12 + r() * 0.35]);
               a += w;
             }
           }
@@ -803,9 +810,11 @@
         const near = [];
         for (const it of this.list) { if (it.built || Math.abs(it.door[0] - cx) + Math.abs(it.door[1] - cz) < UNBUILD * 1.5) { it.d = Math.hypot(it.door[0] - cx, it.door[1] - cz); near.push(it); } }
         near.sort((a, b) => a.d - b.d);
-        let n = 0;
+        let n = 0, nb = 0;
         for (const it of near) {
-          if ((it.d < BUILD || (it.built && it.d < UNBUILD)) && n < CUTS) { n++; if (!it.built) this.build(it); } else if (it.built) this.unbuild(it);
+          // (two new rooms a look at most, nearest first, so a street's worth isn't all built in one frame;
+          // one you're right at, at once)
+          if ((it.d < BUILD || (it.built && it.d < UNBUILD)) && n < CUTS) { if (!it.built && (nb < 2 || it.d < 12)) { nb++; this.build(it); } if (it.built) n++; } else if (it.built) this.unbuild(it);
         }
         this.built = near.filter((it) => it.built);
         // seen from where the camera is: from the street, all of them; from inside one, that one (its door frames
@@ -814,7 +823,8 @@
         for (const it of this.built) this.show(it, !inside || rm === it.roomDef);
         // the people in the nearest few
         let k = 0;
-        for (const it of this.built) { if (it.d < PEOPLE && k < 4) { k++; this.people(it); } else if (it.people.length && it.d > PEOPLE + 8) this.unpeople(it); }
+        let np = 0;
+        for (const it of this.built) { if (it.d < PEOPLE && k < 4) { k++; if (!it.people.length && (np < 1 || it.d < 12)) { np++; this.people(it); } } else if (it.people.length && it.d > PEOPLE + 8) this.unpeople(it); }
         this.cuts();
       }
       const k = DV.World.todLight === undefined ? 1 : DV.World.todLight, m = DV.Clock.minutes();
