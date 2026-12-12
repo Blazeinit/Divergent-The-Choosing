@@ -18,6 +18,7 @@ L.run('stories indoors: five side quests in the city\'s rooms', async (p, T, err
     return out;
   });
   T.ok(Object.values(rooms).every(Boolean), 'every story has its room', rooms);
+  T.ok(rooms.spare_flat.name === 'Maud Harlan\'s flat' && rooms.pim_flat.name === 'Pim Ashdown\'s flat', 'the homes go by the names of the people in them', rooms);
   T.ok(rooms.spare_flat.look === 'abnegation' && rooms.housing.name === 'Office of Housing Allocation' && rooms.felix_office.look === 'erudite' && rooms.cora_cafe.look === 'candor' && rooms.joss_bar.look === 'dauntless' && rooms.agate_hall.look === 'factionless', 'each in its own sector (the Housing Office named as such)', rooms);
 
   // the people stand inside their rooms; and only while those are open

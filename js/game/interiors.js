@@ -64,15 +64,15 @@
   // the rooms the city's indoor stories happen in (js/data/roomquests.js): which kind, in which sector, and where
   // in it the story's person stands; the room's own staff or residents stay out of the way (staff/crowd false)
   const QUEST_ROOMS = {
-    spare_flat: { kind: 'flat', look: 'abnegation', crowd: false, at: (it) => [0, it.D / 2 + 0.6] },
+    spare_flat: { kind: 'flat', look: 'abnegation', crowd: false, name: 'Maud Harlan\'s flat', at: (it) => [0, it.D / 2 + 0.6] },
     housing: { kind: 'lobby', look: 'abnegation', staff: false, lname: ['Office of Housing Allocation', 'who lives where, decided quietly'], at: (it) => [0, it.D - 1.4] },
     library: { kind: 'library', staff: false, at: () => [0, 3.7] },
     felix_office: { kind: 'office', look: 'erudite', crowd: false, at: (it) => [it.da * 0.4, Math.min(2.2, it.D - 2.5)] },
     cora_cafe: { kind: 'cafe', look: 'candor', staff: false, at: (it) => [it.da > 0 ? -it.W / 2 + 2.3 : it.W / 2 - 2.3, it.D - 0.7] },
-    pim_flat: { kind: 'flat', look: 'candor', crowd: false, at: (it) => [0, it.D / 2 + 0.6] },
+    pim_flat: { kind: 'flat', look: 'candor', crowd: false, name: 'Pim Ashdown\'s flat', at: (it) => [0, it.D / 2 + 0.6] },
     joss_bar: { kind: 'bar', look: 'dauntless', at: (it) => [it.da > 0 ? -1.2 : 1.2, it.D - 3.0] },
     rhee_depot: { kind: 'depot', look: 'dauntless', crowd: false, at: (it) => [-Math.sign(it.da || 1) * (it.W / 2 - 1.25), 1.6] },
-    agate_hall: { kind: 'hall', look: 'factionless', crowd: false, at: (it) => [0, it.D - 1.8] },
+    agate_hall: { kind: 'hall', look: 'factionless', crowd: false, name: 'Agate\'s stair', at: (it) => [0, it.D - 1.8] },
     benny_store: { kind: 'store', look: 'downtown', store: 'grocer', staff: false, at: (it) => [it.da > 0 ? -it.W / 4 : it.W / 4, it.D - 1.1] },
   };
   const SURNAME = ['Calder', 'Marsh', 'Okafor', 'Brannock', 'Ivers', 'Pell', 'Rusk', 'Hale', 'Ostrova', 'Teague', 'Vance', 'Lindqvist', 'Amari', 'Doyle', 'Fenwick', 'Moreau', 'Szabo', 'Quill', 'Harlow', 'Achebe'];
@@ -254,6 +254,7 @@
         const it = l.sort((a, b) => Math.hypot(a.door[0] - mx, a.door[1] - mz) - Math.hypot(b.door[0] - mx, b.door[1] - mz))[0];
         it.quest = key; it.questDef = Q;
         if (Q.lname) { it.lname = Q.lname[0]; it.luse = Q.lname[1]; it.roomDef.name = Q.lname[0]; }
+        if (Q.name) { it.name = Q.name; it.roomDef.name = Q.name; } // (a home is whoever lives in it)
         this.quest[key] = it;
       }
     },
