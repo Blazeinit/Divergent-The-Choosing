@@ -574,7 +574,9 @@
           const zs = DV.State.zoneState(zone.id);
           if (!zs.visited[room.id]) {
             zs.visited[room.id] = true;
-            const minor = /corr|pass|plaza|lobby|hall|street/.test(room.id);
+            // (the city's own rooms: only the first of each kind, the library and the ones in its stories are
+            // worth a discovery; two thousand doors on the street are not two thousand discoveries)
+            const minor = /corr|pass|plaza|lobby|hall|street/.test(room.id) || (room.interior && DV.Interiors && !DV.Interiors.worthFinding(room));
             if (!minor) {
               DV.UI.notify('Discovered: ' + room.name, 'info');
               DV.Stats.award('discovery', zone.id + ':' + room.id, null);

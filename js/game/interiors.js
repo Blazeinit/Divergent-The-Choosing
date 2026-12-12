@@ -265,6 +265,16 @@
       return [x, z, U.yawTo(x, z, it.door[0], it.door[1])];
     },
     questRoom(key) { return (this.quest && this.quest[key]) || null; },
+    // is walking into this room a discovery? the first café, the first bar, the first of every kind; the library;
+    // a room a story happens in. (The rest are just doors: two thousand of them, and none of them news.)
+    worthFinding(roomDef) {
+      const it = this.list.find((x) => x.roomDef === roomDef); if (!it) return false;
+      if (it.kind === 'library' || it.quest) return true;
+      const w = DV.State.data.world, seen = w.roomKinds || (w.roomKinds = {});
+      if (seen[it.kind]) return false;
+      seen[it.kind] = true;
+      return true;
+    },
     lobbyName(it) {
       if (it.lname) return it.lname;
       const p = DV.Purposes && it.front ? DV.Purposes.of(it.front) : null;
