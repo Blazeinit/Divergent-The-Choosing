@@ -36,7 +36,48 @@ L.run('balance: experience and fights', async (p, T, errs) => {
   console.log('    quests: ' + econ.q.nMain + ' main = ' + econ.q.main + ' XP, ' + econ.q.nSide + ' side = ' + econ.q.side + ' XP');
   // exploring alone shouldn't carry you most of the way to the cap: it's a garnish on the quests
   T.ok(econ.once.cityRooms <= econ.cap * 0.1, 'walking into the city\'s rooms pays at most a tenth of the way to level ' + econ.max + ' (' + econ.once.cityRooms + ' XP of ' + econ.cap + ')', econ.once);
-  T.ok(econ.once.quests >= econ.cap * 0.5, 'the quests are the main road: at least half the way to the cap (' + econ.once.quests + ' XP)', econ.q);
+
+  // ---------------- pacing: the story played through ----------------
+  // Main quests in story order, the side quests spread evenly through it (four in five of them done), the House
+  // storylines' steps likewise, and what turns up along the way (places, reading, the Codex, trials, checks,
+  // fights: modelled as an even allowance a quest). Targets: the opening days keep their old pace (level 4 by
+  // the end of the first stage, as before), and the end of the story with most side quests lands at 17-19, the
+  // repeatable work (duties, errands, the ring) topping up the rest of the way to 20.
+  const pace = await ev(() => {
+    const R = DV.RPG, lt = R.levelXP, lvlOf = (xp) => { let l = 1; while (l < R.MAX_LEVEL && xp >= lt[l + 1]) l++; return l; };
+    const qs = DV.QuestDB.order.map((id) => DV.QuestDB.get(id)).filter((d) => d.rewards && d.rewards.xp && !/^(duty_|errand$)/.test(d.id));
+    const main = qs.filter((d) => d.type === 'main'), side = qs.filter((d) => d.type !== 'main').filter((d, i) => i % 5 !== 4);
+    const chainXP = 550, alongTheWay = 3000; // (the storylines' ten steps; and everything else you pick up on the way)
+    const run = (scaled) => {
+      let xp = 0, s = 0, rows = [], per = alongTheWay / main.length;
+      main.forEach((m, i) => {
+        // the side quests and storyline steps that fall before this main quest
+        const sTo = Math.round(((i + 1) / main.length) * side.length);
+        for (; s < sTo; s++) { const L = lvlOf(xp); xp += Math.round(side[s].rewards.xp * (scaled ? R.questXPMul(L) : 1)); }
+        const L = lvlOf(xp);
+        xp += Math.round(m.rewards.xp * (scaled ? R.questXPMul(L) : 1)) + per + Math.round((chainXP / main.length) * (scaled ? R.questXPMul(L) : 1));
+        rows.push([m.id, lvlOf(xp), Math.round(xp)]);
+      });
+      return rows;
+    };
+    return { before: run(false), after: run(true) };
+  });
+  console.log('\n  the story played through (level after each main quest): before / now');
+  pace.after.forEach((r, i) => console.log('    ' + r[0].padEnd(16) + String(pace.before[i][1]).padStart(3) + ' / ' + String(r[1]).padStart(2) + '   (' + r[2] + ' XP)'));
+  const stage1 = pace.after.findIndex((r) => r[0] === 'stage_one');
+  T.ok(stage1 >= 0 && pace.after[stage1][1] === pace.before[stage1][1], 'the opening keeps its pace: level ' + pace.after[stage1][1] + ' at the end of the first stage, as before', pace.after.slice(0, stage1 + 1));
+  const end = pace.after[pace.after.length - 1][1];
+  T.ok(end >= 17 && end <= 19, 'the end of the story with most side quests lands at level ' + end + ' (17-19: the repeatable work tops up the rest to 20)', pace.after.slice(-3));
+
+  // what a finished quest actually pays is what the journal said it would; the House duties pay what they say
+  const paid = await ev(() => {
+    const p = DV.State.data.player; p.level = 10; p.xp = DV.RPG.levelXP[10];
+    const def = DV.QuestDB.get('rq_overdue'), says = DV.RPG.storyXP(def.rewards.xp, def);
+    DV.Quests.start('rq_overdue'); const x0 = p.xp; DV.Quests.complete('rq_overdue'); const got = p.xp - x0;
+    const duty = DV.QuestDB.get('duty_candor'), dsays = DV.RPG.storyXP(duty.rewards.xp, duty);
+    return { base: def.rewards.xp, says, got, duty: duty.rewards.xp, dsays };
+  });
+  T.ok(paid.got === paid.says && paid.says > paid.base && paid.dsays === paid.duty, 'a quest finished at level 10 pays what the journal says (' + paid.base + ' → ' + paid.got + ' XP); a House duty pays what it says (' + paid.duty + ')', paid);
 
   // ---------------- the level table ----------------
   const lt = econ.levelXP;

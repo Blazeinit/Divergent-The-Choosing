@@ -101,7 +101,7 @@
     finish(ch, step) {
       const s = this.st(ch.id), R = step.reward || {};
       s.done = true;
-      if (R.xp) DV.Stats.addXP(R.xp);
+      if (R.xp) DV.Stats.addXP(DV.RPG.storyXP(R.xp));
       for (const f in R.rep || {}) DV.Reputation.add(f, R.rep[f]);
       if (R.practice) DV.Stats.practice(R.practice, 1);
       DV.Quests.setObj('chain_' + ch.id, 'go', 'done');

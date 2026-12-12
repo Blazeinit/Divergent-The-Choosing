@@ -98,7 +98,7 @@
   /* ------------------------------ Build 2 ------------------------------ */
   Q({
     id: 'the_choosing', title: 'Oathday', type: 'main', giver: null,
-    summary: 'The test is over. Tonight you go home to your family. Tomorrow, at Oathday in the Hub, you cut your palm and let your blood fall into one of five bowls — and that House is yours for the rest of your life.',
+    summary: 'The test is over. Tonight you go home to your family. Tomorrow, at Oathday in the Hub, you bare your wrist and take the ink of one of five Houses — and that House is yours for the rest of your life.',
     startText: 'Candidates who have finished testing may go home. Buses leave from the street outside the front gate.',
     objectives: [
       // (the marker leads to the bus, unless you've set off on foot and your own door is nearer)

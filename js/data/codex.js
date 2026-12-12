@@ -121,8 +121,8 @@
     },
     {
       id: 'the_hub', cat: 'city', title: 'The Hub',
-      text: 'The tallest building in the city, black glass to the clouds. Oathday is held there every year, in a hall with five bowls on a table: grey stones, burning coals, water, glass, and earth.\n\n' +
-        'You cut your palm and let it bleed into the bowl of the House you choose. The blood is the vow. The cut is the last thing your family ever does for you.',
+      text: 'The tallest building in the city, black glass to the clouds. Oathday is held there every year, in the hall at the top where the Houses made their first promises by candlelight: five ink bottles on a slate, an inker\'s stone, and the Register open to a new page.\n\n' +
+        'You bare your wrist and take the band of the House you swear to, painted round it in that House\'s ink. It does not wash off. Your family watches from the benches, and whatever you choose, they are not allowed to look away.',
       when: (S) => S.been('hub_hall') || !!S.player.faction,
     },
     {

@@ -618,7 +618,8 @@
         el('div', 'h', U.esc(def.title) + ' — ' + DV.Quests.displayState(this.selQuest), d);
         el('div', 'desc', U.esc(def.summary), d);
         const rw = def.rewards || {};
-        if (rw.xp || rw.rep) el('div', 'kv', '<span class="k">REWARD</span><span class="v">' + [rw.xp ? rw.xp + ' XP' : '', ...Object.keys(rw.rep || {}).map((f) => DV.Factions.name(f) + ' ' + (rw.rep[f] > 0 ? '+' : '') + rw.rep[f])].filter(Boolean).join(' · ') + '</span>', d);
+        if (rw.xp || rw.rep) el('div', 'kv', '<span class="k">REWARD</span><span class="v">' + [rw.xp ? DV.RPG.storyXP(rw.xp, def) + ' XP' : '', // (what it pays at your level, as the quest will)
+           ...Object.keys(rw.rep || {}).map((f) => DV.Factions.name(f) + ' ' + (rw.rep[f] > 0 ? '+' : '') + rw.rep[f])].filter(Boolean).join(' · ') + '</span>', d);
         el('div', 'h', 'Objectives', d);
         for (const o of def.objectives) {
           const s = q.objectives[o.id];

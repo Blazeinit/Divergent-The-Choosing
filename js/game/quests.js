@@ -126,7 +126,7 @@
       DV.Audio.play('quest');
       DV.Events.emit('notify', { text: 'Quest complete: ' + def.title, kind: 'quest', big: true });
       const rw = def.rewards || {};
-      if (rw.xp) DV.Stats.addXP(rw.xp, def.title);
+      if (rw.xp) DV.Stats.addXP(DV.RPG.storyXP(rw.xp, def), def.title); // (more as the story goes on: js/data/rpg.js)
       if (rw.rep) for (const f in rw.rep) DV.Reputation.add(f, rw.rep[f]);
       if (rw.items) for (const it of rw.items) DV.Inventory.add(it);
       // (and the work is paid: ration scrip, as the quest says, or a tenth of the experience)

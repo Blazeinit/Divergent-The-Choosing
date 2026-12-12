@@ -282,12 +282,12 @@
     nodes: {
       start: {
         speaker: '',
-        text: '[You lie awake. The house ticks and settles. Tomorrow there will be five bowls on a table: grey stones, water, glass, earth, and burning coals.]\n\nYou keep thinking about —',
+        text: '[You lie awake. The house ticks and settles. Tomorrow there will be five ink bottles on a slate, and a brush, and your bare wrist.]\n\nYou keep thinking about —',
         choices: [
-          { text: 'The grey stones. Hands that give things away.', to: 'end', effect: () => lean('abnegation') },
-          { text: 'The water. Questions that have answers.', to: 'end', effect: () => lean('erudite') },
-          { text: 'The glass. Saying the true thing out loud.', to: 'end', effect: () => lean('candor') },
-          { text: 'The earth. Somewhere quiet, where nobody fights.', to: 'end', effect: () => lean('amity') },
+          { text: 'The grey band. Hands that give things away.', to: 'end', effect: () => lean('abnegation') },
+          { text: 'The blue band. Questions that have answers.', to: 'end', effect: () => lean('erudite') },
+          { text: 'The black band. Saying the true thing out loud, and signing it.', to: 'end', effect: () => lean('candor') },
+          { text: 'The green band. Somewhere quiet, where nobody fights.', to: 'end', effect: () => lean('amity') },
           { text: 'The red band. The Wall, the drop, the night.', to: 'end', effect: () => lean('dauntless') },
           { text: 'None of them. All of them. That\'s the problem.', to: 'end', effect: () => lean('none') },
         ],

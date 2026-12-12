@@ -65,6 +65,16 @@
     attrPointsAt() {
       return 1;
     },
+    /* A quest's or a storyline's experience grows with where you are in the story: as written up to level 4
+       (the opening days keep their pace), then 0.35 more a level, to 2.5 times from about level 8. Finishing
+       the story and most of the side quests lands near level 18; the House duties, errands, the ring and the
+       trials (never scaled) top up the rest of the way to 20. (Balance check: tools/qa/balance.test.js.) */
+    questXPMul(level) { return level <= 4 ? 1 : Math.min(2.5, 1 + (level - 4) * 0.35); },
+    storyXP(base, def) {
+      if (def && /^(duty_|errand$)/.test(def.id)) return base; // (repeatable work pays what it says)
+      const L = (DV.State && DV.State.data && DV.State.data.player.level) || 1;
+      return Math.round(base * this.questXPMul(L));
+    },
     /* Where experience comes from. `once` sources pay out a single time per key (a room, a
        document, a fight's opponent on a given day); the rest pay every time. DV.Stats.award(src, key)
        reads this table — a new side activity is one line here and one call where it happens. */
