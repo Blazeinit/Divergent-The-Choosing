@@ -21,6 +21,7 @@
     ['ShiftLeft', 'Run · block'], ['Space', 'Jump · dodge'], ['KeyC', 'Crouch / sneak'], ['KeyE', 'Interact · talk · take'],
     ['Tab', 'RPG menu'], ['KeyM', 'Map'], ['KeyJ', 'Quests · jab'], ['KeyI', 'Inventory'], ['KeyT', 'Wait'],
     ['KeyK', 'Cross (fights)'], ['KeyL', 'Kick (fights)'], ['KeyQ', 'Yield (fights) · page back'],
+    ['KeyG', 'Draw / holster a gun'], ['KeyR', 'Reload'], ['KeyV', 'First person / over the shoulder (gun out)'],
   ];
   // the gamepad (standard mapping): button → key
   const PAD = { 0: 'Space', 1: 'Escape', 2: 'KeyE', 3: 'Tab', 4: 'KeyQ', 5: 'KeyE', 6: 'MouseRight', 7: 'MouseLeft', 8: 'KeyM', 9: 'Escape', 10: 'ShiftLeft', 11: 'KeyC', 12: 'ArrowUp', 13: 'ArrowDown', 14: 'ArrowLeft', 15: 'ArrowRight' };

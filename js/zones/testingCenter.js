@@ -843,6 +843,10 @@
       const lives = DV.Lives.attach(zone, city, life);
       // a way into every building on the street: a room inside each, through a real door (js/game/interiors.js)
       const interiors = DV.Interiors.attach(zone, city, lives);
+      // guns, anywhere in the open city: G draws, V switches first person and over the shoulder (js/game/gunplay.js)
+      const gunplay = DV.Gunplay.attach(zone);
+      // and the cars: take one, drive it (js/game/driving.js)
+      const driving = DV.Driving.attach(zone);
       DV.News.attach(zone, kit);
       const places = DV.CityPlaces.attach(zone, city); // (the lights ordinance, and the tower that ignores it)
       const duties = DV.Duties.attach(zone, city); // (the work each House hands out at its door: js/game/duties.js)
@@ -881,6 +885,9 @@
         pastimes.update(dt);
         markets.update(dt);
         interiors.update(dt);
+        gunplay.update(dt);
+        DV.Firefight.update(dt); // (the Order shooting back, your health, going down: js/game/firefight.js)
+        driving.update(dt);
       });
       ctx.update((dt) => city.update(dt, DV.Game && DV.Game.camera));
 

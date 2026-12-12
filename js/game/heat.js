@@ -29,6 +29,15 @@
     flee: { heat: 1, notice: 0, say: 'Running, are we? Stop!' },
     mast: { heat: 2, notice: 0, say: 'Sabotage! All units, Office property!' },
     resist: { heat: 2, notice: 10, say: 'Get them on the ground!' },
+    // guns (js/game/gunplay.js): one out where they can see it; fired; somebody shot; somebody killed; an officer
+    brandish: { heat: 1, notice: 2, say: 'Weapon! Put it down, now!' },
+    gunfire: { heat: 2, notice: 6, say: 'Shots fired! Shots fired!' },
+    assault: { heat: 2, notice: 8, say: 'Drop the weapon!' },
+    murder: { heat: 3, notice: 20, say: 'Man down! All units!' },
+    assault_order: { heat: 3, notice: 15, say: 'Officer hit! Officer hit!' },
+    kill_order: { heat: 3, notice: 30, say: 'Officer down! Every unit, every unit!' },
+    // a car taken off its driver (js/game/driving.js)
+    carjack: { heat: 1, notice: 8, say: 'Stop that car!' },
   };
   const LOSE = [0, 8, 14, 22]; // seconds out of their sight to lose them, by heat
 

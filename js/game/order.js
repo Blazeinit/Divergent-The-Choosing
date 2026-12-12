@@ -186,7 +186,7 @@
       if (dp > 35 && m.lodT < 0.12) return;
       const adt = m.lodT;
       m.lodT = 0;
-      m.model.animate(adt, { speed, action: speed > 0.2 ? 'idle' : action || 'idle', talking: !!(m.bark && m.bark.until > performance.now()) });
+      m.model.animate(adt, { speed, action: speed > 0.2 && action !== 'aim' ? 'idle' : action || 'idle', talking: !!(m.bark && m.bark.until > performance.now()) });
       const L = this.zone.lightAt(m.x, m.z);
       m.model.setTint(U.clamp(L[0] * 0.9, 0.25, 1.3), U.clamp(L[1] * 0.9, 0.25, 1.3), U.clamp(L[2] * 0.9, 0.25, 1.3));
     }
@@ -309,7 +309,10 @@
           // after you, at a run (js/game/heat.js): round anything in the way; within arm's reach, you're caught
           const dx = P.x - L.x, dz = P.z - L.z, d = Math.hypot(dx, dz);
           spd = DV.Heat && DV.Heat.level >= 3 ? 4.7 : 4.4;
-          if (d > 1.1) {
+          // (once it's gone to guns, js/game/firefight.js: they keep their distance and shoot, not run you down)
+          const armed = DV.Firefight && DV.Firefight.lethal();
+          if (armed && d < 14) spd = d < 9 ? 0 : 1.6;
+          if (d > 1.1 && spd > 0) {
             let nx = L.x + (dx / d) * spd * dt, nz = L.z + (dz / d) * spd * dt;
             [nx, nz] = this.zone.colliders.resolveCircle(nx, nz, 0.3, 'npc', 0);
             L.x = nx; L.z = nz;
@@ -317,7 +320,7 @@
           L.rot = U.dampAngle(L.rot, Math.atan2(dx, dz), 10, dt);
           sq.barkT -= dt;
           if (sq.barkT <= 0 && d < 26) { this.say(L, ['Stop!', 'Order! Stop where you are!', 'You won\'t get far!', 'On the ground!'][Math.floor(this.r() * 4)], 2.2); sq.barkT = 4 + this.r() * 3; }
-          if (d <= 1.3 && DV.Game.state === 'playing' && !this.detaining && DV.Heat) DV.Heat.caught();
+          if (!armed && d <= 1.3 && DV.Game.state === 'playing' && !this.detaining && DV.Heat) DV.Heat.caught();
         } else if (sq.mode === 'return') {
           // back to where they left their beat
           const W2 = this.life.walk, e = W2.edges[sq.edge], A = W2.nodes[sq.from], B = W2.nodes[sq.to], k = U.clamp(sq.t / e.len, 0, 1);
@@ -332,13 +335,15 @@
         const T = sq.trail, last = T[T.length - 1];
         if (!last || Math.hypot(L.x - last[0], L.z - last[1]) > 0.25) { T.push([L.x, L.z]); if (T.length > 40) T.shift(); }
         void ox; void oz;
-        this.pose(L, dt, spd, 'guard');
+        // (every officer gets a turn to shoot, when it's come to that)
+        if (DV.Firefight) for (const m of sq.members) DV.Firefight.officer(sq, m, dt);
+        this.pose(L, dt, spd, L.aiming ? 'aim' : 'guard');
         sq.members.forEach((m, k) => {
           if (k === 0) return;
           const talk = sq.mode === 'talk' || sq.mode === 'approach' && Math.hypot(P.x - L.x, P.z - L.z) < 3;
           const sp = this.follow(sq, m, k === 1 ? 1.1 : 2.4, k === 1 ? -0.7 : 0.3, sq.mode === 'chase' ? dt * 3.6 : dt);
           if (talk || this.talking === m) m.rot = U.dampAngle(m.rot, Math.atan2(P.x - m.x, P.z - m.z), 5, dt);
-          this.pose(m, dt, sp > 0.25 ? sp : 0, m.sup ? 'read' : 'guard');
+          this.pose(m, dt, sp > 0.25 ? sp : 0, m.aiming ? 'aim' : m.sup ? 'read' : 'guard');
         });
       }
     }

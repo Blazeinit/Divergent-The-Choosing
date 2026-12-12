@@ -150,7 +150,7 @@
       id: 'pawn', name: 'Gaines\' Repairs', sign: 'GAINES  ·  REPAIRS  ·  BOUGHT & SOLD', short: 'Pawn & Repair', letter: 'P', colour: '#7a6a58',
       faction: 'factionless', district: 'The Unsworn Ruins', street: 'Westerly Ave', x: -231.4, z: 361, face: 'w',
       hours: ['09:00', '20:30'], mark: 1.3,
-      stock: [['wind_torch', 2], ['folding_knife', 2], ['valve_radio', 1], ['tallow_candle', 6], ['mending_kit', 2], ['book_fence_notes', 1]],
+      stock: [['wind_torch', 2], ['folding_knife', 2], ['valve_radio', 1], ['tallow_candle', 6], ['mending_kit', 2], ['book_fence_notes', 1], ['sidearm', 1], ['scattergun', 1], ['ammo_pistol', 60], ['shells', 24]], // (and under the counter: guns)
       buys: { all: true, rate: 0.5, why: 'I buy anything that isn\'t stolen. I don\'t ask if it\'s stolen.' },
       keeper: {
         id: 'shop_lou_gaines', name: 'Lou Gaines', age: 66, sex: 'm', faction: 'factionless', title: 'Repairman',

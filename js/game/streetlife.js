@@ -752,7 +752,8 @@
         const ap = ahead(P.x, P.z);
         if (ap > 0 && ap < look) { want = Math.min(want, stopIn(ap - c.v.length / 2 - 2.5)); forPlayer = true; c.why = 'you'; }
         for (const p of this.walkers()) { const a = ahead(p.x, p.z); if (a > 0 && a < look) { want = Math.min(want, stopIn(a - c.v.length / 2 - 2.5)); c.why = 'someone crossing'; } }
-        for (const o of this.cars) {
+        // (the cars in the street, and any you've left standing or are driving: js/game/driving.js)
+        for (const o of DV.Driving && DV.Driving.zone === this.zone ? this.cars.concat(DV.Driving.obstacles()) : this.cars) {
           if (o === c) continue;
           const a = ahead(o.x, o.z);
           if (a <= 0 || a > look + o.v.length) continue;

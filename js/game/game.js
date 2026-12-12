@@ -486,7 +486,8 @@
         const why = DV.Wait.can();
         if (why) DV.UI.notify(why); else { this.openWait(); return; }
       }
-      if (input.consume('KeyE')) DV.Interaction.use(this);
+      // (in a car, E is getting out: js/game/driving.js has it)
+      if (!(DV.Driving && DV.Driving.car) && input.consume('KeyE')) DV.Interaction.use(this);
       if (this.state !== 'playing') return;
       // camera
       const [mx, my] = input.takeMouse();
