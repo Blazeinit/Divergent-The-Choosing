@@ -117,11 +117,12 @@
         if (rig.mode === 'fps') { rig.follow(true); this.fov(null); }
         if (aiming) {
           const rt = V(-Math.cos(yaw), 0, Math.sin(yaw)), fw = V(Math.sin(yaw), 0, Math.cos(yaw));
-          const eye = V(P.x, (P.y || 0) + 1.7, P.z).addScaledVector(rt, 0.6).addScaledVector(fw, -1.4);
+          // (back and well out to the right, so you're at the edge of the picture and the street's in the middle)
+          const eye = V(P.x, (P.y || 0) + 1.75, P.z).addScaledVector(rt, 0.85).addScaledVector(fw, -2.1);
           rig.setTrack(eye, eye.clone().addScaledVector(DV.Handling.viewDir(h, dir), 10), 16, false, V(P.x, (P.y || 0) + 1.6, P.z));
           P.rot = U.dampAngle(P.rot, yaw, 14, dt); P.syncModel();
           P.moveScale = 0.55; this.wasAiming = true;
-          from = eye.clone().addScaledVector(fw, 1.6);
+          from = eye.clone().addScaledVector(fw, 2.3);
         } else {
           if (this.wasAiming) { this.wasAiming = false; rig.follow(); P.moveScale = 1; }
           from = V(P.x, (P.y || 0) + 1.5, P.z);
@@ -348,7 +349,8 @@
     '.gun-cross { position: absolute; left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; }',
     '.gun-cross i { position: absolute; left: 9px; top: 9px; width: 2px; height: 2px; background: #fff; box-shadow: 0 0 2px #000; }',
     '.gun-cross .hm { position: absolute; left: -8px; top: -8px; width: 36px; height: 36px; opacity: 0; background: linear-gradient(45deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%) top left / 10px 10px no-repeat, linear-gradient(-45deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%) top right / 10px 10px no-repeat, linear-gradient(-45deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%) bottom left / 10px 10px no-repeat, linear-gradient(45deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%) bottom right / 10px 10px no-repeat; }',
-    '.gun-ammo { position: absolute; right: 24px; bottom: 96px; text-align: right; font: bold 20px "Trebuchet MS", sans-serif; color: #f0e2c0; text-shadow: 0 1px 2px #000; }',
+    // (left of the minimap, bottom right)
+    '.gun-ammo { position: absolute; right: 214px; bottom: 22px; text-align: right; font: bold 20px "Trebuchet MS", sans-serif; color: #f0e2c0; text-shadow: 0 1px 2px #000; }',
     '.gun-ammo .w { display: block; font-size: 11px; letter-spacing: 2px; color: #c8b890; text-transform: uppercase; }',
   ].join('\n');
 

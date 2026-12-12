@@ -192,9 +192,9 @@
   const CSS = [
     '.drive-hud { position: absolute; inset: 0; pointer-events: none; }',
     '.drive-hud.hidden { display: none; }',
-    '.dv-sp { position: absolute; right: 26px; bottom: 120px; font: bold 34px "Trebuchet MS", sans-serif; color: #f0e2c0; text-shadow: 0 1px 3px #000; text-align: right; }',
+    '.dv-sp { position: absolute; right: 214px; bottom: 34px; font: bold 34px "Trebuchet MS", sans-serif; color: #f0e2c0; text-shadow: 0 1px 3px #000; text-align: right; }',
     '.dv-sp span { display: block; font-size: 11px; letter-spacing: 2px; color: #c8b890; }',
-    '.dv-hp { position: absolute; right: 26px; bottom: 104px; width: 110px; height: 6px; background: rgba(0,0,0,0.5); }',
+    '.dv-hp { position: absolute; right: 214px; bottom: 24px; width: 110px; height: 6px; background: rgba(0,0,0,0.5); }',
     '.dv-hp i { display: block; height: 100%; background: #c8a050; }',
     '.dv-k { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); font: 12px "Trebuchet MS", sans-serif; color: #c8b890; text-shadow: 0 1px 2px #000; }',
   ].join('\n');
