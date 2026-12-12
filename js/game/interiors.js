@@ -61,6 +61,20 @@
     { kind: 'books', name: ['Books & Papers', 'Bookseller', 'Second-hand Books'], buy: ['candor_paper', 1, 'today\'s Daily Tell'], goods: [[0.5, 0.2, 0.15], [0.2, 0.3, 0.45], [0.6, 0.5, 0.3], [0.25, 0.35, 0.2]] },
     { kind: 'general', name: ['General Store', 'Provisions', 'Dry Goods'], buy: ['ration_tin', 2, 'a ration tin'], goods: [[0.6, 0.55, 0.45], [0.4, 0.35, 0.3], [0.7, 0.3, 0.2], [0.3, 0.4, 0.5]] },
   ];
+  // the rooms the city's indoor stories happen in (js/data/roomquests.js): which kind, in which sector, and where
+  // in it the story's person stands; the room's own staff or residents stay out of the way (staff/crowd false)
+  const QUEST_ROOMS = {
+    spare_flat: { kind: 'flat', look: 'abnegation', crowd: false, at: (it) => [0, it.D / 2 + 0.6] },
+    housing: { kind: 'lobby', look: 'abnegation', staff: false, lname: ['Office of Housing Allocation', 'who lives where, decided quietly'], at: (it) => [0, it.D - 1.4] },
+    library: { kind: 'library', staff: false, at: () => [0, 3.7] },
+    felix_office: { kind: 'office', look: 'erudite', crowd: false, at: (it) => [it.da * 0.4, Math.min(2.2, it.D - 2.5)] },
+    cora_cafe: { kind: 'cafe', look: 'candor', staff: false, at: (it) => [it.da > 0 ? -it.W / 2 + 2.3 : it.W / 2 - 2.3, it.D - 0.7] },
+    pim_flat: { kind: 'flat', look: 'candor', crowd: false, at: (it) => [0, it.D / 2 + 0.6] },
+    joss_bar: { kind: 'bar', look: 'dauntless', at: (it) => [it.da > 0 ? -1.2 : 1.2, it.D - 3.0] },
+    rhee_depot: { kind: 'depot', look: 'dauntless', crowd: false, at: (it) => [-Math.sign(it.da || 1) * (it.W / 2 - 1.25), 1.6] },
+    agate_hall: { kind: 'hall', look: 'factionless', crowd: false, at: (it) => [0, it.D - 1.8] },
+    benny_store: { kind: 'store', look: 'downtown', store: 'grocer', staff: false, at: (it) => [it.da > 0 ? -it.W / 4 : it.W / 4, it.D - 1.1] },
+  };
   const SURNAME = ['Calder', 'Marsh', 'Okafor', 'Brannock', 'Ivers', 'Pell', 'Rusk', 'Hale', 'Ostrova', 'Teague', 'Vance', 'Lindqvist', 'Amari', 'Doyle', 'Fenwick', 'Moreau', 'Szabo', 'Quill', 'Harlow', 'Achebe'];
   function pick(r, l) { return l[Math.floor(r() * l.length)]; }
 
@@ -175,6 +189,7 @@
         cond: () => !!shut(), onUse: () => { const it = shut(); if (it) { DV.UI.notify('Locked. ' + (it.kind === 'lobby' || it.kind === 'office' ? me.lobbyName(it) : it.name) + ' opens at ' + hhmm(HOURS[it.kind][0]) + '.', 'info'); if (DV.Audio) DV.Audio.play('click'); } },
       });
       if (DV.MapMarks) DV.MapMarks.add(() => me.list.filter((x) => x.kind === 'cafe' || x.kind === 'bar' || x.kind === 'library').map((x) => ({ x: x.door[0], z: x.door[1], icon: x.kind === 'cafe' ? '☕' : x.kind === 'bar' ? '🍺' : '📚', label: x.name, color: '#d8b070', near: x.kind === 'library' ? 160 : 40 }))); // (the cafés and bars only close by on the minimap: there are hundreds)
+      this.questRooms();
       this.attachMs = Math.round(performance.now() - t0);
       return { update: (dt) => this.update(dt) };
     },
@@ -228,6 +243,27 @@
       return (m >= h[0] && m < h[1]) || (h[1] > 1440 && m < h[1] - 1440);
     },
     hoursText(it) { const h = HOURS[it.kind]; return h ? hhmm(h[0]) + ' to ' + hhmm(h[1]) : ''; },
+    // each story's room: of its kind, in its sector, the one nearest the middle of all such rooms there (the same every time)
+    questRooms() {
+      this.quest = {};
+      for (const key in QUEST_ROOMS) {
+        const Q = QUEST_ROOMS[key];
+        const l = this.list.filter((it) => it.kind === Q.kind && !it.quest && (!Q.store || (it.store && it.store.kind === Q.store)) && (!Q.look || ((DV.CityMap.district(it.door[0], it.door[1]).d || {}).look || (DV.CityMap.district(it.door[0], it.door[1]).d || {}).id) === Q.look));
+        if (!l.length) continue;
+        const mx = l.reduce((a, it) => a + it.door[0], 0) / l.length, mz = l.reduce((a, it) => a + it.door[1], 0) / l.length;
+        const it = l.sort((a, b) => Math.hypot(a.door[0] - mx, a.door[1] - mz) - Math.hypot(b.door[0] - mx, b.door[1] - mz))[0];
+        it.quest = key; it.questDef = Q;
+        if (Q.lname) { it.lname = Q.lname[0]; it.luse = Q.lname[1]; it.roomDef.name = Q.lname[0]; }
+        this.quest[key] = it;
+      }
+    },
+    // where a story's person stands just now ([x, z, rot]), or false (no room, or it's shut)
+    questSpot(key) {
+      const it = this.quest && this.quest[key]; if (!it || !this.isOpen(it)) return false;
+      const [a, o] = it.questDef.at(it), [x, z] = it.at(a, o);
+      return [x, z, U.yawTo(x, z, it.door[0], it.door[1])];
+    },
+    questRoom(key) { return (this.quest && this.quest[key]) || null; },
     lobbyName(it) {
       if (it.lname) return it.lname;
       const p = DV.Purposes && it.front ? DV.Purposes.of(it.front) : null;
@@ -443,7 +479,7 @@
       const sa = -Math.sign(da || 1) * (W / 2 - 0.12);
       box(sa, 1.6, D / 2 - 0.5, 0.03, 1.2, 1.6, [0.16, 0.17, 0.18]);
       for (let k = 0; k < 7; k++) box(sa * 0.998, 2.05 - k * 0.14, D / 2 - 0.5, 0.03, 0.05, 1.3, [0.85, 0.84, 0.78]);
-      it.spots.push({ a: 0, o: D - 2.9, label: 'Ask at the desk', name: () => this.lobbyName(it), use: () => this.ask(it) });
+      if (!it.quest) it.spots.push({ a: 0, o: D - 2.9, label: 'Ask at the desk', name: () => this.lobbyName(it), use: () => this.ask(it) });
       it.spots.push({ a: sa - Math.sign(sa) * 0.8, o: D / 2 - 0.5, label: 'Read the directory', name: 'Directory of floors', use: () => this.directory(it) });
       it.staff = [0, D - 1.4];
       for (const s of [-1, 1]) {
@@ -502,7 +538,7 @@
       box(ba + Math.sign(sa) * 0.65, 1.2, D - 1.2, 0.02, 2.4, 2.0, [0.55 + r() * 0.3, 0.45, 0.3]);
       if (C.clear(sa, 1.8, 0.6, 1.2)) { box(sa, 0.9, 1.8, 0.5, 1.8, 1.2, wood); solid(sa, 1.8, 0.5, 1.2, 1.8); for (let k = 0; k < 6; k++) box(sa - Math.sign(sa) * 0.27, 1.25 + Math.floor(k / 3) * 0.45, 1.45 + (k % 3) * 0.35, 0.02, 0.25, 0.22, [0.85, 0.85, 0.8 - r() * 0.3]); }
       box(0, 2.4, D / 2, 0.4, 0.25, 0.4, [1.2, 1.0, 0.7], { emit: true });
-      it.spots.push({ a: 0, o: D / 2 + 0.8, label: 'Talk to whoever lives here', name: it.name, use: () => this.resident(it) });
+      if (!it.quest) it.spots.push({ a: 0, o: D / 2 + 0.8, label: 'Talk to whoever lives here', name: it.name, use: () => this.resident(it) });
     },
     dress_depot(it, C) {
       const { box, solid, r, W, D, H, da } = C, crate = [0.5, 0.38, 0.22], steel = [0.35, 0.38, 0.42];
@@ -553,7 +589,7 @@
         for (const e of [-1.3, -0.4, 0.4, 1.3]) for (const sd of [-1, 1]) { box(a + e, 0.45, 2.7 + sd * 0.8, 0.4, 0.05, 0.4, wood); it.seats.push({ a: a + e, o: 2.7 + sd * 0.8, face: [a + e, 2.7] }); }
       }
       this.counter(it, C, 0, 3.0, 2.0, wood, [0.5, 0.36, 0.22]);
-      it.spots.push({ a: 0, o: 2.2, label: 'Talk to the librarian', name: 'The librarian', use: () => this.librarian() });
+      if (!it.quest) it.spots.push({ a: 0, o: 2.2, label: 'Talk to the librarian', name: 'The librarian', use: () => this.librarian() });
       it.staff = [0, 3.7];
     },
 
@@ -571,11 +607,12 @@
         if (it.shown === false) act.model.root.visible = false;
         return act;
       };
-      if (it.staff) { const s = mk('staff', it.staff[0], it.staff[1]); const [fx, fz] = it.at(it.staff[0], 0); s.face(fx, fz); s.action = 'idle'; s.staff = true; s.next = 3 + r() * 5; }
-      const n = { library: 6, cafe: 4, bar: 4, office: 3, lobby: 2, flat: 1 + Math.floor(r() * 2) }[it.kind] || 0;
+      const QD = it.questDef || {};
+      if (it.staff && QD.staff !== false) { const s = mk('staff', it.staff[0], it.staff[1]); const [fx, fz] = it.at(it.staff[0], 0); s.face(fx, fz); s.action = 'idle'; s.staff = true; s.next = 3 + r() * 5; }
+      const n = QD.crowd === false ? 0 : { library: 6, cafe: 4, bar: 4, office: 3, lobby: 2, flat: 1 + Math.floor(r() * 2) }[it.kind] || 0;
       const seats = it.seats.slice().sort(() => r() - 0.5).slice(0, n);
       seats.forEach((st, k) => { st.taken = true; const p = mk('p' + k, st.a, st.o, { seatY: st.y || 0.45 }); const [fx, fz] = it.at(st.face[0], st.face[1]); p.face(fx, fz); p.action = it.kind === 'library' || it.kind === 'office' ? 'sit_fold' : pick(r, ['sit', 'sit_touch', 'sit']); p.sitter = true; p.next = 4 + r() * 8; });
-      it.stand.forEach(([a, o], k) => { const p = mk('s' + k, a, o); const [fx, fz] = it.at(a + (r() - 0.5) * 2, o + 2); p.face(fx, fz); p.action = 'idle'; p.next = 5 + r() * 6; });
+      if (QD.crowd !== false) it.stand.forEach(([a, o], k) => { const p = mk('s' + k, a, o); const [fx, fz] = it.at(a + (r() - 0.5) * 2, o + 2); p.face(fx, fz); p.action = 'idle'; p.next = 5 + r() * 6; });
     },
     show(it, v) {
       if (it.shown === v) return;
