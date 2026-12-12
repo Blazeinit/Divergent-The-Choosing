@@ -270,6 +270,8 @@
       el('div', 'h', 'Controls', body);
       { const r = el('div', 'row', '<label>Key bindings and gamepad</label>', body); const b = el('span', 'btn small', 'Open…', r); b.onclick = () => { DV.Audio.play('click'); this.showControls(); }; }
       range('Mouse sensitivity', 'mouseSensitivity', 0.2, 3, 0.05);
+      range('Zoomed-in look speed (first person)', 'adsSensitivity', 0.3, 1, 0.05);
+      range('Field of view (first person)', 'fpsFov', 60, 100, 1);
       toggle('Invert vertical look', 'invertY');
       toggle('In-game cursor (menus keep the mouse captured)', 'softCursor');
       el('div', 'h', 'Video', body);

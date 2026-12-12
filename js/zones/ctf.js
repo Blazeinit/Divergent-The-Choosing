@@ -298,7 +298,14 @@
       b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt;
       let hit = false;
       // people in the way (yours count: friendly chalk is still chalk, but the referee doesn't count it)
-      const test = (x, z, y0) => { const dx = b.x - x, dz = b.z - z; return dx * dx + dz * dz < 0.16 && b.y > y0 + 0.15 && b.y < y0 + 1.9; };
+      // (swept: the whole way the ball went this frame, not only where it ended up: at 30 m/s a frame is a long
+      // way, and a ball tested only at its ends can pass clean through somebody between them)
+      const sx = b.x - ox, sz = b.z - oz, sy = b.y - oy, sl = sx * sx + sz * sz;
+      const test = (x, z, y0) => {
+        const t = sl > 1e-9 ? U.clamp(((x - ox) * sx + (z - oz) * sz) / sl, 0, 1) : 1;
+        const dx = ox + sx * t - x, dz = oz + sz * t - z, y = oy + sy * t;
+        return dx * dx + dz * dz < 0.16 && y > y0 + 0.15 && y < y0 + 1.9;
+      };
       for (const a of Ch.players) {
         if (a.out || a.team === b.team) continue;
         if (test(a.x, a.z, a.y || 0)) { tag(Ch, a, b.by); splat(Ch, a.x, (a.y || 0) + 0.02, a.z, b.team); hit = true; break; }
@@ -323,7 +330,13 @@
     a.action = 'cower';
     DV.Audio.play('punch', { x: a.x, z: a.z, volume: 0.4 });
     if (a.team === 'theirs') Ch.score.ours++; else Ch.score.theirs++;
-    if (by === 'player') { Ch.score.mine++; DV.UI.notify('You tagged ' + a.name + '.', 'info'); DV.Stats.practice('firearms', 0.5); }
+    if (by === 'player') {
+      Ch.score.mine++; DV.Stats.practice('firearms', 0.5);
+      // (it landed: a mark on the crosshair, a sound of its own, the name)
+      Ch.hitT = 0.4; DV.Audio.play('hitmark', { volume: 0.9 });
+      const c = Ch.hud && Ch.hud.querySelector('.ctf-confirm');
+      if (c) { c.textContent = 'TAGGED · ' + a.name.split(' ')[0].toUpperCase(); c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); }
+    }
     if (Math.random() < 0.5) Ch.say(a, U.pick(['Ow! OW. That actually —', 'I\'m out, I\'m out!', 'My arm. I can\'t feel my arm.', 'Aw, come ON.']), 2);
     // out: walk back to your own end with your hands up
     const N = Ch.N, home = a.team === 'ours' ? 'ps' : 'west';
@@ -441,8 +454,11 @@
       if (DV.Quests.started('capture_flag')) DV.Quests.tracked = 'capture_flag';
       // a little HUD of our own: the rings, the tags, the clock
       Ch.A = { announce: (t, secs, kind) => DV.Activity.announce.call({ hud: Ch.hud, _annT: null }, t, secs, kind) };
-      Ch.hud = U.el('div', 'ctf-hud', '<div class="ctf-box"><div class="ctf-t">THE RING RAID</div><div class="ctf-l"></div></div><div class="ctf-cross hidden"><i></i></div>', DV.UI.root);
-      Ch.addObject({ dispose: () => { if (Ch.hud) Ch.hud.remove(); Ch.hud = null; DV.Player.pinned = false; DV.Player.moveScale = 1; DV.Game.camera.fov = DV.Config.CAMERA.fov; DV.Game.camera.updateProjectionMatrix(); } });
+      Ch.hud = U.el('div', 'ctf-hud', '<div class="ctf-box"><div class="ctf-t">THE RING RAID</div><div class="ctf-l"></div></div><div class="ctf-cross hidden"><i></i><b class="hm"></b></div><div class="ctf-confirm"></div>', DV.UI.root);
+      Ch.addObject({ dispose: () => { if (Ch.hud) Ch.hud.remove(); Ch.hud = null; DV.Player.pinned = false; DV.Player.moveScale = 1; DV.Game.rig.sensMul = 1; DV.Game.camera.fov = DV.Config.CAMERA.fov; DV.Game.camera.updateProjectionMatrix(); } });
+      // the marker's handling (js/game/handling.js): its own random stream for the night, so the same inputs make the same shots
+      Ch.handle = DV.Handling.create('chalk_marker', 'raid:' + DV.Clock.day() + ':' + (CTF.lg ? CTF.league().played : 0));
+      Ch.hitT = 0; Ch.vkick = 0;
       Ch.gun = DV.Arms.marker(); DV.Arms.tint(Ch.gun, [0.5, 0.55, 0.7]); DV.Game.scene.add(Ch.gun);
       // first person: your own arms round the marker (your skin, your sleeves), drawn in front of the camera
       { const app = (DV.Player.model && DV.Player.model.app) || {}; Ch.vm = new THREE.Group(); Ch.vm.add(DV.Arms.marker(), DV.Arms.fpArms(app.skin, (app.outfit && app.outfit.topColor) || '#1b1b1d')); Ch.vm.userData.flash = Ch.vm.children[0].userData.flash; Ch.vm.visible = false; DV.Game.scene.add(Ch.vm); }
@@ -672,11 +688,17 @@
         dir = V(Math.sin(yaw) * Math.cos(lp), Math.sin(lp), Math.cos(yaw) * Math.cos(lp));
         const fw = V(Math.sin(yaw), 0, Math.cos(yaw)), rt = V(-Math.cos(yaw), 0, Math.sin(yaw));
         const eye = V(P.x, (P.y || 0) + (P.crouching ? 1.15 : 1.62), P.z).addScaledVector(fw, 0.1);
-        rig.setFPS(eye, dir);
+        // the view: where you aim, plus the marker's recoil offset (the crosshair is where the next shot goes),
+        // plus the jolt of the last shot (that one's only for show)
+        const view = DV.Handling.viewDir(Ch.handle, dir);
+        Ch.vkick = Math.max(0, Ch.vkick - dt * 0.06);
+        rig.setFPS(eye, Ch.vkick ? DV.Handling.turn(view, Ch.vkick, 0) : view);
+        rig.sensMul = U.lerp(1, DV.Settings.get('adsSensitivity') || 0.65, Ch.handle.ads);
         P.rot = yaw; P.syncModel();
         P.model.animate(dt, { speed: P.speed, action: 'aim', aimPitch: lp * 0.8 });
         P.moveScale = aiming ? 0.55 : 1;
-        this.fov(aiming ? 46 : 72);
+        const fov = DV.Settings.get('fpsFov') || 72;
+        this.fov(aiming ? Math.round(fov * 0.64) : fov);
         // your arms and the marker: low and to the right of your view (drawn in to the shoulder when you zoom),
         // swaying as you walk, kicking back when it fires
         const up = new THREE.Vector3().crossVectors(rt, dir).normalize();
@@ -687,7 +709,7 @@
         const gp = eye.clone().addScaledVector(dir, U.lerp(0.44, 0.4, Ch.ads) - kick * 0.05)
           .addScaledVector(rt, U.lerp(0.19, 0.1, Ch.ads) + Math.cos(Ch.bob) * 0.006 * amp)
           .addScaledVector(up, U.lerp(-0.29, -0.26, Ch.ads) + Math.abs(Math.sin(Ch.bob)) * 0.009 * amp);
-        Ch.vm.position.copy(gp); Ch.vm.up.copy(up); Ch.vm.lookAt(gp.clone().add(dir).addScaledVector(up, kick * 0.12));
+        Ch.vm.position.copy(gp); Ch.vm.up.copy(up); Ch.vm.lookAt(gp.clone().add(view).addScaledVector(up, kick * 0.12));
         Ch.kick = kick - dt * 7;
         Ch.vmLit = (Ch.vmLit || 0) - dt;
         // (lit like where you stand, but never so dark you lose your own hands: they're in front of your face)
@@ -699,6 +721,7 @@
         const pitch = U.clamp(-rig.pitch * 0.9 + 0.12, -0.5, 0.6);
         dir = V(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
         if (rig.mode === 'fps') { rig.follow(true); this.fov(null); }
+        rig.sensMul = 1;
         if (aiming) {
           const rt = V(-Math.cos(yaw), 0, Math.sin(yaw)), fw = V(Math.sin(yaw), 0, Math.cos(yaw));
           const eye = V(P.x, (P.y || 0) + 1.7, P.z).addScaledVector(rt, 0.6).addScaledVector(fw, -1.4);
@@ -716,15 +739,25 @@
       Ch.vm.visible = fps; Ch.gun.visible = !fps;
       const flash = (fps ? Ch.vm : Ch.gun).userData.flash;
       flash.opacity = Math.max(0, flash.opacity - dt * 14);
-      Ch.cool = (Ch.cool || 0) - dt;
-      if ((input.consume('MouseLeft') || input.consume('KeyJ')) && Ch.cool <= 0 && !Ch.climbing) {
-        Ch.cool = fps ? 0.32 : 0.4;
-        const sp = fps ? (aiming ? 0.006 : 0.028) : aiming ? 0.012 : 0.07;
-        const d2 = dir.clone(); d2.x += (Math.random() - 0.5) * sp; d2.y += (Math.random() - 0.5) * sp; d2.z += (Math.random() - 0.5) * sp;
-        if (!aiming && !fps) P.rot = yaw;
-        fire(Ch, from, d2.normalize(), 'ours', 'player');
-        flash.opacity = 0.6;
-        Ch.kick = 1;
+      // the marker's handling: raised or not, the spread, the recoil, ready again or not
+      const h = Ch.handle;
+      h.view = fps ? 'fps' : 'tps';
+      DV.Handling.update(h, dt, aiming && !Ch.climbing);
+      Ch.cool = h.cool;
+      Ch.hitT = Math.max(0, (Ch.hitT || 0) - dt);
+      const hm = Ch.hud.querySelector('.ctf-cross .hm'); if (hm) hm.style.opacity = Ch.hitT > 0 ? Math.min(1, Ch.hitT / 0.15) : 0;
+      if ((input.consume('MouseLeft') || input.consume('KeyJ')) && !Ch.climbing) {
+        // the shot is formed from your aim first (and goes, or doesn't: not ready yet); the jolt comes after it
+        const shot = DV.Handling.fire(h, dir);
+        if (shot) {
+          if (!aiming && !fps) P.rot = yaw;
+          fire(Ch, from, shot.dir, 'ours', 'player');
+          Ch.lastShot = shot;
+          flash.opacity = 0.6;
+          Ch.kick = 1;
+          if (fps) Ch.vkick += DV.Handling.kick(h).pitch;
+          Ch.cool = h.cool;
+        }
       }
       // spotted the ring without the Old Light: walk close enough and you see it anyway
       if (!Ch.spotted && Math.hypot(P.x - Ch.flagSpot[0], P.z - Ch.flagSpot[1]) < 14) { Ch.spotted = true; qObj('capture_flag', 'climb', 'done', 'You found their ring on foot.'); DV.Quests.activate('capture_flag', 'flag'); Ch.say(Ch.mark, 'There. Orange. Go!', 2); }
@@ -786,6 +819,11 @@
     '.ctf-box b { color: #ffd890; font-weight: normal; } .ctf-box .bad { color: #ff8a5a; } .ctf-box .k { margin-top: 4px; color: #8a96a8; font-size: 11px; }',
     '.ctf-cross { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 1px solid rgba(160, 230, 255, 0.85); border-radius: 50%; }',
     '.ctf-cross i { position: absolute; left: 10px; top: 10px; width: 2px; height: 2px; background: #bff; }',
+    // (a hit: four short strokes round the crosshair; and the name, under it)
+    '.ctf-cross .hm { position: absolute; left: -7px; top: -7px; width: 36px; height: 36px; opacity: 0; transition: opacity 0.05s; background: linear-gradient(45deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%) top left / 10px 10px no-repeat, linear-gradient(-45deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%) top right / 10px 10px no-repeat, linear-gradient(-45deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%) bottom left / 10px 10px no-repeat, linear-gradient(45deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%) bottom right / 10px 10px no-repeat; }',
+    '.ctf-confirm { position: absolute; left: 50%; top: calc(50% + 28px); transform: translateX(-50%); font: bold 13px "Trebuchet MS", sans-serif; letter-spacing: 2px; color: #ffd36a; text-shadow: 0 1px 2px #000; opacity: 0; pointer-events: none; }',
+    '.ctf-confirm.on { animation: ctfConfirm 1.1s ease-out; }',
+    '@keyframes ctfConfirm { 0% { opacity: 0; transform: translate(-50%, 4px); } 12% { opacity: 1; transform: translate(-50%, 0); } 70% { opacity: 1; } 100% { opacity: 0; } }',
   ].join('\n');
   document.head.appendChild(css);
 

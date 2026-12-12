@@ -30,7 +30,7 @@
     dip(k) { this.dipV -= k * 34; }
 
     handleMouse(dx, dy) {
-      const s = 0.0024 * DV.Settings.get('mouseSensitivity');
+      const s = 0.0024 * DV.Settings.get('mouseSensitivity') * (this.sensMul || 1); // (sensMul: slower while zoomed in, js/zones/ctf.js)
       this.yaw -= dx * s;
       this.pitch += dy * s * (DV.Settings.get('invertY') ? -1 : 1);
       // (first person looks further up and down than the camera over your shoulder can)

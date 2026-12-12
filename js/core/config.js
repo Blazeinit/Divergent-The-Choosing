@@ -83,6 +83,8 @@
   const SETTINGS_KEY = DV.Config.SAVE_PREFIX + 'settings';
   const defaults = {
     mouseSensitivity: 1.0,
+    fpsFov: 72, // (first person's field of view, in the Ring Raid)
+    adsSensitivity: 0.65, // (look speed while zoomed in, as a share of the usual)
     softCursor: true, // in-game cursor: menus keep the mouse captured
     invertY: false,
     renderScale: 'retro', // 'ultra' | 'retro' | 'crisp' | 'native'

@@ -652,6 +652,7 @@
           case 'clink': this.tone(2300 + Math.random() * 500, 0.25, 'triangle', 0.025 * v); this.tone(3400 + Math.random() * 300, 0.12, 'sine', 0.01 * v, 0.02); break;
           case 'drip': { const o = this.tone(1900 + Math.random() * 500, 0.09, 'sine', 0.05 * v); o.frequency.exponentialRampToValueAtTime(1100, this.ctx.currentTime + 0.08); break; }
           case 'tick': this.tone(3200, 0.012, 'square', 0.012 * v); break;
+          case 'hitmark': this.tone(2400, 0.035, 'square', 0.05 * v); this.tone(3600, 0.025, 'triangle', 0.04 * v); break; // (your shot landed: a bright tick of its own)
           case 'buzzer': this.tone(160, 0.35, 'sawtooth', 0.05 * v); this.tone(163, 0.35, 'square', 0.03 * v); break;
           /* ---- Build 3: fighting, the range, the knife wall ---- */
           case 'punch': // knuckles on a body: a dull thump with a slap on top
